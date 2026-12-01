@@ -1,6 +1,6 @@
 # KI-LEAD – Einordnung nach der KI-Verordnung und Systemkarte
 
-Fassung 1.8 vom 14.11.2026, gilt für App-Version 0.6.6 (Abschnitt 9.1 für 0.7.13) und die mitgelieferten Profile (seit 1.4 auch „Lagebild Justiz“ 0.1.0) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 1.9 vom 01.12.2026, gilt für App-Version 0.6.6 (Abschnitt 6.1 für 0.9.12, Abschnitt 9.1 für 0.7.13) und die mitgelieferten Profile (seit 1.4 auch „Lagebild Justiz“ 0.1.0) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Dieses Dokument ordnet KI-LEAD nach der Verordnung (EU) 2024/1689 (KI-Verordnung, KI-VO) in der Fassung der Verordnung (EU) 2026/1744 (Digital Omnibus on AI) ein und beschreibt das System. Es ist eine Einschätzung des Herausgebers, **keine Rechtsberatung** und keine verbindliche Einstufung. Wer KI-LEAD dienstlich erprobt, prüft die Einordnung für den eigenen Einsatz selbst.
 
@@ -183,6 +183,7 @@ Prüftiefe: Der Wortlaut von Art. 2 stammt aus dem AI Act Service Desk der Kommi
 
 | Fassung | Datum | Änderung |
 |---|---|---|
+| 1.9 | 01.12.2026 | Abschnitt 6.1: Entstehungsfeld `entstehung` der Profile nach LEAD-Meldung-v2, `_entstehung` nur bei v1 (Profil „Lagebild Justiz“), Stand 0.9.12; CSV-Spalte „SOP (Entstehung)“ seit App 0.9.12 auch bei v2 befüllt; Abschnitt 9.4: `entstehung.regelwerk.sop` (DK-2026-W49-02, -03) |
 | 1.8 | 14.11.2026 | Abschnitt 6.1: Kennzeichnung bei Meldungen nach LEAD-Meldung-v2 (Entstehung als Objekt, Modelle je Stufe) und Herkunft übernommener Kennzahlen im Modul `lead-baustein` (App 0.8.0, UP-2026-W45-04) |
 | 1.7 | 06.11.2026 | Abschnitt 3: Endpunkt der Stelle (Betreiberbuild, seit App 0.6.17) mit Einordnung wie beim lokalen Modell (Einschätzung des Herausgebers); Abschnitt 9.1: Vorgabe der App nur, solange der Build Anthropic freigibt (OB-2026-W45-01). App unverändert |
 | 1.6 | 05.11.2026 | Abschnitt 9.1: S1 der Vorgabe der App und des Standard-Profils Anthropic mit claude-sonnet-5-5 „mittel“ statt claude-haiku-5-5 „hoch“; Orientierungssuche damit ohne erzwungene Suche (App 0.7.13). Einordnung unverändert |

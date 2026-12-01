@@ -1,6 +1,6 @@
 # KI-LEAD – Bedrohungsmodell
 
-Fassung 1.9 vom 10.11.2026, gilt für App-Version 0.7.15 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 1.10 vom 01.12.2026, gilt für App-Version 0.7.15 (Abschnitt 3.1 für 0.9.12) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Ein schlankes Bedrohungsmodell für den Forschungsdemonstrator. Es ist **kein Sicherheitskonzept nach IT-Grundschutz** und ersetzt keines. Eine Stelle, die KI-LEAD dienstlich erprobt, bewertet es in ihrem eigenen Rahmen. Schwachstellen melden: [SECURITY.md](../SECURITY.md).
 
@@ -158,3 +158,4 @@ Eine Stelle kann KI-LEAD mit einer Betreiberkonfiguration bauen und selbst ausli
 | 1.7 | 31.10.2026 | Abschnitte 3.3, 3.4 und 3.10: Betreiberbuild mit Betreiberkonfiguration, Policy und Zulassung der Anbieter aus einer Quelle, Endpunkt der Stelle (App 0.6.17, TP-2026-W44-48 bis -51) |
 | 1.8 | 03.11.2026 | Abschnitt 3.1 unverändert: Datenhülle `<stichworte>` und Datenregel gelten seit App 0.7.1 auch für die Orientierungssuche (bis 0.7.0 ohne Hülle und ohne Datenregel, DK-2026-W45-04) |
 | 1.9 | 10.11.2026 | Abschnitt 3.7 Lieferkette: Stand der Entwicklungsabhängigkeiten nach der Dependabot-Warnung #10 (minimatch 11 per `overrides`, glob 14 über rimraf 6.1.4; App 0.7.15, ohne Änderung der App) |
+| 1.10 | 01.12.2026 | Abschnitt 3.1: Datenhülle `<rechenhilfe>` für die Rechenhilfe der App zu Kennzahlen-Bausteinen (App 0.8.2, DK-2026-W49-04) |

@@ -1508,3 +1508,16 @@ Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 21.11.2026 (App v
 | Prüfung beim Laden: Ziel ohne Nummern Warnung, falsche Angaben Fehler, Profile ohne Befund | Verweise › Prüfung beim Laden … | `tests/ui/nummern-verweise.test.ts` |
 
 Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.6.0 und 1.5.0).
+
+## Dokumentationsprüfung KW 49 (0.9.12)
+
+Soll unabhängig vom Code: Befunddatei `ki-lead-befund_dokumentation_2026-W49.json`, Freigabe des Herausgebers vom 01.12.2026 (DK-2026-W49-01 und -02 Option B: Spezifikation 5.1 „bei nicht freigegebener Meldung“, Spezifikation 5.4 und KI-VERORDNUNG 6.1 „SOP (Entstehung)“ zeigen die gespeicherte Angabe; DK-2026-W49-03 bis -06: Dokumentation folgt dem Bestand).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Vermerk entfällt bei v2 erst mit „freigegeben“, „entwurf“ und „zur_freigabe“ mit Vermerk; v1 unverändert | Management Summary › DK-2026-W49-01 … | `tests/pipeline/kurzfassung.test.ts` |
+| Spalte „SOP (Entstehung)“ aus `regelwerk.sop`, „keine“ bei leerer Liste, „nicht dokumentiert“ ohne Angabe | SOP-Integration laut SOP-Übersicht › DK-2026-W49-02 … | `tests/profil/sop-integration.test.ts` |
+| KI-VERORDNUNG 6.1 nennt das Entstehungsfeld jedes mitgelieferten Profils | Nachzug der Dokumentation › DK-2026-W49-03 … | `tests/dokumente/doku-nachzug.test.ts` |
+| SICHERHEIT 3.1 nennt jede Datenhülle, DATENSCHUTZ 4 jede liefernde App der Kennzahlen-Bausteine | Nachzug der Dokumentation › DK-2026-W49-04 … | `tests/dokumente/doku-nachzug.test.ts` |
+| Spezifikation nennt jedes mitgelieferte Profil mit Namen und Schemakennung | Nachzug der Dokumentation › DK-2026-W49-05 … | `tests/dokumente/doku-nachzug.test.ts` |
+| Menüpfade „Einstellungen → …“ in `docs/` beginnen mit einem Bereich der Einstellungen (Ausnahme NATIV.md benannt) | Nachzug der Dokumentation › DK-2026-W49-06 … | `tests/dokumente/doku-nachzug.test.ts` |
