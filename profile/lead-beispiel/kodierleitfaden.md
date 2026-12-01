@@ -312,7 +312,7 @@ Der Zeitstrahl gehört wie das Quellenverzeichnis zum Belegapparat der Meldung: 
 | Typ | Wann | Beleg |
 |---|---|---|
 | Ereignis | Eintritt, Ausweitung, Schadensereignis, Höchststand | Belege |
-| Warnung | Ausgabe, Hoch- oder Herabstufung oder Aufhebung einer amtlichen Warnung | Belege |
+| Warnung | Ausgabe, Hoch- oder Herabstufung oder Aufhebung einer amtlichen Warnung oder einer amtlichen Risikoeinschätzung einer Fachbehörde | Belege |
 | Maßnahme | angeordnete, begonnene oder beendete Maßnahme einer zuständigen Stelle (Status nach SOP-LEAD A.4) | Belege |
 | Wendepunkt | belegte Änderung der Dynamik oder des Zuschnitts (z. B. Scheitel überschritten, Ursache bestätigt) | Belege |
 | Wiederherstellung | erreichter Zielzustand oder belegte Teilwiederherstellung | Belege |
