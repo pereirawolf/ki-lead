@@ -95,14 +95,17 @@ function blaetter(profil: Profil, knoten: any, segs: Segment[], titel: string[],
  * Bis 0.9.11 las das Lagebild nur `sop`; v2-KI-Entwürfe standen daher als „nicht dokumentiert“ (DK-2026-W49-02).
  */
 export function sopEintraege(entstehung: unknown): string[] | undefined {
-  const e = entstehung && typeof entstehung === "object" ? (entstehung as Record<string, any>) : undefined;
+  type Obj = Record<string, unknown>;
+  const e = entstehung && typeof entstehung === "object" ? (entstehung as Obj) : undefined;
   if (!e) return undefined;
   if (Array.isArray(e.sop)) return e.sop.map(String);
-  const v2 = e.regelwerk && typeof e.regelwerk === "object" ? e.regelwerk.sop : undefined;
+  const v2 = e.regelwerk && typeof e.regelwerk === "object" ? (e.regelwerk as Obj).sop : undefined;
   if (Array.isArray(v2))
-    return v2.map((s: any) =>
-      s && typeof s === "object" ? [s.kennung, s.bezeichnung, s.fassung].filter((x) => typeof x === "string" && x).join(" ") : String(s),
-    );
+    return v2.map((s: unknown) => {
+      if (!s || typeof s !== "object") return String(s);
+      const o = s as Obj;
+      return [o.kennung, o.bezeichnung, o.fassung].filter((x) => typeof x === "string" && x).join(" ");
+    });
   return undefined;
 }
 
