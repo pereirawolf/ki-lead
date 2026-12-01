@@ -5890,6 +5890,132 @@
       "status": "zurueckgestellt",
       "grund": "Gasreserve-Entwurf noch im Bundesratsverfahren; sachliche Prüfung von B09 als eigener Quellenlauf in KW 51, vor dem Fälligkeitstermin 31.12.2026 (Entscheidung des Herausgebers vom 01.12.2026). Vorgeschlagener Fristentest abgelehnt: hinge vom Tagesdatum ab.",
       "wieder_vorlegen_ab": "2026-12-14"
+    },
+    {
+      "id": "KL-2026-W46-02",
+      "agent": "kritis-lead",
+      "befunddatei": "ki-lead-befund_kritis_2026-W46.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/ui/Feld.tsx",
+          "stelle": "Feld, Objektfelder"
+        },
+        {
+          "datei": "src/kern/ui.ts",
+          "stelle": "istAusgeblendet"
+        },
+        {
+          "datei": "docs/PROFILFORMAT.md",
+          "stelle": "Darstellungsdatei, felder, Tabelle; Weitere Abschnitte, ausblenden"
+        },
+        {
+          "datei": "pereirawolf/kritis-lead: profil/lead-kritis/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].module.lead-kritis-betrieb\"]"
+        }
+      ],
+      "kurz": "Feldeigenschaft nur_wenn (Profilformat 1.40): Maske blendet leere Felder und Module nach einem Wert der Meldung aus, belegte bleiben mit Hinweis; Schritt ohne sichtbare Felder entfällt.",
+      "status": "umgesetzt",
+      "pr": 195
+    },
+    {
+      "id": "KL-2026-W47-02",
+      "agent": "kritis-lead",
+      "befunddatei": "ki-lead-befund_kritis_2026-W47.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/kern/zeit.ts",
+          "stelle": "wanduhrAusWert"
+        },
+        {
+          "datei": "formate/lead-meldung-v2/kern.schema.json",
+          "stelle": "$defs.zeitpunkt, $defs.zeitangabe, $defs.datum"
+        }
+      ],
+      "kurz": "Ungültige Kalendertage (etwa 30.02.) in der Maske leer mit Hinweis statt still umgerechnet; die Referenzprüfung meldet sie als Fehler (Variante B).",
+      "status": "umgesetzt",
+      "pr": 195
+    },
+    {
+      "id": "KL-2026-W47-01",
+      "agent": "kritis-lead",
+      "befunddatei": "ki-lead-befund_kritis_2026-W47.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/kern/zeit.ts",
+          "stelle": "kontrolltext"
+        },
+        {
+          "datei": "src/ui/DatumZeit.tsx",
+          "stelle": "Kontrollzeile"
+        }
+      ],
+      "kurz": "Kontrollzeile nennt für einen gespeicherten Zeitpunkt die Zone nach dessen Versatz (doppelte Stunde MEZ/MESZ).",
+      "status": "umgesetzt",
+      "pr": 195
+    },
+    {
+      "id": "OB-2026-W48-01",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W48.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 7, Kurzbeispiel „Abkochgebot vor t0 aufgehoben, Meldung im Nachlauf“"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 4, Tendenz"
+        }
+      ],
+      "kurz": "Kurzbeispiel Nachlauf nennt die Tendenz: keine Angabe (null), der Rückgang bis zum Abschluss steht in bewertung.abschluss (Variante A).",
+      "status": "umgesetzt",
+      "pr": 195
+    },
+    {
+      "id": "OB-2026-W48-02",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W48.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.3, Tabelle Typ, Zeilen Warnung und Wendepunkt"
+        }
+      ],
+      "kurz": "Zeitstrahl-Typ „Warnung“ umfasst Ausgabe und Änderung einer amtlichen Risikoeinschätzung einer Fachbehörde (Variante A).",
+      "status": "umgesetzt",
+      "pr": 195
+    },
+    {
+      "id": "OB-2026-W48-03",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W48.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "src/kern/zeit.ts",
+          "stelle": "wanduhrAusWert"
+        }
+      ],
+      "kurz": "Versatz „-00:00“ beim Lesen wie „Z“ als UTC werten.",
+      "status": "umgesetzt",
+      "pr": 195
     }
   ]
 }
