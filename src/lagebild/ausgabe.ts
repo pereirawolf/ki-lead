@@ -90,13 +90,31 @@ function blaetter(profil: Profil, knoten: any, segs: Segment[], titel: string[],
 }
 
 /**
- * SOP-Angabe aus `_entstehung` als Text, so wie gespeichert (historische Kennungen bleiben unverändert).
+ * Beigefügte SOPs und Bausteine aus der Entstehung, so wie gespeichert: v1 `sop` (Texte), LEAD-Meldung-v2
+ * `regelwerk.sop` (Objekte mit Kennung, Bezeichnung und Fassung, Darstellung wie im PDF). Ohne Angabe: undefined.
+ * Bis 0.9.11 las das Lagebild nur `sop`; v2-KI-Entwürfe standen daher als „nicht dokumentiert“ (DK-2026-W49-02).
+ */
+export function sopEintraege(entstehung: unknown): string[] | undefined {
+  const e = entstehung && typeof entstehung === "object" ? (entstehung as Record<string, any>) : undefined;
+  if (!e) return undefined;
+  if (Array.isArray(e.sop)) return e.sop.map(String);
+  const v2 = e.regelwerk && typeof e.regelwerk === "object" ? e.regelwerk.sop : undefined;
+  if (Array.isArray(v2))
+    return v2.map((s: any) =>
+      s && typeof s === "object" ? [s.kennung, s.bezeichnung, s.fassung].filter((x) => typeof x === "string" && x).join(" ") : String(s),
+    );
+  return undefined;
+}
+
+/**
+ * SOP-Angabe der Entstehung als Text, so wie gespeichert (historische Kennungen bleiben unverändert).
  * Leere Liste: „keine“; ohne Angabe bei einem KI-Entwurf: „nicht dokumentiert“; sonst leer.
  */
 export function sopNachweis(entstehung: unknown): string {
   const e = entstehung && typeof entstehung === "object" ? (entstehung as Record<string, unknown>) : undefined;
   if (!e) return "";
-  if (Array.isArray(e.sop)) return e.sop.length ? e.sop.map(String).join("; ") : "keine";
+  const liste = sopEintraege(e);
+  if (liste) return liste.length ? liste.join("; ") : "keine";
   return e.verfahren === "KI-Entwurf" ? "nicht dokumentiert" : "";
 }
 
