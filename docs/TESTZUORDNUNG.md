@@ -1521,3 +1521,21 @@ Soll unabhängig vom Code: Befunddatei `ki-lead-befund_dokumentation_2026-W49.js
 | SICHERHEIT 3.1 nennt jede Datenhülle, DATENSCHUTZ 4 jede liefernde App der Kennzahlen-Bausteine | Nachzug der Dokumentation › DK-2026-W49-04 … | `tests/dokumente/doku-nachzug.test.ts` |
 | Spezifikation nennt jedes mitgelieferte Profil mit Namen und Schemakennung | Nachzug der Dokumentation › DK-2026-W49-05 … | `tests/dokumente/doku-nachzug.test.ts` |
 | Menüpfade „Einstellungen → …“ in `docs/` beginnen mit einem Bereich der Einstellungen (Ausnahme NATIV.md benannt) | Nachzug der Dokumentation › DK-2026-W49-06 … | `tests/dokumente/doku-nachzug.test.ts` |
+
+## Sammellauf offener Befunde KW 48 (0.9.13)
+
+Soll unabhängig vom Code: Befunddatei `ki-lead-befund_offen_2026-W48.json` mit den Abnahmen der Befunde, Freigabe des Herausgebers vom 01.12.2026 (KL-2026-W46-02 mit den Vorentscheidungen vom 15.11.2026; KL-2026-W47-02 Variante B). Gegenprobe: alle neuen Tests scheitern am Stand vor diesem Pull Request.
+
+| Soll | Test | Datei |
+|---|---|---|
+| „gleich“ verlangt einen gesetzten passenden Wert, „nicht_gleich“ gilt auch ohne Wert | KL-2026-W46-02 › Bedingung … | `tests/ui/nur-wenn.test.ts` |
+| Leeres Modul mit nicht erfüllter Bedingung entfällt, bei erfüllter erscheint es; nichts wird gespeichert | KL-2026-W46-02 › Maske: leeres Modul … | `tests/ui/nur-wenn.test.ts` |
+| Belegtes Modul bleibt mit Hinweis „Für diese Meldung nicht vorgesehen (Bedingung: …)“ sichtbar, nichts wird gelöscht | KL-2026-W46-02 › Maske: belegtes Modul … | `tests/ui/nur-wenn.test.ts` |
+| Schritt, dessen Felder alle ausgeblendet sind, entfällt | KL-2026-W46-02 › Schritt … | `tests/ui/nur-wenn.test.ts` |
+| Laden: falsche Form Fehler, unbekanntes oder zusammengesetztes Bedingungsfeld Warnung, mitgelieferte Profile ohne Befund | KL-2026-W46-02 › Laden … | `tests/ui/nur-wenn.test.ts` |
+| Kontrollzeile nennt in der doppelten Stunde die Zone des gespeicherten Versatzes (MEZ bei +01:00 und Z, MESZ bei +02:00) | Zeitfelder: Befunde KW 47/48 › KL-2026-W47-01 …; Zeitfelder nach LEAD-Meldung-v2 › KL-2026-W47-01 … | `tests/kern/zeit-wanduhr.test.ts`, `tests/ui/zeitfelder-v2.test.ts` |
+| 2026-02-30 und 2026-02-30T10:00+01:00 erscheinen nicht als Datum, beim Öffnen wird nichts gespeichert | Zeitfelder: Befunde KW 47/48 › KL-2026-W47-02 …; Zeitfelder nach LEAD-Meldung-v2 › KL-2026-W47-02 … | `tests/kern/zeit-wanduhr.test.ts`, `tests/ui/zeitfelder-v2.test.ts` |
+| Referenzprüfung meldet ungültige Kalendertage als Fehler | Zeitfelder: Befunde KW 47/48 › KL-2026-W47-02 (B) … | `tests/kern/zeit-wanduhr.test.ts` |
+| „-00:00“ ergibt in UTC kein „umgerechnet aus“, in Europe/Berlin „… Uhr UTC“ | Zeitfelder: Befunde KW 47/48 › OB-2026-W48-03 … | `tests/kern/zeit-wanduhr.test.ts` |
+
+Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.8.0). OB-2026-W48-01 und -02 ändern nur den Kodierleitfaden; ein eigener Test entfällt (`automatisierbar` nicht gesetzt), die Ableitung des Landesprofils prüft `tests/profil/landesprofil.test.ts`.

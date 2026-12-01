@@ -8,6 +8,14 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.8.0 – 01.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_offen_2026-W48.json` (Sammellauf offener Befunde KW 48/2026, Commit `404d1a8`; umgesetzt auf dem Stand nach Profil 2.7.0 und Sammelmappe 3.27.0), vom Herausgeber am 01.12.2026 freigegeben: alle sechs Befunde, KL-2026-W47-02 Variante B, OB-2026-W48-01 und -02 Variante A (App 0.9.13, Profilformat 1.40). Zweite Stelle: geänderte Kodierregeln im Kodierleitfaden; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
+
+- **Kodierleitfaden 2.3.0:** Kurzbeispiel Nachlauf mit Tendenz „keine Angabe“ (OB-2026-W48-01); Typ „Warnung“ im Zeitstrahl auch für amtliche Risikoeinschätzungen einer Fachbehörde (OB-2026-W48-02).
+- **SOP-LEAD-Sammelmappe 3.27.1:** nur Gültigkeitsstand in Teil A (Kodierleitfaden 2.3.0).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie verweisen auf den Kodierleitfaden und wiederholen dessen Regeln nicht). Darstellungsdatei, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert; `nur_wenn` (Profilformat 1.40) nutzt dieses Profil nicht.
+
 ## 2.7.0 – 01.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_fristen_2026-W49.json` (Fristenwächter KW 49), FW-2026-W49-01, vom Herausgeber am 01.12.2026 freigegeben (Variante B). Zweite Stelle: neuer Stolperstellenhinweis in einem Baustein.

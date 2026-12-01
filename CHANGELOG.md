@@ -136,6 +136,34 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.10 | letzter Commit des Pull Requests „Erfassungsmaske: Lagenradar vor der Bewertung, Kodierleitfaden verlinkt, Zusatz „optional“ klein; 0.9.10“ |
 | 0.9.11 | letzter Commit des Pull Requests „Erfassungsmaske: Nummern vergibt die App, Verweise und Belege als Auswahl; 0.9.11“ |
 | 0.9.12 | letzter Commit des Pull Requests „Dokumentationsprüfung KW 49: Entwurfsvermerk und SOP-Nachweis nach LEAD-Meldung-v2, Doku nachgezogen; 0.9.12“ |
+| 0.9.13 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 48: Bedingung nur_wenn, Zeitfelder, Kodierleitfaden 2.3.0; 0.9.13“ |
+## [0.9.13] – 01.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_offen_2026-W48.json` (Sammellauf offener Befunde KW 48, Commit `404d1a8`), freigegeben vom Herausgeber am 01.12.2026: alle sechs Befunde, KL-2026-W47-02 mit Variante B (Maske und Referenzprüfung), OB-2026-W48-01 und -02 mit Variante A. Aufbauend auf Pull Request #194 (Fristenwächter KW 49, Profile 2.7.0).
+
+### Hinzugefügt
+
+- **Bedingung `nur_wenn` in der Darstellungsdatei (KL-2026-W46-02, Profilformat 1.40):** Ein Feld, eine Gruppe oder ein Modul lässt sich an einen Wert der Meldung binden, etwa `{"feld": "absender.ebene", "gleich": ["Betreiber"]}` oder mit `nicht_gleich`. Ist die Bedingung nicht erfüllt, zeigt die Maske es nicht, solange es leer ist; ein vorhandener Wert bleibt mit dem Hinweis „Für diese Meldung nicht vorgesehen (Bedingung: …)“ sichtbar und wird nicht gelöscht. Ein Schritt, dessen Felder alle ausgeblendet sind, entfällt. Ausgaben und Schemaprüfung bleiben unverändert. Beim Laden ist eine falsche Form ein Fehler, ein unbekanntes Bedingungsfeld oder eines, das kein einzelner Wert ist, eine Warnung (`nurWennAnzeige` in `src/kern/ui.ts`, `Feld` in `src/ui/Feld.tsx`, `meldungsSchritte` in `src/ui/Meldung.tsx`, `src/profil/laden.ts`). Die mitgelieferten Profile nutzen die Eigenschaft nicht; die Folge für KRITIS-LEAD (Module nach den Rollenregeln R1/R2) ist dort eigens umzusetzen.
+
+### Behoben
+
+- **Kontrollzeile in der doppelten Stunde (KL-2026-W47-01):** Für einen gespeicherten Zeitpunkt nennt die Kontrollzeile die Zone nach dessen Versatz, etwa „So, 25.10.2026, 02:30 Uhr (MEZ)“ für `2026-10-25T02:30+01:00`, statt stets die frühere Stunde anzunehmen (`kontrolltext` in `src/kern/zeit.ts`).
+- **Ungültige Kalendertage (KL-2026-W47-02):** Ein Tag wie `2026-02-30`, den das Schemamuster zulässt, erscheint in der Maske leer mit Hinweis statt still in den März umgerechnet; der gespeicherte Wert bleibt bis zur nächsten Änderung (`wanduhrAusWert`). Die Referenzprüfung meldet ihn als Fehler (`kalendertagGueltig` in `src/kern/meldung-v2.js`).
+- **Versatz „-00:00“ (OB-2026-W48-03):** gilt beim Lesen wie „Z“ als UTC, ohne „umgerechnet aus“.
+
+### Profile
+
+- Beispiel- und Landesprofil 2.8.0: Kodierleitfaden 2.3.0 (Tendenz im Kurzbeispiel Nachlauf „keine Angabe“, OB-2026-W48-01; Zeitstrahl-Typ „Warnung“ auch für amtliche Risikoeinschätzungen einer Fachbehörde, OB-2026-W48-02), SOP-Sammelmappe 3.27.1 (nur Gültigkeitsstand). Einzelheiten in den Profilverläufen.
+
+### Dokumentation
+
+- [docs/PROFILFORMAT.md](docs/PROFILFORMAT.md) 1.40 (`nur_wenn`), Spezifikation 0.9.13 (Abschnitt 5.2), [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md) Nachtrag 17 (Abschnitt 8, Kalendertage), [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md). Versionsangaben 0.9.13 in `package.json`, README, `CITATION.cff` und den nativen Projekten.
+
+### Tests
+
+- Neu `tests/ui/nur-wenn.test.ts` (5, KL-2026-W46-02); `tests/kern/zeit-wanduhr.test.ts` (4 neu, KL-2026-W47-01, -02, OB-2026-W48-03); `tests/ui/zeitfelder-v2.test.ts` (2 neu, KL-2026-W47-01, -02).
+- Gegenprobe: alle elf neuen Tests scheitern am Stand vor diesem Pull Request.
+
 ## [0.9.12] – 01.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_dokumentation_2026-W49.json` (Dokumentationsprüfung KW 49, Commit `404d1a8`), freigegeben vom Herausgeber am 01.12.2026: alle sieben Befunde, DK-2026-W49-01 und -02 mit Option B (Verhalten an die Dokumentation angleichen), DK-2026-W49-07 mit Option A (Austauschvertrag nachziehen).
