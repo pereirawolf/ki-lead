@@ -102,7 +102,7 @@ export function DatumZeit({ id, beschreibung, ungueltig, label, name, modus, wer
       )}
       {roh && !tag && (
         <p className="hinweis datumzeit-fehlt" role="status">
-          Gespeicherter Wert „{roh}“ ist kein Datum im Format JJJJ-MM-TT; bitte neu angeben.
+          Gespeicherter Wert „{roh}“ ist kein gültiges Datum im Format JJJJ-MM-TT; bitte neu angeben.
         </p>
       )}
       {tag && roh !== kanonisch && (

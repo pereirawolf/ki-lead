@@ -94,4 +94,11 @@ describe("Zeitfelder nach LEAD-Meldung-v2 als Wanduhrzeit", () => {
     expect(aufrufe).toEqual([]);
   });
 
+  it("KL-2026-W47-02: ungültiger Kalendertag erscheint leer mit Hinweis, beim Öffnen keine Änderung", async () => {
+    const { aufrufe } = await maske({ ...BEISPIEL(), meldezeitpunkt: "2026-02-30T10:00+01:00" });
+    expect(im("meldezeitpunkt", 'input[type="date"]').value).toBe("");
+    expect(document.querySelector('[data-feld="meldezeitpunkt"] .datumzeit-kontrolle')).toBeNull();
+    expect(document.querySelector('[data-feld="meldezeitpunkt"]')!.textContent).toContain("Gespeicherter Wert „2026-02-30T10:00+01:00“ ist kein gültiges Datum");
+    expect(aufrufe).toEqual([]);
+  });
 });

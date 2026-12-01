@@ -147,6 +147,15 @@ export function zeitartImSchema(
   return undefined;
 }
 
+/** Echter Kalendertag „JJJJ-MM-TT“ (nicht nur das Muster: der 30.02. ist keiner) */
+function echterTag(tag: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag);
+  if (!m) return false;
+  const [j, mo, t] = [+m[1]!, +m[2]!, +m[3]!];
+  const probe = new Date(Date.UTC(j, mo - 1, t, 12));
+  return probe.getUTCMonth() === mo - 1 && probe.getUTCDate() === t;
+}
+
 const MIT_VERSATZ = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 
 /** UTC-Versatz der Zone zum Zeitpunkt d als „+01:00“ */
@@ -179,9 +188,12 @@ export function wanduhrMitVersatz(lokal: string, zone: string): string {
  */
 export function wanduhrAusWert(wert: unknown, zone: string): { tag: string; zeit: string; abweichend?: string } {
   const roh = String(wert ?? "").trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(roh)) return { tag: roh, zeit: "" };
+  // Ungültige Kalendertage („2026-02-30“), die das Schemamuster zulässt, ergeben leere Teile statt einer stillen
+  // Umrechnung in den Folgemonat; der Rohwert bleibt bis zur nächsten Änderung gespeichert (KL-2026-W47-02)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(roh)) return echterTag(roh) ? { tag: roh, zeit: "" } : { tag: "", zeit: "" };
   const m = MIT_VERSATZ.exec(roh);
   if (!m) return zerlege(roh);
+  if (!echterTag(m[1]!) || !gueltigerZeitpunkt(`${m[1]}T${m[2]}`)) return { tag: "", zeit: "" };
   const ms = Date.parse(roh);
   if (Number.isNaN(ms)) return { tag: "", zeit: "" };
   const z = zoneOder(zone);
