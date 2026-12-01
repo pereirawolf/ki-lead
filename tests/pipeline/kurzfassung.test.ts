@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profil, V1_PROFIL } from "../support/dateien";
+import { profil, profilPflicht, V1_PROFIL } from "../support/dateien";
 import { ilkaMeldung } from "../support/fixtures";
 import { STANDARD } from "../../src/pipeline/einstellungen";
 import {
@@ -17,9 +17,11 @@ import {
   GRENZEN,
   herkunftsliste,
   STANDARD_ANWEISUNG,
+  entwurfsVermerk,
   kurzfassungText,
   woerter,
 } from "../../src/pipeline/kurzfassung";
+import type { Meldung } from "../../src/kern/typen";
 import { leereNutzung } from "../../src/anbieter/typen";
 import { llmAntwort, skriptAnbieter } from "../support/anbieter";
 
@@ -183,6 +185,20 @@ describe("Management Summary", () => {
     expect(text).not.toContain("Nur ein Titel");
     expect(text).toContain(`• ${m.sachverhalte[1].bezeichnung.slice(0, 20)}`);
     expect(kurzfassungText(th, p!, k).split("\n")[0]).not.toMatch(/ENTWURF/);
+  });
+
+  it("DK-2026-W49-01: Vermerk nach LEAD-Meldung-v2 entfällt erst mit dem Status „freigegeben“", async () => {
+    const p = await profilPflicht("lead-beispiel");
+    expect(p.ui.rollen.status_final).toBe("zur_freigabe");
+    expect(p.ui.rollen.status_freigegeben).toBe("freigegeben");
+    const mit = (status: string) => ({ status }) as unknown as Meldung;
+    expect(entwurfsVermerk(mit("entwurf"), p)).toBe("ENTWURF – Meldung nicht freigegeben");
+    expect(entwurfsVermerk(mit("zur_freigabe"), p)).toBe("ENTWURF – Meldung nicht freigegeben");
+    expect(entwurfsVermerk(mit("freigegeben"), p)).toBe("");
+    // v1 ohne Rolle status_freigegeben: wie bisher der finale Status
+    const v1 = await profilPflicht(V1_PROFIL);
+    expect(v1.ui.rollen.status_freigegeben).toBeUndefined();
+    expect(entwurfsVermerk({ _status: v1.ui.rollen.status_final } as unknown as Meldung, v1)).toBe("");
   });
 
   it("gibt der KI eine Herkunftsliste ohne URLs mit und hält die Richtwerte konsistent", async () => {

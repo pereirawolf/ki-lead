@@ -235,11 +235,17 @@ export function fristenText(d: Meldung, profil: Profil): string {
   return [prefix, ...zeilen].join("\n");
 }
 
-/** Bearbeitungsstatus der Meldung für die Kopfzeile: leer bei freigegebener Meldung, sonst „Entwurf“. */
+/**
+ * Bearbeitungsstatus der Meldung für die Kopfzeile: leer bei freigegebener Meldung, sonst „Entwurf“.
+ * Freigegeben ist eine Meldung mit dem Status der Rolle status_freigegeben (LEAD-Meldung-v2: „freigegeben“), ohne diese
+ * Rolle mit status_final (v1). Bis 0.9.11 galt immer status_final; bei v2 („zur_freigabe“) trug eine freigegebene Meldung
+ * dadurch den Vermerk und eine Meldung zur Freigabe keinen (DK-2026-W49-01).
+ */
 export function entwurfsVermerk(d: Meldung, profil: Profil): string {
   const r = profil.ui.rollen;
   if (!r.status_feld || !r.status_final) return "";
-  return holeWert(d, r.status_feld) === r.status_final ? "" : "ENTWURF – Meldung nicht freigegeben";
+  const freigegeben = r.status_freigegeben || r.status_final;
+  return holeWert(d, r.status_feld) === freigegeben ? "" : "ENTWURF – Meldung nicht freigegeben";
 }
 
 export function woerter(t: string): number {

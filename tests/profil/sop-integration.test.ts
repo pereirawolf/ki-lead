@@ -16,7 +16,7 @@ import {
 } from "../../src/pipeline/kontext";
 import { nachbearbeiten, sopAngabeVergleichen, sopKennungenAbgleichen } from "../../src/pipeline/nachbearbeitung";
 import type { Kontext } from "../../src/pipeline/stufen";
-import { sopNachweis, spalten } from "../../src/lagebild/ausgabe";
+import { sopEintraege, sopNachweis, spalten } from "../../src/lagebild/ausgabe";
 import { sopKennung } from "../../src/profil/sop";
 
 import { repoPfad } from "../support/dateien";
@@ -120,6 +120,23 @@ describe("SOP-Integration laut SOP-Übersicht", () => {
     expect(spalte.wert(e({ verfahren: "KI-Entwurf", sop: [] }))).toBe("keine");
     expect(spalte.wert(e({ verfahren: "KI-Entwurf" }))).toBe("nicht dokumentiert");
     expect(sopNachweis({ verfahren: "manuell" })).toBe("");
+  });
+
+  it("DK-2026-W49-02: Lagebild-Tabelle und CSV führen die SOP-Angabe nach LEAD-Meldung-v2 (regelwerk.sop)", async () => {
+    const { profil: p } = await profil("lead-beispiel");
+    expect(p!.ui.rollen.entstehung_feld).toBe("entstehung");
+    const spalte = spalten(p!).find((s) => s.titel === "SOP (Entstehung)")!;
+    expect(spalte).toBeTruthy();
+    const e = (entstehung: unknown) => ({ name: "x", daten: { entstehung } }) as any;
+    const sop = [
+      { kennung: "B09", fassung: "2.1.0", bezeichnung: "Hochwasser" },
+      { kennung: "C12", bezeichnung: "Kraftstoff- und Wärmeversorgung" },
+    ];
+    expect(spalte.wert(e({ verfahren: "KI-Entwurf", regelwerk: { sop } }))).toBe("B09 Hochwasser 2.1.0; C12 Kraftstoff- und Wärmeversorgung");
+    expect(sopEintraege({ verfahren: "KI-Entwurf", regelwerk: { sop } })).toHaveLength(2);
+    expect(spalte.wert(e({ verfahren: "KI-Entwurf", regelwerk: { sop: [] } }))).toBe("keine");
+    expect(spalte.wert(e({ verfahren: "KI-Entwurf", regelwerk: {} }))).toBe("nicht dokumentiert");
+    expect(sopNachweis({ verfahren: "manuell", regelwerk: {} })).toBe("");
   });
 });
 

@@ -135,6 +135,28 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.9 | letzter Commit des Pull Requests „Erfassungsmaske: Beschriftungen und Leitfragen für Ereignisse und Sachverhalte; 0.9.9“ |
 | 0.9.10 | letzter Commit des Pull Requests „Erfassungsmaske: Lagenradar vor der Bewertung, Kodierleitfaden verlinkt, Zusatz „optional“ klein; 0.9.10“ |
 | 0.9.11 | letzter Commit des Pull Requests „Erfassungsmaske: Nummern vergibt die App, Verweise und Belege als Auswahl; 0.9.11“ |
+| 0.9.12 | letzter Commit des Pull Requests „Dokumentationsprüfung KW 49: Entwurfsvermerk und SOP-Nachweis nach LEAD-Meldung-v2, Doku nachgezogen; 0.9.12“ |
+## [0.9.12] – 01.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_dokumentation_2026-W49.json` (Dokumentationsprüfung KW 49, Commit `404d1a8`), freigegeben vom Herausgeber am 01.12.2026: alle sieben Befunde, DK-2026-W49-01 und -02 mit Option B (Verhalten an die Dokumentation angleichen), DK-2026-W49-07 mit Option A (Austauschvertrag nachziehen).
+
+### Behoben
+
+- **Entwurfsvermerk der Management Summary nach LEAD-Meldung-v2 (DK-2026-W49-01):** Der Vermerk „ENTWURF – Meldung nicht freigegeben“ in der Kopfzeile richtet sich nach der Rolle `status_freigegeben`, ohne sie wie bisher nach `status_final` (`entwurfsVermerk` in `src/pipeline/kurzfassung.ts`). Bis 0.9.11 galt immer `status_final`; bei v2 („zur_freigabe“) trug eine freigegebene Meldung den Vermerk und eine Meldung zur Freigabe keinen. Profile nach v1 unverändert.
+- **SOP-Nachweis im Lagebild nach LEAD-Meldung-v2 (DK-2026-W49-02):** Rohtabelle und CSV („SOP (Entstehung)“) sowie die Lagebild-Karte lesen die beigefügten SOPs auch aus `entstehung.regelwerk.sop` (Kennung, Bezeichnung und Fassung wie im PDF; `sopEintraege` und `sopNachweis` in `src/lagebild/ausgabe.ts`, `src/ui/Lagebild.tsx`). Bis 0.9.11 stand bei jedem v2-KI-Entwurf „nicht dokumentiert“ bzw. „SOP: –“.
+
+### Dokumentation
+
+- [docs/KI-VERORDNUNG.md](docs/KI-VERORDNUNG.md) 1.9 (Abschnitt 6.1 und 9.4: Entstehungsfeld `entstehung`, `_entstehung` nur bei v1; DK-2026-W49-03), [docs/DATENSCHUTZ.md](docs/DATENSCHUTZ.md) 1.16 (Abschnitt 4: Kennzahlen-Bausteine aus KSNV, Übergabe aus dem Lagebild, Rechenhilfe; DK-2026-W49-04), [docs/SICHERHEIT.md](docs/SICHERHEIT.md) 1.10 (Abschnitt 3.1: Hülle `<rechenhilfe>`; DK-2026-W49-04), [docs/AUSTAUSCH.md](docs/AUSTAUSCH.md) 0.9 (Rahmen der Absätze „Heute“, Eingangsweg des Beispielprofils, Betreiberkennungen im Bezug; DK-2026-W49-07).
+- Spezifikation 0.9.12 (Abschnitte 4.6, 5.1, 5.4, offener Punkt 21: Profile nach v2 und Profil „Lagebild Justiz“, Entstehungsfeld, Vorgaben S2 Verdichtung und S3, Menüpfad der Ausgabetoken; DK-2026-W49-03, -05, -06), [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md). Versionsangaben 0.9.12 in `package.json`, `package-lock.json`, `CITATION.cff`, README und den nativen Projekten (Build 912).
+
+### Tests
+
+- `tests/pipeline/kurzfassung.test.ts` (1 neu, DK-2026-W49-01): Vermerk je Status mit dem Beispielprofil (v2) und dem eingefrorenen v1-Profil.
+- `tests/profil/sop-integration.test.ts` (1 neu, DK-2026-W49-02): Spalte „SOP (Entstehung)“ mit `regelwerk.sop`, leerer Liste und ohne Angabe.
+- Neu `tests/dokumente/doku-nachzug.test.ts` (4, DK-2026-W49-03 bis -06): Entstehungsfeld jedes Profils in KI-VERORDNUNG 6.1, jede Datenhülle in SICHERHEIT 3.1 und jede liefernde App der Bausteine in DATENSCHUTZ 4, Name und Schemakennung jedes Profils in der Spezifikation, Menüpfade „Einstellungen → …“ in `docs/` gegen die Bereiche der Einstellungen (eine benannte, noch offene Ausnahme in NATIV.md).
+- Gegenprobe: alle sechs neuen Tests scheitern am Stand vor diesem Pull Request.
+
 ## [0.9.11] – 22.11.2026
 
 ### Nachtrag vom 01.12.2026 (ohne Änderung der App)

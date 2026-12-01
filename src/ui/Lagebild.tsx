@@ -45,7 +45,7 @@ import {
 } from "../lagebild/lagebild";
 import { befundListe, kennsaetzeFuer, offeneBefunde, redaktionscheck, type Bearbeitung } from "../lagebild/redaktion";
 import { isoLokalZuZeitpunkt, zoneOder } from "../kern/zeit";
-import { alsCsv, rohtabelle, sopNachweis } from "../lagebild/ausgabe";
+import { alsCsv, rohtabelle, sopEintraege, sopNachweis } from "../lagebild/ausgabe";
 import { dateiAnbieten, lagebildLesen, lagebildSchreiben } from "../speicher/speicher";
 import type { UebergabeMeldung } from "../pipeline/material";
 import { pdfVorladen } from "../dokumente/vorladen";
@@ -494,9 +494,10 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
     const ent = r.entstehung_feld ? holeWert(e.daten, r.entstehung_feld) : undefined;
     if (!ent || typeof ent !== "object") return <p className="lb-karte-meta lb-dateiname">Datei: {e.name}</p>;
     const sop = sopNachweis(ent);
+    const sopListe = sopEintraege(ent); // v1 `sop`, v2 `regelwerk.sop` (DK-2026-W49-02)
     return (
       <details className="lb-entstehung">
-        <summary>Entstehung{sop ? ` · SOP: ${Array.isArray(ent.sop) ? ent.sop.length : "–"}` : ""}</summary>
+        <summary>Entstehung{sop ? ` · SOP: ${sopListe ? sopListe.length : "–"}` : ""}</summary>
         <dl>
           <dt>Datei</dt>
           <dd className="lb-dateiname">{e.name}</dd>
