@@ -137,6 +137,10 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.11 | letzter Commit des Pull Requests „Erfassungsmaske: Nummern vergibt die App, Verweise und Belege als Auswahl; 0.9.11“ |
 ## [0.9.11] – 22.11.2026
 
+### Nachtrag vom 01.12.2026 (ohne Änderung der App)
+
+- **Plan zur Erprobung der Radar-Kodierung:** [evaluation/plaene/2026-11-13-erprobung-lagenradar.md](evaluation/plaene/2026-11-13-erprobung-lagenradar.md) legt vor der Erprobung mit Fachleuten des Bevölkerungsschutzes Fragestellungen (Reliabilität nach Krippendorffs Alpha, Übereinstimmung mit der Referenz, Prüfen von KI-Entwürfen), Design, Kennzahlen, Schwellen und Auswertungsregeln fest. Die Inhalte (Fälle, Referenz, KI-Entwürfe, Auswertungswerkzeug) sind nur über die SHA-256 des Pakets benannt und folgen nach der Erprobung (GRUNDLAGEN.md, Abschnitt 6, Fragen 2 und 5).
+
 Grundlage: Entscheidungen des Herausgebers vom 21.11.2026 zur Seite „Ereignisse und Sachverhalte“, zweiter Schritt (jeweils die Empfehlung): Die App vergibt die Nummern; Verweisfelder und Belege werden Auswahllisten mit Nummer und Titel; keine eigene Übersicht der Nummern, weil Q und Z in der Meldung, M, E, F und K nur je Sachverhalt eindeutig sind. Setzt 0.9.10 voraus.
 
 ### Neu
