@@ -56,6 +56,18 @@ describe("Zeitfelder als Wanduhrzeit", () => {
 // Befunde aus dem Sammellauf offener Befunde KW 48/2026 (ki-lead-befund_offen_2026-W48.json, Freigabe des Herausgebers
 // vom 01.12.2026; Herkunft ki-lead-befund_kritis_2026-W47.json). Soll aus den Abnahmen der Befunde, nicht aus dem Code.
 describe("Zeitfelder: Befunde KW 47/48", () => {
+  it("KL-2026-W47-01: Kontrollzeile nennt in der doppelten Stunde die Zone des gespeicherten Zeitpunkts", () => {
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T02:30+01:00")).toBe("So, 25.10.2026, 02:30 Uhr (MEZ)");
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T01:30Z")).toBe("So, 25.10.2026, 02:30 Uhr (MEZ)");
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T02:30+02:00")).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+    // ohne gespeicherten Wert (neue Eingabe) wie bisher die frühere Stunde
+    expect(kontrolltext("2026-10-25", "02:30", B)).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+    // gespeicherter Wert passt nicht zu Tag und Uhrzeit: nicht verwenden
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-26T02:30+01:00")).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+  });
+
+
+
   it("OB-2026-W48-03: Versatz „-00:00“ gilt wie „Z“ als UTC", () => {
     expect(wanduhrAusWert("2026-11-20T10:00-00:00", "UTC")).toEqual({ tag: "2026-11-20", zeit: "10:00" });
     expect(wanduhrAusWert("2026-11-20T10:00-00:00", B)).toEqual({ tag: "2026-11-20", zeit: "11:00", abweichend: "20.11.2026, 10:00 Uhr UTC" });

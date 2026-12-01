@@ -42,7 +42,7 @@ export function DatumZeit({ id, beschreibung, ungueltig, label, name, modus, wer
   };
   const setze = (v: string) => onChange(versatz && v.includes("T") ? wanduhrMitVersatz(v, zone) : v);
   const kanonisch = versatz ? roh : verbinde(tag, zeit, modus);
-  const kontrolle = versatz && tag ? kontrolltext(tag, zeit, zone) : "";
+  const kontrolle = versatz && tag ? kontrolltext(tag, zeit, zone, roh) : "";
   const kontrollId = kontrolle ? `${id}-kontrolle` : undefined;
   const beschreibt = [beschreibung, kontrollId].filter(Boolean).join(" ") || undefined;
   return (
