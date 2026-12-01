@@ -68,9 +68,9 @@ Anbieter von KI-Systemen, die Text erzeugen, sorgen dafür, dass die Ausgaben in
 
 KI-LEAD erzeugt Text in allen drei Arbeitsprodukten. Ob die Pflicht den Herausgeber trifft, hängt von Abschnitt 3 und 4 ab. Unabhängig davon kennzeichnet KI-LEAD seine Ausgaben, soweit das ohne eigene Modelle möglich ist:
 
-| Ausgabe | Stand 0.6.6 (seit 0.5.4 unverändert) |
+| Ausgabe | Stand 0.9.11 |
 |---|---|
-| Meldung als JSON | `_entstehung.verfahren = "KI-Entwurf"` mit Werkzeug, Modell und Erstellzeit, sofern das Schema des Profils ein Entstehungsfeld hat (Beispiel- und Musterprofil: ja). Fehlt es, meldet die Profilprüfung einen Hinweis (`KI_KENNZEICHNUNG_OHNE_ENTSTEHUNGSFELD`). |
+| Meldung als JSON | `entstehung.verfahren = "KI-Entwurf"` (LEAD-Meldung-v2; Beispiel-, Landes- und Musterprofil seit 0.9.0) mit Werkzeug, Profil, Regelwerk, Modellen je Stufe, Lauf und Erstellzeit; bei Profilen nach LEAD-Meldung-v1 (etwa „Lagebild Justiz“) `_entstehung.verfahren`. Fehlt ein Entstehungsfeld, meldet die Profilprüfung einen Hinweis (`KI_KENNZEICHNUNG_OHNE_ENTSTEHUNGSFELD`). |
 | Meldung als PDF | maschinenlesbar: XMP-Metadaten mit IPTC Digital Source Type `compositeWithTrainedAlgorithmicMedia` bei einem KI-Entwurf, Herkunft (`ki`, `manuell`, `unbekannt`) und Modell; Dokumenteigenschaften mit Ersteller „KI-LEAD &lt;Version&gt;“ und Schlüsselwort „KI-generiert“; Dokumentsprache. Sichtbar: Zeile „Entstehung“, Fußzeile „Erstellt mit KI-LEAD · KI-generiert“, Wasserzeichen „ENTWURF“ bis zur Freigabe |
 | Lagebild als PDF und CSV | PDF: Metadaten wie oben, „KI-generiert“, sobald eine enthaltene Meldung ein KI-Entwurf ist; CSV: Spalten „Entstehung“ und „SOP (Entstehung)“ |
 | Management Summary als TXT | erste Zeile „[KI-generiert mit KI-LEAD &lt;Version&gt;, Modell &lt;id&gt;; vor Verwendung fachlich prüfen]“; der Text zum Kopieren bleibt ohne diese Zeile |
@@ -161,7 +161,7 @@ Die Kennzahlen der Verdichtung messen Nähe zu einer Redaktionsfassung aus derse
 - Die **Schemaprüfung** belegt die Form einer Meldung, nicht ihre Richtigkeit oder Vollständigkeit.
 - Die **Quellenprüfung** prüft, ob Quellen formal vorhanden und zugeordnet sind, nicht, ob sie die Aussage tragen.
 - Der **Redaktionscheck** prüft Fristen, Kennsätze und Zusammenhang nach festen Regeln; er bewertet keine Lage.
-- `_entstehung.sop` belegt, welche SOPs dem Modell beigefügt waren, nicht, dass es sie angewendet hat.
+- `entstehung.regelwerk.sop` (bei Profilen nach LEAD-Meldung-v1: `_entstehung.sop`) belegt, welche SOPs dem Modell beigefügt waren, nicht, dass es sie angewendet hat.
 - Der **Abgleich der Pflichtsuchen** (seit 0.6.0, `sucheEntspricht`) prüft nur Wortübereinstimmung: Eine ausgeführte Suche gilt als entsprechend, wenn sie mindestens die Hälfte der Wörter des Begriffs enthält, ohne Füllwörter, Wortanfänge ab vier Zeichen. Ob die Suche etwas Brauchbares fand und ob ihr Ergebnis die Aussage trägt, prüft er nicht. Ebenso belegt `KEINE_PRIMAERQUELLE` nur, ob eine Quelle der Kategorie A oder B oder eine Fundstelle aus einem amtlichen Einstieg vorhanden ist ([Spezifikation](SPEZIFIKATION.md), Abschnitt 5.1).
 - Die **Datenregel** (seit 0.6.4) ist eine Vorgabe an das Modell, keine Erkennung eingeschleuster Anweisungen. Suchergebnisse und abgerufene Seiten umhüllt der Anbieter, PDFs liest das Modell als Dokument; eine eingeschleuste Anweisung bleibt lesbar ([SICHERHEIT.md](SICHERHEIT.md), Abschnitt 3.1).
 - Recherche über das Internet kann veraltete, falsche oder manipulierte Inhalte einbringen ([SICHERHEIT.md](SICHERHEIT.md)).
