@@ -9,6 +9,7 @@ import { migriere } from "../kern/migration";
 import { pruefeGegenSchema } from "../kern/validierung";
 import { pflichtHinweise } from "../kern/kennsaetze";
 import { quellenHinweise } from "../kern/quellen";
+import { nurWennAnzeige } from "../kern/ui";
 import type { Meldung as MeldungTyp, Profil, Schritt } from "../kern/typen";
 import { Einleitung } from "./Einleitung";
 import { Feld } from "./Feld";
@@ -28,9 +29,17 @@ import { ProfilZeile } from "./ProfilZeile";
 /** Kennung des Schritts, den die App für die Management Summary anfügt */
 export const KURZFASSUNG_SCHRITT = "management-summary";
 
-/** Schritte des Profils und dahinter der Schritt der Management Summary (seit 0.5.17) */
-export function meldungsSchritte(ui: Profil["ui"]): (Schritt & { kurzfassung?: boolean })[] {
-  return [...ui.schritte, { id: KURZFASSUNG_SCHRITT, titel: ui.kurzfassung?.titel || "Management Summary", felder: [], kurzfassung: true }];
+/**
+ * Schritte des Profils und dahinter der Schritt der Management Summary (seit 0.5.17). Mit `meldung` entfällt ein Schritt,
+ * dessen Felder alle wegen „nur_wenn“ ausgeblendet sind (seit 0.9.13, KL-2026-W46-02), statt leer zu erscheinen.
+ */
+export function meldungsSchritte(ui: Profil["ui"], meldung?: unknown): (Schritt & { kurzfassung?: boolean })[] {
+  const leer = (s: Schritt) =>
+    meldung !== undefined && s.felder.length > 0 && s.felder.every((f) => nurWennAnzeige(ui, f, meldung, holeWert(meldung, teilePfad(f))) === "ausblenden");
+  return [
+    ...ui.schritte.filter((s) => !leer(s)),
+    { id: KURZFASSUNG_SCHRITT, titel: ui.kurzfassung?.titel || "Management Summary", felder: [], kurzfassung: true },
+  ];
 }
 
 interface Props {
@@ -64,7 +73,7 @@ function befundeImSchritt(befunde: Map<string, string[]>, felder: string[]): num
 
 export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwischenstand, ki, dokument = 0 }: Props) {
   const ui = profil.ui;
-  const schritte = useMemo(() => meldungsSchritte(ui), [ui]);
+  const schritte = useMemo(() => meldungsSchritte(ui, meldung), [ui, meldung]);
   const [schritt, setSchritt] = useState(0);
   const [meldungen, setMeldungen] = useState<{ art: "ok" | "hinweis" | "fehler"; zeilen: string[] } | null>(null);
   const dateiRef = useRef<HTMLInputElement>(null);

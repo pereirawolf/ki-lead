@@ -62,6 +62,16 @@ const istText = (v: unknown) => typeof v === "string";
 const istObjekt = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
 const textListe = (v: unknown) => Array.isArray(v) && v.every(istText);
 
+/** Form der Bedingung „nur_wenn“ (seit Profilformat 1.40): {feld, gleich} oder {feld, nicht_gleich}, Werte einfach */
+function nurWennForm(b: unknown): boolean {
+  if (!istObjekt(b)) return false;
+  const o = b as Record<string, unknown>;
+  const einfach = (v: unknown) => Array.isArray(v) && v.length > 0 && v.every((x) => ["string", "number", "boolean"].includes(typeof x));
+  const schluessel = Object.keys(o).sort().join(",");
+  if (schluessel !== "feld,gleich" && schluessel !== "feld,nicht_gleich") return false;
+  return istText(o.feld) && !!o.feld && !String(o.feld).includes("[") && einfach(o.gleich ?? o.nicht_gleich);
+}
+
 /**
  * Strukturprüfung der Darstellungsdatei: Was die App zum Arbeiten braucht, muss vorhanden und richtig
  * typisiert sein. Fehler verhindern die Aktivierung des Profils, statt die Oberfläche später abstürzen zu lassen.
@@ -90,6 +100,10 @@ export function pruefeUiStruktur(ui: any, befunde: Befund[]): boolean {
       else if ((f as any).verweis !== undefined && !istText((f as any).verweis)) fehler(`Feld „${pfad}“: „verweis“ muss Text sein.`);
       else if ((f as any).nummern !== undefined && !["liste", "meldung"].includes((f as any).nummern))
         fehler(`Feld „${pfad}“: „nummern“ muss „liste“ oder „meldung“ sein.`);
+      else if ((f as any).nur_wenn !== undefined && !nurWennForm((f as any).nur_wenn))
+        fehler(
+          `Feld „${pfad}“: „nur_wenn“ braucht „feld“ (Pfad auf Meldungsebene ohne Listen) und genau eine der Angaben „gleich“ oder „nicht_gleich“ (Liste von Werten).`,
+        );
     }
   const r = ui.rollen;
   if (!istObjekt(r)) fehler("Abschnitt „rollen“ fehlt.");
@@ -294,6 +308,15 @@ export function pruefeUiGegenSchema(ui: UiKonfig, schema: any, befunde: Befund[]
     );
     if (!liste?.items || !nummerPraefix(liste.items, schema))
       befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Feld „${pfad}“ verweist auf „${f.verweis}“, keine Liste mit Nummern.` });
+  }
+  // Bedingung „nur_wenn“ (seit Profilformat 1.40): Bedingungsfeld vorhanden und ein einzelner Wert
+  for (const [pfad, f] of Object.entries(ui.felder || {})) {
+    if (!f.nur_wenn) continue;
+    const ziel = aufloesen(unterSchema(schema, teilePfad(f.nur_wenn.feld)), schema);
+    if (!ziel)
+      befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Feld „${pfad}“: Bedingung „nur_wenn“ nennt das unbekannte Feld „${f.nur_wenn.feld}“.` });
+    else if (ziel.properties || ziel.items || (Array.isArray(ziel.type) ? ziel.type : [ziel.type]).some((t: unknown) => t === "object" || t === "array"))
+      befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Feld „${pfad}“: Bedingung „nur_wenn“ nennt „${f.nur_wenn.feld}“, kein einzelner Wert.` });
   }
   // Reihenfolge der Unterfelder (seit Profilformat 1.38): unbekannte Namen werden übergangen
   for (const [pfad, f] of Object.entries(ui.felder || {})) {

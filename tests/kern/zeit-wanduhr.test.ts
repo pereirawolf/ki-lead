@@ -5,6 +5,7 @@ import { v2Profil } from "../support/v2profil";
 import { aufloesen, unterSchema } from "../../src/kern/schema";
 import { teilePfad } from "../../src/kern/pfad";
 import { kontrolltext, wanduhrAusWert, wanduhrMitVersatz, zeitartImSchema, zeitzonenBezeichnung } from "../../src/kern/zeit";
+import { kalendertagGueltig, pruefeReferenzen } from "../../src/kern/meldung-v2.js";
 
 const B = "Europe/Berlin";
 
@@ -50,5 +51,49 @@ describe("Zeitfelder als Wanduhrzeit", () => {
   it("lesbare Zeitzonen", () => {
     expect(zeitzonenBezeichnung("Europe/Berlin")).toBe("Deutschland – MEZ/MESZ (Europe/Berlin)");
     expect(zeitzonenBezeichnung("UTC")).toBe("Koordinierte Weltzeit (UTC)");
+  });
+});
+
+// Befunde aus dem Sammellauf offener Befunde KW 48/2026 (ki-lead-befund_offen_2026-W48.json, Freigabe des Herausgebers
+// vom 01.12.2026; Herkunft ki-lead-befund_kritis_2026-W47.json). Soll aus den Abnahmen der Befunde, nicht aus dem Code.
+describe("Zeitfelder: Befunde KW 47/48", () => {
+  it("KL-2026-W47-01: Kontrollzeile nennt in der doppelten Stunde die Zone des gespeicherten Zeitpunkts", () => {
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T02:30+01:00")).toBe("So, 25.10.2026, 02:30 Uhr (MEZ)");
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T01:30Z")).toBe("So, 25.10.2026, 02:30 Uhr (MEZ)");
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-25T02:30+02:00")).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+    // ohne gespeicherten Wert (neue Eingabe) wie bisher die frühere Stunde
+    expect(kontrolltext("2026-10-25", "02:30", B)).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+    // gespeicherter Wert passt nicht zu Tag und Uhrzeit: nicht verwenden
+    expect(kontrolltext("2026-10-25", "02:30", B, "2026-10-26T02:30+01:00")).toBe("So, 25.10.2026, 02:30 Uhr (MESZ)");
+  });
+
+  it("KL-2026-W47-02: ungültiger Kalendertag wird nicht still in den Folgemonat umgerechnet", () => {
+    expect(wanduhrAusWert("2026-02-30", B)).toEqual({ tag: "", zeit: "" });
+    expect(wanduhrAusWert("2026-02-30T10:00+01:00", B)).toEqual({ tag: "", zeit: "" });
+    expect(wanduhrAusWert("2026-02-29T10:00+01:00", B)).toEqual({ tag: "", zeit: "" });
+    expect(wanduhrAusWert("2028-02-29T10:00+01:00", B)).toEqual({ tag: "2028-02-29", zeit: "10:00" });
+    expect(wanduhrAusWert("2026-04-31", B)).toEqual({ tag: "", zeit: "" });
+  });
+
+  it("KL-2026-W47-02 (B): Prüfung der Meldung meldet ungültige Kalendertage als Fehler", () => {
+    expect(kalendertagGueltig("2026-02-30")).toBe(false);
+    expect(kalendertagGueltig("2026-02-30T10:00+01:00")).toBe(false);
+    expect(kalendertagGueltig("2026-02-29")).toBe(false);
+    expect(kalendertagGueltig("2028-02-29")).toBe(true);
+    expect(kalendertagGueltig("2026-12-31T23:59Z")).toBe(true);
+    expect(kalendertagGueltig("Freitext 2026-02-30")).toBe(true);
+    const fehler = pruefeReferenzen({
+      zeitzone: B,
+      meldezeitpunkt: "2026-03-05T10:00+01:00",
+      meldezeitraum: { von: "2026-02-30", bis: "2026-03-05T10:00+01:00" },
+      quellen: [{ id: "Q1", datenstand: "2026-02-30T10:00+01:00" }],
+    }).filter((b) => b.stufe === "fehler");
+    expect(fehler).toContainEqual(expect.objectContaining({ pfad: "meldezeitraum.von", text: "„2026-02-30“ ist kein gültiger Kalendertag" }));
+    expect(fehler).toContainEqual(expect.objectContaining({ pfad: "quellen[0].datenstand", text: "„2026-02-30T10:00+01:00“ ist kein gültiger Kalendertag" }));
+  });
+
+  it("OB-2026-W48-03: Versatz „-00:00“ gilt wie „Z“ als UTC", () => {
+    expect(wanduhrAusWert("2026-11-20T10:00-00:00", "UTC")).toEqual({ tag: "2026-11-20", zeit: "10:00" });
+    expect(wanduhrAusWert("2026-11-20T10:00-00:00", B)).toEqual({ tag: "2026-11-20", zeit: "11:00", abweichend: "20.11.2026, 10:00 Uhr UTC" });
   });
 });

@@ -147,6 +147,15 @@ export function zeitartImSchema(
   return undefined;
 }
 
+/** Echter Kalendertag „JJJJ-MM-TT“ (nicht nur das Muster: der 30.02. ist keiner) */
+function echterTag(tag: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag);
+  if (!m) return false;
+  const [j, mo, t] = [+m[1]!, +m[2]!, +m[3]!];
+  const probe = new Date(Date.UTC(j, mo - 1, t, 12));
+  return probe.getUTCMonth() === mo - 1 && probe.getUTCDate() === t;
+}
+
 const MIT_VERSATZ = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 
 /** UTC-Versatz der Zone zum Zeitpunkt d als „+01:00“ */
@@ -179,9 +188,12 @@ export function wanduhrMitVersatz(lokal: string, zone: string): string {
  */
 export function wanduhrAusWert(wert: unknown, zone: string): { tag: string; zeit: string; abweichend?: string } {
   const roh = String(wert ?? "").trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(roh)) return { tag: roh, zeit: "" };
+  // Ungültige Kalendertage („2026-02-30“), die das Schemamuster zulässt, ergeben leere Teile statt einer stillen
+  // Umrechnung in den Folgemonat; der Rohwert bleibt bis zur nächsten Änderung gespeichert (KL-2026-W47-02)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(roh)) return echterTag(roh) ? { tag: roh, zeit: "" } : { tag: "", zeit: "" };
   const m = MIT_VERSATZ.exec(roh);
   if (!m) return zerlege(roh);
+  if (!echterTag(m[1]!) || !gueltigerZeitpunkt(`${m[1]}T${m[2]}`)) return { tag: "", zeit: "" };
   const ms = Date.parse(roh);
   if (Number.isNaN(ms)) return { tag: "", zeit: "" };
   const z = zoneOder(zone);
@@ -190,7 +202,8 @@ export function wanduhrAusWert(wert: unknown, zone: string): { tag: string; zeit
   const p = (n: number) => String(n).padStart(2, "0");
   const tag = `${w.jahr}-${p(w.monat)}-${p(w.tag)}`;
   const zeit = `${p(w.stunde)}:${p(w.minute)}`;
-  const gespeichert = m[3] === "Z" ? "+00:00" : m[3]!;
+  // „-00:00“ (RFC 3339: Versatz unbekannt) gilt wie „Z“ als UTC (OB-2026-W48-03)
+  const gespeichert = m[3] === "Z" || m[3] === "-00:00" ? "+00:00" : m[3]!;
   if (gespeichert === versatzVon(d, z)) return { tag, zeit };
   const [gj, gm, gt] = m[1]!.split("-");
   const zusatz = gespeichert === "+00:00" ? "UTC" : `UTC${gespeichert}`;
@@ -211,8 +224,11 @@ function zonenKuerzel(d: Date, zone: string): string {
 /**
  * Kontrollzeile unter einem Zeitfeld: „Mo, 16.11.2026, 17:36 Uhr (MEZ)“ oder „Mo, 16.11.2026“. Unabhängig von der
  * Spracheinstellung des Geräts, die die Darstellung der nativen Felder bestimmt (z. B. MM/TT auf Englisch).
+ * `gespeichert`: der gespeicherte Wert des Feldes. Trägt er einen Versatz und ergibt er Tag und Uhrzeit in der Zone,
+ * nennt die Zeile die Zone zu diesem Zeitpunkt – in der doppelten Stunde am Ende der Sommerzeit also MEZ oder MESZ
+ * nach dem gespeicherten Versatz (KL-2026-W47-01). Ohne ihn gilt wie bei der Eingabe die frühere Stunde.
  */
-export function kontrolltext(tag: string, zeit: string, zone: string): string {
+export function kontrolltext(tag: string, zeit: string, zone: string, gespeichert?: unknown): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag);
   if (!m) return "";
   const [j, mo, t] = [+m[1]!, +m[2]!, +m[3]!];
@@ -222,7 +238,19 @@ export function kontrolltext(tag: string, zeit: string, zone: string): string {
   if (!/^\d{2}:\d{2}$/.test(zeit)) return datum;
   const z = zoneOder(zone);
   const [h, mi] = zeit.split(":").map(Number) as [number, number];
-  return `${datum}, ${zeit} Uhr (${zonenKuerzel(zeitpunktInZone(j, mo, t, h, mi, z), z)})`;
+  return `${datum}, ${zeit} Uhr (${zonenKuerzel(gespeicherterZeitpunkt(gespeichert, tag, zeit, z) ?? zeitpunktInZone(j, mo, t, h, mi, z), z)})`;
+}
+
+/** Zeitpunkt eines gespeicherten Werts mit Versatz, wenn er in der Zone genau Tag und Uhrzeit ergibt; sonst undefined */
+function gespeicherterZeitpunkt(wert: unknown, tag: string, zeit: string, zone: string): Date | undefined {
+  const roh = String(wert ?? "").trim();
+  if (!MIT_VERSATZ.test(roh)) return undefined;
+  const ms = Date.parse(roh);
+  if (Number.isNaN(ms)) return undefined;
+  const d = new Date(ms);
+  const w = wanduhr(d, zone);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${w.jahr}-${p(w.monat)}-${p(w.tag)}` === tag && `${p(w.stunde)}:${p(w.minute)}` === zeit ? d : undefined;
 }
 
 /** Zeitzonen, die in der Auswahl oben stehen: Deutschland, Nachbarstaaten, UTC */

@@ -1,7 +1,7 @@
 // Zugriff auf die Darstellungsdatei: Feldeinstellungen, Bezeichnungen, Radare.
 
-import { generischerPfad, passtMuster, teilePfad, type Segment } from "./pfad";
-import type { FeldUi, LagebildVerweis, RadarDef, UiKonfig } from "./typen";
+import { generischerPfad, holeWert, passtMuster, teilePfad, type Segment } from "./pfad";
+import type { FeldUi, LagebildVerweis, NurWenn, RadarDef, UiKonfig } from "./typen";
 
 export function feldUi(ui: UiKonfig, generisch: string): FeldUi {
   const direkt = ui.felder[generisch];
@@ -127,6 +127,43 @@ export function radarZeilen(def: RadarDef, wert: Record<string, unknown> | undef
 
 export function istAusgeblendet(ui: UiKonfig, feld: string): boolean {
   return (ui.ausblenden || []).includes(feld);
+}
+
+/** Leer im Sinn der Maske: nicht gesetzt, null, leerer Text, leere Liste oder Gruppe nur aus leeren Angaben */
+export function istLeererWert(v: unknown): boolean {
+  if (v === undefined || v === null) return true;
+  if (typeof v === "string") return !v.trim();
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === "object") return Object.values(v as Record<string, unknown>).every(istLeererWert);
+  return false;
+}
+
+/**
+ * Ist die Bedingung „nur_wenn“ für die Meldung erfüllt (seit 0.9.13, KL-2026-W46-02)? Ein nicht gesetztes
+ * Bedingungsfeld erfüllt „gleich“ nicht und „nicht_gleich“ immer.
+ */
+export function nurWennErfuellt(b: NurWenn, meldung: unknown): boolean {
+  const w = holeWert(meldung, b.feld);
+  const leer = w === undefined || w === null || w === "";
+  if (b.gleich) return !leer && b.gleich.includes(w);
+  return leer || !(b.nicht_gleich ?? []).includes(w);
+}
+
+/**
+ * Wie zeigt die Maske ein Feld mit „nur_wenn“? „zeigen“ ohne Bedingung oder bei erfüllter Bedingung, sonst
+ * „ausblenden“, wenn das Feld leer ist, und „hinweis“, wenn es einen Wert hat (der Wert bleibt, die App löscht nichts).
+ */
+export function nurWennAnzeige(ui: UiKonfig, generisch: string, meldung: unknown, wert: unknown): "zeigen" | "ausblenden" | "hinweis" {
+  const b = feldUi(ui, generisch).nur_wenn;
+  if (!b || nurWennErfuellt(b, meldung)) return "zeigen";
+  return istLeererWert(wert) ? "ausblenden" : "hinweis";
+}
+
+/** Bedingung in Worten: „Ebene ist „Betreiber““ oder „Ebene ist nicht „Kreis“ oder „Land““ */
+export function nurWennText(ui: UiKonfig, b: NurWenn): string {
+  const werte = (b.gleich ?? b.nicht_gleich ?? []).map((w) => `„${wertBezeichnung(ui, w)}“`);
+  const liste = werte.length > 1 ? `${werte.slice(0, -1).join(", ")} oder ${werte[werte.length - 1]}` : (werte[0] ?? "");
+  return `${bezeichnung(ui, b.feld)} ist ${b.gleich ? "" : "nicht "}${liste}`;
 }
 
 function normalStelle(s: unknown): string {

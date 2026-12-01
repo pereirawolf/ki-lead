@@ -803,6 +803,21 @@ function texteMitPfad(wert, pfad, out) {
   return out;
 }
 
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
+
+/**
+ * Kalendertag oder Zeitpunkt „JJJJ-MM-TT…“ mit echtem Kalendertag (seit App 0.9.13, KL-2026-W47-02). Texte in anderer
+ * Form gelten als gültig; sie prüft das Schema.
+ */
+export function kalendertagGueltig(text) {
+  const m = ISO_TAG.exec(String(text));
+  if (!m) return true;
+  const [j, mo, t] = [+m[1], +m[2], +m[3]];
+  const probe = new Date(Date.UTC(2000, mo - 1, t, 12));
+  probe.setUTCFullYear(j);
+  return probe.getUTCMonth() === mo - 1 && probe.getUTCDate() === t;
+}
+
 /** Belegliste „quellen“ in einem Modul des Profils (beliebige Tiefe) gegen das Quellenverzeichnis */
 function belegeImModul(wert, pfad, pruefeIds) {
   if (Array.isArray(wert)) wert.forEach((v, i) => belegeImModul(v, `${pfad}[${i}]`, pruefeIds));
@@ -848,6 +863,9 @@ export function pruefeReferenzen(m, opt = {}) {
   // Zeitvergleiche nach der Zeitsemantik (GK-2026-W44-04): absolute Zeitpunkte, Tage in der Zone der Meldung
   const nachT0 = (z) => vergleicheZeit(z, t0, zone) === 1;
 
+  // Kalendertage echt prüfen (KL-2026-W47-02): Das Schemamuster lässt etwa den 30.02. zu, ein Zeitvergleich rechnete
+  // ihn still in den Folgemonat um
+  for (const [pfad, text] of texteMitPfad(m, "", [])) if (!kalendertagGueltig(text)) fehler(pfad, `„${text}“ ist kein gültiger Kalendertag`);
   if (vergleicheZeit(m.meldezeitraum?.von, m.meldezeitraum?.bis, zone) === 1) fehler("meldezeitraum", "von liegt nach bis");
   // Datenstand einer Quelle wie der einer Kennzahl nicht nach t0 (GK-2026-W44-03); unbekannt (null) bleibt zulässig
   (m.quellen || []).forEach((q, i) => {

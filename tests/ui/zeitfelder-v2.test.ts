@@ -86,4 +86,21 @@ describe("Zeitfelder nach LEAD-Meldung-v2 als Wanduhrzeit", () => {
     setzeWert(auswahl, "Europe/Vienna");
     expect(aufrufe.at(-1)).toEqual([["zeitzone"], "Europe/Vienna"]);
   });
+
+  // Sammellauf offener Befunde KW 48/2026 (Freigabe des Herausgebers vom 01.12.2026)
+  it("KL-2026-W47-01: Kontrollzeile in der doppelten Stunde nach dem gespeicherten Versatz", async () => {
+    const { aufrufe } = await maske({ ...BEISPIEL(), meldezeitpunkt: "2026-10-25T02:30+01:00" });
+    expect(document.querySelector('[data-feld="meldezeitpunkt"] .datumzeit-kontrolle')!.textContent).toBe("So, 25.10.2026, 02:30 Uhr (MEZ)");
+    expect(aufrufe).toEqual([]);
+  });
+
+  it("KL-2026-W47-02: ungültiger Kalendertag erscheint leer mit Hinweis, beim Öffnen keine Änderung", async () => {
+    const { aufrufe } = await maske({ ...BEISPIEL(), meldezeitpunkt: "2026-02-30T10:00+01:00" });
+    expect(im("meldezeitpunkt", 'input[type="date"]').value).toBe("");
+    expect(document.querySelector('[data-feld="meldezeitpunkt"] .datumzeit-kontrolle')).toBeNull();
+    expect(document.querySelector('[data-feld="meldezeitpunkt"]')!.textContent).toContain(
+      "Gespeicherter Wert „2026-02-30T10:00+01:00“ ist kein gültiges Datum",
+    );
+    expect(aufrufe).toEqual([]);
+  });
 });
