@@ -52,3 +52,12 @@ describe("Zeitfelder als Wanduhrzeit", () => {
     expect(zeitzonenBezeichnung("UTC")).toBe("Koordinierte Weltzeit (UTC)");
   });
 });
+
+// Befunde aus dem Sammellauf offener Befunde KW 48/2026 (ki-lead-befund_offen_2026-W48.json, Freigabe des Herausgebers
+// vom 01.12.2026; Herkunft ki-lead-befund_kritis_2026-W47.json). Soll aus den Abnahmen der Befunde, nicht aus dem Code.
+describe("Zeitfelder: Befunde KW 47/48", () => {
+  it("OB-2026-W48-03: Versatz „-00:00“ gilt wie „Z“ als UTC", () => {
+    expect(wanduhrAusWert("2026-11-20T10:00-00:00", "UTC")).toEqual({ tag: "2026-11-20", zeit: "10:00" });
+    expect(wanduhrAusWert("2026-11-20T10:00-00:00", B)).toEqual({ tag: "2026-11-20", zeit: "11:00", abweichend: "20.11.2026, 10:00 Uhr UTC" });
+  });
+});

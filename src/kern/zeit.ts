@@ -190,7 +190,8 @@ export function wanduhrAusWert(wert: unknown, zone: string): { tag: string; zeit
   const p = (n: number) => String(n).padStart(2, "0");
   const tag = `${w.jahr}-${p(w.monat)}-${p(w.tag)}`;
   const zeit = `${p(w.stunde)}:${p(w.minute)}`;
-  const gespeichert = m[3] === "Z" ? "+00:00" : m[3]!;
+  // „-00:00“ (RFC 3339: Versatz unbekannt) gilt wie „Z“ als UTC (OB-2026-W48-03)
+  const gespeichert = m[3] === "Z" || m[3] === "-00:00" ? "+00:00" : m[3]!;
   if (gespeichert === versatzVon(d, z)) return { tag, zeit };
   const [gj, gm, gt] = m[1]!.split("-");
   const zusatz = gespeichert === "+00:00" ? "UTC" : `UTC${gespeichert}`;
