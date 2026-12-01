@@ -3,7 +3,7 @@
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { aufloesen, enumWerte, leererWert, typen } from "../kern/schema";
 import { generischerPfad, teilePfad, type Segment } from "../kern/pfad";
-import { alsText, feldUi, bezeichnung, istAusgeblendet, ordneFelder, radarFuer, wertBezeichnung } from "../kern/ui";
+import { alsText, feldUi, bezeichnung, istAusgeblendet, nurWennAnzeige, nurWennText, ordneFelder, radarFuer, wertBezeichnung } from "../kern/ui";
 import { holeWert } from "../kern/pfad";
 import type { Profil } from "../kern/typen";
 import { RadarFeld } from "./Radar";
@@ -61,7 +61,28 @@ function beschrieben(...ids: (string | false | undefined)[]): string | undefined
   return ids.filter(Boolean).join(" ") || undefined;
 }
 
+/**
+ * Feld mit Bedingung „nur_wenn“ (seit 0.9.13, Profilformat 1.40, KL-2026-W46-02): Ist sie für die Meldung nicht erfüllt,
+ * entfällt ein leeres Feld; ein Feld mit Wert bleibt mit Hinweis sichtbar, die App löscht nichts.
+ */
 export function Feld(props: FeldProps) {
+  const wurzel = useContext(MeldungWurzelKontext);
+  const gen = generischerPfad(props.segs);
+  const anzeige = props.segs.length ? nurWennAnzeige(props.profil.ui, gen, wurzel, props.wert) : "zeigen";
+  if (anzeige === "zeigen") return <FeldInhalt {...props} />;
+  if (anzeige === "ausblenden") return null;
+  const b = feldUi(props.profil.ui, gen).nur_wenn!;
+  return (
+    <div className="nicht-vorgesehen">
+      <p className="hinweis" role="note">
+        Für diese Meldung nicht vorgesehen (Bedingung: {nurWennText(props.profil.ui, b)}).
+      </p>
+      <FeldInhalt {...props} />
+    </div>
+  );
+}
+
+function FeldInhalt(props: FeldProps) {
   const { profil, segs, wert, setze } = props;
   const k = aufloesen(props.knoten, profil.schema);
   const gen = generischerPfad(segs);

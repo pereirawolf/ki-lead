@@ -106,6 +106,19 @@ export interface FeldUi {
   verweis?: string;
   /** Listen mit Nummern: „meldung“, wenn die Nummern in der ganzen Meldung eindeutig sind (Zeitstrahl); sonst je Liste */
   nummern?: "liste" | "meldung";
+  /**
+   * Bedingung für die Anzeige in der Maske (seit Profilformat 1.40, App 0.9.13, KL-2026-W46-02): Ist sie nicht erfüllt,
+   * zeigt die Maske das Feld oder die Gruppe nicht, solange sie leer sind; ein vorhandener Wert bleibt mit Hinweis
+   * sichtbar und wird nicht gelöscht. Ausgaben und Schemaprüfung bleiben unberührt.
+   */
+  nur_wenn?: NurWenn;
+}
+
+/** Bedingung „nur_wenn“: Feld auf Meldungsebene (Pfad ohne Listen) und genau eine der Angaben „gleich“ oder „nicht_gleich“ */
+export interface NurWenn {
+  feld: string;
+  gleich?: (string | number | boolean)[];
+  nicht_gleich?: (string | number | boolean)[];
 }
 
 export interface RadarAchse {
