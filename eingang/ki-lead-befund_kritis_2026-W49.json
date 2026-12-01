@@ -1,0 +1,98 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "kritis-lead",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-01T22:18:38Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "2c550a04741f611d7c5c3dea57e78df095f22740",
+  "pruefumfang": "Zwei Vorschläge aus einer einmaligen Verbesserungsdurchsicht von KRITIS-LEAD (Stand kritis-lead b03e361, 0.4.6; Durchsicht gegen KI-LEAD main 6a31951, 0.9.12), vom Herausgeber am 01.12.2026 zur Vorlage in KI-LEAD freigegeben; vor dem Ablegen gegen KI-LEAD main 2c550a0 (0.9.13) nachgeprüft: src/lagebild/ liest meldung_id nicht; formate/fremd/gv-isys/README.md und scripts/gebietsverzeichnis.mjs schließen Gemeindeverbände weiter aus. KI-LEAD wurde nicht als Anwendung gestartet; die Aussagen zu KL-2026-W49-01 beruhen auf Quelltextsuche und dem Trockenlauf von KRITIS-LEAD (Beispiel „Verlauf“: 22 Sachverhalte aus 21 Meldungen).",
+  "nicht_geprueft": [
+    "Bedienung des Lagebilds mit einem Meldungsverlauf in der laufenden App (nur Quelltext und Trockenlauf)",
+    "Aufwand und Wechselwirkungen mit Rechenhilfe und Übersichten im Einzelnen"
+  ],
+  "befunde": [
+    {
+      "id": "KL-2026-W49-01",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/lagebild/redaktion.ts",
+          "stelle": "Fortschreibung (Z. 477 ff.)",
+          "ist": "// Fortschreibung vorrangig über die Sachverhaltskennung (ZS-2026-W44-06, Kodierleitfaden Abschnitt 8, A.7.1);"
+        },
+        {
+          "datei": "src/lagebild/lagebild.ts",
+          "stelle": "mehrfachMeldungen (Z. 563)",
+          "ist": "export function mehrfachMeldungen(eintraege: LagebildEintrag[], profil: Profil)"
+        },
+        {
+          "datei": "docs/LEAD-MELDUNG-V2.md",
+          "stelle": "Abschnitt 1 Nr. 5; Tabelle Meldungskopf, beziehungen (Z. 42)",
+          "ist": "Fortschreibung = neuer Stand derselben Stelle, Berichtigung = ersetzt eine Fassung desselben Stands"
+        }
+      ],
+      "beobachtung": "Das Lagebild führt jede Fassung eines Sachverhalts als eigenen Eintrag. Ob eine Fassung durch `beziehungen` (fortschreibung_von, berichtigung_von) überholt ist, wertet es nicht aus; `meldung_id` wird in src/lagebild/ nicht gelesen, sodass zwei Dateien mit derselben meldung_id und verschiedenem Inhalt nicht als Konflikt erkannt werden. Auswirkung: Bei Verläufen erscheinen Sachverhalte mehrfach (KRITIS-LEAD, Trockenlauf, Beispiel „Verlauf“: 22 Sachverhalte aus 21 Meldungen, der Netz-Sachverhalt fünfmal); berichtigte Werte stehen neben den falschen. Betrifft jedes Profil nach LEAD-Meldung-v2, nicht nur Betreibermeldungen. Prüfweg: statisch (Quelltextsuche) und Trockenlauf KRITIS-LEAD.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Allgemeine Funktion nach LEAD-MELDUNG-V2.md: je Sachverhaltskennung den aktuellen Stand zeigen, durch Fortschreibung oder Berichtigung überholte Fassungen kennzeichnen und einklappen, Rechenhilfe und Übersichten nur über aktuelle Stände; im Redaktionscheck Kettenbefunde (Folgemeldung nach Abschluss, zwei Fortschreibungen derselben Vormeldung, Fortschreibung einer berichtigten Fassung, beide Beziehungsarten in einer Meldung) und den ID-Konflikt (gleiche meldung_id, anderer Inhalt; Zeitstempel entstehung.erstellt ausgenommen, wie im Prüfwerkzeug von KRITIS-LEAD ab 0.4.7). Abnahme: Beispiel „Verlauf“ von KRITIS-LEAD zeigt je Sachverhalt einen aktuellen Stand, überholte Fassungen eingeklappt; Kettenbefunde im Redaktionscheck mit Test.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md",
+        "docs/LEAD-MELDUNG-V2.md (Auswertung im Lagebild)",
+        "docs/TESTZUORDNUNG.md"
+      ],
+      "entscheidungsfrage": "Soll das Lagebild überholte Fassungen (A) einklappen und aus Rechenhilfe und Übersichten herausnehmen oder (B) nur kennzeichnen und weiter mitzählen?",
+      "sicherheit": "mittel",
+      "automatisierbar": "Test unter tests/ mit einem Verlauf (Erstmeldung, Folgemeldung, Berichtigung) gegen Anzahl aktueller Stände und Kettenbefunde",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "KL-2026-W49-02",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "formate/fremd/gv-isys/README.md",
+          "stelle": "Format (Z. 10)",
+          "ist": "Gemeindeverbände und die Regionen in Baden-Württemberg bleiben außen vor, weil sie nicht im Präfix der Gemeindeschlüssel liegen."
+        },
+        {
+          "datei": "scripts/gebietsverzeichnis.mjs",
+          "stelle": "Kopfkommentar (Z. 12)",
+          "ist": "// Gemeindeverbände (Satzart 50) und die Regionen in Baden-Württemberg (Satzart 30) bleiben außen vor"
+        }
+      ],
+      "beobachtung": "Die Gebietssuche der Erfassungsmaske kennt Ämter, Verwaltungsgemeinschaften, Verbandsgemeinden und Samtgemeinden nicht, obwohl Lagen häufig in diesen Zuschnitten beschrieben werden. KRITIS-LEAD (0.4.6) hat dafür eine Lösung, die nicht KRITIS-spezifisch ist: Verbände sind suchbar und werden bei Auswahl in ihre Gemeinden (8-stellige Schlüssel) aufgelöst, sodass die Überschneidungsprüfung am Schlüsselpräfix erhalten bleibt (formular/daten/gemeindeverbaende.json, werkzeuge/daten/gemeindeverbaende.mjs aus derselben GV-ISys-Ausgabe, Satzart 50 ohne verbandsfreie Gemeinden; Plausibilitätsregel P12-gebiet warnt bei ISO-Ländercode, 12-stelligem Regionalschlüssel, Verbandsschlüssel und Schlüsseln außerhalb des Verzeichnisses). Prüfweg: statisch.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Verbandsverzeichnis in scripts/gebietsverzeichnis.mjs mit erzeugen (eigene Datei neben gebiete-gemeinden.json), in src/kern/gebiete.ts suchbar machen und bei Auswahl in die Gemeinden auflösen (Name des Verbands in die Beschreibung), Prüfung der Schlüsselform als Hinweis im Prüfschritt. KRITIS-LEAD bezieht Verzeichnis und Auflösung danach über den Pin statt aus eigenen Dateien. Abnahme: Suche nach einer Verwaltungsgemeinschaft liefert einen Vorschlag; Auswahl setzt die Gemeindeschlüssel; Test für Auflösung und Schlüsselhinweis.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md",
+        "formate/fremd/gv-isys/README.md",
+        "LICENSE-CONTENT (Quellenangabe unverändert, gleiche Ausgabe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "Test: Verband wird in Gemeinden derselben Ausgabe aufgelöst, alle Mitglieder im Verzeichnis",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    }
+  ],
+  "unauffaellig": [
+    "KRITIS-Module sind in KI-LEAD in der aktuellen Fassung eingebettet (Pin-Wächter KRITIS-LEAD, Gegenrichtung gleich).",
+    "KL-2026-W46-02 (Sichtbarkeit nach Bedingung) ist mit 0.9.13 umgesetzt (nur_wenn, Profilformat 1.40); KRITIS-LEAD nutzt das mit der nächsten Pin-Hebung."
+  ]
+}
