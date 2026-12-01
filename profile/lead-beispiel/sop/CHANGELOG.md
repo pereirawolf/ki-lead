@@ -10,13 +10,22 @@ Dieser Verlauf führt ausschließlich SOP-Änderungen. Änderungen an Kodierleit
 
 | Datei oder Ordner | Fassung | Status |
 |---|---|---|
-| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.26.5 vom 22.11.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
+| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.27.0 vom 01.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
 | `quellenregister.json` | Stand 20.11.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
-| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.26.5 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
+| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.27.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
 | `archiv/SOP-LEAD_Sammelmappe_v2.0.1.md` | 2.0.1 vom 19.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v2.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe_v2.0.md`; SHA-256 `f2ebf614ea54cf977173d0026f2ee2e501467b53646fac2c25b5a089289a9b93`) |
 | `archiv/SOP-LEAD_Sammelmappe_v1.0.1.md` | 1.0.1 vom 17.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v1.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe.md`; SHA-256 `6c4d27a42845758661ae285837585373f8122e5481e4017b61d929dddb4b0626`) |
 
 **Kennungen in älteren Einträgen:** Einträge bis Fassung 2.0.1 nennen die damaligen Nummern („SOP 08“, „N05“); die Zuordnung zu B01–B17 und C01–C17 steht in der Konkordanz der README. Historische Angaben in Meldungen und Review-Dokumenten werden nicht umgeschrieben.
+
+## [3.27.0] – 01.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_fristen_2026-W49.json` (Fristenwächter KW 49, Commit `404d1a8`; umgesetzt auf dem Stand nach Fassung 3.26.5), vom Herausgeber am 01.12.2026 entschieden: FW-2026-W49-01 Variante B (Prüfvermerk und Ergänzung der R10-Stolperstelle), FW-2026-W49-02 zurückgestellt bis 14.12.2026 (sachliche Prüfung von B09 in einem eigenen Quellenlauf vor dem Fälligkeitstermin 31.12.2026). Zweite Stelle: neuer Stolperstellenhinweis in C12; Gliederung, Kodierregeln und Quellenkategorien unverändert. Keine neue URL; das Quellenregister ist unverändert.
+
+### Geändert
+
+- **C12 1.3.0 (FW-2026-W49-01):** Prüfauslöser „Freigabe der Erdölreserve im Anwendungsfall“ eingetreten (7. ErdölFrV). R10, Stolperstelle: Die Freigabe nach § 12 ErdölBevG kann auch als vorübergehende Absenkung der Bevorratungspflicht ergehen. Abschnitt 5: Prüfvermerk vom 01.12.2026 (R10 trägt, nationale Maßnahme und örtliche Wirkung bleiben getrennt; § 14 MinÖlAV wird durch eine Freigabe nicht ausgelöst; kein weiterer Kontrastfall). `quellen_geprueft_am` nur um den anlassbezogenen Abgleich ergänzt; `naechste_pruefung_faellig` unverändert. Erledigungsnachweis: C12/R10; C12, Abschnitt 5, Prüfvermerk.
+- **Teil A, Gültigkeitsstand:** Sammelmappe 3.27.0. Tabelle „Dateien in diesem Ordner“ und `README.md` auf 3.27.0 (C12 1.3.0). Lesefassung neu erzeugt.
 
 ## [3.26.5] – 22.11.2026
 

@@ -5843,6 +5843,53 @@
       "kurz": "Austauschvertrag: Absätze „Heute“ als Stand v1 gekennzeichnet, Eingangsweg des Beispielprofils (Migration, Eingangsschema v2) und Betreiberkennungen im Bezug nachgezogen (Option A).",
       "status": "umgesetzt",
       "pr": 192
+    },
+    {
+      "id": "FW-2026-W49-01",
+      "agent": "fristenwaechter",
+      "befunddatei": "ki-lead-befund_fristen_2026-W49.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C12_kraftstoff-waerme.md",
+          "stelle": "YAML-Kopf, pruefausloeser"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C12_kraftstoff-waerme.md",
+          "stelle": "C12/R10, Stolperstelle"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C12_kraftstoff-waerme.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen (§ 14 MinÖlAV) und Offene Punkte"
+        }
+      ],
+      "kurz": "Eingetretenen Prüfauslöser in C12 (Freigabe der Erdölreserve) behandeln: Prüfvermerk in Abschnitt 5 und R10-Stolperstelle um die vorübergehende Absenkung der Bevorratungspflicht ergänzt (Variante B).",
+      "status": "umgesetzt",
+      "pr": 194
+    },
+    {
+      "id": "FW-2026-W49-02",
+      "agent": "fristenwaechter",
+      "befunddatei": "ki-lead-befund_fristen_2026-W49.json",
+      "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+      "entschieden_am": "2026-12-01",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "YAML-Kopf, naechste_pruefung_faellig"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, Offene Punkte (1)–(3) und Terminvermerk 30.10.2026"
+        }
+      ],
+      "kurz": "B09 bis zum Fälligkeitstermin 31.12.2026 sachlich prüfen: EU-Rahmen, Fassung Notfallplan Gas, Gasreserve-Entwurf und amtliche Stufe; Ergebnis als Prüfvermerk.",
+      "status": "zurueckgestellt",
+      "grund": "Gasreserve-Entwurf noch im Bundesratsverfahren; sachliche Prüfung von B09 als eigener Quellenlauf in KW 51, vor dem Fälligkeitstermin 31.12.2026 (Entscheidung des Herausgebers vom 01.12.2026). Vorgeschlagener Fristentest abgelehnt: hinge vom Tagesdatum ab.",
+      "wieder_vorlegen_ab": "2026-12-14"
     }
   ]
 }

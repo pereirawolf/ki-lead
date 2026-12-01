@@ -8,6 +8,13 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.7.0 – 01.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_fristen_2026-W49.json` (Fristenwächter KW 49), FW-2026-W49-01, vom Herausgeber am 01.12.2026 freigegeben (Variante B). Zweite Stelle: neuer Stolperstellenhinweis in einem Baustein.
+
+- **SOP-LEAD-Sammelmappe 3.27.0:** C12 1.3.0 (R10, Prüfvermerk zur Freigabe der Erdölreserve) und Gültigkeitsstand in Teil A. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (Teil A nur im Gültigkeitsstand geändert). Darstellungsdatei, Schema, Kodierleitfaden, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.6.0 – 22.11.2026
 
 Grundlage: Entscheidungen des Herausgebers vom 21.11.2026 zu Nummern und Verweisen (App 0.9.11, Profilformat 1.39). Zweite Stelle: neue Eingabehilfen; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.
