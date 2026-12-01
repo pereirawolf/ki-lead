@@ -1,0 +1,338 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "dokumentation",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-01T05:22:05Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
+  "pruefumfang": "Teilaspekt dokumentation, KW 49/2026 (Zyklus Z = 12, Z mod 4 = 0). Klon main mit --shallow-since=02.09.2026 (Historie reicht bis zum Anfang des Repositorys), Commit 404d1a8 (App 0.9.11, 22.11.2026); letzter Dokumentationslauf auf 246591e (DK-2026-W45). (a) Nachzug: für alle 20 Dokumente unter docs/ Datum des letzten Commits und 211 Commits seit 246591e ermittelt, Wurzel-CHANGELOG 0.7.1 bis 0.9.11 gelesen; geprüft wurden alle Dokumente mit danach liegenden bedienrelevanten Änderungen (v2-Umstellung 0.7.0–0.9.0, Kennzahlen-Bausteine 0.7.19/0.8.2, Zeitfelder 0.9.5, Klartext 0.9.7, Gebietsverzeichnis 0.9.8, Erfassungsmaske 0.9.9–0.9.11, UX W45/W46): DATENSCHUTZ, SICHERHEIT, KI-VERORDNUNG, BARRIEREFREIHEIT, BETRIEB, NATIV, STARTPROBLEME, VORLAGEN, TESTS, app-symbol, farbschemas, GRUNDLAGEN, LEAD-MELDUNG-V2, PROFILFORMAT (Ist-Aussagen gegen src/, Profile, Schemata, package.json, scripts/, .github/workflows/; teils stichprobenhaft). (b) Wechselbereich vollständig: AUSTAUSCH, ERPROBUNG, LEISTUNGSBESCHREIBUNG, SPEZIFIKATION, UEBERFUEHRUNG. Teilprüfungen parallel durch Unteragenten, jeder übernommene Befund selbst an Doku und Code nachgeprüft; DK-01 und DK-02 zusätzlich durch Ausführung (temporäre Vitest-Aufrufe im lokalen Klon, danach entfernt, nichts committet). Befehle: npm ci (ok), npm test (149 Dateien bestanden, 1 übersprungen; 2062 Tests bestanden, 1 übersprungen). Bekanntes ausgeschlossen: Befundregister (276 Einträge, Stand 20.11.2026), Eingang (27 Dateien), keine offenen Pull Requests, keine weiteren befunde/*-Branches; Fundstellen von KL-2026-W46-02, KL-2026-W47-01 und -02 ausgelassen. Offene Befunde: 3; Staugrenze nicht aktiv.",
+  "nicht_geprueft": [
+    "Build und Playwright (npm run build, npm run preview): nicht ausgeführt; die übernommenen Befunde waren statisch bzw. durch Unit-Aufrufe eindeutig. Ohne laufende App nicht geprüft: Sichtbarkeit von erstmals_gemeldet in der Maske, optische Details (Sprungziele, Kopfbereich in px, Profilkarten).",
+    "Stand der Schwester-Repositorys (KRITIS-LEAD, Thessa, KSNV), auf die AUSTAUSCH.md Bezug nimmt: nicht abgerufen.",
+    "README.md und README der Profile: nicht Teil des Auftrags (kein Hinweis).",
+    "Zeilenzahlen und Messwerte in datierten Abschnitten (UEBERFUEHRUNG Z. 29, KI-VERORDNUNG 9.3): bewusst nicht an den heutigen Stand angelegt."
+  ],
+  "befunde": [
+    {
+      "id": "DK-2026-W49-01",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Tabelle, Zeile „Management Summary“ (Z. 205)",
+          "ist": "Die Kopfzeile trägt bei nicht freigegebener Meldung den Vermerk „ENTWURF – Meldung nicht freigegeben“."
+        },
+        {
+          "datei": "src/pipeline/kurzfassung.ts",
+          "stelle": "entwurfsVermerk (Z. 238–243)",
+          "ist": "return holeWert(d, r.status_feld) === r.status_final ? \"\" : \"ENTWURF – Meldung nicht freigegeben\";"
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "rollen.status_final, rollen.status_freigegeben (Z. 1135–1136)",
+          "ist": "\"status_final\": \"zur_freigabe\", \"status_freigegeben\": \"freigegeben\""
+        }
+      ],
+      "beobachtung": "Doku: Die Management Summary trägt den Vermerk „ENTWURF – Meldung nicht freigegeben“ genau dann, wenn die Meldung nicht freigegeben ist. Ist: entwurfsVermerk vergleicht nur mit status_final. Bei LEAD-Meldung-v2 ist das „zur_freigabe“, die Freigabe selbst ist „freigegeben“ (Rolle status_freigegeben, src/kern/typen.ts Z. 140–144; ausgabeStatus in src/kern/ausgabe.ts Z. 124–132). Eine freigegebene Meldung erhält dadurch den Vermerk „nicht freigegeben“; eine Meldung „zur_freigabe“ ohne gezeichnete Freigabe erhält keinen. Seit: Commit fda0614 vom 14.11.2026 (App 0.9.0, Profile auf LEAD-Meldung-v2); die Funktion ist seit der v1-Zeit unverändert. Prüfweg: Ausführung (temporärer Vitest-Aufruf von entwurfsVermerk mit dem Beispielprofil und evaluation/material/ilka-musterfassung.v2.json, danach entfernt); Ergebnis: Status „entwurf“ → Vermerk, „zur_freigabe“ → leer, „freigegeben“ → „ENTWURF – Meldung nicht freigegeben“. tests/pipeline/kurzfassung.test.ts prüft den Vermerk nur am v1-Profil.",
+      "aenderungsvorschlag": {
+        "typ": "nur_hinweis",
+        "beschreibung": "Nach Entscheidung (A) die Spezifikation an das Verhalten anpassen (neuer_text) oder (B) entwurfsVermerk korrigieren: kein Vermerk nur, wenn der Status status_freigegeben ist, sofern das Profil diese Rolle hat; sonst wie bisher status_final. (B) ist durch die Spezifikation und die Rolle status_freigegeben gedeckt. Abnahme: (B) Unit-Test mit dem Beispielprofil: „entwurf“ und „zur_freigabe“ ergeben den Vermerk, „freigegeben“ keinen; v1-Profil unverändert.",
+        "neuer_text": "(A) „Die Kopfzeile trägt den Vermerk „ENTWURF – Meldung nicht freigegeben“, wenn der Status nicht dem finalen Status des Profils entspricht (bei LEAD-Meldung-v2 „zur_freigabe“).“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (bei B: Abschnitt „Behoben“ mit neuer Fassung)",
+        "docs/SPEZIFIKATION.md Änderungsverlauf",
+        "docs/TESTZUORDNUNG.md"
+      ],
+      "entscheidungsfrage": "(A) Dokumentation anpassen (Vermerk richtet sich nach status_final „zur_freigabe“) (B) Verhalten korrigieren (Vermerk entfällt erst bei status_freigegeben „freigegeben“)?",
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/pipeline/kurzfassung.test.ts: entwurfsVermerk je Status mit dem Beispielprofil (LEAD-Meldung-v2) zusätzlich zum v1-Profil.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-02",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "docs/KI-VERORDNUNG.md",
+          "stelle": "Abschnitt 6.1, Tabelle, Zeile „Lagebild als PDF und CSV“ (Z. 75)",
+          "ist": "CSV: Spalten „Entstehung“ und „SOP (Entstehung)“"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.4, „_entstehung“ (Z. 321)",
+          "ist": "Prüfansicht, PDF, Lagebild-Karte und Rohtabelle/CSV („SOP (Entstehung)“) zeigen die gespeicherte Angabe"
+        },
+        {
+          "datei": "src/lagebild/ausgabe.ts",
+          "stelle": "sopNachweis (Z. 92–101), Spalte „SOP (Entstehung)“ (Z. 146)",
+          "ist": "if (Array.isArray(e.sop)) … return e.verfahren === \"KI-Entwurf\" ? \"nicht dokumentiert\" : \"\";"
+        },
+        {
+          "datei": "src/ui/Lagebild.tsx",
+          "stelle": "entstehungBlock (Z. 490–499)",
+          "ist": "Entstehung{sop ? ` · SOP: ${Array.isArray(ent.sop) ? ent.sop.length : \"–\"}` : \"\"}"
+        }
+      ],
+      "beobachtung": "Doku: Lagebild-Karte und Rohtabelle/CSV zeigen die gespeicherte SOP-Angabe der Entstehung. Ist: sopNachweis liest nur das v1-Feld sop. Die KI-Pipeline nach LEAD-Meldung-v2 speichert die beigefügten SOPs unter entstehung.regelwerk.sop als Objekte mit Kennung, Fassung und Bezeichnung (src/pipeline/nachbearbeitung-v2.ts Z. 302–313). Für jeden v2-KI-Entwurf steht in der CSV-Spalte „SOP (Entstehung)“ daher „nicht dokumentiert“ und in der Lagebild-Karte „SOP: –“, obwohl die Angabe vorhanden ist. Das PDF der Meldung ist richtig (entstehungTextV2 in src/kern/v2darstellung.ts). Seit: Commit fda0614 vom 14.11.2026 (App 0.9.0); die v2-Pipeline besteht seit dcd03d5 vom 14.11.2026 (0.8.0). Prüfweg: Ausführung (temporärer Vitest-Aufruf sopNachweis({verfahren: \"KI-Entwurf\", regelwerk: {sop: [{kennung: \"B09\", …}]}}), danach entfernt); Ergebnis: „nicht dokumentiert“. tests/profil/sop-integration.test.ts prüft nur die v1-Form.",
+      "aenderungsvorschlag": {
+        "typ": "nur_hinweis",
+        "beschreibung": "Nach Entscheidung (B) sopNachweis und entstehungBlock auch regelwerk.sop lesen lassen (Kennungen mit Fassung, wie gespeichert), Doku unverändert; nach (A) die beiden Doku-Stellen einschränken (neuer_text). (B) ist durch Spezifikation und KI-VERORDNUNG gedeckt. Abnahme: (B) Unit-Test sopNachweis mit v2-Entstehung ergibt die Kennungen, leere Liste „keine“; Lagebild-Karte zeigt die Zahl.",
+        "neuer_text": "(A) KI-VERORDNUNG Z. 75: „CSV: Spalte „Entstehung“; die Spalte „SOP (Entstehung)“ zeigt bei Meldungen nach LEAD-Meldung-v2 derzeit „nicht dokumentiert“, die SOP-Angabe steht in der Meldung unter entstehung.regelwerk.sop.“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (bei B: „Behoben“)",
+        "docs/SPEZIFIKATION.md Änderungsverlauf",
+        "docs/KI-VERORDNUNG.md Änderungsverlauf (bei A)",
+        "docs/TESTZUORDNUNG.md"
+      ],
+      "entscheidungsfrage": "(A) Dokumentation anpassen (B) Verhalten korrigieren (SOP-Nachweis liest bei v2 entstehung.regelwerk.sop)?",
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/profil/sop-integration.test.ts oder tests/lagebild/: sopNachweis mit einer Entstehung nach LEAD-Meldung-v2 (regelwerk.sop) ergibt die Kennungen.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-03",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/KI-VERORDNUNG.md",
+          "stelle": "Abschnitt 6.1, Tabelle, Kopf und Zeile „Meldung als JSON“ (Z. 71–73)",
+          "ist": "Stand 0.6.6 (seit 0.5.4 unverändert) … `_entstehung.verfahren = \"KI-Entwurf\"` … (Beispiel- und Musterprofil: ja)"
+        },
+        {
+          "datei": "docs/KI-VERORDNUNG.md",
+          "stelle": "Abschnitt 9.4 (Z. 164)",
+          "ist": "`_entstehung.sop` belegt, welche SOPs dem Modell beigefügt waren, nicht, dass es sie angewendet hat."
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.4, „_entstehung“ (Z. 321)",
+          "ist": "Das Beispielschema lässt nur die Felder `verfahren`, `werkzeug`, `modell`, `sop`, `kodierleitfaden` und `erstellt` zu."
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, S3 (Z. 203); Abschnitt 5.4, Erprobungsansicht (Z. 319) und KI-Kennzeichnung (Z. 322)",
+          "ist": "Die App setzt Schemakennung, Status „Entwurf“, Profilvariablen und `_entstehung`. … Aus `_entstehung.verfahren` leitet die App die Herkunft ab"
+        }
+      ],
+      "beobachtung": "Doku: Die maschinenlesbare KI-Kennzeichnung der Meldung steht in _entstehung (Felder verfahren, werkzeug als Text, modell, sop, kodierleitfaden, erstellt), für Beispiel- und Musterprofil. Ist: Beispiel-, Landes- und Musterprofil führen das Entstehungsfeld entstehung (Rolle entstehung_feld, meldung.ui.json Z. 1137 bzw. 1138 bzw. 1015) nach formate/lead-meldung-v2/kern.schema.json $defs/entstehung mit verfahren, erstellt, werkzeug {name, version}, profil, regelwerk {sop[], kodierleitfaden, arbeitsanweisung}, modelle, lauf_id; gesetzt in src/pipeline/nachbearbeitung-v2.ts Z. 302–318. Nur das Profil „Lagebild Justiz“ hat noch _entstehung. Der Absatz unter der Tabelle in KI-VERORDNUNG (Z. 79) nennt v2 bereits, Tabelle und 9.4 nicht. Seit: Commit fda0614 vom 14.11.2026 (App 0.9.0, Profile auf v2); Kennzeichnung aus v2 seit dcd03d5 (0.8.0). Prüfweg: statisch; Ergebnis: Feldname und Aufbau weichen für alle mitgelieferten Profile außer Justiz ab. Wer die Kennzeichnung nach Art. 50 Abs. 2 KI-VO an einer Meldung nachprüft, sucht ein Feld, das es dort nicht gibt.",
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Tabelle 6.1 (Kopf „Stand 0.9.11“, Zeile JSON), 9.4 und SPEZIFIKATION Z. 321 auf das v2-Entstehungsfeld umstellen, v1 als Fall des Profils „Lagebild Justiz“ nennen; in SPEZIFIKATION Z. 203, 319, 322 „`_entstehung`“ durch „das Entstehungsfeld (`entstehung`, bei Profilen nach v1 `_entstehung`)“ ersetzen. Abnahme: kein „_entstehung“ mehr in docs/KI-VERORDNUNG.md und docs/SPEZIFIKATION.md außer im Zusammenhang mit v1 und im Änderungsverlauf.",
+        "neuer_text": "KI-VERORDNUNG Z. 73: „| Meldung als JSON | `entstehung.verfahren = \"KI-Entwurf\"` (LEAD-Meldung-v2; Beispiel-, Landes- und Musterprofil seit 0.9.0) mit Werkzeug, Profil, Regelwerk, Modellen je Stufe, Lauf und Erstellzeit; bei Profilen nach LEAD-Meldung-v1 (etwa „Lagebild Justiz“) `_entstehung.verfahren`. Fehlt ein Entstehungsfeld, meldet die Profilprüfung einen Hinweis (`KI_KENNZEICHNUNG_OHNE_ENTSTEHUNGSFELD`). |“ – Z. 164: „`entstehung.regelwerk.sop` (bei Profilen nach v1 `_entstehung.sop`) belegt, welche SOPs dem Modell beigefügt waren, nicht, dass es sie angewendet hat.“ – SPEZIFIKATION Z. 321 Anfang: „**Entstehung:** Bei LEAD-Meldung-v2 (Rolle `entstehung_feld`, in den mitgelieferten Profilen `entstehung`) setzt die App `verfahren` („KI-Entwurf“), `erstellt`, `werkzeug` (`name` „KI-LEAD“, `version` = zur Laufzeit verwendete App-Version), `profil`, `regelwerk` (`sop` mit Kennung, Fassung und Bezeichnung der tatsächlich beigefügten SOPs und Bausteine, `kodierleitfaden`, `arbeitsanweisung`), `modelle` je Stufe und `lauf_id` (`src/pipeline/nachbearbeitung-v2.ts`). Profile nach v1 behalten `_entstehung` mit `verfahren`, `werkzeug`, `modell`, `sop`, `kodierleitfaden` und `erstellt`.“"
+      },
+      "folgeaenderungen": [
+        "docs/KI-VERORDNUNG.md: Fassung, Kopf „gilt für App-Version“, Änderungsverlauf",
+        "docs/SPEZIFIKATION.md Änderungsverlauf",
+        "CHANGELOG.md (Nachtrag ohne Änderung der App)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente/: Feldname der Rolle entstehung_feld jedes mitgelieferten Profils kommt in docs/KI-VERORDNUNG.md Abschnitt 6.1 vor.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-04",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/DATENSCHUTZ.md",
+          "stelle": "Abschnitt 4, „Was an den Anbieter geht“ (Z. 63)",
+          "ist": "Kennzahlen-Bausteine aus Thessa (seit 0.6.24) gehen ohne ihre Herleitung (`herleitung`, Kennungen einzelner Einsatzmittel) an den Anbieter"
+        },
+        {
+          "datei": "docs/SICHERHEIT.md",
+          "stelle": "Abschnitt 3.1, Datenhülle (Z. 38)",
+          "ist": "Stichworte, URLs und Material stehen in `<stichworte>`, `<urls>` und `<material>`"
+        }
+      ],
+      "beobachtung": "Doku: An den Anbieter gehen von den Kennzahlen-Bausteinen nur solche aus Thessa; die Datenhülle kennt drei Hüllen. Ist: Seit 0.7.19 gehen auch Bausteine aus KSNV (Bedarf an Kraftstoff im Notbetrieb, Räume, Land) ohne herleitung an die KI (src/kern/baustein.ts, bausteinProjektion Z. 116–119; CHANGELOG 0.7.19). Seit 0.8.2 lassen sich Bausteine aus dem Lagebild an die KI-Verdichtung übergeben, und ab zwei Bausteinen oder bei einem Ausschnitt geht eine von der App berechnete Rechenhilfe in einer vierten Hülle `<rechenhilfe art=\"kennzahlen\" quelle=\"App\">` mit (src/pipeline/material.ts Z. 300 und 334–335; CHANGELOG 0.8.2). Beide Dokumente gelten laut Kopf für App 0.7.15. Seit: Commit b57c430 vom 13.11.2026 (0.7.19) und 5b9306c vom 14.11.2026 (0.8.2). Prüfweg: statisch; Ergebnis: Aufzählung der übermittelten Daten und der Hüllen unvollständig, nichts darin falsch.",
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Satz in DATENSCHUTZ Abschnitt 4 ersetzen, in SICHERHEIT 3.1 die vierte Hülle nennen; Köpfe auf die geprüfte App-Version setzen. Abnahme: beide Stellen nennen KSNV und `<rechenhilfe>`.",
+        "neuer_text": "DATENSCHUTZ Z. 63: „Kennzahlen-Bausteine aus Thessa (seit 0.6.24) und KSNV (seit 0.7.19), auch aus dem Lagebild an die KI-Verdichtung übergeben (seit 0.8.2), gehen ohne ihre Herleitung (`herleitung`: Kennungen einzelner Einsatzmittel bzw. Bedarfsmeldungen) an den Anbieter, ab zwei Bausteinen oder bei einem erfassten Ausschnitt mit einer Rechenhilfe der App; sie enthalten nach ihrem Schema keine Personen, sondern Zahlen, Gebiete und Stichworte der Einsätze bzw. Bedarfe.“ – SICHERHEIT Z. 38: „Stichworte, URLs und Material stehen in `<stichworte>`, `<urls>` und `<material>`, die Rechenhilfe der App zu Kennzahlen-Bausteinen seit 0.8.2 in `<rechenhilfe>`; Schließtags dieser Hüllen …“"
+      },
+      "folgeaenderungen": [
+        "docs/DATENSCHUTZ.md und docs/SICHERHEIT.md: Fassung, Kopf „gilt für App-Version“, Änderungsverlauf",
+        "CHANGELOG.md (Nachtrag ohne Änderung der App)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente/: jede Hülle aus HUELLEN (src/pipeline/material.ts) und jedes Format aus BAUSTEIN_FORMATE (src/kern/baustein.ts) wird in docs/SICHERHEIT.md 3.1 bzw. docs/DATENSCHUTZ.md Abschnitt 4 genannt.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-05",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 4.1, mitgelieferte Profile (Z. 186)",
+          "ist": "Ebene Land, Feld `kreis` statt `land`, Schema `LEAD-Meldung-Land-v1`, Kreise als meldende Stellen"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, KI-Pipeline nach LEAD-Meldung-v2 (Z. 246)",
+          "ist": "Die mitgelieferten Profile bleiben bis zur Umstellung (Paket 6) bei v1."
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 6, Verzeichnisbaum (Z. 361)",
+          "ist": "profile/       Beispielprofil, Vorlage"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 10, offener Punkt 21 (Z. 427)",
+          "ist": "Die Profile bleiben bei `LEAD-Meldung-v1` … Der Redaktionscheck auf v2-Feldern, die Umstellung der Profile … stehen aus."
+        }
+      ],
+      "beobachtung": "Doku: Die mitgelieferten Profile arbeiten nach LEAD-Meldung-v1, das Landesprofil nach LEAD-Meldung-Land-v1 mit Feld kreis; Redaktionscheck auf v2 und Umstellung der Profile stehen aus. Ist: profile/lead-beispiel, profile/lead-thueringen und profile/muster haben schema_id „LEAD-Meldung-v2“ (profil.json Z. 28); das Landesschema hat kein Feld kreis, die Rolle land zeigt auf absender.gebiet.name. Der Redaktionscheck liest v2-Felder seit 0.8.3. Die Spezifikation sagt das selbst in Abschnitt 5.2 (Z. 264, „Profile nach LEAD-Meldung-v2 (seit 0.9.0)“). Das Profil „Lagebild Justiz“ (profile/lead-justiz/, Lagebild-Justiz-Meldung-v1) wird mitgeladen (src/profil/eingebaut.ts), fehlt aber in Aufzählung und Verzeichnisbaum. Seit: Commit fda0614 vom 14.11.2026 (0.9.0), Redaktionscheck c81437e vom 14.11.2026 (0.8.3), Profil Justiz 8d8dbf2 vom 31.10.2026. Prüfweg: statisch; Ergebnis: Widerspruch innerhalb des Dokuments und zum Bestand.",
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Die vier Stellen auf den Stand seit 0.9.0 bringen. Abnahme: kein Satz der Spezifikation nennt die mitgelieferten Profile außer „Lagebild Justiz“ als v1; Verzeichnisbaum nennt alle Ordner unter profile/.",
+        "neuer_text": "Z. 186 Klammer: „(`profile/lead-thueringen/`, TP-2026-W44-54: Ebene Land, Kreise als meldende Stellen in `absender.stelle`, Schema `LEAD-Meldung-v2` seit Profil 2.0.0, Beispiellage …)“, danach ergänzen: „der Erprobungsentwurf „Lagebild Justiz – Landesprofil“ (`profile/lead-justiz/`, eigenes Schema `Lagebild-Justiz-Meldung-v1`)“. – Z. 246: „Die mitgelieferten Profile stehen seit 0.9.0 auf v2 (Abschnitt 5.2).“ – Z. 361: „profile/       Beispielprofil, Landesprofil, Lagebild Justiz, Vorlage“. – Z. 427, letzte Sätze: „Die App liest v2 seit 0.7.0, erfasst und gibt es seit 0.7.3 aus, die KI-Pipeline erzeugt es seit 0.8.0; der Redaktionscheck liest v2-Felder seit 0.8.3, Beispiel-, Landesprofil und Vorlage stehen seit 0.9.0 auf v2. Offen ist die Abstimmung in Teil C.“"
+      },
+      "folgeaenderungen": [
+        "docs/SPEZIFIKATION.md: Fassung und Änderungsverlauf",
+        "CHANGELOG.md (Nachtrag ohne Änderung der App)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente/: jeder Ordner unter profile/ mit profil.json wird im Verzeichnisbaum von docs/SPEZIFIKATION.md Abschnitt 6 genannt; schema_id jedes Profils stimmt mit der Angabe in Abschnitt 4.1 überein.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-06",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, „Umsetzung M2“ (Z. 253)",
+          "ist": "S2 Verdichtung claude-sonnet-5-5 (mittel; das Beispielprofil gibt claude-opus-5-5 vor), S3 claude-sonnet-5-5 (niedrig)"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, „Umsetzung M2“ (Z. 253)",
+          "ist": "„Einstellungen › Recherche › Höchstzahl Ausgabetoken (S1, S2, S3)“"
+        }
+      ],
+      "beobachtung": "Doku: App-Vorgaben S2 Verdichtung und S3 sind claude-sonnet-5-5; die Höchstzahl der Ausgabetoken steht unter „Einstellungen › Recherche › Höchstzahl Ausgabetoken (S1, S2, S3)“. Der Absatz trägt „Stand 17.10.2026“, wird aber mit „seit 0.7.13“ und „seit 0.7.20“ fortgeschrieben und liest sich als aktuell. Ist: APP_MODELLE in src/pipeline/einstellungen.ts Z. 63–69: verdichtung „claude-opus-5-5“, reparatur „claude-haiku-5-5“ (Aufwand low, Z. 101). Der Bereich heißt „Recherche und Grenzen“ (src/ui/Einstellungen.tsx Z. 86), das Feld „Maximale Ausgabetoken je KI-Aufruf“ (Z. 1127). Abschnitt 5.4 der Spezifikation nennt die Bereiche bereits richtig. Seit: Opus in der Verdichtung seit 0.5.10, Haiku in der Reparatur seit 0.5.15, Bereichsname seit 0.7.14 (CHANGELOG). Prüfweg: statisch; Ergebnis: Vorgaben und Menüpfad weichen ab, der Pfad führt ins Leere.",
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Vorgaben und Menüpfad im Absatz „Umsetzung M2“ nachziehen. Abnahme: Modelle im Absatz entsprechen APP_MODELLE; Pfad nennt den Bereich und die Beschriftung wie in Einstellungen.tsx.",
+        "neuer_text": "„… S2 Verdichtung claude-opus-5-5 (mittel; seit 0.5.10, vorher claude-sonnet-5-5), S3 claude-haiku-5-5 (niedrig; seit 0.5.15, vorher claude-sonnet-5-5); das Profil kann andere Modelle vorgeben, die Einstellungen überschreiben beides. Die Höchstzahl Ausgabetoken stellt „Einstellungen → Recherche und Grenzen → Maximale Ausgabetoken je KI-Aufruf“ für jeden KI-Aufruf ein …“"
+      },
+      "folgeaenderungen": [
+        "docs/SPEZIFIKATION.md: Fassung und Änderungsverlauf"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente/: Menüpfade der Form „Einstellungen → <Bereich>“ in docs/*.md gegen die Bereichstitel in src/ui/Einstellungen.tsx.",
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "DK-2026-W49-07",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/AUSTAUSCH.md",
+          "stelle": "Kopf (Z. 3) und Einleitung (Z. 7)",
+          "ist": "gilt für App-Version 0.8.2 … die Beschreibung des heutigen Stands unten gilt für v1."
+        },
+        {
+          "datei": "docs/AUSTAUSCH.md",
+          "stelle": "Abschnitt 8, Prüfung fremder Meldungen (Z. 87)",
+          "ist": "Das Beispielprofil der Koordinierungsstelle prüft Meldungen nach `LEAD-Meldung-Land-v1` und liest ihr Gebiet aus `kreis` (TP-2026-W44-60)"
+        },
+        {
+          "datei": "docs/AUSTAUSCH.md",
+          "stelle": "Abschnitt 8, Kennungen der Betreiber (Z. 107)",
+          "ist": "Betreiberkennungen stehen dort erst nach der Umstellung auf v2."
+        }
+      ],
+      "beobachtung": "Doku: Der Austauschvertrag beschreibt „heute“ ausdrücklich den Stand v1 für App 0.8.2; danach prüft das Beispielprofil Landesmeldungen nach LEAD-Meldung-Land-v1 und liest das Gebiet aus kreis, und Betreiberkennungen folgen erst mit v2. Ist: Seit 0.9.0 führt profile/lead-beispiel/profil.json (Z. 30–45) nur noch eingang_schemata für LEAD-Meldung-v2 (eingang/meldung.schema.json, ohne gebiet) und überführt LEAD-Meldung-v1 und LEAD-Meldung-Land-v1 beim Einlesen per migrationen nach v2; Meldungen mit der eigenen Kennung gelten als eigene (PROFILFORMAT 1.33). Das Kennungsmuster von v2 lässt Betreiberkennungen zu (formate/lead-meldung-v2/kern.schema.json $defs kennung), Beispiel- und Landesprofil stehen auf v2. Die Aussagen waren für 0.8.2 richtig; das Dokument ist ein Entwurf, seine Absätze „Heute“ sind aber Ist-Aussagen und werden in Teil C als Ausgangsstand gelesen. Seit: Commit fda0614 vom 14.11.2026 (0.9.0). Prüfweg: statisch; Ergebnis: Z. 87 beschreibt einen Weg, den es mit den mitgelieferten Profilen nicht mehr gibt.",
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Nach Entscheidung (A) den Ist-Teil auf 0.9.x nachziehen (mindestens Z. 87 und Z. 107, Kopf „gilt für App-Version“, Rahmensatz in Z. 7) oder (B) den Stand 0.8.2 belassen und in Z. 7 einen Satz ergänzen, dass die Profile seit 0.9.0 nach v2 arbeiten. Vorschlag für (A) in neuer_text. Abnahme: Z. 87 nennt eingang_schemata und migrationen wie in profile/lead-beispiel/profil.json.",
+        "neuer_text": "(A) Z. 87, Beispielsatz: „Beispiel: Bis App 0.8.3 prüfte das Beispielprofil der Koordinierungsstelle Meldungen nach `LEAD-Meldung-Land-v1` und las ihr Gebiet aus `kreis` (TP-2026-W44-60). Seit App 0.9.0 überführt es Meldungen nach `LEAD-Meldung-v1` und `LEAD-Meldung-Land-v1` beim Einlesen nach LEAD-Meldung-v2 (`migrationen`) und prüft Meldungen nach LEAD-Meldung-v2 gegen das Eingangsschema `eingang/meldung.schema.json`; der Weg Kreis → Land → Bund bleibt mit den mitgelieferten Profilen durchgängig.“ – Z. 107, Schluss: „… nach LEAD-Meldevorlage 1.2 (LEAD-Meldung-v1) ließ deren Schema im Bezug nur vierstellige Zufallsteile zu; seit der Umstellung von Beispiel- und Landesprofil auf v2 (App 0.9.0) nimmt der Bezug Betreiberkennungen auf.“"
+      },
+      "folgeaenderungen": [
+        "docs/AUSTAUSCH.md: Fassung, Kopf „gilt für App-Version“, Änderungsverlauf",
+        "CHANGELOG.md (Nachtrag ohne Änderung der App)"
+      ],
+      "entscheidungsfrage": "(A) Ist-Teil des Austauschvertrags auf App 0.9.x nachziehen (B) Stand 0.8.2 bewusst belassen und nur einen Hinweis auf die Umstellung der Profile ergänzen?",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "belege": [],
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    }
+  ],
+  "unauffaellig": [
+    "npm ci && npm test: 150 Testdateien (149 bestanden, 1 übersprungen), 2062 Tests bestanden, 1 übersprungen; keine roten Tests.",
+    "docs/LEISTUNGSBESCHREIBUNG.md und docs/UEBERFUEHRUNG.md (Wechselbereich, vollständig): Verweise auf UEBERFUEHRUNG, TESTS, VORLAGEN, BETRIEB, SPEZIFIKATION 5, SICHERHEIT 3.1, KI-VERORDNUNG 2, DATENSCHUTZ Anhang C, README-Anker, LICENSE-CONTENT; Referenzstand 0.7.14 ausdrücklich datiert; übrige Inhalte Muster bzw. Plan.",
+    "docs/ERPROBUNG.md (Wechselbereich, vollständig): Menüpfad „Einstellungen → Übersicht → Forschungsfunktionen anzeigen“, Issue-Vorlagen, Abschnittsverweise auf DATENSCHUTZ, KI-VERORDNUNG, SICHERHEIT, BARRIEREFREIHEIT, TESTS, SPEZIFIKATION; außer dem Schrittverweis (Weitere Beobachtung) unauffällig.",
+    "docs/AUSTAUSCH.md (Wechselbereich, vollständig): Codeverweise (kennung.ts, inhaltsKennung, migration.ts, meldung-v2.js, eingang.ts, baustein.ts, material.ts), Ordner unter formate/fremd/, Marken „fremdes Schema ✓ / : n“, Abschnittsverweise in Kodierleitfaden, Arbeitsanweisung, SOP und Spezifikation.",
+    "docs/SPEZIFIKATION.md (Wechselbereich, vollständig): Manifest-Auszug 4.2 und ui.json-Auszug 4.3 (Profil 2.6.0), Bereiche und Vorgaben in 5.4 (STANDARD in einstellungen.ts), Formatkennungen, Zeitfeldbeschriftungen, Pfade und npm-Skripte; außer den Befunden und Weiteren Beobachtungen unauffällig.",
+    "docs/DATENSCHUTZ.md: Speicherschlüssel in src/speicher/, Gemeindeverzeichnis (0.9.8) aus der eigenen Adresse nachgeladen und vom Service Worker vorgehalten, geht nicht an die KI; Menüpfade Abschnitt 10; Grenzen 30/20 MB.",
+    "docs/SICHERHEIT.md: CSP in index.html, Markdown ohne HTML, Links in Einleitungen (0.9.10) nur auf Paketdateien, Lieferkette und Workflows.",
+    "docs/KI-VERORDNUNG.md: 9.1 Modelle und Stufen gegen einstellungen.ts; PDF-, TXT- und Fußzeilen-Kennzeichnung.",
+    "docs/BARRIEREFREIHEIT.md: genannte Tests und Dateien vorhanden; neue Bedienelemente (DatumZeit.tsx, GebietSuche.tsx) mit aria-invalid/aria-describedby, kein Widerspruch.",
+    "docs/BETRIEB.md, docs/STARTPROBLEME.md, docs/app-symbol.md, docs/farbschemas.md, docs/VORLAGEN.md, docs/GRUNDLAGEN.md (Entwurf): Felder gegen betrieb.schema.json, Workflow betreiberbuild.yml, Startprüfung und Beschriftungen, Symboldateien, Farbkatalog und Tokens, Löschpfad, Verweise – ohne Befund.",
+    "docs/PROFILFORMAT.md: Widgets und Feldeigenschaften (einschließlich reihenfolge, verweis, nummern) gegen src/kern/typen.ts; außer dem bekannten nur_wenn (KL-2026-W46-02) vollständig.",
+    "Weitere Beobachtung: docs/NATIV.md Z. 7, 57–58 – Menüpfad „Einstellungen → Ablage der API-Schlüssel“ führt ins Leere (Bereich „KI-Anbieter und API“, src/ui/Einstellungen.tsx Z. 472, 806–810); Option heißt „Gerätespeicher der App“ (src/schluessel/ablage.ts), nicht „Gerätespeicher“.",
+    "Weitere Beobachtung: docs/TESTS.md Z. 27 – „Playwright ist auf 1.57.0 festgelegt“; package.json pinnt @playwright/test 1.64.1 (Commit 689c002 vom 05.11.2026).",
+    "Weitere Beobachtung: Management Summary als „fünfter Schritt“ in docs/SPEZIFIKATION.md Z. 205 und docs/TESTS.md Z. 105; seit 0.9.0 (Schritt „Übergreifende Lage“) ist sie der sechste (tests/browser/hauptablauf.spec.ts Z. 34).",
+    "Weitere Beobachtung: docs/SPEZIFIKATION.md Z. 205 – KI-Chip „KI online“ während der Management Summary; die Kopfleiste zeigt „KI aktiv“ (src/ui/KiSymbol.tsx Z. 71), Z. 209 der Spezifikation nennt es richtig.",
+    "Weitere Beobachtung: docs/SPEZIFIKATION.md Z. 313 – Prüffall Reparatur nennt evaluation/material/ilka-musterfassung.json; seit 0.9.0 ilka-musterfassung.v2.json (src/forschung/reparaturtest.ts Z. 28).",
+    "Weitere Beobachtung: docs/SPEZIFIKATION.md Z. 200 (S0) – Thessa-Kennzahlen „Fassung 0.2 (0.1 … toleriert)“; erkannt werden 0.3, 0.2 und 0.1 (BAUSTEIN_FASSUNGEN, src/kern/baustein.ts Z. 12) seit 0.7.5.",
+    "Weitere Beobachtung: docs/LEAD-MELDUNG-V2.md Z. 63 – „neu vergebene Kennungen 6 Zeichen“ gilt nur für die KI-Pipeline (ZUFALL_V2); die Maske vergibt weiter 4 Zeichen (kennungFuerNeu in src/ui/Feld.tsx Z. 501–506, neueKennung Vorgabe laenge = 4). Möglicher App-Fehler oder Doku einschränken; Entscheidung des Herausgebers.",
+    "Weitere Beobachtung: docs/LEAD-MELDUNG-V2.md Z. 136 und Feldhinweis in profile/lead-beispiel/meldung.ui.json (Z. 762–764) – „erstmals_gemeldet (setzt die App)“; gesetzt wird es nur im KI-Weg und bei der Baustein-Übernahme, nicht bei Handerfassung (kein Treffer unter src/ui). Sichtbarkeit in der Maske nicht im Browser geprüft.",
+    "Weitere Beobachtung: docs/ERPROBUNG.md Z. 80 – Verweis „Modellbewertung, Schritt 5“; die Schätzung steht in evaluation/README.md Schritt 6 (Schritt 4 am 24.10.2026 eingefügt, Commit 2cc3c26).",
+    "Weitere Beobachtung: docs/DATENSCHUTZ.md Z. 65 – Erinnerungen „öffnen nur das Mailprogramm (mailto)“; bei Platzhalteradresse seit 0.7.22 „Text kopieren“ in die Zwischenablage (UX-2026-W46-01). Abschnitt 3: Speicherschlüssel der Management Summary (kurzfassung:<profil>) und Inhalt des Lagebildspeichers (Kennzahlen-Bausteine, Bearbeitungsstand des Redaktionschecks) nicht genannt.",
+    "Weitere Beobachtung: docs/TESTS.md Z. 78–87 – Tabelle „Gemeinsame Hilfen“: ilkaMeldung und pipelineKontext arbeiten seit 0.9.0 am eingefrorenen v1-Profil, ilkaMeldungV2 und tests/support/v2profil.ts fehlen; Z. 40 Liste der reinen Inhalte ohne design/, CITATION.cff, Lizenzdateien (scripts/pruefumfang.mjs NUR_INHALT).",
+    "Weitere Beobachtung: docs/AUSTAUSCH.md Z. 45 – t0-Rücksetzung „deutlich später oder früher … 24 Stunden Spielraum“; Code setzt jeden Vorschlag vor dem jüngsten Eingang zurück, die 24 Stunden gelten nur danach (src/pipeline/s1.ts Z. 169). Ungenau von Anfang an.",
+    "Weitere Beobachtung: docs/SPEZIFIKATION.md Z. 160 Beispiel-Dateiname „…_LEAD-Meldung_Bund_…“ (mit v2 „LEAD-Meldung-v2“) und Z. 207 Beispielkopfzeile „S1 Haiku 5.5 (hoch)“ (Vorgabe seit 0.7.13 Sonnet „mittel“) – Beispiele, niedrig."
+  ]
+}
