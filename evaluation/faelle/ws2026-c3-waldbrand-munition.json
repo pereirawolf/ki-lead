@@ -1,0 +1,75 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-c3-waldbrand-munition",
+  "titel": "Waldbrand auf munitionsbelasteter Fläche (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Waldbrand auf dem ehemaligen Truppenübungsplatz im Landkreis Heideland",
+    "stichtag": "2026-07-28",
+    "meldezeitpunkt": "2026-07-28T16:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Waldbrand auf dem ehemaligen Truppenübungsplatz im Landkreis Heideland“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-c3-waldbrand-munition.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-07-28T16:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 2,
+        "max": 2,
+        "grund": "Flächen zweier Gemeinden: überörtlich"
+      },
+      "d2": {
+        "min": 2,
+        "max": 2,
+        "grund": "320 vollzogene Evakuierungen: 100–999"
+      },
+      "d3": {
+        "min": 2,
+        "max": 2,
+        "grund": "Landkreis leitet: Kreis"
+      },
+      "d4": {
+        "min": 6,
+        "max": 6,
+        "grund": "Löschhubschrauber aus dem Nachbarstaat im Einsatz: international"
+      },
+      "d5": {
+        "offen": true,
+        "grund": "keine Prognose: offen"
+      },
+      "d6": {
+        "min": 0,
+        "max": 0,
+        "grund": "Ersatzleitung trägt die Versorgung vollständig: 0"
+      },
+      "d7": {
+        "min": 0,
+        "max": 0,
+        "grund": "aktuell, Drohnenbilder stündlich"
+      },
+      "d8": {
+        "min": 3,
+        "max": 3,
+        "grund": "Ausbreitung, Eindämmung, erneute Ausbreitung: wiederholte Phasenwechsel"
+      }
+    }
+  }
+}

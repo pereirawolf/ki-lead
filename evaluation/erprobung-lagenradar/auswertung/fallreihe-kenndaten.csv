@@ -1,0 +1,13 @@
+﻿kennung;nr;fall;quelle;profil;profil_version;variante;wiederholung;s1_modell;s1_aufwand;s2_modell;s2_aufwand;mistral_endpunkt;status;schemakonform;schemabefunde;kosten_usd;schaetzung_usd_von;schaetzung_usd_bis;dauer_s;fristen_vor_t0;sachverhalte;tendenz_gesetzt;quellen;radar_offen;radar_pruefmuster;websuchen;abrufe;fehler
+E001;1;ws2026-a1-stromausfall-kreis;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,9866900000000001;1,42;3,7;156;0;1;1;5;0,125;0;0;0;
+E002;2;ws2026-a2-abkochgebot;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,596905;1,42;3,7;205;0;1;1;5;0,125;0;0;0;
+E003;3;ws2026-a3-hochwasser-land;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,654656025;1,42;3,7;187;0;1;1;7;0;0;0;0;
+E004;4;ws2026-a4-cyberangriff-kreis;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,611971;1,42;3,7;182;0;1;1;7;0;0;0;0;
+E005;5;ws2026-a5-auslandsausbruch;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,604071;1,42;3,7;173;0;1;0;5;0,375;0;0;0;
+E006;6;ws2026-a6-grossveranstaltung;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,8072980000000001;1,42;3,7;213;0;1;1;7;0;0;0;0;
+E007;7;ws2026-c1-chemiebrand;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,658676;1,42;3,7;210;0;1;1;7;0;0;0;0;
+E008;8;ws2026-c2-sturm-bahn;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,597513;1,42;3,7;173;0;1;0;5;0,125;0;0;0;
+E009;9;ws2026-c3-waldbrand-munition;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,493116;1,42;3,7;150;0;1;1;6;0,125;0;0;0;
+E010;10;ws2026-d1-arzneimittelmangel;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,671911;1,42;3,7;191;0;1;0;6;0,25;0;0;0;
+E011;11;ws2026-d2-asp-grenzraum;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,571654;1,42;3,7;164;0;1;0;5;0,25;0;0;0;
+E012;12;ws2026-d3-notrufstoerung;paket;lead.beispiel.koordinierungsstelle;1.42.2;anthropic;1;claude-sonnet-5-5;medium;claude-opus-5-5;medium;;fertig;ja;0;0,691711;1,42;3,7;231;0;1;0;4;0,375;0;0;0;

@@ -628,6 +628,7 @@ Ziel: `tests/pipeline/vergleich.test.ts`
 | Modellbewertung: Schemata › alle Fälle entsprechen fall.schema.json und verweisen nur auf vorhandene, fiktive Dateien | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › die Bewertung verlangt alle Kriterien, Noten 1–5 und Begründungen | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › vorhandene Ergebnisse entsprechen dem Bewertungsschema | `tests/evaluation/schemata.test.ts` |
+| Modellbewertung: Schemata › zusammengefasste Auswertungen einer Erprobung enthalten keine Kennungen, Dateinamen oder Eingangsbefunde | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › enthält keine API-Schlüssel | `tests/evaluation/schemata.test.ts` |
 | API-Schlüssel je Anbieter › werden je Anbieter getrennt gesetzt, gelesen und gelöscht und nie mit den Einstellungen gespeichert | `tests/pipeline/einstellungen.test.ts` |
 | Zwischenstand je Profil › schreibt eine noch ausstehende Änderung beim Profilwechsel unter das bisherige Profil und stellt sie dort wieder her | `tests/ui/app.test.ts` |

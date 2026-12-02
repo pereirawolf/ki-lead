@@ -17,6 +17,8 @@ Je Datei ein Fall nach `fall.schema.json` (`format: "ki-lead-evaluationsfall/1"`
 
 - `pruefstein-*.json` (3 Fälle vom 03.11.2026, TP-2026-W44-63): Erfassung der drei Prüfsteine aus KW 43 (`../pruefsteine/`) als reale Lagen mit `websuche: true`, ohne Material und ohne URLs im Auftrag: Die Recherche soll die Quellen selbst finden (Frage K3 des Erprobungsplans, Reihe B5). t0, Referenzraum und Ereignisart stammen aus der Begleitnotiz, die Erwartungen aus deren Lage und bekannten Mängeln (diese als `darf_nicht`). Seiten, die nach t0 erschienen sind, kann die Recherche finden; die Bewertung prüft den Datenstand zu t0. Gehören zum Entwicklungssatz.
 
+- `ws2026-*.json` (12 Fälle vom 13.11.2026): vollständig fiktive Kurzfälle der Erprobung zur Reliabilität der Radar-Kodierung (Plan `../plaene/2026-11-13-erprobung-lagenradar.md`), je ein vorgegebener Sachverhalt mit festem t0 und Referenzraum, Material unter `../material/ws2026-*.md`. `erwartungen.radar` ist die fachliche Referenz der Erprobung nach Kodierleitfaden 1.12.1, überwiegend als Punktwert (`min` = `max`) und vor der Erprobung festgelegt. Seit der Auswertung vom 02.12.2026 Teil des Entwicklungssatzes; Ergebnis, Werkzeug und KI-Entwürfe: [../ergebnisse/2026-12-02-erprobung-lagenradar.md](../ergebnisse/2026-12-02-erprobung-lagenradar.md), [../erprobung-lagenradar/](../erprobung-lagenradar/README.md).
+
 Ein Fall mit urheberrechtlich geschütztem Material (etwa ein Zeitungsartikel) nennt die URL und die Prüfsumme der verwendeten Fassung, aber nie den Text.
 
 ## Erwartete Radarwerte und Abwandlungen

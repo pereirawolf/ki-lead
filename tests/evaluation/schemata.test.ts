@@ -322,7 +322,19 @@ describe("Modellbewertung: Schemata", () => {
     const { bewertung: pruefen } = pruefer();
     for (const name of jsonIn("evaluation/ergebnisse")) {
       const inhalt = lies(`evaluation/ergebnisse/${name}`);
+      if (inhalt.format === "ki-lead-workshop-auswertung/1") continue; // eigener Test unten
       for (const b of Array.isArray(inhalt) ? inhalt : [inhalt]) expect(pruefen(b), `${name}: ${JSON.stringify(pruefen.errors)}`).toBe(true);
+    }
+  });
+
+  it("zusammengefasste Auswertungen einer Erprobung enthalten keine Kennungen, Dateinamen oder Eingangsbefunde", () => {
+    const auswertungen = jsonIn("evaluation/ergebnisse").filter((n) => lies(`evaluation/ergebnisse/${n}`).format === "ki-lead-workshop-auswertung/1");
+    expect(auswertungen.length).toBeGreaterThan(0);
+    for (const name of auswertungen) {
+      const text = readFileSync(repoPfad(`evaluation/ergebnisse/${name}`), "utf-8");
+      expect(text, name).not.toMatch(/"(kennung|dateien|befunde)"\s*:/);
+      expect(text, name).not.toMatch(/LEAD-Kodierung_Sitzung\d_/);
+      expect(existsSync(repoPfad(`evaluation/ergebnisse/${name.replace(/\.json$/, ".md")}`)), `${name}: Bericht fehlt`).toBe(true);
     }
   });
 

@@ -1,0 +1,76 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-a6-grossveranstaltung",
+  "titel": "Unwetter bei einem Musikfestival (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Räumung eines Festivalgeländes in Lindenau nach Unwetter",
+    "stichtag": "2026-07-11",
+    "meldezeitpunkt": "2026-07-11T20:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Räumung eines Festivalgeländes in Lindenau nach Unwetter“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-a6-grossveranstaltung.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-07-11T20:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 0,
+        "max": 0,
+        "grund": "ein Veranstaltungsgelände: kleinflächig"
+      },
+      "d2": {
+        "min": 4,
+        "max": 4,
+        "grund": "rund 25.000 vollzogen geräumte Personen, Zählung: 10.000–99.999"
+      },
+      "d3": {
+        "min": 1,
+        "max": 1,
+        "grund": "Einsatzleitung der städtischen Feuerwehr: Kommune"
+      },
+      "d4": {
+        "min": 4,
+        "max": 4,
+        "grund": "Kräfte aus allen Regierungsbezirken: landesweit"
+      },
+      "d5": {
+        "min": 0,
+        "max": 0,
+        "grund": "Zielzustand Abschluss der Betreuung in 3 Stunden: unter 6 Stunden"
+      },
+      "d6": {
+        "min": 1,
+        "max": 1,
+        "grund": "Mobilfunk überlastet, Kontakte verzögert (Kommunikation mit der Bevölkerung): peripher"
+      },
+      "d7": {
+        "min": 5,
+        "max": 5,
+        "grund": "widersprüchliche Meldungen, gestörte Meldewege: massiv eingeschränkt"
+      },
+      "d8": {
+        "min": 5,
+        "max": 5,
+        "grund": "mehrere Umschläge binnen drei Stunden: sehr hohe Dynamik"
+      }
+    }
+  }
+}

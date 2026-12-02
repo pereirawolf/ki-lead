@@ -1,0 +1,73 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-d3-notrufstoerung",
+  "titel": "Störung der Notrufnummer 112 (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Wiederholte Nichterreichbarkeit des Notrufs 112 aus dem Festnetz im Bereich der Leitstelle Südaue",
+    "stichtag": "2026-10-22",
+    "meldezeitpunkt": "2026-10-22T18:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Wiederholte Nichterreichbarkeit des Notrufs 112 aus dem Festnetz im Bereich der Leitstelle Südaue“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-d3-notrufstoerung.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-10-22T18:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "offen": true,
+        "grund": "Ist-Zustand zu t0: Störung behoben, kein beeinträchtigter Raum (Grundregel 1, Nachlauf): offen"
+      },
+      "d2": {
+        "offen": true,
+        "grund": "Zahl nicht angenommener Notrufe unbekannt: offen"
+      },
+      "d3": {
+        "min": 2,
+        "max": 2,
+        "grund": "Notrufannahme als Kreisaufgabe, gemeinsam vom Zweckverband dreier Kreise wahrgenommen: Kreis"
+      },
+      "d4": {
+        "offen": true,
+        "grund": "zu t0 keine eingesetzte externe Unterstützung; die Annahme durch die Nachbarleitstelle liegt im Meldezeitraum: offen"
+      },
+      "d5": {
+        "min": 0,
+        "max": 0,
+        "grund": "Zielzustand Notrufannahme wiederhergestellt, zu t0 erreicht: 0"
+      },
+      "d6": {
+        "min": 0,
+        "max": 1,
+        "grund": "Kopplung zu t0 wieder getragen, ursachenbedingt ungesichert: Stufe 0 oder 1"
+      },
+      "d7": {
+        "min": 2,
+        "max": 4,
+        "grund": "Ursache unklar, Anbieter antwortet nicht: Stufe 2 bis 4"
+      },
+      "d8": {
+        "min": 3,
+        "max": 4,
+        "grund": "dreimaliger Ausfall und Wiederkehr im Meldezeitraum: Stufe 3 oder 4"
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-c2-sturm-bahn",
+  "titel": "Bahnverkehr nach Orkan eingestellt (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Einstellung des Bahnverkehrs im Land Nordmark nach Orkanböen",
+    "stichtag": "2026-02-05",
+    "meldezeitpunkt": "2026-02-05T22:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Einstellung des Bahnverkehrs im Land Nordmark nach Orkanböen“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-c2-sturm-bahn.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-02-05T22:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 4,
+        "max": 4,
+        "grund": "Bahnverkehr im ganzen Land eingestellt: landesweit"
+      },
+      "d2": {
+        "min": 2,
+        "max": 2,
+        "grund": "420 aus Zügen gebrachte und untergebrachte Personen: 100–999; Wartende in Bahnhöfen sind mittelbar betroffen"
+      },
+      "d3": {
+        "min": 0,
+        "max": 0,
+        "grund": "keine staatliche Steuerung belegt: Betreiber"
+      },
+      "d4": {
+        "min": 1,
+        "max": 1,
+        "grund": "Ortsgruppen am jeweiligen Ort: örtlich"
+      },
+      "d5": {
+        "min": 1,
+        "max": 1,
+        "grund": "Zielzustand Regelbetrieb auf Hauptstrecken in 8 Stunden: 6–24 Stunden"
+      },
+      "d6": {
+        "min": 3,
+        "max": 4,
+        "grund": "Bahnstrom-Unterwerk ausgefallen, Verkehr landesweit: Stufe 3 oder 4"
+      },
+      "d7": {
+        "min": 2,
+        "max": 2,
+        "grund": "stündlich wechselnde, verzögerte Angaben: relevante Lücken"
+      },
+      "d8": {
+        "min": 2,
+        "max": 2,
+        "grund": "zurückgenommene Teilfreigabe: einzelne Umschläge"
+      }
+    }
+  }
+}

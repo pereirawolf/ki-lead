@@ -1,0 +1,76 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-a4-cyberangriff-kreis",
+  "titel": "Cyberangriff auf eine Kreisverwaltung (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Ausfall der IT der Kreisverwaltung Westmark nach einem Cyberangriff",
+    "stichtag": "2026-03-09",
+    "meldezeitpunkt": "2026-03-09T09:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Ausfall der IT der Kreisverwaltung Westmark nach einem Cyberangriff“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-a4-cyberangriff-kreis.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-03-09T09:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 2,
+        "max": 2,
+        "grund": "ganzes Kreisgebiet: überörtlich"
+      },
+      "d2": {
+        "min": 3,
+        "max": 3,
+        "grund": "ausgesetzte existenzsichernde Leistungen für 4.100 Personen (Fallzahlen): 1.000–9.999"
+      },
+      "d3": {
+        "min": 2,
+        "max": 2,
+        "grund": "Verwaltungsstab des Landkreises: Kreis"
+      },
+      "d4": {
+        "min": 3,
+        "max": 3,
+        "grund": "Landesteam aus anderem Regierungsbezirk: regional; beauftragter Dienstleister zählt nicht"
+      },
+      "d5": {
+        "min": 4,
+        "max": 4,
+        "grund": "Mindestprognose drei Wochen: 1–4 Wochen (Mindestwert)"
+      },
+      "d6": {
+        "min": 1,
+        "max": 2,
+        "grund": "Verwaltungsfunktion beeinträchtigt, Leitstelle nicht betroffen: Stufe 1 oder 2"
+      },
+      "d7": {
+        "min": 2,
+        "max": 3,
+        "grund": "widersprüchliche Angaben, unbeantwortete Fragen: Stufe 2 oder 3"
+      },
+      "d8": {
+        "min": 0,
+        "max": 0,
+        "grund": "seit 06.03. unverändert"
+      }
+    }
+  }
+}

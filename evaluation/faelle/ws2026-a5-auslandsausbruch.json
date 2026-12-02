@@ -1,0 +1,73 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-a5-auslandsausbruch",
+  "titel": "Ausbruch eines hämorrhagischen Fiebers im Ausland (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Ausbruch eines hämorrhagischen Fiebers in Land X (fiktiv) und Bedeutung für Deutschland",
+    "stichtag": "2026-04-21",
+    "meldezeitpunkt": "2026-04-21T12:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Ausbruch eines hämorrhagischen Fiebers in Land X (fiktiv) und Bedeutung für Deutschland“; nicht teilen. Referenzraum: Deutschland (Bund). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-a5-auslandsausbruch.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-04-21T12:00",
+    "referenzraum": "Deutschland (Bund)",
+    "radar": {
+      "d1": {
+        "offen": true,
+        "grund": "kein Wirkungsraum in Deutschland: offen"
+      },
+      "d2": {
+        "min": 0,
+        "max": 0,
+        "grund": "Nullbefund der laufenden Surveillance mit Fehlanzeige (Nullregel b)"
+      },
+      "d3": {
+        "min": 5,
+        "max": 5,
+        "grund": "strukturelle Zurechnung: Gesundheitshinweise für Einreisende, Bund"
+      },
+      "d4": {
+        "offen": true,
+        "grund": "keine eingesetzte Unterstützung, Entsendung nur geprüft: offen"
+      },
+      "d5": {
+        "offen": true,
+        "grund": "kein Zielzustand: offen"
+      },
+      "d6": {
+        "min": 0,
+        "max": 0,
+        "grund": "Prüfung ohne Kopplung"
+      },
+      "d7": {
+        "min": 0,
+        "max": 0,
+        "grund": "zuständige Stellen informieren aktuell und konsistent"
+      },
+      "d8": {
+        "min": 0,
+        "max": 0,
+        "grund": "deutsche Beobachtung belegt unverändert; Anstieg im Ausland nur Frühwarnindikator"
+      }
+    }
+  }
+}

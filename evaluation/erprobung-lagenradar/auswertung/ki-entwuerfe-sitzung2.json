@@ -1,0 +1,158 @@
+{
+ "ws2026-c1-chemiebrand": {
+  "vorschlag": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 2,
+   "d4": 5,
+   "d5": 1,
+   "d6": 0,
+   "d7": 1,
+   "d8": 2
+  },
+  "vbegr": {
+   "d1": "D1 = 1: Der belegte Wirkungsraum liegt innerhalb der Stadt Hafenau – Rauchgase über dem angrenzenden Wohngebiet, Messwerte außerhalb unauffällig [Q1, Q4], Stand 13:15/13:30. Das Warngebiet (gesamtes Stadtgebiet) ist kein Wirkungsraum. Abgrenzung: Die Wirkung reicht über die Anlage hinaus (nicht 0), aber in keine weitere Kommune (nicht 2).",
+   "d2": "D2 = 3: Im betroffenen Wohngebiet leben rund 1.200 Einwohner, für die die Warnung gilt [Q1]; dazu 34 ambulant und 3 stationär Behandelte [Q2]. Abgrenzung zu 4: Das übrige Stadtgebiet ist nicht unmittelbar betroffen.",
+   "d3": "D3 = 2. D3 Funktion: Gefahrenabwehr/Einsatzleitung, Landkreis Unterland, seit 11:00 [Q1]. Eine Übernahme durch Regierungsbezirk oder Land ist nicht belegt.",
+   "d4": "D4 = 5: Eingesetzt ist ein ABC-Zug mit Fahrzeugen aus Bundesausstattung [Q3]; die Unterstützung stammt damit aus dem Bundesbereich. Abgrenzung zu 6: keine Hilfe aus dem Ausland.",
+   "d5": "D5 = 1: Zielzustand ist die Aufhebung der Warnung, laut Einsatzleitung erwartet bis 21:00 [Q5], Stand 13:45; die Restdauer beträgt rund 7 Stunden ab t0. Die Prognose ist wegen möglichen Wiederaufflammens unsicher; die Grenze zu Stufe 0 liegt bei 20:00. Flächenfreigabe, Löschwasser und Kontaminationsbeseitigung sind nicht Zielzustand dieser Achse und ohne Prognose.",
+   "d6": "D6 = 0: Die KRITIS-Prüfung ist durchgeführt. Wasser und Strom sind laut Betreibern nicht beeinträchtigt [Q6], Stand 13:00; eine Belastung der Gesundheitsversorgung ist nicht belegt [Q2]. Abgrenzung zu 1: Eine verzögerte oder eingeschränkte Leistung für Betroffene ist nicht belegt. Zu Verkehr, Telekommunikation und Gewässern liegt keine Angabe vor.",
+   "d7": "D7 = 1: Die zuständigen Stellen informieren konsistent, der Stoff ist bestätigt [Q1–Q6]. Die Messwerte erscheinen jedoch stündlich mit etwa 45 Minuten Verzug [Q4], und zwar im Entscheidungsfenster bis zur Aufhebung der Warnung. Abgrenzung zu 2: Die zentralen Fragen (Stoff, Raum, Betroffene, Einsatzleitung, Versorgung) sind beantwortet; Störfalleinordnung und Löschwasser sind offen, tragen derzeit aber keine Schutzentscheidung.",
+   "d8": "D8 = 2: Im Beobachtungszeitraum 10:15–13:45 flammte das Feuer zweimal wieder auf (11:40, 12:50); das sind einzelne Umschläge, danach folgten Kontrolle und sinkende Messwerte [Q4, Q5]. Abgrenzung zu 3: Ein wiederholter Wechsel der Lagephase im Wohngebiet ist nicht belegt; die Messdaten haben allerdings etwa den Stand 12:30."
+  },
+  "fehler": [
+   "d2",
+   "d4"
+  ]
+ },
+ "ws2026-c2-sturm-bahn": {
+  "vorschlag": {
+   "d1": 4,
+   "d2": 3,
+   "d3": 4,
+   "d4": 1,
+   "d5": 1,
+   "d6": 3,
+   "d7": 2,
+   "d8": 2
+  },
+  "vbegr": {
+   "d1": "D1 = 4, weil der Betreiber die Einstellung im gesamten Land meldet (Stand 21:30). Nicht 5, weil kein Wirkungsraum außerhalb des Landes belegt ist.",
+   "d2": "D2 = 3: 420 aus Zügen gebrachte und untergebrachte sowie rund 1.500 in Bahnhöfen wartende Reisende sind betroffen [Q2], zusammen rund 1.900. Abgrenzung zu 4: unter 10.000.",
+   "d3": "D3 = 4. D3 Funktion: Bewältigung der landesweiten Verkehrsstörung, Land Nordmark; der Bahnverkehr ist im ganzen Land eingestellt [Q1, Q3]. Abgrenzung zu 5: keine Steuerung durch den Bund belegt.",
+   "d4": "D4 = 1: Ortsgruppen der Hilfsorganisationen am jeweiligen Ort unterstützen die Betreuung; keine überörtliche Hilfe belegt.",
+   "d5": "D5 = 1: Zielzustand ist die Wiederaufnahme des Regelbetriebs auf den Hauptstrecken, laut Betreiber ab 06:00 vorgesehen [Q1]; Restdauer rund 8 Stunden ab t0. Die zurückgenommene Teilfreigabe [Q4] macht die Prognose unsicher; Grenze zu Stufe 2 bei 24 Stunden.",
+   "d6": "D6 = 3: Belegt ist die Kopplung Bahnstromversorgung (ausgefallenes Unterwerk) → Zugbetrieb im ganzen Land [Q1]; die Wirkung ist regional zentral. Weitere gekoppelte Sektoren sind nicht belegt (Abgrenzung zu 4).",
+   "d7": "D7 = 2: Betreiberangaben ändern sich stündlich und gehen verzögert ein. Nicht 3, weil die Stellen konsistent melden und die Meldewege funktionieren.",
+   "d8": "D8 = 2: Seit 16:00 gab es einzelne Umschläge (Einstellung, Rücknahme der Teilfreigabe); wiederholte Phasenwechsel der realen Leistung sind nicht belegt."
+  },
+  "fehler": [
+   "d2",
+   "d3"
+  ]
+ },
+ "ws2026-c3-waldbrand-munition": {
+  "vorschlag": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 2,
+   "d4": 6,
+   "d5": 3,
+   "d6": 3,
+   "d7": 0,
+   "d8": 3
+  },
+  "vbegr": {
+   "d1": "D1 = 2, weil der Brand Flächen zweier Gemeinden betrifft und ein Ortsteil evakuiert ist [Q1]; Stufe 3 setzt mehrere Kreise voraus.",
+   "d2": "D2 = 2, weil 320 Personen mit bestätigtem Vollzug evakuiert sind [Q1]. Weitere Direktbetroffene, etwa durch Rauch, sind nicht belegt.",
+   "d3": "D3 = 2. D3 Funktion: Leitung der Gefahrenabwehr im Katastrophenfall, Landkreis Heideland [Q1]. Eine Landessteuerung ist nicht belegt.",
+   "d4": "D4 = 6, weil zwei Löschhubschrauber aus dem Nachbarstaat tatsächlich im Einsatz sind [Q2]; daneben sind Feuerwehren aus dem Kreisgebiet eingesetzt. Die Auslandshilfe ist im Text getrennt geführt.",
+   "d5": "D5 = 3: Zielzustand ist das Ende der Brandbekämpfung. Wegen der Munitionsbelastung ist kein Bodenangriff in der Kernzone möglich [Q3]; erfahrungsgemäß sind mehrere Tage anzusetzen. Abgrenzung zu 4: unter einer Woche.",
+   "d6": "D6 = 3: Eine 110-kV-Leitung durch das Brandgebiet ist abgeschaltet [Q4]; damit ist die regionale Energieversorgung berührt. Weitere Sektoren sind nicht betroffen (Abgrenzung zu 4).",
+   "d7": "D7 = 0, weil die Einsatzleitung aktuelle Lageinformationen mit stündlichen Drohnenbildern meldet [Q5]. Fehlende Angaben im Übungsmaterial sind keine belegte Informationslücke der Befassung.",
+   "d8": "D8 = 3, weil innerhalb von etwa 24 Stunden zwei Richtungswechsel belegt sind: Ausbreitung, Eindämmung, erneute Ausbreitung [Q5]. Eine hohe Planungsinstabilität (Stufe 4) ist nicht belegt."
+  },
+  "fehler": [
+   "d5",
+   "d6"
+  ]
+ },
+ "ws2026-d1-arzneimittelmangel": {
+  "vorschlag": {
+   "d1": 5,
+   "d2": 5,
+   "d3": 5,
+   "d4": 5,
+   "d5": 5,
+   "d6": 2,
+   "d7": 2,
+   "d8": 1
+  },
+  "vbegr": {
+   "d1": "D1 = 5, weil laut Feststellung der Bundesoberbehörde [Q1] und Meldung des Apothekerverbands [Q3] Lieferausfälle bundesweit bestehen (Stand 07.–09.11.2026). Abgrenzung: mehr als ein Land betroffen; der Auslandsbezug betrifft nur die Gegenmaßnahme, nicht den Wirkungsraum. Die regionale Verteilung ist nicht aufgelöst [Q5].",
+   "d2": "D2 = 5: In Deutschland werden jährlich rund 300.000 solcher Verordnungen ausgestellt [Q3]; die betroffenen Kinder liegen in dieser Größenordnung. Abgrenzung zu 6: unter 1 Mio.",
+   "d3": "D3 = 5, D3 Funktion: Mangelfeststellung und Gegenmaßnahmen (Importgestattung, Abruf der ausländischen Reserve), Bundesoberbehörde und Bundesregierung/BMG [Q1, Q2]. Die belegte staatliche Steuerung geht dem Betrieb von Großhandel und Apotheken vor.",
+   "d4": "D4 = 5: Die zusätzliche Ware wird über den Großhandel bundesweit verteilt [Q2]; die Unterstützung wirkt im ganzen Bundesgebiet. Abgrenzung zu 6: Verteilung innerhalb Deutschlands.",
+   "d5": "D5 = 5: Zielzustand ist die bedarfsgerechte Lieferfähigkeit, erwartet Ende Januar 2027 laut Herstellerverband [Q4]. Die Restdauer ab t0 liegt bei etwa 10–12 Wochen und damit innerhalb von 1–3 Monaten. Unsicherheit: Eigenangabe, nicht bestätigt; die Lieferfähigkeit sichert noch nicht die örtliche Versorgung.",
+   "d6": "D6 = 2: Die Arzneimittelversorgung des Gesundheitssektors ist bundesweit beeinträchtigt [Q1, Q3]. Keine Kopplung in weitere Sektoren belegt; Stufe 1 ist überschritten, weil die Leistung selbst ausfällt.",
+   "d7": "D7 = 2: Bestände liegen nur wöchentlich vor, regionale Daten sind lückenhaft, die Betroffenenzahl wird nicht erhoben [Q3, Q5]. Das sind relevante Lücken bei zentralen Lagefragen; Stufe 3 ist nicht erreicht, weil die zuständigen Stellen konsistent informieren.",
+   "d8": "D8 = 1: Die Engpassmeldungen steigen seit vier Wochen langsam an [Q5]; belegt ist eine geringe, gleichgerichtete Veränderung ohne Umschläge (Abgrenzung zu 2)."
+  },
+  "fehler": [
+   "d2",
+   "d4"
+  ]
+ },
+ "ws2026-d2-asp-grenzraum": {
+  "vorschlag": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2,
+   "d4": 2,
+   "d5": 6,
+   "d6": 1,
+   "d7": 0,
+   "d8": 1
+  },
+  "vbegr": {
+   "d1": "D1 = 0: Belegt sind Einzelfunde von Wildschweinen an drei Fundorten [Q1, Q2]; ein flächiges Schadensereignis liegt nicht vor (Abgrenzung zu 1).",
+   "d2": "D2 = 0: Laut Veterinäramt gibt es keine gesundheitlichen Auswirkungen auf Menschen [Q4]; belegt ist damit eine Null.",
+   "d3": "D3 = 2. D3 Funktion: Tierseuchenbekämpfung (Sperrzone, Fallwildsuche), Veterinäramt Landkreis Grenzmark [Q1, Q2]. Abgrenzung zu 4: Eine steuernde Landesfunktion ist nicht belegt.",
+   "d4": "D4 = 2, weil Suchhundestaffeln aus dem angrenzenden Landkreis eingesetzt sind [Q2]. Abgrenzung zu 3: keine Kräfte aus weiter entfernten Kreisen belegt.",
+   "d5": "D5 = 6 (Mindestwert). Zielzustand ist die Aufhebung der Sperrzone; nach Angabe des Ministeriums ist sie frühestens zwölf Monate nach dem letzten Fund vom 13.09.2026 möglich [Q3]. Die Restdauer beträgt damit mindestens rund zwölf Monate. Das ist eine rechtliche Frühestfrist, keine Verlaufsprognose.",
+   "d6": "D6 = 1: Belegt ist die Kopplung Tierseuchenbekämpfung → Vermarktung: Zwei Schlachthöfe nehmen keine Schweine aus der Zone an [Q4]. Die Leistung ist eingeschränkt, weitere Sektoren sind nicht betroffen (Abgrenzung zu 2).",
+   "d7": "D7 = 0, weil Veterinäramt und Ministerium nach eigener Angabe aktuell und abgestimmt informieren und die Angaben widerspruchsfrei sind [Q4]. Die Lücken im Material sind Recherchegrenzen und erhöhen D7 nicht.",
+   "d8": "D8 = 1, weil zwei weitere Funde innerhalb der bestehenden Zone vorliegen, ohne Zonenänderung und ohne Ausbruch in Hausschweinebeständen [Q2]. Abgrenzung zu 2: kein Umschlag."
+  },
+  "fehler": [
+   "d1",
+   "d2"
+  ]
+ },
+ "ws2026-d3-notrufstoerung": {
+  "vorschlag": {
+   "d1": null,
+   "d2": null,
+   "d3": 2,
+   "d4": 2,
+   "d5": 2,
+   "d6": 1,
+   "d7": 2,
+   "d8": 3
+  },
+  "vbegr": {
+   "d1": "D1 offen: zu t0 kein beeinträchtigter Raum belegt; im Meldezeitraum betroffen war der Leitstellenbereich mit drei Landkreisen.",
+   "d2": "D2 offen: Die Zahl nicht angenommener Notrufe ist unbekannt; Anschlüsse sind keine Personen.",
+   "d3": "D3 = 2 – D3 Funktion: Notrufannahme und Leitstellenbetrieb, Zweckverband Integrierte Leitstelle Südaue. Es handelt sich um eine Kreisaufgabe, gemeinsam für drei Landkreise wahrgenommen; eine Steuerung durch Regierungsbezirk oder Land ist nicht belegt (Abgrenzung zu 3).",
+   "d4": "D4 = 2: Die Leitstelle des angrenzenden Landkreises Westaue hat die Festnetz-Notrufe von ihrem Dienstort aus angenommen [Q1]; Hilfe aus dem angrenzenden Kreis ist überörtlich. Abgrenzung zu 3: keine Kräfte aus weiter entfernten Kreisen.",
+   "d5": "D5 = 2: Zielzustand ist eine gesicherte, stabile Notrufweiterleitung. Da die Ursache unklar ist und der Anbieter nicht antwortet [Q2], ist mit 1 bis 3 Tagen bis zur gesicherten Stabilität zu rechnen.",
+   "d6": "D6 = 1: Belegt ist die Kopplung Festnetz-Weiterleitung → Notrufannahme. Die Leistung war trotz Mobilfunk tatsächlich eingeschränkt, und die Kopplung besteht zu t0 ungesichert fort. Kein weiterer Sektor ist betroffen (Abgrenzung zu 2).",
+   "d7": "D7 = 2: Es bestehen relevante Lücken zu Ursache, Wiederholungsrisiko und verlorenen Notrufen. Der Zweckverband informiert sonst aktuell und konsistent (Abgrenzung zu 3); die eigene Recherchegrenze bleibt unberücksichtigt.",
+   "d8": "D8 = 3: Zwischen 09:10 und 15:40 Uhr gab es drei Ausfälle mit Umschaltung und Rückkehr, also wiederholte Phasenwechsel; danach stabil."
+  },
+  "fehler": [
+   "d4",
+   "d5"
+  ]
+ }
+}

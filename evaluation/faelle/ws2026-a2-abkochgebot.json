@@ -1,0 +1,75 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-a2-abkochgebot",
+  "titel": "Abkochgebot in zwei Ortsteilen (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Abkochgebot für das Trinkwasser in zwei Ortsteilen der Stadt Bergfeld",
+    "stichtag": "2026-08-03",
+    "meldezeitpunkt": "2026-08-03T12:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Abkochgebot für das Trinkwasser in zwei Ortsteilen der Stadt Bergfeld“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-a2-abkochgebot.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-08-03T12:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 1,
+        "max": 1,
+        "grund": "zwei Ortsteile einer Stadt: kommunal"
+      },
+      "d2": {
+        "min": 3,
+        "max": 3,
+        "grund": "6.800 Personen mit beeinträchtigter Trinkwasserversorgung, Zählung: 1.000–9.999"
+      },
+      "d3": {
+        "min": 2,
+        "max": 2,
+        "grund": "Anordnung durch das Gesundheitsamt des Kreises (untere Gesundheitsbehörde): Kreis, nicht Stadt"
+      },
+      "d4": {
+        "min": 0,
+        "max": 0,
+        "grund": "nur eigene Kräfte der Stadt: keine externe Hilfe"
+      },
+      "d5": {
+        "offen": true,
+        "grund": "Prognose 3–5 Tage schneidet die Grenze zwischen Stufe 2 und 3: offen"
+      },
+      "d6": {
+        "min": 2,
+        "max": 2,
+        "grund": "Trinkwasserversorgung beeinträchtigt, keine weitere Kopplung: sektoral begrenzt"
+      },
+      "d7": {
+        "min": 0,
+        "max": 0,
+        "grund": "aktuell und übereinstimmend"
+      },
+      "d8": {
+        "min": 0,
+        "max": 0,
+        "grund": "seit Anordnung unverändert"
+      }
+    }
+  }
+}

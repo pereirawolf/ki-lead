@@ -35,9 +35,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Heiko Pereira Wolf <https://www.pereirawolf.de>"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Nr. 1 b: Quelltext in evaluation/ fällt unter Nr. 4
+# Nr. 1 b: Quelltext in evaluation/ fällt unter Nr. 4 (auch Auswertungskern und Teilnahmedateien der Erprobung
+# zum Lagenradar)
 [[annotations]]
-path = "evaluation/**/*.ts"
+path = ["evaluation/**/*.ts", "evaluation/**/*.js", "evaluation/**/*.mjs", "evaluation/erprobung-lagenradar/werkzeuge/*.html"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Heiko Pereira Wolf <https://www.pereirawolf.de>"
 SPDX-License-Identifier = "EUPL-1.2"
