@@ -272,6 +272,7 @@ Die App gleicht die Übernahme ab: die Kennzahlen im Feld `kennzahlen` mit dem V
 | Landesfachstelle entsendet Kräfte aus einem anderen Regierungsbezirk zur Beratung einer Stadtverwaltung | D4 = 3 | Dienstort der entsandten Kräfte; Landesebene im Text |
 | Netzbetreiber nennt widersprüchliche Wiederversorgungszeiten, Land meldet verzögert | D7 = 2 oder 3 nach Belegen | Informationslage der Befassung eingeschränkt |
 | Mobilfunk im Schadensgebiet ausgefallen, Lagezentrum gut informiert | D7 niedrig, D6 erfasst TK-Kopplung | Bevölkerungskommunikation gehört zu D6 und Text |
+| Widersprüchliche Meldungen zu Verletzten und Vermissten, Meldewege zwischen den Einsatzabschnitten zeitweise gestört, belastbare Lageinformation fehlt weitgehend | D7 = 5 | zentrale Lagefragen unbeantwortet und Meldewege gestört: massiv eingeschränkt, nicht nur relevante Lücken (Stufe 2) |
 | E-Mail einer Pflegeeinrichtung ausgefallen, Erreichbarkeit per Telefon und Fax belegt | D6 = 0 | Ersatzweg trägt die Funktion vollständig; Ausfall im Text |
 | E-Mail einer Pflegeeinrichtung ausgefallen, Medikamentenbestellungen verzögern sich belegt | D6 = 1 | Leistung für Betroffene trotz Ersatzweg verzögert (peripher) |
 | Stromausfall in mehreren Gemeinden; Mobilfunkmasten im Ausfallgebiet nach Erschöpfung der Batterien belegt außer Betrieb | D6 = 4 | belegte Wirkungskette Strom → Telekommunikation (sektorenübergreifend gekoppelt); der Mobilfunkausfall betrifft die Kommunikation mit der Bevölkerung und gehört zu D6, nicht zu D7 |
