@@ -148,6 +148,8 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 
 ### Profile
 
+- Beispiel- und Landesprofil 2.10.0 nach der KI-Gegenprüfung menschlicher Radar-Kodierungen (Befunddatei `ki-lead-befund_ki-gegenpruefung_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026, GP-2026-W49-01 bis -03): Kodierleitfaden 2.5.0 (D4: anderer Regierungsbezirk desselben Landes regional, landesweit erst bei Kräften aus mehreren Regionen), SOP-Sammelmappe 3.29.0 (A.5: KI-Prüfung bereits gesetzter Radarwerte ist ein Entwurf; A.10.3: Kalibrierung ohne vorherige KI-Prüfung). Ohne Änderung der App; Einzelheiten in den Profilverläufen.
+- `tests/profil/v2-umstellung.test.ts`: Profilversionen 2.10.0.
 - Beispiel- und Landesprofil 2.9.0 nach der Erprobung zur Reliabilität der Radar-Kodierung (Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026, EL-2026-W49-01 bis -07): Kodierleitfaden 2.4.0 (D3, D5, D6, D8 präzisiert, Kurzbeispiele zu D3, D5, D6, D7), Hinweis zu offenen Achsen in der Darstellungsdatei (gleichlautend in der Vorlage `formate/lead-meldung-v2/beispiel/meldung.ui.json`), SOP-Sammelmappe 3.28.0 (A.5: Radarwerte eines KI-Entwurfs je Achse prüfen). Ohne Änderung der App; Einzelheiten in den Profilverläufen. Die Referenzen der Fälle `evaluation/faelle/ws2026-*.json` bleiben auf dem Stand 1.12.1. `evaluation/README.md`: Kodierhilfen künftiger Erprobungen mit Kurzbeispielen (EL-2026-W49-01). Befundregister fortgeschrieben; `evaluation/befunde/befundregister.schema.json` lässt im Namen der Befunddatei einen Lauf aus mehreren Wörtern mit Bindestrich zu (`ki-lead-befund_erprobung-lagenradar_2026-W49.json`).
 - `tests/profil/v2-umstellung.test.ts`: Profilversionen 2.9.0.
 
