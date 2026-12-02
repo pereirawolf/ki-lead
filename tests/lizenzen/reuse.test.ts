@@ -59,7 +59,12 @@ function sollLizenzen(pfad: string): string[] {
   if (/^android\/(gradlew(\.bat)?|gradle\/wrapper\/gradle-wrapper\.jar)$/.test(pfad)) return ["Apache-2.0"];
   if (/^(android|ios)\//.test(pfad)) return ["MIT"];
   // Nr. 1 b: Quelltext in evaluation/ fällt unter Nr. 4
-  if (/^evaluation\/.*\.(ts|js|mjs)$/.test(pfad) || /^evaluation\/erprobung-lagenradar\/werkzeuge\/[^/]+\.html$/.test(pfad)) return [EUPL];
+  if (
+    /^evaluation\/.*\.(ts|js|mjs)$/.test(pfad) ||
+    /^evaluation\/erprobung-lagenradar\/werkzeuge\/[^/]+\.html$/.test(pfad) ||
+    /^evaluation\/gegenpruefung\/werkzeug\/[^/]+\.html$/.test(pfad)
+  )
+    return [EUPL];
   // Nr. 1 a bis c, e und f
   if (/^(profile|evaluation|docs|formate|design)\//.test(pfad) || /^(README|CHANGELOG|SECURITY|THIRD-PARTY-NOTICES)\.md$/.test(pfad)) return [CC_BY];
   // Nr. 4

@@ -630,6 +630,25 @@ Ziel: `tests/pipeline/vergleich.test.ts`
 | Modellbewertung: Schemata › vorhandene Ergebnisse entsprechen dem Bewertungsschema | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › zusammengefasste Auswertungen einer Erprobung enthalten keine Kennungen, Dateinamen oder Eingangsbefunde | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › enthält keine API-Schlüssel | `tests/evaluation/schemata.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › Kodierhilfe und Fallmaterial sind aktuell aus den Teilnahmedateien übernommen | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › enthält keine Referenz, Begründungen der Referenz und keine KI-Entwürfe, aber alle zwölf Messfälle | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › Systemtext und Nutzertexte stehen wörtlich im Plan | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › der Plan nennt die Prüfsummen von Werkzeug und Auswertungsskript | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › Modelle und Aufwand gleichen dem Plan und dem Auswertungsskript | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › trägt Hinweisband nach Grunddesign und keinen Schlüssel im Quelltext | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Anfragen, Antworten, Kosten › baut je Anbieter die Anfrage mit Modell, Aufwand und strengem Schema; der Schlüssel steht nur in den Kopfzeilen | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Anfragen, Antworten, Kosten › liest Text, Nutzung und Abbruch an der Ausgabegrenze je Anbieter | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Anfragen, Antworten, Kosten › prüft das Ausgabeformat; ein widersprüchliches „geaendert“ ist ein Befund, der Wert gilt | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Anfragen, Antworten, Kosten › SHA-256 des Werkzeugs gleicht Node | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Anfragen, Antworten, Kosten › prüft den Eingabedatensatz | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Lauf mit simulierten Antworten › hält an der Kostenbremse, setzt fort, erledigt alle Aufrufe und exportiert ohne Schlüssel | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Lauf mit simulierten Antworten › hält bei einem nicht wiederholbaren HTTP-Fehler an und wiederholt 429 | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Eingabedatensatz › übernimmt selbst kodierte und geprüfte Messfälle, ohne Übung, Kennung, Zeiten und Reihenfolge; Widersprüche werden herausgenommen | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen › Modalwert mit „offen“ als Kategorie, ohne Wert bei Gleichstand | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen › KI setzt alle Werte auf die Referenz und kodiert allein ebenso: Verbesserung durch Übernahme (B) | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen › KI behält alle Werte: keine Verbesserung (D), Alpha unverändert | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen › KI behält richtige menschliche Werte gegen die eigene falsche Sicht: prüft eigenständig (A) | `tests/evaluation/gegenpruefung.test.ts` |
+| KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen › weist Exporte mit anderem Eingabedatensatz oder anderem Modell ab | `tests/evaluation/gegenpruefung.test.ts` |
 | API-Schlüssel je Anbieter › werden je Anbieter getrennt gesetzt, gelesen und gelöscht und nie mit den Einstellungen gespeichert | `tests/pipeline/einstellungen.test.ts` |
 | Zwischenstand je Profil › schreibt eine noch ausstehende Änderung beim Profilwechsel unter das bisherige Profil und stellt sie dort wieder her | `tests/ui/app.test.ts` |
 | Lagebild: Schreibfehler des Gerätespeichers › zeigt einen vollen Speicher als Fehler, behält den gespeicherten Stand und arbeitet im Fenster weiter | `tests/ui/lagebild.test.ts` |

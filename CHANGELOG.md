@@ -153,16 +153,19 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 
 ### Hinzugefügt
 
+- **Plan und Werkzeug für eine KI-Gegenprüfung menschlicher Radar-Kodierungen** (Gegenstück zu W4 der Erprobung): [evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md](evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md) legt vor dem ersten Lauf Fragestellung (verbessert die KI-Prüfung menschliche Kodierungen, oder setzt sie ihre eigene Sicht durch?), Bedingungen (P: KI prüft eine menschliche Kodierung, K: KI kodiert allein), Anbieter mit Standardprofil (Anthropic, OpenAI, Mistral), Wiederholungen, Prompts wörtlich, Kennzahlen, Schwellen, Deutung, Kostenschätzung und Budgetgrenzen fest; Eingabedatensatz nur über seine SHA-256 benannt. Unter `evaluation/gegenpruefung/`: Bau des Eingabedatensatzes ohne Kennungen, Zeiten und Reihenfolge, eigenständiges HTML-Werkzeug (Schlüssel nur im Arbeitsspeicher, Kostenbremse, Fortsetzen, Export von Ergebnis und Rohantworten, simulierte Antworten für Testläufe) und Auswertungsskript mit dem Alpha-Kern der Erprobung. Noch keine KI-Läufe; ohne Änderung der App.
 - **Erprobung zur Reliabilität der Radar-Kodierung ausgewertet** (Plan `evaluation/plaene/2026-11-13-erprobung-lagenradar.md`; Erprobung mit Fachleuten des Bevölkerungsschutzes in zwei Sitzungen an aufeinanderfolgenden Tagen): Ergebnisbericht und zusammengefasste Ausgabe ohne Kennungen unter `evaluation/ergebnisse/2026-12-02-erprobung-lagenradar.*`. Krippendorffs Alpha (ordinal) 0,623 (95 %: 0,519–0,706), offen oder gesetzt 0,336, D8 0,432; Übernahme eingebauter Fehler aus KI-Entwürfen 54,2 %. Ohne Änderung von App, Profilen und Regeln; Befunde für die Kalibrierung als Befunddatei zur Freigabe.
 - Die zwölf Fälle der Erprobung als Entwicklungssatz (`evaluation/faelle/ws2026-*.json`, `evaluation/material/ws2026-*.md`); Werkzeug, Referenz, KI-Entwürfe mit Kennzeichnung der eingebauten Fehler sowie Teilnahme- und Auswertungsdateien unverändert aus dem Workshop-Paket unter `evaluation/erprobung-lagenradar/`.
 
 ### Dokumentation
 
+- `evaluation/README.md`, [docs/TESTS.md](docs/TESTS.md) und [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md) mit der KI-Gegenprüfung; Lizenzen: das HTML-Werkzeug unter `evaluation/gegenpruefung/werkzeug/` ist Quelltext (EUPL-1.2), `REUSE.toml` und `tests/lizenzen/reuse.test.ts` entsprechend.
 - [docs/GRUNDLAGEN.md](docs/GRUNDLAGEN.md) 0.2: Abschnitt 4 (Reliabilität) und Abschnitt 6, Fragen 2 und 5, mit dem Ergebnis der Erprobung; Krippendorff (2004) im Quellenverzeichnis. `evaluation/README.md`, `evaluation/faelle/README.md`, `evaluation/ergebnisse/README.md`, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
 - Lizenzen: `*.js`, `*.mjs` und die Teilnahmedateien unter `evaluation/erprobung-lagenradar/werkzeuge/` sind Quelltext nach LICENSE-CONTENT Nr. 1 b und 4 (EUPL-1.2); `REUSE.toml` und `tests/lizenzen/reuse.test.ts` entsprechend.
 
 ### Tests
 
+- `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
 
 ## [0.9.13] – 01.12.2026
