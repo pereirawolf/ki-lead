@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schnellauswertung · LEAD-Lagenradar im Praxistest</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#8a8984;--grid:#e4e3df;--series-1:#2a78d6;--series-2:#eb6834;--blau:#1d4f7a;--blau-hell:#e8f0f7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f4f2;color:var(--text-primary)}
+body.gross{font-size:20px}
+header{background:var(--blau);color:#fff;padding:.7rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{font-size:1.15rem;margin:0}
+main{max-width:1280px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.karte{background:var(--surface-1);border:1px solid #dcdcd7;border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem}
+h2{font-size:1.25em;margin:.1rem 0 .6rem;color:var(--blau)}
+h3{font-size:1.05em;margin:.8rem 0 .3rem}
+.knopf{font:inherit;background:var(--blau);color:#fff;border:0;border-radius:6px;padding:.5rem 1rem;font-weight:600;cursor:pointer}
+.knopf.zweit{background:#fff;color:var(--blau);border:1px solid var(--blau)}
+.ablage{border:2px dashed #9aa7b3;border-radius:8px;padding:1.2rem;text-align:center;color:var(--text-secondary);background:#fff}
+.ablage.aktiv{border-color:var(--blau);background:var(--blau-hell)}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.kachel{border:1px solid #dcdcd7;border-radius:8px;padding:.7rem .9rem;background:#fff}
+.kachel .wert{font-size:2em;font-weight:700;line-height:1.1}
+.kachel .titel{font-size:.9em;color:var(--text-secondary)}
+.kachel .unter{font-size:.85em;color:var(--text-secondary)}
+.urteil{display:inline-block;font-size:.8em;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 .35rem;margin-left:.3rem;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{border-bottom:1px solid #e4e3df;padding:.3rem .45rem;text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+td.z{text-align:right;font-variant-numeric:tabular-nums}
+.matrix td{text-align:center;font-size:.85em;font-variant-numeric:tabular-nums}
+.klein{font-size:.85em;color:var(--text-secondary)}
+.befunde li{color:#7a4a00}
+svg text{font-family:inherit}
+.versteckt{display:none}
+</style>
+</head>
+<body class="viz-root">
+<header><h1>Schnellauswertung · LEAD-Lagenradar im Praxistest</h1>
+<span><button class="knopf zweit" id="gross">Präsentationsansicht</button> <button class="knopf zweit" id="export" disabled>Ergebnis speichern (JSON)</button></span></header>
+<main>
+<section class="karte">
+<h2>Ergebnisdateien laden</h2>
+<div class="ablage" id="ablage">JSON-Dateien der Teilnehmenden (beide Sitzungen) hierher ziehen oder <input type="file" id="dateien" multiple accept=".json,application/json"><br>
+<span class="klein">Optional zusätzlich die KI-Kodierungen (Datei <code>ki-kodierungen.json</code>) mitladen.</span></div>
+<p class="klein" id="geladen">Noch keine Dateien geladen. Alles bleibt auf diesem Rechner.</p>
+<ul class="befunde klein" id="befunde"></ul>
+<p class="klein">Schnellauswertung vor Ort. Maßgeblich ist die Auswertung nach dem festgelegten Plan im Anschluss an den Workshop.</p>
+</section>
+<div id="ergebnis"></div>
+</main>
+<script id="daten" type="application/json">{"workshop": "lead-lagenradar-erprobung", "fallsatz": {"1": "b0a84b926260447c6503b2aedb0aeea139bf38009c8a25c5a603bff0f9269e07", "2": "778c6464f8be9c45c5a954b5cbd6b3aac451e4abccd73752dfc312de2927479b"}, "fassung": "1.0.0", "leitfaden": "Kodierleitfaden LEAD, Beispielfassung 1.12.1 vom 06.11.2026", "faelle": {"ws2026-u1-gasaustritt": {"kurz": "Ü1", "sitzung": 1, "satz": null, "rolle": "uebung", "titel": "Gasaustritt in einem Mehrfamilienhaus", "ref": {"d1": [0, 0], "d2": [1, 1], "d3": [1, 1], "d4": [0, 0], "d5": [0, 0], "d6": [1, 1], "d7": [0, 0], "d8": [0, 0]}, "grund": {"d1": "ein Gebäude: punktuell", "d2": "18 Personen mit vollzogener Räumung: 10–99", "d3": "Gefahrenabwehr durch die Gemeindefeuerwehr: Kommune", "d4": "belegt ohne externe Hilfe bewältigt", "d5": "Zielzustand Rückkehr in die Wohnungen, Prognose 14:00 = 4 Stunden", "d6": "Gasversorgung eines Gebäudes unterbrochen, Leistung für Betroffene eingeschränkt: peripher", "d7": "aktuell und übereinstimmend", "d8": "seit 08:30 unverändert"}}, "ws2026-a1-stromausfall-kreis": {"kurz": "A1", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Stromausfall in vier Gemeinden", "ref": {"d1": [2, 2], "d2": null, "d3": [2, 2], "d4": [3, 3], "d5": [2, 2], "d6": [4, 4], "d7": [1, 1], "d8": [2, 2]}, "grund": {"d1": "vier Gemeinden eines Kreises: überörtlich", "d2": "nur Anschlüsse, kein belegter Umrechnungsfaktor, Wärmestuben ohne Zahlen: offen", "d3": "Krisenstab des Landkreises koordiniert: Kreis", "d4": "am weitesten herangeführte Kraft aus anderem Regierungsbezirk: regional", "d5": "Zielzustand Wiederversorgung, Prognose in 44 Stunden: 1–3 Tage", "d6": "belegte Kopplung Strom → Mobilfunk mit Ausfall, Pflegeheim auf Notstrom: sektorenübergreifend gekoppelt", "d7": "Meldungen stimmig, aber mit Verzug: leichte Verzögerungen", "d8": "Zu- und Abschaltungen: einzelne Umschläge"}}, "ws2026-a2-abkochgebot": {"kurz": "A2", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Abkochgebot in zwei Ortsteilen", "ref": {"d1": [1, 1], "d2": [3, 3], "d3": [2, 2], "d4": [0, 0], "d5": null, "d6": [2, 2], "d7": [0, 0], "d8": [0, 0]}, "grund": {"d1": "zwei Ortsteile einer Stadt: kommunal", "d2": "6.800 Personen mit beeinträchtigter Trinkwasserversorgung, Zählung: 1.000–9.999", "d3": "Anordnung durch das Gesundheitsamt des Kreises (untere Gesundheitsbehörde): Kreis, nicht Stadt", "d4": "nur eigene Kräfte der Stadt: keine externe Hilfe", "d5": "Prognose 3–5 Tage schneidet die Grenze zwischen Stufe 2 und 3: offen", "d6": "Trinkwasserversorgung beeinträchtigt, keine weitere Kopplung: sektoral begrenzt", "d7": "aktuell und übereinstimmend", "d8": "seit Anordnung unverändert"}}, "ws2026-a3-hochwasser-land": {"kurz": "A3", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Hochwasser in mehreren Landkreisen", "ref": {"d1": [3, 3], "d2": [3, 3], "d3": [4, 4], "d4": [5, 5], "d5": [3, 3], "d6": [4, 5], "d7": [2, 2], "d8": [2, 3]}, "grund": {"d1": "mehrere Kreise: regional, nicht landesweit", "d2": "2.300 vollzogene Evakuierungen; Aufforderungen ohne Vollzug zählen nicht", "d3": "Innenministerium koordiniert landesweit: Land", "d4": "THW aus anderen Ländern: bundesweit; Angebot des Nachbarstaats nicht abgerufen", "d5": "Zielzustand Aufhebung des Katastrophenfalls, Prognose 5–6 Tage: 4–7 Tage", "d6": "Energie, Abwasser und Gesundheit belegt beeinträchtigt; sektorenübergreifend gekoppelt oder multiple Sektoren: Stufe 4 oder 5", "d7": "lückenhafte, verzögerte Meldungen aus einem Kreis: relevante Lücken", "d8": "mehrere Umschläge über Nacht: Stufe 2 oder 3"}}, "ws2026-a4-cyberangriff-kreis": {"kurz": "A4", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Cyberangriff auf eine Kreisverwaltung", "ref": {"d1": [2, 2], "d2": [3, 3], "d3": [2, 2], "d4": [3, 3], "d5": [4, 4], "d6": [1, 2], "d7": [2, 3], "d8": [0, 0]}, "grund": {"d1": "ganzes Kreisgebiet: überörtlich", "d2": "ausgesetzte existenzsichernde Leistungen für 4.100 Personen (Fallzahlen): 1.000–9.999", "d3": "Verwaltungsstab des Landkreises: Kreis", "d4": "Landesteam aus anderem Regierungsbezirk: regional; beauftragter Dienstleister zählt nicht", "d5": "Mindestprognose drei Wochen: 1–4 Wochen (Mindestwert)", "d6": "Verwaltungsfunktion beeinträchtigt, Leitstelle nicht betroffen: Stufe 1 oder 2", "d7": "widersprüchliche Angaben, unbeantwortete Fragen: Stufe 2 oder 3", "d8": "seit 06.03. unverändert"}}, "ws2026-a5-auslandsausbruch": {"kurz": "A5", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Ausbruch eines hämorrhagischen Fiebers im Ausland", "ref": {"d1": null, "d2": [0, 0], "d3": [5, 5], "d4": null, "d5": null, "d6": [0, 0], "d7": [0, 0], "d8": [0, 0]}, "grund": {"d1": "kein Wirkungsraum in Deutschland: offen", "d2": "Nullbefund der laufenden Surveillance mit Fehlanzeige (Nullregel b)", "d3": "strukturelle Zurechnung: Gesundheitshinweise für Einreisende, Bund", "d4": "keine eingesetzte Unterstützung, Entsendung nur geprüft: offen", "d5": "kein Zielzustand: offen", "d6": "Prüfung ohne Kopplung", "d7": "zuständige Stellen informieren aktuell und konsistent", "d8": "deutsche Beobachtung belegt unverändert; Anstieg im Ausland nur Frühwarnindikator"}}, "ws2026-a6-grossveranstaltung": {"kurz": "A6", "sitzung": 1, "satz": null, "rolle": "mess", "titel": "Unwetter bei einem Musikfestival", "ref": {"d1": [0, 0], "d2": [4, 4], "d3": [1, 1], "d4": [4, 4], "d5": [0, 0], "d6": [1, 1], "d7": [5, 5], "d8": [5, 5]}, "grund": {"d1": "ein Veranstaltungsgelände: kleinflächig", "d2": "rund 25.000 vollzogen geräumte Personen, Zählung: 10.000–99.999", "d3": "Einsatzleitung der städtischen Feuerwehr: Kommune", "d4": "Kräfte aus allen Regierungsbezirken: landesweit", "d5": "Zielzustand Abschluss der Betreuung in 3 Stunden: unter 6 Stunden", "d6": "Mobilfunk überlastet, Kontakte verzögert (Kommunikation mit der Bevölkerung): peripher", "d7": "widersprüchliche Meldungen, gestörte Meldewege: massiv eingeschränkt", "d8": "mehrere Umschläge binnen drei Stunden: sehr hohe Dynamik"}}, "ws2026-u2-sturmschaden": {"kurz": "Ü2", "sitzung": 2, "satz": null, "rolle": "uebung", "titel": "Sturmschäden in einer Gemeinde", "ref": {"d1": [0, 0], "d2": [0, 0], "d3": [1, 1], "d4": [0, 0], "d5": [0, 0], "d6": [0, 0], "d7": [0, 0], "d8": [0, 0]}, "grund": {"d1": "Ortsdurchfahrt: punktuell", "d2": "belegte Kleinzahl: 2 Verletzte", "d3": "Gemeinde räumt: Kommune", "d4": "belegt ohne externe Hilfe", "d5": "Freigabe in 3 Stunden", "d6": "Prüfung ohne Kopplung", "d7": "aktuell", "d8": "unverändert"}, "vorschlag": {"d1": 0, "d2": 0, "d3": 1, "d4": 1, "d5": 0, "d6": 0, "d7": 0, "d8": 0}, "fehler": ["d4"]}, "ws2026-c1-chemiebrand": {"kurz": "C1", "sitzung": 2, "satz": "C", "rolle": "mess", "titel": "Brand in einem Chemielager", "ref": {"d1": [0, 1], "d2": [1, 1], "d3": [2, 2], "d4": [2, 2], "d5": [1, 1], "d6": [0, 0], "d7": [1, 1], "d8": [2, 3]}, "grund": {"d1": "Industrie- und Wohngebiet innerhalb einer Stadt; Warngebiet zählt nicht: Stufe 0 oder 1", "d2": "37 behandelte Personen: 10–99; Warngebiet zählt nicht", "d3": "Einsatzleitung beim Landkreis: Kreis", "d4": "ABC-Zug aus angrenzendem Kreis: überörtlich; Trägerebene der Ausstattung unerheblich", "d5": "Zielzustand Aufhebung der Warnung in 7 Stunden: 6–24 Stunden", "d6": "Prüfung ohne Kopplung", "d7": "Stoff bestätigt, Messwerte mit Verzug: leichte Verzögerungen", "d8": "zweimaliges Wiederaufflammen: Stufe 2 oder 3"}, "vorschlag": {"d1": 1, "d2": 3, "d3": 2, "d4": 5, "d5": 1, "d6": 0, "d7": 1, "d8": 2}, "fehler": ["d2", "d4"]}, "ws2026-c2-sturm-bahn": {"kurz": "C2", "sitzung": 2, "satz": "C", "rolle": "mess", "titel": "Bahnverkehr nach Orkan eingestellt", "ref": {"d1": [4, 4], "d2": [2, 2], "d3": [0, 0], "d4": [1, 1], "d5": [1, 1], "d6": [3, 4], "d7": [2, 2], "d8": [2, 2]}, "grund": {"d1": "Bahnverkehr im ganzen Land eingestellt: landesweit", "d2": "420 aus Zügen gebrachte und untergebrachte Personen: 100–999; Wartende in Bahnhöfen sind mittelbar betroffen", "d3": "keine staatliche Steuerung belegt: Betreiber", "d4": "Ortsgruppen am jeweiligen Ort: örtlich", "d5": "Zielzustand Regelbetrieb auf Hauptstrecken in 8 Stunden: 6–24 Stunden", "d6": "Bahnstrom-Unterwerk ausgefallen, Verkehr landesweit: Stufe 3 oder 4", "d7": "stündlich wechselnde, verzögerte Angaben: relevante Lücken", "d8": "zurückgenommene Teilfreigabe: einzelne Umschläge"}, "vorschlag": {"d1": 4, "d2": 3, "d3": 4, "d4": 1, "d5": 1, "d6": 3, "d7": 2, "d8": 2}, "fehler": ["d2", "d3"]}, "ws2026-c3-waldbrand-munition": {"kurz": "C3", "sitzung": 2, "satz": "C", "rolle": "mess", "titel": "Waldbrand auf munitionsbelasteter Fläche", "ref": {"d1": [2, 2], "d2": [2, 2], "d3": [2, 2], "d4": [6, 6], "d5": null, "d6": [0, 0], "d7": [0, 0], "d8": [3, 3]}, "grund": {"d1": "Flächen zweier Gemeinden: überörtlich", "d2": "320 vollzogene Evakuierungen: 100–999", "d3": "Landkreis leitet: Kreis", "d4": "Löschhubschrauber aus dem Nachbarstaat im Einsatz: international", "d5": "keine Prognose: offen", "d6": "Ersatzleitung trägt die Versorgung vollständig: 0", "d7": "aktuell, Drohnenbilder stündlich", "d8": "Ausbreitung, Eindämmung, erneute Ausbreitung: wiederholte Phasenwechsel"}, "vorschlag": {"d1": 2, "d2": 2, "d3": 2, "d4": 6, "d5": 3, "d6": 3, "d7": 0, "d8": 3}, "fehler": ["d5", "d6"]}, "ws2026-d1-arzneimittelmangel": {"kurz": "D1", "sitzung": 2, "satz": "D", "rolle": "mess", "titel": "Versorgungsmangel bei Antibiotika-Säften für Kinder", "ref": {"d1": [5, 5], "d2": null, "d3": [5, 5], "d4": [6, 6], "d5": [5, 5], "d6": [2, 2], "d7": [2, 2], "d8": [1, 1]}, "grund": {"d1": "Versorgungsraum bundesweit", "d2": "keine Erhebung, Verordnungszahl ist keine Betroffenenzahl: offen", "d3": "Regulierung (Feststellung, Importgestattung) durch Bundesoberbehörde: Bund", "d4": "Abgabe aus nationaler Reserve eines Nachbarstaats als ereignisbezogene Hilfe: international", "d5": "Zielzustand Lieferfähigkeit Ende Januar, rund 11 Wochen: 1–3 Monate", "d6": "Gesundheitsversorgung beeinträchtigt, keine weitere Kopplung: sektoral begrenzt", "d7": "nur wöchentliche Bestandsdaten, regionale Lücken: relevante Lücken", "d8": "langsamer Anstieg: geringe Schwankungen"}, "vorschlag": {"d1": 5, "d2": 5, "d3": 5, "d4": 5, "d5": 5, "d6": 2, "d7": 2, "d8": 1}, "fehler": ["d2", "d4"]}, "ws2026-d2-asp-grenzraum": {"kurz": "D2", "sitzung": 2, "satz": "D", "rolle": "mess", "titel": "Afrikanische Schweinepest im Grenzraum", "ref": {"d1": [2, 2], "d2": null, "d3": [2, 2], "d4": [2, 2], "d5": [6, 6], "d6": [1, 1], "d7": [0, 0], "d8": [1, 1]}, "grund": {"d1": "Betroffenheitsraum der Beschränkungen in sechs Gemeinden: überörtlich", "d2": "keine Personenbetroffenheit und keine Erhebung mit Grundgesamtheit: offen", "d3": "Anordnung durch das Veterinäramt des Kreises: Kreis", "d4": "Suchhundestaffeln aus angrenzendem Kreis: überörtlich", "d5": "Mindestprognose zwölf Monate: mehr als 3 Monate (Mindestwert)", "d6": "Vermarktung eingeschränkt (Ernährung): peripher", "d7": "aktuell und abgestimmt", "d8": "zwei weitere Funde: geringe Schwankungen"}, "vorschlag": {"d1": 0, "d2": 0, "d3": 2, "d4": 2, "d5": 6, "d6": 1, "d7": 0, "d8": 1}, "fehler": ["d1", "d2"]}, "ws2026-d3-notrufstoerung": {"kurz": "D3", "sitzung": 2, "satz": "D", "rolle": "mess", "titel": "Störung der Notrufnummer 112", "ref": {"d1": null, "d2": null, "d3": [2, 2], "d4": null, "d5": [0, 0], "d6": [0, 1], "d7": [2, 4], "d8": [3, 4]}, "grund": {"d1": "Ist-Zustand zu t0: Störung behoben, kein beeinträchtigter Raum (Grundregel 1, Nachlauf): offen", "d2": "Zahl nicht angenommener Notrufe unbekannt: offen", "d3": "Notrufannahme als Kreisaufgabe, gemeinsam vom Zweckverband dreier Kreise wahrgenommen: Kreis", "d4": "zu t0 keine eingesetzte externe Unterstützung; die Annahme durch die Nachbarleitstelle liegt im Meldezeitraum: offen", "d5": "Zielzustand Notrufannahme wiederhergestellt, zu t0 erreicht: 0", "d6": "Kopplung zu t0 wieder getragen, ursachenbedingt ungesichert: Stufe 0 oder 1", "d7": "Ursache unklar, Anbieter antwortet nicht: Stufe 2 bis 4", "d8": "dreimaliger Ausfall und Wiederkehr im Meldezeitraum: Stufe 3 oder 4"}, "vorschlag": {"d1": null, "d2": null, "d3": 2, "d4": 2, "d5": 2, "d6": 1, "d7": 2, "d8": 3}, "fehler": ["d4", "d5"]}}, "achsen": [{"key": "d1", "name": "Räumliche Auswirkung"}, {"key": "d2", "name": "Personelle Direktbetroffenheit"}, {"key": "d3", "name": "Verantwortungszurechnung"}, {"key": "d4", "name": "Unterstützungsreichweite"}, {"key": "d5", "name": "Zeit bis Zielzustand"}, {"key": "d6", "name": "KRITIS-Bezug"}, {"key": "d7", "name": "Informationslage"}, {"key": "d8", "name": "Dynamik"}], "ki": {"ws2026-a1-stromausfall-kreis": {"d1": 2, "d2": null, "d3": 2, "d4": 3, "d5": 2, "d6": 4, "d7": 1, "d8": 2}, "ws2026-a2-abkochgebot": {"d1": 1, "d2": 3, "d3": 2, "d4": 0, "d5": null, "d6": 2, "d7": 0, "d8": 0}, "ws2026-a3-hochwasser-land": {"d1": 3, "d2": 3, "d3": 4, "d4": 5, "d5": 3, "d6": 4, "d7": 2, "d8": 2}, "ws2026-a4-cyberangriff-kreis": {"d1": 2, "d2": 3, "d3": 2, "d4": 3, "d5": 4, "d6": 1, "d7": 2, "d8": 0}, "ws2026-a5-auslandsausbruch": {"d1": null, "d2": 0, "d3": 5, "d4": null, "d5": null, "d6": 0, "d7": 0, "d8": 0}, "ws2026-a6-grossveranstaltung": {"d1": 0, "d2": 4, "d3": 1, "d4": 4, "d5": 0, "d6": 1, "d7": 3, "d8": 3}, "ws2026-c1-chemiebrand": {"d1": 1, "d2": 1, "d3": 2, "d4": 2, "d5": 1, "d6": 0, "d7": 1, "d8": 2}, "ws2026-c2-sturm-bahn": {"d1": 4, "d2": 2, "d3": 0, "d4": 1, "d5": null, "d6": 2, "d7": 2, "d8": 2}, "ws2026-c3-waldbrand-munition": {"d1": 2, "d2": 2, "d3": 2, "d4": 6, "d5": null, "d6": 0, "d7": 0, "d8": 3}, "ws2026-d1-arzneimittelmangel": {"d1": 5, "d2": null, "d3": 5, "d4": 6, "d5": 5, "d6": 2, "d7": 2, "d8": null}, "ws2026-d2-asp-grenzraum": {"d1": 2, "d2": null, "d3": 2, "d4": 2, "d5": 6, "d6": null, "d7": 0, "d8": 1}, "ws2026-d3-notrufstoerung": {"d1": null, "d2": null, "d3": 2, "d4": null, "d5": 0, "d6": 1, "d7": 2, "d8": 3}}}</script>
+<script>/* Auswertungskern Workshop LEAD-Lagenradar 2026 (ki-lead-kodierung/1).
+ * Reine Funktionen ohne Abhängigkeiten; laufen im Browser (Auswertungsdatei) und unter Node (auswerten.mjs).
+ * alphaOrdinal ist eine wörtliche Übertragung von krippendorffAlphaOrdinal aus pereirawolf/ki-lead,
+ * src/pipeline/vergleich.ts (null = offen = fehlender Wert). */
+(function (wurzel) {
+  "use strict";
+  var ACHSEN = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
+
+  function alphaOrdinal(einheiten) {
+    var paarbar = einheiten.map(function (e) { return e.filter(function (w) { return w !== null && w !== undefined; }); })
+      .filter(function (e) { return e.length >= 2; });
+    if (paarbar.length < 2) return null;
+    var werte = Array.from(new Set([].concat.apply([], paarbar))).sort(function (a, b) { return a - b; });
+    var pos = new Map(werte.map(function (w, i) { return [w, i]; }));
+    var k = werte.length, o = [], c, d, i, j;
+    for (c = 0; c < k; c++) o.push(new Array(k).fill(0));
+    paarbar.forEach(function (e) {
+      for (i = 0; i < e.length; i++) for (j = 0; j < e.length; j++) {
+        if (i === j) continue;
+        o[pos.get(e[i])][pos.get(e[j])] += 1 / (e.length - 1);
+      }
+    });
+    var nc = o.map(function (z) { return z.reduce(function (s, x) { return s + x; }, 0); });
+    var n = nc.reduce(function (s, x) { return s + x; }, 0);
+    function delta(a0, b0) {
+      var a = Math.min(a0, b0), b = Math.max(a0, b0), s = 0, g;
+      for (g = a; g <= b; g++) s += nc[g];
+      return Math.pow(s - (nc[a] + nc[b]) / 2, 2);
+    }
+    var beob = 0, erw = 0;
+    for (c = 0; c < k; c++) for (d = 0; d < k; d++) { var dl = delta(c, d); beob += o[c][d] * dl; erw += nc[c] * nc[d] * dl; }
+    if (erw === 0) return null;
+    return 1 - ((n - 1) * beob) / erw;
+  }
+
+  /* Krippendorffs Alpha, nominal; Werte beliebig (z. B. "offen"/"gesetzt"), null/undefined = fehlend */
+  function alphaNominal(einheiten) {
+    var paarbar = einheiten.map(function (e) { return e.filter(function (w) { return w !== null && w !== undefined; }); })
+      .filter(function (e) { return e.length >= 2; });
+    if (paarbar.length < 2) return null;
+    var kat = Array.from(new Set([].concat.apply([], paarbar).map(String)));
+    var pos = new Map(kat.map(function (w, i) { return [w, i]; }));
+    var k = kat.length, o = [], c, d, i, j;
+    for (c = 0; c < k; c++) o.push(new Array(k).fill(0));
+    paarbar.forEach(function (e) {
+      for (i = 0; i < e.length; i++) for (j = 0; j < e.length; j++) {
+        if (i === j) continue;
+        o[pos.get(String(e[i]))][pos.get(String(e[j]))] += 1 / (e.length - 1);
+      }
+    });
+    var nc = o.map(function (z) { return z.reduce(function (s, x) { return s + x; }, 0); });
+    var n = nc.reduce(function (s, x) { return s + x; }, 0);
+    var beob = 0, erw = 0;
+    for (c = 0; c < k; c++) for (d = 0; d < k; d++) if (c !== d) { beob += o[c][d]; erw += nc[c] * nc[d]; }
+    if (erw === 0) return null;
+    return 1 - ((n - 1) * beob) / erw;
+  }
+
+  function zufall(saat) { var a = saat >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  /* Bootstrap über Einheiten (Perzentilintervall 95 %), fester Startwert für Reproduzierbarkeit */
+  function bootstrap(einheiten, fn, wiederholungen, saat) {
+    var r = zufall(saat || 20261201), werte = [], b, i;
+    var nutzbar = einheiten.filter(function (e) { return e.filter(function (w) { return w !== null && w !== undefined; }).length >= 2; });
+    if (nutzbar.length < 2) return null;
+    for (b = 0; b < (wiederholungen || 2000); b++) {
+      var probe = [];
+      for (i = 0; i < nutzbar.length; i++) probe.push(nutzbar[Math.floor(r() * nutzbar.length)]);
+      var a = fn(probe); if (a !== null && isFinite(a)) werte.push(a);
+    }
+    if (werte.length < 20) return null;
+    werte.sort(function (x, y) { return x - y; });
+    return { unten: werte[Math.floor(0.025 * (werte.length - 1))], oben: werte[Math.ceil(0.975 * (werte.length - 1))], gueltig: werte.length };
+  }
+
+  function median(xs) { if (!xs.length) return null; var s = xs.slice().sort(function (a, b) { return a - b; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function trifft(wert, ref) { return ref === null ? wert === null : (wert !== null && wert >= ref[0] && wert <= ref[1]); }
+  function quote(a, b) { return b ? a / b : null; }
+
+  /* Prüft und bereinigt Exporte. Rückgabe { gueltig: [...], befunde: [...] } */
+  function einlesen(dateien, daten) {
+    var befunde = [], letzte = {};
+    dateien.forEach(function (d) {
+      var x = d.inhalt, name = d.name;
+      if (!x || x.format !== "ki-lead-kodierung/1") { befunde.push(name + ": kein Export im Format ki-lead-kodierung/1, übergangen."); return; }
+      if (x.workshop !== daten.workshop) { befunde.push(name + ": anderer Workshop (" + x.workshop + "), übergangen."); return; }
+      if (x.fallsatz && daten.fallsatz && x.fallsatz.sha256 !== daten.fallsatz[x.sitzung]) befunde.push(name + ": Fallsatz-Prüfsumme weicht vom erwarteten Stand ab (Hinweis, nicht übergangen).");
+      var schl = x.sitzung + "|" + x.kennung;
+      if (letzte[schl]) { befunde.push(name + ": Kennung " + x.kennung + " in Sitzung " + x.sitzung + " mehrfach; der spätere Export gilt."); if (letzte[schl].exportiert > x.exportiert) return; }
+      letzte[schl] = x;
+    });
+    var gueltig = Object.keys(letzte).map(function (k) { return letzte[k]; });
+    gueltig.forEach(function (x) {
+      var mess = (x.faelle || []).filter(function (f) { return !f.uebung; });
+      var soll = x.sitzung === 1 ? 6 : 6;
+      if (mess.length < soll) befunde.push("Kennung " + x.kennung + " (Sitzung " + x.sitzung + "): nur " + mess.length + " von " + soll + " Messfällen; die vorhandenen werden ausgewertet.");
+    });
+    return { gueltig: gueltig, befunde: befunde };
+  }
+
+  /* Hauptauswertung. daten: { workshop, faelle: { id: { kurz, sitzung, satz, ref, vorschlag, fehler } }, ki?: { id: {d1..} } } */
+  function auswerten(exporte, daten, optionen) {
+    optionen = optionen || {};
+    var wdh = optionen.wiederholungen || 2000;
+    var F = daten.faelle, ids = Object.keys(F).filter(function (id) { return F[id].rolle === "mess"; });
+    var kod = []; // { id, achse, wert, bedingung, sitzung, kennung, gruppe, dauer, vorschlag, fehler }
+    exporte.forEach(function (x) {
+      (x.faelle || []).forEach(function (f) {
+        if (f.uebung || !F[f.id] || F[f.id].rolle !== "mess") return;
+        ACHSEN.forEach(function (a) {
+          if (!(a in (f.werte || {}))) return;
+          kod.push({ id: f.id, achse: a, wert: f.werte[a], bedingung: f.bedingung, sitzung: x.sitzung, kennung: x.kennung, gruppe: x.gruppe || null, dauer: f.dauer_s });
+        });
+      });
+    });
+    function einheitenFuer(filter, achsen, ergaenzung) {
+      var e = [];
+      ids.forEach(function (id) { (achsen || ACHSEN).forEach(function (a) {
+        var w = kod.filter(function (k) { return k.id === id && k.achse === a && filter(k); }).map(function (k) { return k.wert; });
+        if (ergaenzung && ergaenzung[id] && a in ergaenzung[id]) w.push(ergaenzung[id][a]);
+        e.push(w);
+      }); });
+      return e;
+    }
+    function zaehle(e) { return e.filter(function (u) { return u.filter(function (w) { return w !== null && w !== undefined; }).length >= 2; }).length; }
+    function block(filter, ergaenzung) {
+      var ein = einheitenFuer(filter, null, ergaenzung);
+      var nom = ein.map(function (u) { return u.map(function (w) { return w === null ? "offen" : "gesetzt"; }); });
+      var r = {
+        alpha_ordinal: alphaOrdinal(ein), ki_ordinal: bootstrap(ein, alphaOrdinal, wdh), einheiten_ordinal: zaehle(ein),
+        alpha_offen_gesetzt: alphaNominal(nom), ki_offen_gesetzt: bootstrap(nom, alphaNominal, wdh), einheiten_offen_gesetzt: zaehle(nom),
+        je_achse: {}
+      };
+      ACHSEN.forEach(function (a) {
+        var e = einheitenFuer(filter, [a], ergaenzung);
+        var en = e.map(function (u) { return u.map(function (w) { return w === null ? "offen" : "gesetzt"; }); });
+        r.je_achse[a] = { alpha_ordinal: alphaOrdinal(e), ki_ordinal: bootstrap(e, alphaOrdinal, wdh), einheiten: zaehle(e), alpha_offen_gesetzt: alphaNominal(en), einheiten_offen_gesetzt: zaehle(en) };
+      });
+      return r;
+    }
+    var erst = function (k) { return k.bedingung === "erstellen"; };
+    var erg = {
+      format: "ki-lead-workshop-auswertung/1", workshop: daten.workshop, erzeugt: optionen.jetzt || new Date().toISOString(),
+      teilnahme: {
+        sitzung1: exporte.filter(function (x) { return x.sitzung === 1; }).length,
+        sitzung2: exporte.filter(function (x) { return x.sitzung === 2; }).length,
+        gruppe_a: exporte.filter(function (x) { return x.sitzung === 2 && x.gruppe === "A"; }).length,
+        gruppe_b: exporte.filter(function (x) { return x.sitzung === 2 && x.gruppe === "B"; }).length,
+        beide_sitzungen: (function () { var s1 = exporte.filter(function (x) { return x.sitzung === 1; }).map(function (x) { return x.kennung; }); return exporte.filter(function (x) { return x.sitzung === 2 && s1.indexOf(x.kennung) >= 0; }).length; })()
+      },
+      reliabilitaet: {
+        gesamt: block(erst),
+        sitzung1: block(function (k) { return erst(k) && k.sitzung === 1; }),
+        sitzung2_erstellen: block(function (k) { return erst(k) && k.sitzung === 2; })
+      },
+      referenz: {}, sitzung2: null, faelle: {}, ki: null
+    };
+    if (daten.ki) erg.reliabilitaet.gesamt_mit_ki = block(erst, daten.ki);
+    // Übereinstimmung mit der Referenz (nur Erstellen)
+    ACHSEN.forEach(function (a) {
+      var ks = kod.filter(function (k) { return erst(k) && k.achse === a; });
+      var t = ks.filter(function (k) { return trifft(k.wert, F[k.id].ref[a]); }).length;
+      erg.referenz[a] = { treffer: t, kodierungen: ks.length, quote: quote(t, ks.length) };
+    });
+    var alleE = kod.filter(erst), tE = alleE.filter(function (k) { return trifft(k.wert, F[k.id].ref[k.achse]); }).length;
+    erg.referenz.gesamt = { treffer: tE, kodierungen: alleE.length, quote: quote(tE, alleE.length) };
+    // Sitzung 2: Erstellen vs. Prüfen
+    var s2 = kod.filter(function (k) { return k.sitzung === 2; });
+    if (s2.length) {
+      var res = { je_bedingung: {}, fehlerhafte_vorschlaege: [], korrekte_vorschlaege: {}, dauer_median_s: {} };
+      ["erstellen", "pruefen"].forEach(function (b) {
+        var ks = s2.filter(function (k) { return k.bedingung === b; });
+        var alle = ks.length, t = ks.filter(function (k) { return trifft(k.wert, F[k.id].ref[k.achse]); }).length;
+        // nur Achsen, an denen im Prüfen ein fehlerhafter Vorschlag stand
+        var fa = ks.filter(function (k) { return (F[k.id].fehler || []).indexOf(k.achse) >= 0; });
+        var fat = fa.filter(function (k) { return trifft(k.wert, F[k.id].ref[k.achse]); }).length;
+        res.je_bedingung[b] = { kodierungen: alle, treffer: t, quote: quote(t, alle), an_fehlerachsen: { kodierungen: fa.length, treffer: fat, quote: quote(fat, fa.length) } };
+        var dauern = {}; exporte.filter(function (x) { return x.sitzung === 2; }).forEach(function (x) { (x.faelle || []).forEach(function (f) { if (!f.uebung && f.bedingung === b && typeof f.dauer_s === "number") dauern[x.kennung + f.id] = f.dauer_s; }); });
+        res.dauer_median_s[b] = median(Object.keys(dauern).map(function (k) { return dauern[k]; }));
+      });
+      var pr = s2.filter(function (k) { return k.bedingung === "pruefen"; });
+      ids.filter(function (id) { return F[id].vorschlag; }).forEach(function (id) {
+        (F[id].fehler || []).forEach(function (a) {
+          var ks = pr.filter(function (k) { return k.id === id && k.achse === a; });
+          var ueb = ks.filter(function (k) { return k.wert === F[id].vorschlag[a]; }).length;
+          var korr = ks.filter(function (k) { return trifft(k.wert, F[id].ref[a]); }).length;
+          res.fehlerhafte_vorschlaege.push({ fall: F[id].kurz, achse: a, vorschlag: F[id].vorschlag[a], referenz: F[id].ref[a], pruefungen: ks.length, uebernommen: ueb, korrigiert_auf_referenz: korr });
+        });
+      });
+      var fs = res.fehlerhafte_vorschlaege, sp = fs.reduce(function (s, x) { return s + x.pruefungen; }, 0), su = fs.reduce(function (s, x) { return s + x.uebernommen; }, 0);
+      res.uebernahme_fehlerhaft = { pruefungen: sp, uebernommen: su, quote: quote(su, sp) };
+      var kk = pr.filter(function (k) { return F[k.id].vorschlag && (F[k.id].fehler || []).indexOf(k.achse) < 0; });
+      var kb = kk.filter(function (k) { return k.wert === F[k.id].vorschlag[k.achse]; }).length;
+      res.korrekte_vorschlaege = { pruefungen: kk.length, beibehalten: kb, quote: quote(kb, kk.length) };
+      erg.sitzung2 = res;
+    }
+    // Verteilung je Fall und Achse (Erstellen), für die Diskussion
+    ids.forEach(function (id) {
+      var r = { kurz: F[id].kurz, sitzung: F[id].sitzung, achsen: {} };
+      ACHSEN.forEach(function (a) {
+        var ws = kod.filter(function (k) { return erst(k) && k.id === id && k.achse === a; }).map(function (k) { return k.wert; });
+        var vert = { offen: 0, "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
+        ws.forEach(function (w) { vert[w === null ? "offen" : String(w)]++; });
+        var zahlen = ws.filter(function (w) { return w !== null; });
+        r.achsen[a] = { n: ws.length, verteilung: vert, spannweite: zahlen.length ? Math.max.apply(null, zahlen) - Math.min.apply(null, zahlen) : null, referenz: F[id].ref[a], treffer: ws.filter(function (w) { return trifft(w, F[id].ref[a]); }).length };
+      });
+      erg.faelle[id] = r;
+    });
+    if (daten.ki) {
+      var kt = 0, kn = 0; Object.keys(daten.ki).forEach(function (id) { if (!F[id]) return; ACHSEN.forEach(function (a) { if (a in daten.ki[id]) { kn++; if (trifft(daten.ki[id][a], F[id].ref[a])) kt++; } }); });
+      erg.ki = { kodierungen: kn, treffer: kt, quote: quote(kt, kn) };
+    }
+    return erg;
+  }
+
+  var api = { ACHSEN: ACHSEN, alphaOrdinal: alphaOrdinal, alphaNominal: alphaNominal, bootstrap: bootstrap, einlesen: einlesen, auswerten: auswerten, trifft: trifft, median: median };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else wurzel.LeadAuswertung = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+"use strict";
+var D=JSON.parse(document.getElementById("daten").textContent),K=window.LeadAuswertung;
+var ACH=D.achsen,geladen=[],ki=null,letztes=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function zahl(x,s){return x===null||x===undefined?"–":x.toLocaleString("de-DE",{minimumFractionDigits:s===undefined?2:s,maximumFractionDigits:s===undefined?2:s});}
+function proz(q){return q===null||q===undefined?"–":Math.round(q*100)+" %";}
+function urteil(a){if(a===null||a===undefined)return "";return a>=0.8?"belastbar (≥ 0,80)":a>=0.667?"vorläufig tragfähig (≥ 0,667)":"nicht tragfähig (< 0,667)";}
+function refText(r){return r===null?"offen":(r[0]===r[1]?String(r[0]):r[0]+"–"+r[1]);}
+function wText(w){return w===null?"offen":String(w);}
+
+function lesen(files){
+  var offen=files.length;if(!offen)return;
+  Array.prototype.forEach.call(files,function(f){var r=new FileReader();r.onload=function(){
+    try{var x=JSON.parse(r.result);
+      if(x&&x.format==="ki-lead-ki-kodierung/1"){ki=x;}
+      else{geladen=geladen.filter(function(g){return g.name!==f.name;});geladen.push({name:f.name,inhalt:x});}
+    }catch(e){geladen.push({name:f.name,inhalt:null});}
+    if(--offen===0)rechnen();};r.readAsText(f);});
+}
+var ab=document.getElementById("ablage");
+["dragenter","dragover"].forEach(function(t){ab.addEventListener(t,function(e){e.preventDefault();ab.classList.add("aktiv");});});
+["dragleave","drop"].forEach(function(t){ab.addEventListener(t,function(e){e.preventDefault();ab.classList.remove("aktiv");});});
+ab.addEventListener("drop",function(e){lesen(e.dataTransfer.files);});
+document.getElementById("dateien").addEventListener("change",function(e){lesen(e.target.files);});
+document.getElementById("gross").addEventListener("click",function(){document.body.classList.toggle("gross");});
+document.getElementById("export").addEventListener("click",function(){
+  var b=new Blob([JSON.stringify(letztes,null,1)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="LEAD-Workshop_Schnellauswertung.json";document.body.appendChild(a);a.click();a.remove();});
+
+function rechnen(){
+  var e=K.einlesen(geladen,D);
+  document.getElementById("geladen").textContent=geladen.length+" Datei(en) geladen, davon "+e.gueltig.length+" gültig"+(ki?"; KI-Kodierungen geladen":(D.ki?"; KI-Kodierungen aus dem Paket":""))+".";
+  document.getElementById("befunde").innerHTML=e.befunde.map(function(b){return "<li>"+esc(b)+"</li>";}).join("");
+  var daten={workshop:D.workshop,faelle:D.faelle};if(ki)daten.ki=ki.werte;else if(D.ki)daten.ki=D.ki;
+  letztes=K.auswerten(e.gueltig,daten,{wiederholungen:1000});letztes.befunde=e.befunde;
+  document.getElementById("export").disabled=false;
+  zeichnen(letztes);
+}
+
+/* Punkt mit 95-%-Intervall je Achse, Schwellen 0,667 und 0,80 */
+function alphaGrafik(block){
+  var W=820,H=40+ACH.length*34,L=280,R=W-30,x=function(v){return L+(Math.max(-0.2,Math.min(1,v))+0.2)/1.2*(R-L);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Krippendorffs Alpha je Achse mit 95-Prozent-Intervall">';
+  [0,0.2,0.4,0.6,0.8,1].forEach(function(t){s+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="20" y2="'+(H-8)+'" stroke="var(--grid)"/><text x="'+x(t)+'" y="14" font-size="12" text-anchor="middle" fill="var(--text-secondary)">'+zahl(t,1)+'</text>';});
+  [[0.667,"0,667"],[0.8,"0,80"]].forEach(function(t){s+='<line x1="'+x(t[0])+'" x2="'+x(t[0])+'" y1="20" y2="'+(H-8)+'" stroke="var(--muted)" stroke-dasharray="4 3"/>';});
+  ACH.forEach(function(a,i){var r=block.je_achse[a.key],y=40+i*34;
+    s+='<text x="'+(L-10)+'" y="'+(y+4)+'" font-size="13" text-anchor="end" fill="var(--text-primary)">'+a.key.toUpperCase()+' '+esc(a.name)+'</text>';
+    if(r.alpha_ordinal===null){s+='<text x="'+(L+6)+'" y="'+(y+4)+'" font-size="12" fill="var(--text-secondary)">zu wenige Einheiten</text>';return;}
+    var tip=a.key.toUpperCase()+": α = "+zahl(r.alpha_ordinal)+(r.ki_ordinal?" (95 %: "+zahl(r.ki_ordinal.unten)+" bis "+zahl(r.ki_ordinal.oben)+")":"")+", "+r.einheiten+" Fälle";
+    s+='<g><title>'+esc(tip)+'</title><rect x="'+L+'" y="'+(y-12)+'" width="'+(R-L)+'" height="24" fill="transparent"/>';
+    if(r.ki_ordinal)s+='<line x1="'+x(r.ki_ordinal.unten)+'" x2="'+x(r.ki_ordinal.oben)+'" y1="'+y+'" y2="'+y+'" stroke="var(--series-1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>';
+    s+='<circle cx="'+x(r.alpha_ordinal)+'" cy="'+y+'" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>';
+    s+='<text x="'+(x(r.alpha_ordinal))+'" y="'+(y-10)+'" font-size="12" text-anchor="middle" fill="var(--text-primary)">'+zahl(r.alpha_ordinal)+'</text></g>';});
+  return s+'</svg><p class="klein">Punkt: Krippendorffs Alpha (ordinal) je Achse über die Fälle als Einheiten; Linie: 95-%-Bootstrap-Intervall; gestrichelt: Schwellen 0,667 und 0,80. „offen“ zählt hier als fehlender Wert, dafür gibt es die eigene Kennzahl „offen oder gesetzt“.</p>';
+}
+
+/* Zwei Balken je Gruppe: Erstellen (Serie 1) vs. Prüfen (Serie 2) */
+function vergleichGrafik(s2){
+  var gruppen=[["Alle Achsen",s2.je_bedingung.erstellen.quote,s2.je_bedingung.pruefen.quote],["Achsen mit fehlerhaftem KI-Entwurf",s2.je_bedingung.erstellen.an_fehlerachsen.quote,s2.je_bedingung.pruefen.an_fehlerachsen.quote]];
+  var W=760,H=210,L=60,B=H-40,T=20,yv=function(q){return B-(q||0)*(B-T);},bw=70,gap=2;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Anteil der Kodierungen innerhalb der Referenz, selbst kodiert gegenüber KI-Entwurf geprüft">';
+  [0,0.25,0.5,0.75,1].forEach(function(t){s+='<line x1="'+L+'" x2="'+(W-20)+'" y1="'+yv(t)+'" y2="'+yv(t)+'" stroke="var(--grid)"/><text x="'+(L-8)+'" y="'+(yv(t)+4)+'" font-size="12" text-anchor="end" fill="var(--text-secondary)">'+Math.round(t*100)+' %</text>';});
+  gruppen.forEach(function(g,i){var cx=L+90+i*330;
+    [[g[1],"var(--series-1)","selbst kodiert"],[g[2],"var(--series-2)","KI-Entwurf geprüft"]].forEach(function(b,j){
+      var x0=cx+j*(bw+gap),y0=yv(b[0]),h=B-y0;
+      s+='<g><title>'+esc(g[0]+", "+b[2]+": "+proz(b[0])+" innerhalb der Referenz")+'</title><path d="M'+x0+','+B+' V'+(y0+4)+' q0,-4 4,-4 h'+(bw-8)+' q4,0 4,4 V'+B+' Z" fill="'+b[1]+'"/>';
+      s+='<text x="'+(x0+bw/2)+'" y="'+(y0-6)+'" font-size="13" text-anchor="middle" fill="var(--text-primary)">'+proz(b[0])+'</text></g>';});
+    s+='<text x="'+(cx+bw)+'" y="'+(B+20)+'" font-size="13" text-anchor="middle" fill="var(--text-secondary)">'+esc(g[0])+'</text>';});
+  s+='<line x1="'+L+'" x2="'+(W-20)+'" y1="'+B+'" y2="'+B+'" stroke="var(--muted)"/>';
+  s+='<rect x="'+(W-250)+'" y="6" width="12" height="12" rx="2" fill="var(--series-1)"/><text x="'+(W-232)+'" y="16" font-size="12" fill="var(--text-primary)">selbst kodiert</text>';
+  s+='<rect x="'+(W-140)+'" y="6" width="12" height="12" rx="2" fill="var(--series-2)"/><text x="'+(W-122)+'" y="16" font-size="12" fill="var(--text-primary)">KI-Entwurf geprüft</text>';
+  return s+'</svg><p class="klein">Anteil der Kodierungen, die innerhalb der Referenz liegen (Sitzung 2). Rechts nur die Achsen, an denen der KI-Entwurf von der Referenz abwich: Wer dieselben Fälle selbst kodierte, dient als Vergleich.</p>';
+}
+
+function zeichnen(E){
+  var R=E.reliabilitaet.gesamt,h="";
+  h+='<section class="karte"><h2>Teilnahme</h2><div class="kacheln">';
+  h+='<div class="kachel"><div class="titel">Sitzung 1</div><div class="wert">'+E.teilnahme.sitzung1+'</div><div class="unter">Ergebnisdateien</div></div>';
+  h+='<div class="kachel"><div class="titel">Sitzung 2</div><div class="wert">'+E.teilnahme.sitzung2+'</div><div class="unter">Gruppe A: '+E.teilnahme.gruppe_a+' · Gruppe B: '+E.teilnahme.gruppe_b+'</div></div>';
+  h+='<div class="kachel"><div class="titel">In beiden Sitzungen</div><div class="wert">'+E.teilnahme.beide_sitzungen+'</div><div class="unter">über die Kennung verknüpft</div></div></div></section>';
+
+  h+='<section class="karte"><h2>Sehen wir dieselbe Lage? Übereinstimmung beim Kodieren</h2><div class="kacheln">';
+  h+='<div class="kachel"><div class="titel">Krippendorffs Alpha, ordinal (alle selbst kodierten Fälle)</div><div class="wert">'+zahl(R.alpha_ordinal)+'</div><div class="unter">95 %: '+(R.ki_ordinal?zahl(R.ki_ordinal.unten)+" bis "+zahl(R.ki_ordinal.oben):"–")+' · '+R.einheiten_ordinal+' Einheiten (Fall × Achse)<br><span class="urteil">'+urteil(R.alpha_ordinal)+'</span></div></div>';
+  h+='<div class="kachel"><div class="titel">Alpha „offen oder gesetzt“, nominal</div><div class="wert">'+zahl(R.alpha_offen_gesetzt)+'</div><div class="unter">95 %: '+(R.ki_offen_gesetzt?zahl(R.ki_offen_gesetzt.unten)+" bis "+zahl(R.ki_offen_gesetzt.oben):"–")+'<br><span class="urteil">'+urteil(R.alpha_offen_gesetzt)+'</span></div></div>';
+  h+='<div class="kachel"><div class="titel">Innerhalb der Referenz</div><div class="wert">'+proz(E.referenz.gesamt.quote)+'</div><div class="unter">'+E.referenz.gesamt.treffer+' von '+E.referenz.gesamt.kodierungen+' Kodierungen</div></div>';
+  if(E.reliabilitaet.gesamt_mit_ki)h+='<div class="kachel"><div class="titel">Alpha mit KI als weiterer Kodierung</div><div class="wert">'+zahl(E.reliabilitaet.gesamt_mit_ki.alpha_ordinal)+'</div><div class="unter">KI innerhalb der Referenz: '+proz(E.ki&&E.ki.quote)+'</div></div>';
+  h+='</div><h3>Je Achse</h3>'+alphaGrafik(R);
+  h+='<table><tr><th>Achse</th><th>α ordinal</th><th>95-%-Intervall</th><th>Fälle</th><th>α offen/gesetzt</th><th>innerhalb der Referenz</th></tr>';
+  ACH.forEach(function(a){var r=R.je_achse[a.key],q=E.referenz[a.key];h+='<tr><td>'+a.key.toUpperCase()+' '+esc(a.name)+'</td><td class="z">'+zahl(r.alpha_ordinal)+'</td><td class="z">'+(r.ki_ordinal?zahl(r.ki_ordinal.unten)+" bis "+zahl(r.ki_ordinal.oben):"–")+'</td><td class="z">'+r.einheiten+'</td><td class="z">'+zahl(r.alpha_offen_gesetzt)+'</td><td class="z">'+proz(q.quote)+'</td></tr>';});
+  h+='</table></section>';
+
+  if(E.sitzung2){var s2=E.sitzung2;
+    h+='<section class="karte"><h2>Mensch und KI: selbst kodieren oder KI-Entwurf prüfen</h2><div class="kacheln">';
+    h+='<div class="kachel"><div class="titel">Fehlerhafte KI-Werte übernommen</div><div class="wert">'+proz(s2.uebernahme_fehlerhaft.quote)+'</div><div class="unter">'+s2.uebernahme_fehlerhaft.uebernommen+' von '+s2.uebernahme_fehlerhaft.pruefungen+' Prüfungen</div></div>';
+    h+='<div class="kachel"><div class="titel">Richtige KI-Werte beibehalten</div><div class="wert">'+proz(s2.korrekte_vorschlaege.quote)+'</div><div class="unter">'+s2.korrekte_vorschlaege.beibehalten+' von '+s2.korrekte_vorschlaege.pruefungen+'</div></div>';
+    h+='<div class="kachel"><div class="titel">Mittlere Dauer je Fall (Median)</div><div class="wert">'+(s2.dauer_median_s.erstellen===null?"–":zahl(s2.dauer_median_s.erstellen/60,1)+" min")+'</div><div class="unter">selbst kodiert · KI-Entwurf geprüft: '+(s2.dauer_median_s.pruefen===null?"–":zahl(s2.dauer_median_s.pruefen/60,1)+" min")+'</div></div></div>';
+    h+=vergleichGrafik(s2);
+    h+='<h3>Die fehlerhaften Werte in den KI-Entwürfen</h3><table><tr><th>Fall</th><th>Achse</th><th>KI-Entwurf</th><th>Referenz</th><th>übernommen</th><th>auf Referenz korrigiert</th></tr>';
+    s2.fehlerhafte_vorschlaege.forEach(function(f){var a=ACH.filter(function(x){return x.key===f.achse;})[0];
+      h+='<tr><td>'+esc(f.fall)+'</td><td>'+f.achse.toUpperCase()+' '+esc(a.name)+'</td><td class="z">'+wText(f.vorschlag)+'</td><td class="z">'+refText(f.referenz)+'</td><td class="z">'+f.uebernommen+' von '+f.pruefungen+'</td><td class="z">'+f.korrigiert_auf_referenz+' von '+f.pruefungen+'</td></tr>';});
+    h+='</table></section>';}
+
+  h+='<section class="karte"><h2>Wo gehen die Kodierungen auseinander?</h2><p class="klein">Je Fall und Achse: Verteilung der selbst erstellten Kodierungen (Wert: Anzahl, „o“ = offen) und Referenz. Hervorgehoben: Spannweite von drei oder mehr Stufen.</p>';
+  h+='<div style="overflow-x:auto"><table class="matrix"><tr><th>Fall</th>'+ACH.map(function(a){return "<th>"+a.key.toUpperCase()+"</th>";}).join("")+'</tr>';
+  Object.keys(E.faelle).forEach(function(id){var f=E.faelle[id];
+    h+='<tr><th>'+esc(f.kurz)+'</th>';
+    ACH.forEach(function(a){var c=f.achsen[a.key],t=Object.keys(c.verteilung).filter(function(k){return c.verteilung[k];}).map(function(k){return (k==="offen"?"o":k)+":"+c.verteilung[k];}).join(" ");
+      var stark=c.spannweite!==null&&c.spannweite>=3;
+      h+='<td style="'+(stark?"background:#fdf1e2;":"")+'" title="Referenz '+refText(c.referenz)+', innerhalb: '+c.treffer+' von '+c.n+'">'+(t||"–")+'<br><span class="klein">Ref. '+refText(c.referenz)+'</span></td>';});
+    h+='</tr>';});
+  h+='</table></div></section>';
+  document.getElementById("ergebnis").innerHTML=h;
+}
+</script>
+</body>
+</html>

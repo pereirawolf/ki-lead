@@ -1,0 +1,76 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-a3-hochwasser-land",
+  "titel": "Hochwasser in mehreren Landkreisen (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Hochwasser nach Starkregen in mehreren Landkreisen des Landes Nordmark",
+    "stichtag": "2026-06-18",
+    "meldezeitpunkt": "2026-06-18T08:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Hochwasser nach Starkregen in mehreren Landkreisen des Landes Nordmark“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-a3-hochwasser-land.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-06-18T08:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 3,
+        "max": 3,
+        "grund": "mehrere Kreise: regional, nicht landesweit"
+      },
+      "d2": {
+        "min": 3,
+        "max": 3,
+        "grund": "2.300 vollzogene Evakuierungen; Aufforderungen ohne Vollzug zählen nicht"
+      },
+      "d3": {
+        "min": 4,
+        "max": 4,
+        "grund": "Innenministerium koordiniert landesweit: Land"
+      },
+      "d4": {
+        "min": 5,
+        "max": 5,
+        "grund": "THW aus anderen Ländern: bundesweit; Angebot des Nachbarstaats nicht abgerufen"
+      },
+      "d5": {
+        "min": 3,
+        "max": 3,
+        "grund": "Zielzustand Aufhebung des Katastrophenfalls, Prognose 5–6 Tage: 4–7 Tage"
+      },
+      "d6": {
+        "min": 4,
+        "max": 5,
+        "grund": "Energie, Abwasser und Gesundheit belegt beeinträchtigt; sektorenübergreifend gekoppelt oder multiple Sektoren: Stufe 4 oder 5"
+      },
+      "d7": {
+        "min": 2,
+        "max": 2,
+        "grund": "lückenhafte, verzögerte Meldungen aus einem Kreis: relevante Lücken"
+      },
+      "d8": {
+        "min": 2,
+        "max": 3,
+        "grund": "mehrere Umschläge über Nacht: Stufe 2 oder 3"
+      }
+    }
+  }
+}

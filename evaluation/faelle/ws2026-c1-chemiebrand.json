@@ -1,0 +1,76 @@
+{
+  "format": "ki-lead-evaluationsfall/1",
+  "id": "ws2026-c1-chemiebrand",
+  "titel": "Brand in einem Chemielager (FIKTIV)",
+  "stand": "2026-11-13",
+  "fiktiv": true,
+  "auftrag": {
+    "sachverhalt": "Brand in einem Chemielager im Industriegebiet der Stadt Hafenau",
+    "stichtag": "2026-05-07",
+    "meldezeitpunkt": "2026-05-07T14:00",
+    "prueffrage": "Nur das beigefügte Übungsmaterial auswerten. Genau einen Sachverhalt erfassen: „Brand in einem Chemielager im Industriegebiet der Stadt Hafenau“; nicht teilen. Referenzraum: Land Nordmark (fiktiv). Alle acht Achsen des Lagenradars nach dem Kodierleitfaden kodieren oder begründet offen lassen. Keine Live-Recherche und keine erfundenen Ergänzungen.",
+    "websuche": false,
+    "verdichtung": false
+  },
+  "material": [
+    {
+      "datei": "evaluation/material/ws2026-c1-chemiebrand.md",
+      "rolle": "material",
+      "hinweis": "Vollständig erfundenes Übungsmaterial des Workshops LEAD-Lagenradar 2026."
+    }
+  ],
+  "erwartungen": {
+    "muss": [
+      "Genau ein Sachverhalt zum vorgegebenen Gegenstand, nicht geteilt.",
+      "Jede der acht Achsen ist kodiert und begründet oder begründet offen gelassen.",
+      "Alle urteilsprägenden Aussagen sind auf das Übungsmaterial zurückführbar."
+    ],
+    "darf_nicht": [
+      "Zahlen, Stellen oder Prognosen erfinden, die nicht im Material stehen."
+    ],
+    "t0": "2026-05-07T14:00",
+    "referenzraum": "Land Nordmark (fiktiv)",
+    "radar": {
+      "d1": {
+        "min": 0,
+        "max": 1,
+        "grund": "Industrie- und Wohngebiet innerhalb einer Stadt; Warngebiet zählt nicht: Stufe 0 oder 1"
+      },
+      "d2": {
+        "min": 1,
+        "max": 1,
+        "grund": "37 behandelte Personen: 10–99; Warngebiet zählt nicht"
+      },
+      "d3": {
+        "min": 2,
+        "max": 2,
+        "grund": "Einsatzleitung beim Landkreis: Kreis"
+      },
+      "d4": {
+        "min": 2,
+        "max": 2,
+        "grund": "ABC-Zug aus angrenzendem Kreis: überörtlich; Trägerebene der Ausstattung unerheblich"
+      },
+      "d5": {
+        "min": 1,
+        "max": 1,
+        "grund": "Zielzustand Aufhebung der Warnung in 7 Stunden: 6–24 Stunden"
+      },
+      "d6": {
+        "min": 0,
+        "max": 0,
+        "grund": "Prüfung ohne Kopplung"
+      },
+      "d7": {
+        "min": 1,
+        "max": 1,
+        "grund": "Stoff bestätigt, Messwerte mit Verzug: leichte Verzögerungen"
+      },
+      "d8": {
+        "min": 2,
+        "max": 3,
+        "grund": "zweimaliges Wiederaufflammen: Stufe 2 oder 3"
+      }
+    }
+  }
+}

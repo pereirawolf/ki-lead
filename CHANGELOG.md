@@ -146,6 +146,20 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
 - `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
 
+### Hinzugefügt
+
+- **Erprobung zur Reliabilität der Radar-Kodierung ausgewertet** (Plan `evaluation/plaene/2026-11-13-erprobung-lagenradar.md`; Erprobung mit Fachleuten des Bevölkerungsschutzes in zwei Sitzungen an aufeinanderfolgenden Tagen): Ergebnisbericht und zusammengefasste Ausgabe ohne Kennungen unter `evaluation/ergebnisse/2026-12-02-erprobung-lagenradar.*`. Krippendorffs Alpha (ordinal) 0,623 (95 %: 0,519–0,706), offen oder gesetzt 0,336, D8 0,432; Übernahme eingebauter Fehler aus KI-Entwürfen 54,2 %. Ohne Änderung von App, Profilen und Regeln; Befunde für die Kalibrierung als Befunddatei zur Freigabe.
+- Die zwölf Fälle der Erprobung als Entwicklungssatz (`evaluation/faelle/ws2026-*.json`, `evaluation/material/ws2026-*.md`); Werkzeug, Referenz, KI-Entwürfe mit Kennzeichnung der eingebauten Fehler sowie Teilnahme- und Auswertungsdateien unverändert aus dem Workshop-Paket unter `evaluation/erprobung-lagenradar/`.
+
+### Dokumentation
+
+- [docs/GRUNDLAGEN.md](docs/GRUNDLAGEN.md) 0.2: Abschnitt 4 (Reliabilität) und Abschnitt 6, Fragen 2 und 5, mit dem Ergebnis der Erprobung; Krippendorff (2004) im Quellenverzeichnis. `evaluation/README.md`, `evaluation/faelle/README.md`, `evaluation/ergebnisse/README.md`, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+- Lizenzen: `*.js`, `*.mjs` und die Teilnahmedateien unter `evaluation/erprobung-lagenradar/werkzeuge/` sind Quelltext nach LICENSE-CONTENT Nr. 1 b und 4 (EUPL-1.2); `REUSE.toml` und `tests/lizenzen/reuse.test.ts` entsprechend.
+
+### Tests
+
+- `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
 ## [0.9.13] – 01.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_offen_2026-W48.json` (Sammellauf offener Befunde KW 48, Commit `404d1a8`), freigegeben vom Herausgeber am 01.12.2026: alle sechs Befunde, KL-2026-W47-02 mit Variante B (Maske und Referenzprüfung), OB-2026-W48-01 und -02 mit Variante A. Aufbauend auf Pull Request #194 (Fristenwächter KW 49, Profile 2.7.0).

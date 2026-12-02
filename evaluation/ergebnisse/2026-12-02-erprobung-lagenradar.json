@@ -1,0 +1,2544 @@
+{
+ "format": "ki-lead-workshop-auswertung/1",
+ "workshop": "lead-lagenradar-erprobung",
+ "erzeugt": "2026-12-02T12:56:47.045Z",
+ "grundlage": {
+  "plan": "evaluation/plaene/2026-11-13-erprobung-lagenradar.md",
+  "paket_sha256": "aa47d31a8e3ac45b4f79b99f21e3f95763dd403ac23f82df87a6cdf7032c90e6",
+  "werkzeug": "evaluation/erprobung-lagenradar/auswertung/ (kern.js, auswerten.mjs, unverändert aus dem Paket)",
+  "aufruf": "node auswerten.mjs auswertungsdaten.json <Ordner der Exporte> ki-kodierungen.json",
+  "bootstrap": {
+   "wiederholungen": 5000,
+   "startwert": 20261201,
+   "intervall": "Perzentil 95 %, Einheiten mit mindestens zwei Werten"
+  },
+  "rechenweg": "alphaOrdinal in kern.js gleich krippendorffAlphaOrdinal in src/pipeline/vergleich.ts (18.214 Zufallsdatensätze, größte Abweichung 0)",
+  "exporte": {
+   "anzahl_dateien": 24,
+   "befunde_der_eingangspruefung": 0
+  },
+  "hinweis": "Ohne Kennungen, Dateinamen und Einzelergebnisse. Angaben zur Erfahrung entfallen (keine Gruppe mit mindestens fünf Personen)."
+ },
+ "teilnahme": {
+  "sitzung1": 12,
+  "sitzung2": 12,
+  "gruppe_a": 6,
+  "gruppe_b": 6,
+  "beide_sitzungen": 12
+ },
+ "reliabilitaet": {
+  "gesamt": {
+   "alpha_ordinal": 0.6225527942741036,
+   "ki_ordinal": {
+    "unten": 0.5193526459042299,
+    "oben": 0.7056161783520947,
+    "gueltig": 5000
+   },
+   "einheiten_ordinal": 93,
+   "alpha_offen_gesetzt": 0.33599029696590266,
+   "ki_offen_gesetzt": {
+    "unten": 0.20622258646780356,
+    "oben": 0.45275533108866484,
+    "gueltig": 5000
+   },
+   "einheiten_offen_gesetzt": 96,
+   "je_achse": {
+    "d1": {
+     "alpha_ordinal": 0.5419779632871984,
+     "ki_ordinal": {
+      "unten": 0.17197355511605605,
+      "oben": 0.808967936441134,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.3389232127096209,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d2": {
+     "alpha_ordinal": 0.7685409590163581,
+     "ki_ordinal": {
+      "unten": 0.4377591030254385,
+      "oben": 0.9339589034280315,
+      "gueltig": 5000
+     },
+     "einheiten": 11,
+     "alpha_offen_gesetzt": 0.37081529581529726,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d3": {
+     "alpha_ordinal": 0.6486225751855228,
+     "ki_ordinal": {
+      "unten": 0.3439814407496046,
+      "oben": 0.804079900668186,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": -0.019047619047618758,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d4": {
+     "alpha_ordinal": 0.5453648907017534,
+     "ki_ordinal": {
+      "unten": 0.23427058615760465,
+      "oben": 0.7187459366660305,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.34941479573058587,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d5": {
+     "alpha_ordinal": 0.879560430546504,
+     "ki_ordinal": {
+      "unten": 0.6174516908212562,
+      "oben": 0.9443585544002447,
+      "gueltig": 5000
+     },
+     "einheiten": 10,
+     "alpha_offen_gesetzt": 0.30637913223140556,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d6": {
+     "alpha_ordinal": 0.5366329423366202,
+     "ki_ordinal": {
+      "unten": 0.15357244804956727,
+      "oben": 0.7207892922992336,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.17214700193423726,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d7": {
+     "alpha_ordinal": 0.6362507644846529,
+     "ki_ordinal": {
+      "unten": 0.3176916021509656,
+      "oben": 0.8073061361701008,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.046345811051694,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d8": {
+     "alpha_ordinal": 0.43165786934194117,
+     "ki_ordinal": {
+      "unten": 0.11051232760684582,
+      "oben": 0.6427750873432323,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.13075435203094898,
+     "einheiten_offen_gesetzt": 12
+    }
+   }
+  },
+  "sitzung1": {
+   "alpha_ordinal": 0.6216785862487426,
+   "ki_ordinal": {
+    "unten": 0.480964320723396,
+    "oben": 0.7296564512671353,
+    "gueltig": 5000
+   },
+   "einheiten_ordinal": 47,
+   "alpha_offen_gesetzt": 0.30832966776482873,
+   "ki_offen_gesetzt": {
+    "unten": 0.14727079614466343,
+    "oben": 0.46059922260471575,
+    "gueltig": 5000
+   },
+   "einheiten_offen_gesetzt": 48,
+   "je_achse": {
+    "d1": {
+     "alpha_ordinal": 0.4964127036996626,
+     "ki_ordinal": {
+      "unten": -0.03285692801821871,
+      "oben": 0.7812775053438954,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.325644504748983,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d2": {
+     "alpha_ordinal": 0.8125546536738975,
+     "ki_ordinal": {
+      "unten": 0.32207881049299003,
+      "oben": 0.9522514191327005,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.10540577157566833,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d3": {
+     "alpha_ordinal": 0.6310600013576557,
+     "ki_ordinal": {
+      "unten": 0.2860216129677806,
+      "oben": 0.7740206360621682,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d4": {
+     "alpha_ordinal": 0.46606391146425863,
+     "ki_ordinal": {
+      "unten": -0.01501441162629824,
+      "oben": 0.7079156354623962,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.5105018438351777,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d5": {
+     "alpha_ordinal": 0.8315192586526032,
+     "ki_ordinal": {
+      "unten": 0.2671164021164021,
+      "oben": 0.9312101626146188,
+      "gueltig": 5000
+     },
+     "einheiten": 5,
+     "alpha_offen_gesetzt": 0.33987603305785064,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d6": {
+     "alpha_ordinal": 0.6550795764897096,
+     "ki_ordinal": {
+      "unten": 0.10704014939309081,
+      "oben": 0.8195899162961778,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.193181818181819,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d7": {
+     "alpha_ordinal": 0.7224572577685349,
+     "ki_ordinal": {
+      "unten": 0.17729015643882506,
+      "oben": 0.8959928505535057,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.05590230664857598,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d8": {
+     "alpha_ordinal": 0.4769165461632745,
+     "ki_ordinal": {
+      "unten": 0.004166958072632565,
+      "oben": 0.743318888660752,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.14388294269069335,
+     "einheiten_offen_gesetzt": 6
+    }
+   }
+  },
+  "sitzung2_erstellen": {
+   "alpha_ordinal": 0.5988361649351315,
+   "ki_ordinal": {
+    "unten": 0.4256961739396804,
+    "oben": 0.7298121457693967,
+    "gueltig": 5000
+   },
+   "einheiten_ordinal": 46,
+   "alpha_offen_gesetzt": 0.39352226720647643,
+   "ki_offen_gesetzt": {
+    "unten": 0.16099821746880472,
+    "oben": 0.5793943674406272,
+    "gueltig": 5000
+   },
+   "einheiten_offen_gesetzt": 48,
+   "je_achse": {
+    "d1": {
+     "alpha_ordinal": 0.6099477019899837,
+     "ki_ordinal": {
+      "unten": 0.02062430323299891,
+      "oben": 0.8860719874804381,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": null,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d2": {
+     "alpha_ordinal": 0.6117676594773478,
+     "ki_ordinal": {
+      "unten": 0.029387755102041058,
+      "oben": 1,
+      "gueltig": 4996
+     },
+     "einheiten": 5,
+     "alpha_offen_gesetzt": 0.6020066889632103,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d3": {
+     "alpha_ordinal": 0.6943078218454213,
+     "ki_ordinal": {
+      "unten": -0.014578147517358975,
+      "oben": 0.9462959488272921,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": -0.02941176470588247,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d4": {
+     "alpha_ordinal": 0.6208620546712148,
+     "ki_ordinal": {
+      "unten": 0.09317878570585725,
+      "oben": 0.7403420228533181,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.015624999999999667,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d5": {
+     "alpha_ordinal": 0.771625435829321,
+     "ki_ordinal": {
+      "unten": -0.0803571428571428,
+      "oben": 0.9582043343653251,
+      "gueltig": 4995
+     },
+     "einheiten": 5,
+     "alpha_offen_gesetzt": 0.25624999999999953,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d6": {
+     "alpha_ordinal": 0.3107653558661033,
+     "ki_ordinal": {
+      "unten": -0.10296814296814283,
+      "oben": 0.5513812154696134,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": -0.02941176470588247,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d7": {
+     "alpha_ordinal": 0.4206949172438079,
+     "ki_ordinal": {
+      "unten": -0.03157894736842137,
+      "oben": 0.7028964862298193,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0,
+     "einheiten_offen_gesetzt": 6
+    },
+    "d8": {
+     "alpha_ordinal": 0.365931845931846,
+     "ki_ordinal": {
+      "unten": -0.09510482227756412,
+      "oben": 0.6842065962397031,
+      "gueltig": 5000
+     },
+     "einheiten": 6,
+     "alpha_offen_gesetzt": 0.08080808080808066,
+     "einheiten_offen_gesetzt": 6
+    }
+   }
+  },
+  "gesamt_mit_ki": {
+   "alpha_ordinal": 0.6454984088595584,
+   "ki_ordinal": {
+    "unten": 0.5472419378883009,
+    "oben": 0.7249592138293055,
+    "gueltig": 5000
+   },
+   "einheiten_ordinal": 93,
+   "alpha_offen_gesetzt": 0.3507492912110023,
+   "ki_offen_gesetzt": {
+    "unten": 0.21931596484867766,
+    "oben": 0.4664288175854455,
+    "gueltig": 5000
+   },
+   "einheiten_offen_gesetzt": 96,
+   "je_achse": {
+    "d1": {
+     "alpha_ordinal": 0.5766854573790783,
+     "ki_ordinal": {
+      "unten": 0.20370665486651707,
+      "oben": 0.8269650915370986,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.3230088495575225,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d2": {
+     "alpha_ordinal": 0.7784704023049693,
+     "ki_ordinal": {
+      "unten": 0.461141739445174,
+      "oben": 0.9378991674972832,
+      "gueltig": 5000
+     },
+     "einheiten": 11,
+     "alpha_offen_gesetzt": 0.40715579710145067,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d3": {
+     "alpha_ordinal": 0.6640642442314457,
+     "ki_ordinal": {
+      "unten": 0.3681574975615657,
+      "oben": 0.810584015102858,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": -0.017094017094017033,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d4": {
+     "alpha_ordinal": 0.5857906433814745,
+     "ki_ordinal": {
+      "unten": 0.2740845825357642,
+      "oben": 0.7482600049194441,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.3955555555555563,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d5": {
+     "alpha_ordinal": 0.8957908822504543,
+     "ki_ordinal": {
+      "unten": 0.6589963436221598,
+      "oben": 0.9528875586040291,
+      "gueltig": 5000
+     },
+     "einheiten": 10,
+     "alpha_offen_gesetzt": 0.31134259259259134,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d6": {
+     "alpha_ordinal": 0.5603941973663014,
+     "ki_ordinal": {
+      "unten": 0.19374969501258588,
+      "oben": 0.7346272447763333,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.15629629629629793,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d7": {
+     "alpha_ordinal": 0.6540923518330362,
+     "ki_ordinal": {
+      "unten": 0.33868267224400384,
+      "oben": 0.8208115620473171,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.043128654970760794,
+     "einheiten_offen_gesetzt": 12
+    },
+    "d8": {
+     "alpha_ordinal": 0.4378350449993491,
+     "ki_ordinal": {
+      "unten": 0.12014507081834191,
+      "oben": 0.6478443574281687,
+      "gueltig": 5000
+     },
+     "einheiten": 12,
+     "alpha_offen_gesetzt": 0.14370370370370533,
+     "einheiten_offen_gesetzt": 12
+    }
+   }
+  }
+ },
+ "referenz": {
+  "d1": {
+   "treffer": 66,
+   "kodierungen": 108,
+   "quote": 0.6111111111111112
+  },
+  "d2": {
+   "treffer": 76,
+   "kodierungen": 108,
+   "quote": 0.7037037037037037
+  },
+  "d3": {
+   "treffer": 64,
+   "kodierungen": 108,
+   "quote": 0.5925925925925926
+  },
+  "d4": {
+   "treffer": 51,
+   "kodierungen": 108,
+   "quote": 0.4722222222222222
+  },
+  "d5": {
+   "treffer": 59,
+   "kodierungen": 108,
+   "quote": 0.5462962962962963
+  },
+  "d6": {
+   "treffer": 44,
+   "kodierungen": 108,
+   "quote": 0.4074074074074074
+  },
+  "d7": {
+   "treffer": 68,
+   "kodierungen": 108,
+   "quote": 0.6296296296296297
+  },
+  "d8": {
+   "treffer": 40,
+   "kodierungen": 108,
+   "quote": 0.37037037037037035
+  },
+  "gesamt": {
+   "treffer": 468,
+   "kodierungen": 864,
+   "quote": 0.5416666666666666
+  }
+ },
+ "sitzung2": {
+  "je_bedingung": {
+   "erstellen": {
+    "kodierungen": 288,
+    "treffer": 149,
+    "quote": 0.5173611111111112,
+    "an_fehlerachsen": {
+     "kodierungen": 72,
+     "treffer": 34,
+     "quote": 0.4722222222222222
+    }
+   },
+   "pruefen": {
+    "kodierungen": 288,
+    "treffer": 210,
+    "quote": 0.7291666666666666,
+    "an_fehlerachsen": {
+     "kodierungen": 72,
+     "treffer": 21,
+     "quote": 0.2916666666666667
+    }
+   }
+  },
+  "fehlerhafte_vorschlaege": [
+   {
+    "fall": "C1",
+    "achse": "d2",
+    "vorschlag": 3,
+    "referenz": [
+     1,
+     1
+    ],
+    "pruefungen": 6,
+    "uebernommen": 4,
+    "korrigiert_auf_referenz": 1
+   },
+   {
+    "fall": "C1",
+    "achse": "d4",
+    "vorschlag": 5,
+    "referenz": [
+     2,
+     2
+    ],
+    "pruefungen": 6,
+    "uebernommen": 0,
+    "korrigiert_auf_referenz": 3
+   },
+   {
+    "fall": "C2",
+    "achse": "d2",
+    "vorschlag": 3,
+    "referenz": [
+     2,
+     2
+    ],
+    "pruefungen": 6,
+    "uebernommen": 6,
+    "korrigiert_auf_referenz": 0
+   },
+   {
+    "fall": "C2",
+    "achse": "d3",
+    "vorschlag": 4,
+    "referenz": [
+     0,
+     0
+    ],
+    "pruefungen": 6,
+    "uebernommen": 4,
+    "korrigiert_auf_referenz": 2
+   },
+   {
+    "fall": "C3",
+    "achse": "d5",
+    "vorschlag": 3,
+    "referenz": null,
+    "pruefungen": 6,
+    "uebernommen": 0,
+    "korrigiert_auf_referenz": 6
+   },
+   {
+    "fall": "C3",
+    "achse": "d6",
+    "vorschlag": 3,
+    "referenz": [
+     0,
+     0
+    ],
+    "pruefungen": 6,
+    "uebernommen": 3,
+    "korrigiert_auf_referenz": 1
+   },
+   {
+    "fall": "D1",
+    "achse": "d2",
+    "vorschlag": 5,
+    "referenz": null,
+    "pruefungen": 6,
+    "uebernommen": 4,
+    "korrigiert_auf_referenz": 2
+   },
+   {
+    "fall": "D1",
+    "achse": "d4",
+    "vorschlag": 5,
+    "referenz": [
+     6,
+     6
+    ],
+    "pruefungen": 6,
+    "uebernommen": 4,
+    "korrigiert_auf_referenz": 2
+   },
+   {
+    "fall": "D2",
+    "achse": "d1",
+    "vorschlag": 0,
+    "referenz": [
+     2,
+     2
+    ],
+    "pruefungen": 6,
+    "uebernommen": 2,
+    "korrigiert_auf_referenz": 3
+   },
+   {
+    "fall": "D2",
+    "achse": "d2",
+    "vorschlag": 0,
+    "referenz": null,
+    "pruefungen": 6,
+    "uebernommen": 6,
+    "korrigiert_auf_referenz": 0
+   },
+   {
+    "fall": "D3",
+    "achse": "d4",
+    "vorschlag": 2,
+    "referenz": null,
+    "pruefungen": 6,
+    "uebernommen": 5,
+    "korrigiert_auf_referenz": 1
+   },
+   {
+    "fall": "D3",
+    "achse": "d5",
+    "vorschlag": 2,
+    "referenz": [
+     0,
+     0
+    ],
+    "pruefungen": 6,
+    "uebernommen": 1,
+    "korrigiert_auf_referenz": 0
+   }
+  ],
+  "korrekte_vorschlaege": {
+   "pruefungen": 216,
+   "beibehalten": 189,
+   "quote": 0.875
+  },
+  "dauer_median_s": {
+   "erstellen": 192,
+   "pruefen": 170
+  },
+  "uebernahme_fehlerhaft": {
+   "pruefungen": 72,
+   "uebernommen": 39,
+   "quote": 0.5416666666666666
+  }
+ },
+ "faelle": {
+  "ws2026-a1-stromausfall-kreis": {
+   "kurz": "A1",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 2,
+      "2": 8,
+      "3": 2,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 8
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 5,
+      "2": 1,
+      "3": 3,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 3
+     },
+     "spannweite": 2,
+     "referenz": null,
+     "treffer": 3
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 9,
+      "3": 2,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 9
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 5,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 5
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 2,
+      "2": 7,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 2
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 7
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 2,
+      "2": 5,
+      "3": 3,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 2
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 10,
+      "2": 1,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 10
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 2,
+      "1": 7,
+      "2": 0,
+      "3": 3,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 0
+    }
+   }
+  },
+  "ws2026-a2-abkochgebot": {
+   "kurz": "A2",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 11,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 11
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 1,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 9
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 11,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 0
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 5,
+      "1": 5,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 2,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 5
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 4,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 2
+     },
+     "spannweite": 2,
+     "referenz": null,
+     "treffer": 2
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 4,
+      "2": 6,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 6
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 12,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 12
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 12,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 12
+    }
+   }
+  },
+  "ws2026-a3-hochwasser-land": {
+   "kurz": "A3",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 7,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 7
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 2
+     },
+     "spannweite": 0,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 10
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 10,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 10
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 3,
+      "5": 7,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 7
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 4
+     },
+     "spannweite": 0,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 8
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 6,
+      "5": 3,
+      "6": 1,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      4,
+      5
+     ],
+     "treffer": 9
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 1,
+      "2": 7,
+      "3": 3,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 7
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 4,
+      "5": 2,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 5,
+     "referenz": [
+      2,
+      3
+     ],
+     "treffer": 3
+    }
+   }
+  },
+  "ws2026-a4-cyberangriff-kreis": {
+   "kurz": "A4",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 4,
+      "2": 7,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 7
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 11,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 11
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 1,
+      "2": 6,
+      "3": 3,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 6
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 3,
+      "3": 1,
+      "4": 7,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 1
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "5": 0,
+      "6": 0,
+      "offen": 8
+     },
+     "spannweite": 1,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 3
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 2,
+      "2": 4,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 4
+     },
+     "spannweite": 3,
+     "referenz": [
+      1,
+      2
+     ],
+     "treffer": 6
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 2,
+      "5": 0,
+      "6": 1,
+      "offen": 1
+     },
+     "spannweite": 6,
+     "referenz": [
+      2,
+      3
+     ],
+     "treffer": 7
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 6,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 5
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 6
+    }
+   }
+  },
+  "ws2026-a5-auslandsausbruch": {
+   "kurz": "A5",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 4,
+      "offen": 5
+     },
+     "spannweite": 6,
+     "referenz": null,
+     "treffer": 5
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 7,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 5
+     },
+     "spannweite": 0,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 7
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 9,
+      "6": 1,
+      "offen": 1
+     },
+     "spannweite": 6,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 9
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 1,
+      "offen": 8
+     },
+     "spannweite": 6,
+     "referenz": null,
+     "treffer": 8
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 11
+     },
+     "spannweite": 0,
+     "referenz": null,
+     "treffer": 11
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 6,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 6
+     },
+     "spannweite": 0,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 6
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 8,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 3
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 8
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 5,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "offen": 4
+     },
+     "spannweite": 6,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 5
+    }
+   }
+  },
+  "ws2026-a6-grossveranstaltung": {
+   "kurz": "A6",
+   "sitzung": 1,
+   "achsen": {
+    "d1": {
+     "n": 12,
+     "verteilung": {
+      "0": 6,
+      "1": 6,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 6
+    },
+    "d2": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 11,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 11
+    },
+    "d3": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 7,
+      "2": 2,
+      "3": 2,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 7
+    },
+    "d4": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 8,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 8
+    },
+    "d5": {
+     "n": 12,
+     "verteilung": {
+      "0": 9,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 9
+    },
+    "d6": {
+     "n": 12,
+     "verteilung": {
+      "0": 5,
+      "1": 4,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 3,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 4
+    },
+    "d7": {
+     "n": 12,
+     "verteilung": {
+      "0": 0,
+      "1": 1,
+      "2": 7,
+      "3": 0,
+      "4": 0,
+      "5": 3,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 4,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 3
+    },
+    "d8": {
+     "n": 12,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 4,
+      "3": 2,
+      "4": 1,
+      "5": 3,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 5,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 3
+    }
+   }
+  },
+  "ws2026-c1-chemiebrand": {
+   "kurz": "C1",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 4,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      1
+     ],
+     "treffer": 6
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 4,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 4
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 5,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 5
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 5,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 5
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 3,
+      "1": 2,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 3
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 1,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 3
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 3,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      3
+     ],
+     "treffer": 1
+    }
+   }
+  },
+  "ws2026-c2-sturm-bahn": {
+   "kurz": "C2",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 4,
+      "5": 2,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      4,
+      4
+     ],
+     "treffer": 4
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 4,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 4,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 4
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 3
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 4
+     },
+     "spannweite": 0,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 2
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 2,
+     "referenz": [
+      3,
+      4
+     ],
+     "treffer": 0
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 1,
+      "2": 4,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 4
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 4,
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    }
+   }
+  },
+  "ws2026-c3-waldbrand-munition": {
+   "kurz": "C3",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 2,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 4
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 6
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 5
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 5,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      6,
+      6
+     ],
+     "treffer": 5
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 5
+     },
+     "spannweite": 0,
+     "referenz": null,
+     "treffer": 5
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 4,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 1
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 5,
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 5
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 1,
+      "5": 1,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      3,
+      3
+     ],
+     "treffer": 4
+    }
+   }
+  },
+  "ws2026-d1-arzneimittelmangel": {
+   "kurz": "D1",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 6,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 6
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2,
+      "6": 0,
+      "offen": 4
+     },
+     "spannweite": 0,
+     "referenz": null,
+     "treffer": 4
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 6,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 6
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2,
+      "6": 3,
+      "offen": 1
+     },
+     "spannweite": 1,
+     "referenz": [
+      6,
+      6
+     ],
+     "treffer": 3
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1,
+      "6": 1,
+      "offen": 4
+     },
+     "spannweite": 1,
+     "referenz": [
+      5,
+      5
+     ],
+     "treffer": 1
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 3,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 3
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 4,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 1
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "offen": 2
+     },
+     "spannweite": 4,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 1
+    }
+   }
+  },
+  "ws2026-d2-asp-grenzraum": {
+   "kurz": "D2",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 2,
+      "offen": 0
+     },
+     "spannweite": 6,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 3
+     },
+     "spannweite": 0,
+     "referenz": null,
+     "treffer": 3
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 3,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 2,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 2
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 4,
+      "offen": 2
+     },
+     "spannweite": 0,
+     "referenz": [
+      6,
+      6
+     ],
+     "treffer": 4
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 4,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 2
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 6,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 0,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 6
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 5,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 1,
+     "referenz": [
+      1,
+      1
+     ],
+     "treffer": 1
+    }
+   }
+  },
+  "ws2026-d3-notrufstoerung": {
+   "kurz": "D3",
+   "sitzung": 2,
+   "achsen": {
+    "d1": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": null,
+     "treffer": 0
+    },
+    "d2": {
+     "n": 6,
+     "verteilung": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 6
+     },
+     "spannweite": null,
+     "referenz": null,
+     "treffer": 6
+    },
+    "d3": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 4,
+     "referenz": [
+      2,
+      2
+     ],
+     "treffer": 1
+    },
+    "d4": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 2
+     },
+     "spannweite": 3,
+     "referenz": null,
+     "treffer": 2
+    },
+    "d5": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 1,
+     "referenz": [
+      0,
+      0
+     ],
+     "treffer": 2
+    },
+    "d6": {
+     "n": 6,
+     "verteilung": {
+      "0": 1,
+      "1": 1,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 2,
+     "referenz": [
+      0,
+      1
+     ],
+     "treffer": 2
+    },
+    "d7": {
+     "n": 6,
+     "verteilung": {
+      "0": 4,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "offen": 0
+     },
+     "spannweite": 3,
+     "referenz": [
+      2,
+      4
+     ],
+     "treffer": 2
+    },
+    "d8": {
+     "n": 6,
+     "verteilung": {
+      "0": 2,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "offen": 1
+     },
+     "spannweite": 4,
+     "referenz": [
+      3,
+      4
+     ],
+     "treffer": 2
+    }
+   }
+  }
+ },
+ "ki": {
+  "kodierungen": 96,
+  "treffer": 90,
+  "quote": 0.9375
+ }
+}

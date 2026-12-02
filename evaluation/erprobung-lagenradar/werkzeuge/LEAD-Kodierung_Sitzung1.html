@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAD-Lagenradar im Praxistest (Teil 1): Sehen wir dieselbe Lage? Ein Kodierexperiment</title>
+<style>
+:root{--blau:#1d4f7a;--blau-hell:#e8f0f7;--text:#1b1f24;--grau:#5b6570;--linie:#d5dbe1;--grund:#f6f8fa;--gruen:#1f6f43;--gruen-hell:#e5f3ea;--orange:#9a5300;--orange-hell:#fdf1e2;--rot:#a3262a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--grund)}
+header{background:var(--blau);color:#fff;padding:.7rem 1.2rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;justify-content:space-between}
+header h1{font-size:1.1rem;margin:0;font-weight:600}
+header .info{font-size:.9rem;opacity:.9}
+.band{background:var(--orange-hell);color:#5a3200;font-size:.85rem;padding:.35rem 1.2rem;border-bottom:1px solid #f0d5b0}
+main{max-width:1320px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem}
+h2{font-size:1.25rem;margin:.2rem 0 .6rem;color:var(--blau)}
+h3{font-size:1.05rem;margin:.8rem 0 .4rem}
+p{margin:.4rem 0}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+button{font:inherit;cursor:pointer}
+.knopf{background:var(--blau);color:#fff;border:0;border-radius:6px;padding:.6rem 1.2rem;font-weight:600}
+.knopf:disabled{background:#9aa7b3;cursor:not-allowed}
+.knopf.zweit{background:#fff;color:var(--blau);border:1px solid var(--blau)}
+.knopf:focus-visible,.stufe:focus-visible,summary:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1rem;align-items:start}
+@media (max-width:980px){.raster{grid-template-columns:1fr}}
+.fall{position:sticky;top:.6rem;max-height:calc(100vh - 1.2rem);overflow:auto}
+@media (max-width:980px){.fall{position:static;max-height:none}}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;font-size:.95rem;margin:.4rem 0 .8rem;padding:.6rem .8rem;background:var(--blau-hell);border-radius:6px}
+.meta b{font-weight:600}
+.quelle{margin:.55rem 0;padding-left:.7rem;border-left:3px solid var(--linie)}
+.quelle .q{font-size:.85rem;color:var(--grau);font-weight:600}
+.achse{border-top:1px solid var(--linie);padding:.65rem 0}
+.achse:first-of-type{border-top:0}
+.achse .kopf{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.achse .name{font-weight:600}
+.stufen{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .2rem}
+.stufe{min-width:2.4rem;padding:.35rem .5rem;border:1px solid #9aa7b3;background:#fff;border-radius:5px;font-weight:600;color:var(--text)}
+.stufe.offen{min-width:4.2rem}
+.stufe[aria-pressed="true"]{background:var(--blau);border-color:var(--blau);color:#fff}
+.stufe.vorschlag{box-shadow:inset 0 -3px 0 #e08a1e}
+.gewaehlt{font-size:.9rem;color:var(--grau);min-height:1.3em}
+.unsicher{font-size:.9rem;color:var(--grau);display:inline-flex;gap:.3rem;align-items:center}
+details.hilfe{font-size:.9rem;margin-top:.2rem}
+details.hilfe summary{color:var(--blau);cursor:pointer}
+details.hilfe table{border-collapse:collapse;margin:.3rem 0}
+details.hilfe td{padding:.1rem .5rem .1rem 0;vertical-align:top}
+.vorschlagtext{font-size:.9rem;background:var(--orange-hell);border-radius:5px;padding:.35rem .6rem;margin:.35rem 0}
+.vorschlagtext b{color:var(--orange)}
+.hinweis{background:var(--blau-hell);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0}
+.hinweis.warn{background:var(--orange-hell)}
+.leiste{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:.8rem}
+.fortschritt{font-size:.95rem;color:var(--grau)}
+table.vergleich{border-collapse:collapse;width:100%;font-size:.95rem}
+table.vergleich th,table.vergleich td{border-bottom:1px solid var(--linie);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.ok{color:var(--gruen);font-weight:600}.nein{color:var(--rot);font-weight:600}
+.kennung{font-size:2rem;font-weight:700;letter-spacing:.15em;color:var(--blau)}
+label.wahl{display:flex;gap:.5rem;align-items:center;margin:.25rem 0}
+.zweispaltig{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:800px){.zweispaltig{grid-template-columns:1fr}}
+.klein{font-size:.88rem;color:var(--grau)}
+.stufentab{border-collapse:collapse;font-size:.88rem;width:100%}
+.stufentab th,.stufentab td{border:1px solid var(--linie);padding:.2rem .35rem;text-align:left}
+.stufentab th{background:var(--blau-hell)}
+</style>
+</head>
+<body>
+<header><h1>LEAD-Lagenradar im Praxistest (Teil 1): Sehen wir dieselbe Lage? Ein Kodierexperiment</h1><span class="info" id="kopfinfo">Sitzung 1</span></header>
+<div class="band">Workshop-Erprobung · Alle Fälle sind fiktiv · Keine Namen eingeben · Die Datei läuft vollständig lokal, es werden keine Daten übertragen.</div>
+<main id="app"></main>
+<script id="daten" type="application/json">{"workshop": "lead-lagenradar-erprobung", "sitzung": 1, "titel": "LEAD-Lagenradar im Praxistest (Teil 1): Sehen wir dieselbe Lage? Ein Kodierexperiment", "einleitung": "Zu sieben kurzen, fiktiven Fällen wird jeweils das Lagenradar kodiert: acht Achsen, je eine Stufe von 0 bis 6 oder „offen“. Der erste Fall ist eine Übung mit Auflösung; danach folgen sechs Messfälle in zufälliger Reihenfolge. Die Kodierhilfe ist bei jeder Achse aufklappbar. Es gibt kein Richtig oder Falsch für Personen: Untersucht wird, wie einheitlich die Regeln angewendet werden können.", "leitfaden": "Kodierleitfaden LEAD, Beispielfassung 1.12.1 vom 06.11.2026", "dateiname": "LEAD-Kodierung_Sitzung1.html", "fallsatz": {"fassung": "1.0.0", "sha256": "b0a84b926260447c6503b2aedb0aeea139bf38009c8a25c5a603bff0f9269e07"}, "achsen": [{"key": "d1", "name": "Räumliche Auswirkung", "frage": "Wie weit reicht der belegte Wirkungsraum (Schadens-, Einsatz-, Versorgungs- oder Betroffenheitsraum) im Referenzraum zu t0?", "regeln": ["Nicht: Warngebiet, Prognoseraum, Sitz der berichtenden Stelle.", "Offen, wenn nur ein möglicher Raum beschrieben ist (z. B. Frühwarnung ohne Ereignis)."], "stufen": ["punktuell/kleinflächig", "kommunal", "überörtlich (mehrere Kommunen/Kreis)", "regional (mehrere Kreise/Region)", "landesweit", "bundesweit", "international"]}, {"key": "d2", "name": "Personelle Direktbetroffenheit", "frage": "Wie viele Personen sind zu t0 unmittelbar betroffen (Leben, Gesundheit, Unterkunft oder Grundversorgung)?", "regeln": ["Evakuierte zählen erst bei vollzogener Maßnahme; Aufforderung allein zählt nicht.", "Anschlüsse, Haushalte oder Einwohnerzahlen sind keine Personen.", "Nicht: Personen im Warngebiet ohne Beeinträchtigung, mittelbar Betroffene (z. B. Verkehrsbehinderung).", "Stufe 0 nur bei belegter Zahl 1–9 oder Nullbefund einer laufenden Erhebung; sonst offen.", "Eine bestätigte Mindestzahl darf kodiert werden."], "stufen": ["unter 10 Personen", "10–99", "100–999", "1.000–9.999", "10.000–99.999", "100.000–999.999", "1 Mio. oder mehr"]}, {"key": "d3", "name": "Verantwortungszurechnung", "frage": "Welche Ebene steuert oder trägt die bewertete Funktion (z. B. Gefahrenabwehr, Anordnung, Koordination, Betrieb, Regulierung) zu t0?", "regeln": ["Belegt steuernde staatliche Funktion geht dem Betrieb vor; Betreiber (0), wenn keine staatliche Steuerung belegt ist.", "Ohne Akutereignis: strukturelle Zurechnung, wenn eine konkrete Aufgabe und die zuständige Ebene belegt sind; sonst offen.", "Die Quelle einer Meldung ist nicht automatisch die zurechenbare Ebene."], "stufen": ["Betreiber", "Kommune", "Kreis/Bezirk", "Region/Regierungsbezirk", "Land", "Bund", "International"]}, {"key": "d4", "name": "Unterstützungsreichweite", "frage": "Aus welchem Raum stammt die tatsächlich eingesetzte, ereignisbezogene externe Unterstützung zu t0?", "regeln": ["Maßgeblich ist der Herkunftsort der Einheit (ohne Entsendung: ihr Dienstort), nicht Träger- oder Behördenebene.", "Angrenzender Kreis = 2, auch über eine Landesgrenze; über eine Staatsgrenze = 6.", "Nicht: Zusage, Angebot, Bereitschaft, beauftragte Dienstleister, reguläre Lieferungen.", "Stufe 0 nur mit Beleg, dass die Lage ohne externe Hilfe bewältigt wird."], "stufen": ["keine externe Hilfe", "örtlich", "überörtlich", "regional", "landesweit", "bundesweit", "international"]}, {"key": "d5", "name": "Zeit bis Zielzustand", "frage": "Wie lange dauert es ab t0 voraussichtlich, bis der benannte Zielzustand erreicht ist?", "regeln": ["Nur mit belegter Prognose der zuständigen Stelle oder des Betreibers; bereits verstrichene Dauer zählt nicht.", "Zielzustand zu t0 erreicht = 0.", "Mindestprognose („frühestens“) als Mindestwert kodierbar.", "Offen ohne Zielzustand, ohne Prognose oder wenn eine Bandbreite eine Stufengrenze schneidet."], "stufen": ["unter 6 Stunden", "6–24 Stunden", "1–3 Tage", "4–7 Tage", "1–4 Wochen", "1–3 Monate", "mehr als 3 Monate"]}, {"key": "d6", "name": "KRITIS-Bezug", "frage": "Welche Kopplungen zu kritischen Infrastrukturen sind zu t0 belegt?", "regeln": ["Kodiert werden belegte Kopplungen, nicht Sektorzugehörigkeit oder denkbare Folgen.", "Trägt ein belegter Ersatzweg die Funktion vollständig: 0.", "Stufe 1 setzt eine tatsächlich verzögerte oder eingeschränkte Leistung für Betroffene voraus.", "Ausfälle der Kommunikation mit der Bevölkerung (Mobilfunk, Warnmittel) gehören hierher."], "stufen": ["keine KRITIS-Bezüge", "peripher", "sektoral begrenzt", "regional zentral", "sektorenübergreifend gekoppelt", "multiple KRITIS-Sektoren", "systemisch/überregional"]}, {"key": "d7", "name": "Informationslage", "frage": "Wie verfügbar, verlässlich, aktuell und widerspruchsfrei ist die Lageinformation der befassten Stellen zu t0?", "regeln": ["Bewertet wird die Informationslage der Stellen, nicht die der Bevölkerung (dafür D6).", "Erhöht bei Widersprüchen, Verzug, gestörten Meldewegen oder unbeantworteten zentralen Fragen.", "Stufe 0, wenn zuständige Stellen aktuell, konsistent und überprüfbar informieren."], "stufen": ["stabil/hoch verlässlich", "leichte Verzögerungen", "relevante Lücken", "fragmentiert", "stark eingeschränkt", "massiv eingeschränkt", "nahezu ausgefallen"]}, {"key": "d8", "name": "Dynamik", "frage": "Wie stark hat sich die Lage im zurückliegenden Beobachtungszeitraum tatsächlich verändert?", "regeln": ["Belegt stabiler Verlauf = 0, auch bei angespannter Lage.", "Nicht: Tendenz, erwartete Entwicklung oder Kipprisiken.", "Offen nur ohne ausreichende Beobachtungsbasis; Entwicklungen im Ausland sind keine deutsche Dynamik."], "stufen": ["stabil", "geringe Schwankungen", "einzelne Umschläge", "wiederholte Phasenwechsel", "hohe Planungsinstabilität", "sehr hohe Dynamik", "chaotisch"]}], "grundregeln": ["Kodiert wird der Ist-Zustand zum Meldezeitpunkt t0. Ausnahme: D5 (prognostizierte Restdauer).", "Jede Achse einzeln prüfen. Höhere Zahl = stärkere oder ungünstigere Ausprägung, allein nach dem Stufentext.", "Stufe 0 ist eine inhaltliche Aussage und braucht einen Beleg.", "Offen statt geschätzt: Fehlt ein Bezugsgegenstand oder ein tragfähiger Beleg, bleibt die Achse offen.", "Keine unbelegte Präzision: die Stufe, die der Beleg vollständig trägt. Schneidet eine Bandbreite eine Stufengrenze: offen. Eine bestätigte Mindestzahl darf als Mindestwert kodiert werden."], "pruefreihenfolge": ["Gibt es einen Bezugsgegenstand im Referenzraum? Nein: offen.", "Gibt es einen Beleg dazu? Nein: offen.", "Welche Stufe trägt der Beleg nach dem Stufentext vollständig?", "Wo liegt die Grenze zur Nachbarstufe?"], "faelle": [{"id": "ws2026-u1-gasaustritt", "kurz": "Ü1", "rolle": "uebung", "titel": "Gasaustritt in einem Mehrfamilienhaus", "sachverhalt": "Gasaustritt in einem Mehrfamilienhaus in Talheim", "t0": "2026-03-14T10:00", "t0_text": "14.03.2026, 10:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Feuerwehr Talheim, Einsatzbericht 09:40", "In einem Mehrfamilienhaus in der Gemeinde Talheim (Landkreis Nordheide) trat Gas aus. Um 08:15 wurden 18 Bewohnerinnen und Bewohner aus dem Haus gebracht; sie werden im Gemeindehaus betreut. Im Einsatz sind die Feuerwehr Talheim und der Gasnetzbetreiber; externe Unterstützung wurde nicht angefordert und wird nicht benötigt."], ["Q2 Gasnetzbetreiber, 09:50", "Leck an der Hausanschlussleitung gefunden, Gaszufuhr für das Gebäude abgesperrt. Die Bewohner haben bis zur Reparatur weder Heizung noch Warmwasser. Rückkehr in die Wohnungen nach Prüfung voraussichtlich gegen 14:00. Die übrigen Straßenzüge sind normal versorgt."], ["Q3 Feuerwehr Talheim, 09:55", "Lage seit 08:30 unverändert; Feuerwehr und Netzbetreiber informieren übereinstimmend."]], "ref": {"d1": [0, 0], "d2": [1, 1], "d3": [1, 1], "d4": [0, 0], "d5": [0, 0], "d6": [1, 1], "d7": [0, 0], "d8": [0, 0]}, "grund": {"d1": "ein Gebäude: punktuell", "d2": "18 Personen mit vollzogener Räumung: 10–99", "d3": "Gefahrenabwehr durch die Gemeindefeuerwehr: Kommune", "d4": "belegt ohne externe Hilfe bewältigt", "d5": "Zielzustand Rückkehr in die Wohnungen, Prognose 14:00 = 4 Stunden", "d6": "Gasversorgung eines Gebäudes unterbrochen, Leistung für Betroffene eingeschränkt: peripher", "d7": "aktuell und übereinstimmend", "d8": "seit 08:30 unverändert"}}, {"id": "ws2026-a1-stromausfall-kreis", "kurz": "A1", "rolle": "mess", "titel": "Stromausfall in vier Gemeinden", "sachverhalt": "Stromausfall in vier Gemeinden des Landkreises Ostheide", "t0": "2026-01-12T16:00", "t0_text": "12.01.2026, 16:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Verteilnetzbetreiber, Störungsmeldung 12.01., 15:30", "Nach Schäden an einem Umspannwerk sind seit 06:00 rund 9.400 Anschlüsse in vier Gemeinden des Landkreises Ostheide ohne Strom. Ziel ist die Wiederversorgung aller Anschlüsse; sie ist nach Prognose des Netzbetreibers bis 14.01., 12:00 Uhr erreicht."], ["Q2 Landkreis Ostheide, Lagemeldung des Krisenstabs 12.01., 15:00", "Der Krisenstab des Landkreises koordiniert die Bewältigung. Zwei Wärmestuben sind geöffnet; Besucherzahlen werden nicht erhoben. Ein Pflegeheim mit 60 Bewohnerinnen und Bewohnern läuft über Notstrom, Diesel reicht für 48 Stunden. Im Einsatz sind eine Notstromeinheit des THW-Ortsverbands aus dem angrenzenden Landkreis und seit 13:00 eine weitere Einheit aus einem anderen Regierungsbezirk des Landes."], ["Q3 Mobilfunkbetreiber, 12.01., 14:00", "Im Ausfallgebiet sind mehrere Sendemasten außer Betrieb, nachdem ihre Batterien erschöpft sind; Mobilfunk ist dort nur eingeschränkt verfügbar."], ["Q4 Landeslagezentrum, 12.01., 15:45", "Die Lagemeldungen des Kreises gehen mit rund zwei Stunden Verzug ein, sind aber in sich stimmig. Im Tagesverlauf wurden zwei Gemeinden wieder zugeschaltet; eine weitere Gemeinde musste um 11:00 neu abgeschaltet werden."]]}, {"id": "ws2026-a2-abkochgebot", "kurz": "A2", "rolle": "mess", "titel": "Abkochgebot in zwei Ortsteilen", "sachverhalt": "Abkochgebot für das Trinkwasser in zwei Ortsteilen der Stadt Bergfeld", "t0": "2026-08-03T12:00", "t0_text": "03.08.2026, 12:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Gesundheitsamt des Landkreises Saalmark, Allgemeinverfügung 02.08., 18:00", "Nach dem Nachweis coliformer Bakterien gilt für die Ortsteile Nord und Mitte der Stadt Bergfeld (23.000 Einwohner) ein Abkochgebot für Trinkwasser."], ["Q2 Wasserversorger Bergfeld, 03.08., 10:00", "Betroffen sind 6.800 versorgte Einwohnerinnen und Einwohner (Zählung über das Melderegister der versorgten Straßen). Die Chlorung läuft. Ziel ist die Aufhebung des Abkochgebots; sie ist frühestens nach zwei einwandfreien Proben möglich und wird in 3 bis 5 Tagen erwartet."], ["Q3 Stadt Bergfeld, 03.08., 11:00", "Die Stadt verteilt Trinkwasser in Flaschen an drei Ausgabestellen, ausschließlich mit der eigenen Feuerwehr und dem städtischen Bauhof."], ["Q4 Gesundheitsamt, 03.08., 11:30", "Keine Erkrankungen bekannt. Die Lage ist seit der Anordnung unverändert; Gesundheitsamt, Versorger und Stadt informieren aktuell und übereinstimmend."]]}, {"id": "ws2026-a3-hochwasser-land", "kurz": "A3", "rolle": "mess", "titel": "Hochwasser in mehreren Landkreisen", "sachverhalt": "Hochwasser nach Starkregen in mehreren Landkreisen des Landes Nordmark", "t0": "2026-06-18T08:00", "t0_text": "18.06.2026, 08:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Landeslagezentrum, 18.06., 07:30", "Nach Starkregen sind in drei Landkreisen Ortschaften überflutet. In zwei Kreisen ist der Katastrophenfall festgestellt; das Innenministerium koordiniert seit gestern 20:00 die Kräfteverteilung im Land."], ["Q2 Landeslagezentrum, Stand 06:00", "2.300 Personen sind evakuiert und in Notunterkünften untergebracht. In einem vierten Landkreis wurden Bewohner zweier Ortschaften zum Verlassen aufgefordert; ein Vollzug ist noch nicht gemeldet."], ["Q3 Landeslagezentrum, 07:30", "Im Einsatz sind Feuerwehrbereitschaften aus allen Landesteilen und THW-Einheiten aus zwei anderen Ländern. Ein Hilfsangebot des Nachbarstaats liegt vor, ist aber nicht abgerufen."], ["Q4 Innenministerium, 07:45", "Ziel ist die Aufhebung des Katastrophenfalls in beiden Kreisen; sie wird nach Einschätzung des Ministeriums in 5 bis 6 Tagen erwartet. Die Pegelprognosen der beiden Hochwasserdienste stimmen überein."], ["Q5 Landkreise, 07:00", "Ein Umspannwerk ist abgeschaltet, drei Ortschaften sind ohne Strom. Eine Kläranlage ist außer Betrieb. Ein Krankenhaus wurde teilweise geräumt; die Patientinnen und Patienten wurden verlegt."], ["Q6 Landeslagezentrum, 07:30", "Meldungen aus dem neu betroffenen vierten Kreis gehen verzögert und lückenhaft ein. Über Nacht: Scheitel an der Hauptstrecke durchgelaufen, ein vierter Kreis neu betroffen, an zwei Deichen akute Sicherungsarbeiten."]]}, {"id": "ws2026-a4-cyberangriff-kreis", "kurz": "A4", "rolle": "mess", "titel": "Cyberangriff auf eine Kreisverwaltung", "sachverhalt": "Ausfall der IT der Kreisverwaltung Westmark nach einem Cyberangriff", "t0": "2026-03-09T09:00", "t0_text": "09.03.2026, 09:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Landkreis Westmark, Pressemitteilung 06.03.", "Nach einem Cyberangriff hat die Kreisverwaltung am 05.03. alle IT-Systeme vom Netz genommen. Der Verwaltungsstab des Landkreises leitet die Bewältigung."], ["Q2 Landkreis Westmark, 08.03.", "Die Auszahlung existenzsichernder Leistungen ist ausgesetzt. Betroffen sind nach den Fallzahlen von Jobcenter und Sozialamt 4.100 Leistungsberechtigte im ganzen Kreisgebiet. Notauszahlungen in bar laufen seit gestern an zwei Standorten an."], ["Q3 Landkreis Westmark, 08.03.", "Das IT-Sicherheitsteam des Landes (Dienstort Landeshauptstadt, in einem anderen Regierungsbezirk) unterstützt vor Ort. Ein vom Kreis beauftragter IT-Dienstleister arbeitet an der Wiederherstellung."], ["Q4 Landkreis Westmark, 08.03.", "Ziel ist die Wiederaufnahme der regulären Leistungsauszahlung; sie ist frühestens in drei Wochen möglich. Wann alle Fachverfahren wieder laufen, ist nicht absehbar."], ["Q5 Landkreis Westmark, 08.03.", "Integrierte Leitstelle und Rettungsdienst arbeiten in einem eigenen Netz und sind nicht betroffen. Seit dem 06.03. hat sich die Lage nicht verändert."], ["Q6 Landeslagezentrum, 09.03., 08:30", "Zum Umfang eines möglichen Datenabflusses machen Landkreis und Ermittlungsbehörden widersprüchliche Angaben; Fragen zur Wiederanlaufplanung bleiben seit Tagen unbeantwortet."]]}, {"id": "ws2026-a5-auslandsausbruch", "kurz": "A5", "rolle": "mess", "titel": "Ausbruch eines hämorrhagischen Fiebers im Ausland", "sachverhalt": "Ausbruch eines hämorrhagischen Fiebers in Land X (fiktiv) und Bedeutung für Deutschland", "t0": "2026-04-21T12:00", "t0_text": "21.04.2026, 12:00 Uhr", "raum": "Deutschland (Bund)", "material": [["Q1 Weltgesundheitsorganisation, 20.04.", "In Land X (fiktiver Staat in Ostafrika) werden seit drei Wochen Fälle eines hämorrhagischen Fiebers gemeldet: 140 bestätigte Fälle, Anstieg um 40 Prozent in der letzten Woche."], ["Q2 Nationales Referenzzentrum (fiktiv), 21.04., 09:00", "In Deutschland gibt es keine Verdachtsfälle und keine bestätigten Fälle. Die Surveillance nach Meldepflicht läuft; Fehlanzeige für die letzten sieben Tage, unverändert seit Beginn der Beobachtung."], ["Q3 Bundesgesundheitsbehörde (fiktiv), 21.04., 10:00", "Das Risiko für die Bevölkerung in Deutschland wird derzeit als sehr gering eingeschätzt. Die Gesundheitshinweise für Einreisende aus Land X an den internationalen Flughäfen verantwortet der Bund; sie werden seit 15.04. ausgegeben. Auswirkungen auf Versorgung oder Infrastruktur in Deutschland gibt es nicht."], ["Q4 Hilfsorganisationen, 21.04.", "Zwei deutsche Hilfsorganisationen prüfen die Entsendung medizinischen Personals nach Land X; entsandt wurde bisher niemand."]]}, {"id": "ws2026-a6-grossveranstaltung", "kurz": "A6", "rolle": "mess", "titel": "Unwetter bei einem Musikfestival", "sachverhalt": "Räumung eines Festivalgeländes in Lindenau nach Unwetter", "t0": "2026-07-11T20:00", "t0_text": "11.07.2026, 20:00 Uhr", "raum": "Land Nordmark (fiktiv)", "material": [["Q1 Stadt Lindenau, Einsatzleitung der städtischen Feuerwehr, 19:30", "Wegen einer Gewitterfront wurde das Festivalgelände am Stadtrand (rund 40 Hektar) geräumt; die Einsatzleitung liegt bei der Feuerwehr der Stadt. Nach der Zählung des Veranstalters über Einlasskontrollen haben rund 25.000 Besucherinnen und Besucher das Gelände verlassen und werden in Hallen und Bussen betreut. 17 Personen wurden verletzt."], ["Q2 Einsatzleitung, 19:40", "Zur Betreuung sind Betreuungszüge aus allen Regierungsbezirken des Landes herangeführt worden und im Einsatz."], ["Q3 Einsatzleitung, 19:50", "Ziel ist der Abschluss der Betreuung, also die Abreise oder Unterbringung aller Besucher; erwartet bis 23:00."], ["Q4 Mobilfunkbetreiber, 19:15", "Das Mobilfunknetz am Gelände ist überlastet; Anrufe, auch zu Angehörigen, kommen verzögert zustande."], ["Q5 Einsatzleitung, 19:55", "Zur Zahl der Verletzten und Vermissten liegen widersprüchliche Meldungen vor; Meldewege zwischen den Abschnitten sind zeitweise gestört, belastbare Lageinformationen fehlen weitgehend."], ["Q6 Einsatzleitung, 19:55", "Seit 17:00: Unwetterwarnung, Beginn der Räumung, Abbruch der Räumung nach Entwarnung, erneute Räumung, Einsturz eines Bühnenteils durch eine Sturmbö."]]}]}</script>
+<script>
+"use strict";
+var D = JSON.parse(document.getElementById("daten").textContent);
+var ACH = D.achsen; // [{key,name,frage,regeln,stufen}]
+var SPEICHER = "lead-ws-2026-sitzung" + D.sitzung;
+var app = document.getElementById("app");
+var S = null;
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function jetzt(){return new Date().toISOString();}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function sichern(){lsSet(SPEICHER,JSON.stringify(S));}
+function mischen(a){var r=a.slice(),i,j,t;for(i=r.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function neueKennung(){var z="ACDEFGHJKLMNPQRTUVWXY3479",s="",b=new Uint32Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*1e9;return x;}}).getRandomValues(b);for(var i=0;i<4;i++)s+=z[b[i]%z.length];return s;}
+function fall(id){for(var i=0;i<D.faelle.length;i++)if(D.faelle[i].id===id)return D.faelle[i];return null;}
+function wertText(w){return w===null?"offen":String(w);}
+function refText(r){return r===null?"offen":(r[0]===r[1]?String(r[0]):r[0]+" oder "+r[1]);}
+function trifft(w,r){return r===null?w===null:(w!==null&&w>=r[0]&&w<=r[1]);}
+
+function start(){
+  if(location.hash==="#neu"){try{localStorage.removeItem(SPEICHER);}catch(e){}history.replaceState(null,"",location.pathname);}
+  var alt=lsGet(SPEICHER);
+  if(alt){try{var a=JSON.parse(alt);if(a&&a.fallsatz===D.fallsatz.sha256&&a.phase!=="start"){S=a;return zeigen();}}catch(e){}}
+  S={phase:"start",fallsatz:D.fallsatz.sha256,kennung:"",gruppe:null,erfahrung:"",gestartet:null,reihenfolge:[],idx:0,ergebnisse:[],aktuell:null};
+  if(D.sitzung===1){var k=lsGet("lead-ws-2026-kennung");S.kennung=k||neueKennung();}else{S.kennung=lsGet("lead-ws-2026-kennung")||"";}
+  zeigen();
+}
+
+function zeigen(){
+  window.scrollTo(0,0);
+  if(S.phase==="start")return startseite();
+  if(S.phase==="fall")return fallseite();
+  if(S.phase==="aufloesung")return aufloesung();
+  if(S.phase==="ende")return ende();
+}
+
+function regelnHtml(){
+  var h='<h3>Grundregeln</h3><ul>';D.grundregeln.forEach(function(r){h+="<li>"+esc(r)+"</li>";});h+="</ul>";
+  h+='<h3>Prüfreihenfolge je Achse</h3><ol>';D.pruefreihenfolge.forEach(function(r){h+="<li>"+esc(r)+"</li>";});h+="</ol>";
+  return h;
+}
+function stufentabelle(){
+  var h='<table class="stufentab"><tr><th>Stufe</th>';ACH.forEach(function(a){h+="<th>"+a.key.toUpperCase()+" "+esc(a.name)+"</th>";});h+="</tr>";
+  for(var s=0;s<7;s++){h+="<tr><th>"+s+"</th>";ACH.forEach(function(a){h+="<td>"+esc(a.stufen[s])+"</td>";});h+="</tr>";}
+  return h+"</table>";
+}
+
+function startseite(){
+  var h='<div class="karte"><h2>'+esc(D.titel)+'</h2>';
+  h+='<p>'+esc(D.einleitung)+'</p>';
+  h+='<div class="hinweis"><b>Freiwillig und anonym.</b> Es werden keine Namen erfasst. Am Ende entsteht eine JSON-Datei mit einer zufälligen Kennung; sie wird nach Ansage abgegeben. Einzelergebnisse werden nicht zurückgemeldet und nicht einzelnen Personen zugeordnet. Ausgewertet und veröffentlicht werden nur zusammengefasste Ergebnisse.</div>';
+  if(D.sitzung===2){
+    h+='<h3>Gruppe</h3><p class="klein">Die Gruppe wird in der Sitzung zugeteilt.</p>';
+    h+='<label class="wahl"><input type="radio" name="gruppe" value="A"'+(S.gruppe==="A"?" checked":"")+'> Gruppe A</label>';
+    h+='<label class="wahl"><input type="radio" name="gruppe" value="B"'+(S.gruppe==="B"?" checked":"")+'> Gruppe B</label>';
+    h+='<h3>Kennung aus Sitzung 1 (freiwillig)</h3><p class="klein">Verknüpft beide Sitzungen, ohne Namen. Ist sie auf diesem Gerät gespeichert, steht sie schon hier; sonst lässt sie sich eintippen oder aus der Datei von Sitzung 1 laden. Ohne Kennung entsteht eine neue.</p>';
+    h+='<p><input id="kennung" maxlength="4" size="8" style="font:inherit;letter-spacing:.15em;text-transform:uppercase;padding:.3rem" value="'+esc(S.kennung)+'"> <input type="file" id="altdatei" accept=".json,application/json" aria-label="Datei aus Sitzung 1 laden"></p>';
+  }
+  h+='<h3>Erfahrung in der Lagearbeit (freiwillig)</h3>';
+  [["","keine Angabe"],["unter-2","unter 2 Jahre"],["2-5","2 bis 5 Jahre"],["ueber-5","mehr als 5 Jahre"]].forEach(function(o){
+    h+='<label class="wahl"><input type="radio" name="erfahrung" value="'+o[0]+'"'+(S.erfahrung===o[0]?" checked":"")+'> '+o[1]+'</label>';});
+  h+='<details class="hilfe"><summary>Grundregeln und Stufentexte ansehen</summary>'+regelnHtml()+stufentabelle()+'</details>';
+  h+='<div class="leiste"><span class="klein">Fallsatz '+esc(D.fallsatz.fassung)+' · '+esc(D.leitfaden)+'</span><button class="knopf" id="los">Mit dem Übungsfall beginnen</button></div></div>';
+  app.innerHTML=h;
+  var alt=document.getElementById("altdatei");
+  if(alt)alt.addEventListener("change",function(){var f=alt.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.kennung)document.getElementById("kennung").value=x.kennung;}catch(e){alert("Die Datei ließ sich nicht lesen.");}};r.readAsText(f);});
+  document.getElementById("los").addEventListener("click",function(){
+    var e=document.querySelector('input[name="erfahrung"]:checked');S.erfahrung=e?e.value:"";
+    if(D.sitzung===2){
+      var g=document.querySelector('input[name="gruppe"]:checked');if(!g){alert("Bitte die zugeteilte Gruppe wählen.");return;}S.gruppe=g.value;
+      var k=(document.getElementById("kennung").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");S.kennung=k.length===4?k:neueKennung();
+    }
+    lsSet("lead-ws-2026-kennung",S.kennung);
+    S.gestartet=jetzt();S.reihenfolge=reihenfolgeBilden();S.idx=0;S.ergebnisse=[];S.phase="fall";neuerFall();sichern();zeigen();
+  });
+}
+
+function reihenfolgeBilden(){
+  var ue=D.faelle.filter(function(f){return f.rolle==="uebung";}).map(function(f){return {id:f.id,bedingung:D.sitzung===2?"pruefen":"erstellen",uebung:true};});
+  var mess=D.faelle.filter(function(f){return f.rolle==="mess";});
+  if(D.sitzung===1)return ue.concat(mischen(mess).map(function(f){return {id:f.id,bedingung:"erstellen",uebung:false};}));
+  var erst=S.gruppe==="A"?"C":"D";
+  var E=mischen(mess.filter(function(f){return f.satz===erst;})).map(function(f){return {id:f.id,bedingung:"erstellen",uebung:false};});
+  var P=mischen(mess.filter(function(f){return f.satz!==erst;})).map(function(f){return {id:f.id,bedingung:"pruefen",uebung:false};});
+  var r=[],aZuerst=Math.random()<0.5,i;
+  for(i=0;i<Math.max(E.length,P.length);i++){var x=aZuerst?[E[i],P[i]]:[P[i],E[i]];x.forEach(function(y){if(y)r.push(y);});}
+  return ue.concat(r);
+}
+
+function neuerFall(){
+  var r=S.reihenfolge[S.idx],f=fall(r.id),w={};
+  ACH.forEach(function(a){w[a.key]=(r.bedingung==="pruefen")?f.vorschlag[a.key]:undefined;});
+  S.aktuell={werte:w,unsicher:[],beginn:jetzt()};
+}
+
+function fallseite(){
+  var r=S.reihenfolge[S.idx],f=fall(r.id),pr=r.bedingung==="pruefen";
+  var messNr=S.reihenfolge.slice(0,S.idx+1).filter(function(x){return !x.uebung;}).length,messGes=S.reihenfolge.filter(function(x){return !x.uebung;}).length;
+  var h='<div class="raster"><section class="karte fall" aria-label="Fall"><h2>'+(r.uebung?"Übungsfall: ":"")+esc(f.titel)+'</h2>';
+  h+='<div class="meta"><b>Sachverhalt</b><span>'+esc(f.sachverhalt)+'</span><b>t0</b><span>'+esc(f.t0_text)+'</span><b>Referenzraum</b><span>'+esc(f.raum)+'</span></div>';
+  f.material.forEach(function(m){h+='<div class="quelle"><div class="q">'+esc(m[0])+'</div>'+esc(m[1])+'</div>';});
+  h+='<details class="hilfe"><summary>Grundregeln und Stufentexte</summary>'+regelnHtml()+stufentabelle()+'</details></section>';
+  h+='<section class="karte" aria-label="Lagenradar">';
+  if(pr)h+='<div class="hinweis warn"><b>KI-Entwurf prüfen.</b> Die Werte sind mit einem KI-Entwurf vorbelegt (orange markiert, Begründung je Achse). Jede Achse prüfen, Werte bei Bedarf ändern, dann freigeben. KI-Entwürfe können Fehler enthalten.</div>';
+  else h+='<div class="hinweis">Je Achse eine Stufe oder „offen“ wählen. „unsicher“ markieren, wo die Entscheidung schwerfällt.</div>';
+  ACH.forEach(function(a){
+    var w=S.aktuell.werte[a.key];
+    h+='<div class="achse"><div class="kopf"><span class="name">'+a.key.toUpperCase()+' '+esc(a.name)+'</span><label class="unsicher"><input type="checkbox" data-u="'+a.key+'"'+(S.aktuell.unsicher.indexOf(a.key)>=0?" checked":"")+'> unsicher</label></div>';
+    if(pr)h+='<div class="vorschlagtext"><b>KI-Entwurf: '+esc(wertText(f.vorschlag[a.key]))+'</b> · '+esc(f.vbegr[a.key])+'</div>';
+    h+='<div class="stufen" role="group" aria-label="'+esc(a.name)+'">';
+    for(var s=0;s<=6;s++)h+='<button type="button" class="stufe'+(pr&&f.vorschlag[a.key]===s?" vorschlag":"")+'" data-a="'+a.key+'" data-w="'+s+'" aria-pressed="'+(w===s)+'" title="'+esc(a.stufen[s])+'">'+s+'</button>';
+    h+='<button type="button" class="stufe offen'+(pr&&f.vorschlag[a.key]===null?" vorschlag":"")+'" data-a="'+a.key+'" data-w="offen" aria-pressed="'+(w===null)+'">offen</button></div>';
+    h+='<div class="gewaehlt" id="g-'+a.key+'">'+gewaehltText(a,w)+'</div>';
+    h+='<details class="hilfe"><summary>Kodierhilfe '+a.key.toUpperCase()+'</summary><p><b>'+esc(a.frage)+'</b></p><ul>';
+    a.regeln.forEach(function(x){h+="<li>"+esc(x)+"</li>";});
+    h+='</ul><table>';a.stufen.forEach(function(t,i){h+="<tr><td><b>"+i+"</b></td><td>"+esc(t)+"</td></tr>";});h+='</table></details></div>';
+  });
+  h+='<div class="leiste"><span class="fortschritt">'+(r.uebung?"Übungsfall (wird nicht gewertet)":"Fall "+messNr+" von "+messGes)+'</span><button class="knopf" id="weiter" disabled>'+(pr?"Freigeben und weiter":"Abschließen und weiter")+'</button></div></section></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".stufe").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-a"),v=b.getAttribute("data-w");S.aktuell.werte[k]=(v==="offen")?null:parseInt(v,10);
+    app.querySelectorAll('.stufe[data-a="'+k+'"]').forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+    document.getElementById("g-"+k).innerHTML=gewaehltText(ACH.filter(function(a){return a.key===k;})[0],S.aktuell.werte[k]);
+    pruefeVollstaendig();sichern();});});
+  app.querySelectorAll("input[data-u]").forEach(function(c){c.addEventListener("change",function(){
+    var k=c.getAttribute("data-u"),u=S.aktuell.unsicher.filter(function(x){return x!==k;});if(c.checked)u.push(k);S.aktuell.unsicher=u;sichern();});});
+  document.getElementById("weiter").addEventListener("click",abschliessen);
+  pruefeVollstaendig();
+}
+function gewaehltText(a,w){return w===undefined?"noch keine Auswahl":(w===null?"offen":w+": "+esc(a.stufen[w]));}
+function pruefeVollstaendig(){var ok=ACH.every(function(a){return S.aktuell.werte[a.key]!==undefined;});document.getElementById("weiter").disabled=!ok;}
+
+function abschliessen(){
+  var r=S.reihenfolge[S.idx],f=fall(r.id),ende=jetzt(),w={};
+  ACH.forEach(function(a){w[a.key]=S.aktuell.werte[a.key];});
+  var e={id:f.id,kurz:f.kurz,uebung:!!r.uebung,bedingung:r.bedingung,position:S.idx,beginn:S.aktuell.beginn,ende:ende,
+    dauer_s:Math.round((Date.parse(ende)-Date.parse(S.aktuell.beginn))/1000),werte:w,unsicher:S.aktuell.unsicher.slice()};
+  if(r.bedingung==="pruefen")e.geaendert=ACH.filter(function(a){return w[a.key]!==f.vorschlag[a.key];}).map(function(a){return a.key;});
+  S.ergebnisse.push(e);
+  if(r.uebung){S.phase="aufloesung";}else{S.idx++;if(S.idx>=S.reihenfolge.length)S.phase="ende";else neuerFall();}
+  sichern();zeigen();
+}
+
+function aufloesung(){
+  var e=S.ergebnisse[S.ergebnisse.length-1],f=fall(e.id);
+  var h='<div class="karte"><h2>Auflösung des Übungsfalls</h2><p>'+esc(f.titel)+'. Der Übungsfall wird nicht gewertet.</p>';
+  h+='<table class="vergleich"><tr><th>Achse</th><th>Eigene Kodierung</th>'+(e.bedingung==="pruefen"?"<th>KI-Entwurf</th>":"")+'<th>Referenz</th><th>Begründung der Referenz</th></tr>';
+  ACH.forEach(function(a){var w=e.werte[a.key],ok=trifft(w,f.ref[a.key]);
+    h+='<tr><td>'+a.key.toUpperCase()+' '+esc(a.name)+'</td><td class="'+(ok?"ok":"nein")+'">'+esc(wertText(w))+(ok?" ✓":" ✗")+'</td>'+(e.bedingung==="pruefen"?'<td>'+esc(wertText(f.vorschlag[a.key]))+'</td>':'')+'<td>'+esc(refText(f.ref[a.key]))+'</td><td>'+esc(f.grund[a.key])+'</td></tr>';});
+  h+='</table>';
+  h+='<div class="hinweis">Ab jetzt folgen die Messfälle. Sie werden ohne Auflösung bearbeitet; Rückfragen zu Inhalten bitte erst nach Abschluss stellen.</div>';
+  h+='<div class="leiste"><span></span><button class="knopf" id="weiter">Zu den Messfällen</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById("weiter").addEventListener("click",function(){S.idx++;S.phase="fall";neuerFall();sichern();zeigen();});
+}
+
+function exportObjekt(){
+  return {format:"ki-lead-kodierung/1",workshop:D.workshop,sitzung:D.sitzung,kennung:S.kennung,gruppe:S.gruppe,
+    fallsatz:{fassung:D.fallsatz.fassung,sha256:D.fallsatz.sha256},leitfaden:D.leitfaden,datei:D.dateiname,
+    angaben:{erfahrung:S.erfahrung},gestartet:S.gestartet,exportiert:jetzt(),
+    reihenfolge:S.reihenfolge.map(function(r){return fall(r.id).kurz;}),faelle:S.ergebnisse};
+}
+function herunterladen(){
+  var x=exportObjekt(),blob=new Blob([JSON.stringify(x,null,1)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="LEAD-Kodierung_Sitzung"+D.sitzung+"_"+S.kennung+".json";
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  S.exportiert=true;sichern();document.getElementById("status").textContent="Datei erzeugt: "+a.download+" (im Download-Ordner).";
+}
+
+function ende(){
+  var h='<div class="karte"><h2>Geschafft – vielen Dank!</h2>';
+  h+='<p>Alle Fälle sind bearbeitet. Jetzt die Ergebnisdatei speichern und nach Ansage abgeben.</p>';
+  h+='<p><button class="knopf" id="speichern">Ergebnisdatei speichern (JSON)</button></p><p id="status" class="klein" role="status">'+(S.exportiert?"Die Datei wurde bereits erzeugt; erneutes Speichern ist möglich.":"")+'</p>';
+  h+='<h3>Kennung</h3><p class="kennung">'+esc(S.kennung)+'</p>';
+  h+='<p class="klein">'+(D.sitzung===1?"Die Kennung ist auf diesem Gerät gespeichert und wird morgen automatisch übernommen. Wer mag, notiert sie sich zusätzlich.":"Die Kennung steht auch im Dateinamen.")+'</p>';
+  h+='<details class="hilfe"><summary>Inhalt der Datei ansehen</summary><pre style="white-space:pre-wrap;font-size:.8rem">'+esc(JSON.stringify(exportObjekt(),null,1))+'</pre></details></div>';
+  app.innerHTML=h;
+  document.getElementById("speichern").addEventListener("click",herunterladen);
+}
+
+start();
+</script>
+</body>
+</html>
