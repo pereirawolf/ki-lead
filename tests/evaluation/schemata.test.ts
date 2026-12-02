@@ -322,7 +322,7 @@ describe("Modellbewertung: Schemata", () => {
     const { bewertung: pruefen } = pruefer();
     for (const name of jsonIn("evaluation/ergebnisse")) {
       const inhalt = lies(`evaluation/ergebnisse/${name}`);
-      if (inhalt.format === "ki-lead-workshop-auswertung/1") continue; // eigener Test unten
+      if (inhalt.format === "ki-lead-workshop-auswertung/1" || inhalt.format === "ki-lead-gegenpruefung-auswertung/1") continue; // eigene Tests unten
       for (const b of Array.isArray(inhalt) ? inhalt : [inhalt]) expect(pruefen(b), `${name}: ${JSON.stringify(pruefen.errors)}`).toBe(true);
     }
   });
@@ -334,6 +334,21 @@ describe("Modellbewertung: Schemata", () => {
       const text = readFileSync(repoPfad(`evaluation/ergebnisse/${name}`), "utf-8");
       expect(text, name).not.toMatch(/"(kennung|dateien|befunde)"\s*:/);
       expect(text, name).not.toMatch(/LEAD-Kodierung_Sitzung\d_/);
+      expect(existsSync(repoPfad(`evaluation/ergebnisse/${name.replace(/\.json$/, ".md")}`)), `${name}: Bericht fehlt`).toBe(true);
+    }
+  });
+
+  it("Auswertungen der KI-Gegenprüfung enthalten keine Laufkennungen, nennen Plan und Eingabedatensatz und haben einen Bericht", () => {
+    const auswertungen = jsonIn("evaluation/ergebnisse").filter((n) => lies(`evaluation/ergebnisse/${n}`).format === "ki-lead-gegenpruefung-auswertung/1");
+    expect(auswertungen.length).toBeGreaterThan(0);
+    const plan = readFileSync(repoPfad("evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md"), "utf-8");
+    for (const name of auswertungen) {
+      const text = readFileSync(repoPfad(`evaluation/ergebnisse/${name}`), "utf-8");
+      const inhalt = JSON.parse(text);
+      expect(text, name).not.toMatch(/"L-[0-9A-Z]{6}"|"lauf"\s*:|"begruendung"\s*:/);
+      expect(inhalt.simuliert, name).toBe(false);
+      expect(plan, `${name}: Eingabedatensatz nicht im Plan`).toContain(inhalt.eingabe_sha256);
+      expect(existsSync(repoPfad(inhalt.plan)), `${name}: Plan fehlt`).toBe(true);
       expect(existsSync(repoPfad(`evaluation/ergebnisse/${name.replace(/\.json$/, ".md")}`)), `${name}: Bericht fehlt`).toBe(true);
     }
   });

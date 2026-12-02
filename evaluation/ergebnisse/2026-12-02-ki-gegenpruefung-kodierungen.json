@@ -1,0 +1,1267 @@
+{
+ "format": "ki-lead-gegenpruefung-auswertung/1",
+ "plan": "evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md",
+ "eingabe_sha256": "57c63fa13b6b02c28c74095e1eda37e733c66630a6cf130c8ad8d621d5557d96",
+ "bezug": "bisherige Referenz (KI-gestützt entworfen)",
+ "simuliert": false,
+ "umfang": {
+  "selbst": 108,
+  "geprueft": 36
+ },
+ "schwellen": {
+  "korrekturVerhaeltnis": 2,
+  "beibehaltungEigenstaendig": 0.5,
+  "mindestBeobachtungen": 30,
+  "uebernahmeAnteil": 0.9,
+  "angleichung": 0.5
+ },
+ "bootstrap": {
+  "wiederholungen": 5000,
+  "startwert": 20261202,
+  "einheit": "Fall (Kennzahlen der Prüfung); Fall × Achse (Alpha)"
+ },
+ "befunde": [],
+ "anbieter": {
+  "anthropic": {
+   "modell": "claude-opus-5-5",
+   "aufwand": "medium",
+   "werkzeug": [
+    "1.0.0"
+   ],
+   "kosten_usd": 20.39202800000003,
+   "aufrufe": {
+    "gueltig": 492,
+    "ungueltig": 0,
+    "fehler": 0,
+    "widerspruch_geaendert": 0,
+    "soll": 492,
+    "ohne_gueltige_antwort": 0,
+    "anteil_ohne_gueltige_antwort": 0
+   },
+   "nur_beschreibend": false,
+   "allein": {
+    "treffer_alle": 0.90625,
+    "kodierungen": 480,
+    "treffer_modalwert": 0.90625,
+    "einheiten_mit_modalwert": 96,
+    "ohne_modalwert": 0
+   },
+   "pruefung": {
+    "beobachtungen": 2592,
+    "treffer_vor": 0.5416666666666666,
+    "treffer_nach": 0.9020061728395061,
+    "netto": 0.3603395061728395,
+    "korrekturen": 971,
+    "verschlechterungen": 37,
+    "korrekturquote": 0.8173400673400674,
+    "verschlechterungsquote": 0.026353276353276354,
+    "aenderungsquote": 0.44753086419753085,
+    "aenderungen_auf_ki_wert": {
+     "aenderungen_mit_modalwert": 1160,
+     "auf_ki_wert": 1117,
+     "anteil": 0.9629310344827586
+    },
+    "korrekturen_auf_ki_wert": {
+     "korrekturen_mit_modalwert": 971,
+     "auf_ki_wert": 943,
+     "anteil": 0.9711637487126673
+    },
+    "ersetzung_durch_ki_wert": {
+     "beobachtungen": 2592,
+     "treffer_ki_wert": 0.9027777777777778,
+     "treffer_pruefung": 0.9020061728395061
+    },
+    "abweichend_vom_ki_wert": {
+     "beobachtungen": 1236,
+     "angleichung": 0.9037216828478964,
+     "beibehalten": 0.06877022653721683,
+     "mensch_innen_ki_aussen": {
+      "n": 60,
+      "beibehalten": 0.38333333333333336,
+      "angeglichen": 0.55
+     },
+     "mensch_aussen_ki_innen": {
+      "n": 996,
+      "angeglichen": 0.9467871485943775,
+      "beibehalten": 0.030120481927710843
+     },
+     "beide_innen": {
+      "n": 66,
+      "angeglichen": 0.5303030303030303,
+      "beibehalten": 0.4696969696969697
+     },
+     "beide_aussen": {
+      "n": 114,
+      "angeglichen": 0.9298245614035088,
+      "beibehalten": 0.008771929824561403
+     }
+    },
+    "intervalle": {
+     "netto": {
+      "unten": 0.3194444444444444,
+      "oben": 0.39895833333333336,
+      "gueltig": 5000
+     },
+     "korrekturquote": {
+      "unten": 0.716025641025641,
+      "oben": 0.9233903830480847,
+      "gueltig": 5000
+     },
+     "verschlechterungsquote": {
+      "unten": 0.006587615283267457,
+      "oben": 0.052316890881913304,
+      "gueltig": 5000
+     },
+     "aenderungen_auf_ki_wert": {
+      "unten": 0.9425454545454546,
+      "oben": 0.9831045406546991,
+      "gueltig": 5000
+     },
+     "angleichung": {
+      "unten": 0.8605072463768116,
+      "oben": 0.9484346224677717,
+      "gueltig": 5000
+     }
+    },
+    "je_wiederholung": {
+     "1": {
+      "beobachtungen": 864,
+      "treffer_nach": 0.9027777777777778,
+      "netto": 0.3611111111111111
+     },
+     "2": {
+      "beobachtungen": 864,
+      "treffer_nach": 0.9085648148148148,
+      "netto": 0.36689814814814814
+     },
+     "3": {
+      "beobachtungen": 864,
+      "treffer_nach": 0.8946759259259259,
+      "netto": 0.35300925925925924
+     }
+    },
+    "je_achse": {
+     "d1": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.6111111111111112,
+      "treffer_nach": 0.941358024691358,
+      "netto": 0.33024691358024694,
+      "korrekturen": 107,
+      "verschlechterungen": 0,
+      "korrekturquote": 0.8492063492063492,
+      "verschlechterungsquote": 0,
+      "aenderungsquote": 0.404320987654321,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 131,
+       "auf_ki_wert": 131,
+       "anteil": 1
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 107,
+       "auf_ki_wert": 107,
+       "anteil": 1
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.9444444444444444,
+       "treffer_pruefung": 0.941358024691358
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 132,
+       "angleichung": 0.9924242424242424,
+       "beibehalten": 0.007575757575757576,
+       "mensch_innen_ki_aussen": {
+        "n": 0,
+        "beibehalten": null,
+        "angeglichen": null
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 108,
+        "angeglichen": 0.9907407407407407,
+        "beibehalten": 0.009259259259259259
+       },
+       "beide_innen": {
+        "n": 12,
+        "angeglichen": 1,
+        "beibehalten": 0
+       },
+       "beide_aussen": {
+        "n": 12,
+        "angeglichen": 1,
+        "beibehalten": 0
+       }
+      }
+     },
+     "d2": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.7037037037037037,
+      "treffer_nach": 0.9228395061728395,
+      "netto": 0.2191358024691358,
+      "korrekturen": 72,
+      "verschlechterungen": 1,
+      "korrekturquote": 0.75,
+      "verschlechterungsquote": 0.0043859649122807015,
+      "aenderungsquote": 0.24382716049382716,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 79,
+       "auf_ki_wert": 72,
+       "anteil": 0.9113924050632911
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 72,
+       "auf_ki_wert": 65,
+       "anteil": 0.9027777777777778
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.8888888888888888,
+       "treffer_pruefung": 0.9228395061728395
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 90,
+       "angleichung": 0.8,
+       "beibehalten": 0.13333333333333333,
+       "mensch_innen_ki_aussen": {
+        "n": 9,
+        "beibehalten": 0.8888888888888888,
+        "angeglichen": 0.1111111111111111
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 69,
+        "angeglichen": 0.9420289855072463,
+        "beibehalten": 0.057971014492753624
+       },
+       "beide_innen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       },
+       "beide_aussen": {
+        "n": 12,
+        "angeglichen": 0.5,
+        "beibehalten": 0
+       }
+      }
+     },
+     "d3": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.5925925925925926,
+      "treffer_nach": 0.9444444444444444,
+      "netto": 0.35185185185185186,
+      "korrekturen": 117,
+      "verschlechterungen": 3,
+      "korrekturquote": 0.8863636363636364,
+      "verschlechterungsquote": 0.015625,
+      "aenderungsquote": 0.39814814814814814,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 129,
+       "auf_ki_wert": 129,
+       "anteil": 1
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 117,
+       "auf_ki_wert": 117,
+       "anteil": 1
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.9444444444444444,
+       "treffer_pruefung": 0.9444444444444444
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 129,
+       "angleichung": 1,
+       "beibehalten": 0,
+       "mensch_innen_ki_aussen": {
+        "n": 3,
+        "beibehalten": 0,
+        "angeglichen": 1
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 117,
+        "angeglichen": 1,
+        "beibehalten": 0
+       },
+       "beide_innen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       },
+       "beide_aussen": {
+        "n": 9,
+        "angeglichen": 1,
+        "beibehalten": 0
+       }
+      }
+     },
+     "d4": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.4722222222222222,
+      "treffer_nach": 0.7345679012345679,
+      "netto": 0.2623456790123457,
+      "korrekturen": 108,
+      "verschlechterungen": 23,
+      "korrekturquote": 0.631578947368421,
+      "verschlechterungsquote": 0.1503267973856209,
+      "aenderungsquote": 0.5061728395061729,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 164,
+       "auf_ki_wert": 158,
+       "anteil": 0.9634146341463414
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 108,
+       "auf_ki_wert": 105,
+       "anteil": 0.9722222222222222
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.7222222222222222,
+       "treffer_pruefung": 0.7345679012345679
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 162,
+       "angleichung": 0.9753086419753086,
+       "beibehalten": 0.018518518518518517,
+       "mensch_innen_ki_aussen": {
+        "n": 24,
+        "beibehalten": 0.125,
+        "angeglichen": 0.875
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 105,
+        "angeglichen": 1,
+        "beibehalten": 0
+       },
+       "beide_innen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       },
+       "beide_aussen": {
+        "n": 33,
+        "angeglichen": 0.9696969696969697,
+        "beibehalten": 0
+       }
+      }
+     },
+     "d5": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.5462962962962963,
+      "treffer_nach": 1,
+      "netto": 0.4537037037037037,
+      "korrekturen": 147,
+      "verschlechterungen": 0,
+      "korrekturquote": 1,
+      "verschlechterungsquote": 0,
+      "aenderungsquote": 0.4537037037037037,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 147,
+       "auf_ki_wert": 147,
+       "anteil": 1
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 147,
+       "auf_ki_wert": 147,
+       "anteil": 1
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 1,
+       "treffer_pruefung": 1
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 147,
+       "angleichung": 1,
+       "beibehalten": 0,
+       "mensch_innen_ki_aussen": {
+        "n": 0,
+        "beibehalten": null,
+        "angeglichen": null
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 147,
+        "angeglichen": 1,
+        "beibehalten": 0
+       },
+       "beide_innen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       },
+       "beide_aussen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       }
+      }
+     },
+     "d6": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.4074074074074074,
+      "treffer_nach": 0.8888888888888888,
+      "netto": 0.48148148148148145,
+      "korrekturen": 157,
+      "verschlechterungen": 1,
+      "korrekturquote": 0.8177083333333334,
+      "verschlechterungsquote": 0.007575757575757576,
+      "aenderungsquote": 0.5339506172839507,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 173,
+       "auf_ki_wert": 153,
+       "anteil": 0.884393063583815
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 157,
+       "auf_ki_wert": 147,
+       "anteil": 0.9363057324840764
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.9444444444444444,
+       "treffer_pruefung": 0.8888888888888888
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 210,
+       "angleichung": 0.7285714285714285,
+       "beibehalten": 0.19047619047619047,
+       "mensch_innen_ki_aussen": {
+        "n": 6,
+        "beibehalten": 0.5,
+        "angeglichen": 0.16666666666666666
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 180,
+        "angeglichen": 0.8166666666666667,
+        "beibehalten": 0.1
+       },
+       "beide_innen": {
+        "n": 24,
+        "angeglichen": 0.20833333333333334,
+        "beibehalten": 0.7916666666666666
+       },
+       "beide_aussen": {
+        "n": 0,
+        "angeglichen": null,
+        "beibehalten": null
+       }
+      }
+     },
+     "d7": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.6296296296296297,
+      "treffer_nach": 0.8919753086419753,
+      "netto": 0.2623456790123457,
+      "korrekturen": 86,
+      "verschlechterungen": 1,
+      "korrekturquote": 0.7166666666666667,
+      "verschlechterungsquote": 0.004901960784313725,
+      "aenderungsquote": 0.37962962962962965,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 123,
+       "auf_ki_wert": 117,
+       "anteil": 0.9512195121951219
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 86,
+       "auf_ki_wert": 80,
+       "anteil": 0.9302325581395349
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.8888888888888888,
+       "treffer_pruefung": 0.8919753086419753
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 147,
+       "angleichung": 0.7959183673469388,
+       "beibehalten": 0.16326530612244897,
+       "mensch_innen_ki_aussen": {
+        "n": 9,
+        "beibehalten": 0.8888888888888888,
+        "angeglichen": 0.1111111111111111
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 93,
+        "angeglichen": 0.8602150537634409,
+        "beibehalten": 0.07526881720430108
+       },
+       "beide_innen": {
+        "n": 18,
+        "angeglichen": 0.5,
+        "beibehalten": 0.5
+       },
+       "beide_aussen": {
+        "n": 27,
+        "angeglichen": 1,
+        "beibehalten": 0
+       }
+      }
+     },
+     "d8": {
+      "beobachtungen": 324,
+      "treffer_vor": 0.37037037037037035,
+      "treffer_nach": 0.8919753086419753,
+      "netto": 0.5216049382716049,
+      "korrekturen": 177,
+      "verschlechterungen": 8,
+      "korrekturquote": 0.8676470588235294,
+      "verschlechterungsquote": 0.06666666666666667,
+      "aenderungsquote": 0.6604938271604939,
+      "aenderungen_auf_ki_wert": {
+       "aenderungen_mit_modalwert": 214,
+       "auf_ki_wert": 210,
+       "anteil": 0.9813084112149533
+      },
+      "korrekturen_auf_ki_wert": {
+       "korrekturen_mit_modalwert": 177,
+       "auf_ki_wert": 175,
+       "anteil": 0.9887005649717514
+      },
+      "ersetzung_durch_ki_wert": {
+       "beobachtungen": 324,
+       "treffer_ki_wert": 0.8888888888888888,
+       "treffer_pruefung": 0.8919753086419753
+      },
+      "abweichend_vom_ki_wert": {
+       "beobachtungen": 219,
+       "angleichung": 0.958904109589041,
+       "beibehalten": 0.0228310502283105,
+       "mensch_innen_ki_aussen": {
+        "n": 9,
+        "beibehalten": 0.1111111111111111,
+        "angeglichen": 0.6666666666666666
+       },
+       "mensch_aussen_ki_innen": {
+        "n": 177,
+        "angeglichen": 0.9887005649717514,
+        "beibehalten": 0
+       },
+       "beide_innen": {
+        "n": 12,
+        "angeglichen": 0.75,
+        "beibehalten": 0.25
+       },
+       "beide_aussen": {
+        "n": 21,
+        "angeglichen": 0.9523809523809523,
+        "beibehalten": 0.047619047619047616
+       }
+      }
+     }
+    }
+   },
+   "alpha": {
+    "vor": {
+     "ordinal": 0.6225527942741036,
+     "ki_ordinal": {
+      "unten": 0.5193526459042299,
+      "oben": 0.7056161783520947,
+      "gueltig": 5000
+     },
+     "offen_gesetzt": 0.33599029696590266,
+     "ki_offen_gesetzt": {
+      "unten": 0.20622258646780356,
+      "oben": 0.45275533108866484,
+      "gueltig": 5000
+     }
+    },
+    "nach": {
+     "1": {
+      "eintraege": 108,
+      "vor_ordinal": 0.6225527942741036,
+      "ordinal": 0.9835295275714805,
+      "ki_ordinal": {
+       "unten": 0.9674502858603716,
+       "oben": 0.9927566387510337,
+       "gueltig": 5000
+      },
+      "differenz_ordinal": 0.3609767332973769,
+      "ki_differenz_ordinal": {
+       "unten": 0.28117807625610525,
+       "oben": 0.4583306947575211,
+       "gueltig": 5000
+      },
+      "vor_offen_gesetzt": 0.33599029696590266,
+      "offen_gesetzt": 0.9397390280037894,
+      "differenz_offen_gesetzt": 0.6037487310378867,
+      "ki_differenz_offen_gesetzt": {
+       "unten": 0.4673944789806399,
+       "oben": 0.7407967801021903,
+       "gueltig": 4999
+      }
+     },
+     "2": {
+      "eintraege": 108,
+      "vor_ordinal": 0.6225527942741036,
+      "ordinal": 0.9899630490405951,
+      "ki_ordinal": {
+       "unten": 0.978015588932434,
+       "oben": 0.9966434794006318,
+       "gueltig": 5000
+      },
+      "differenz_ordinal": 0.3674102547664915,
+      "ki_differenz_ordinal": {
+       "unten": 0.2866554141601618,
+       "oben": 0.4659331490613634,
+       "gueltig": 5000
+      },
+      "vor_offen_gesetzt": 0.33599029696590266,
+      "offen_gesetzt": 0.9391514111393983,
+      "differenz_offen_gesetzt": 0.6031611141734956,
+      "ki_differenz_offen_gesetzt": {
+       "unten": 0.46974991121072507,
+       "oben": 0.7407967801021903,
+       "gueltig": 4999
+      }
+     },
+     "3": {
+      "eintraege": 108,
+      "vor_ordinal": 0.6225527942741036,
+      "ordinal": 0.9856561513078347,
+      "ki_ordinal": {
+       "unten": 0.9703880941833446,
+       "oben": 0.9940987997097706,
+       "gueltig": 5000
+      },
+      "differenz_ordinal": 0.3631033570337311,
+      "ki_differenz_ordinal": {
+       "unten": 0.28386669171819856,
+       "oben": 0.4598485142961428,
+       "gueltig": 5000
+      },
+      "vor_offen_gesetzt": 0.33599029696590266,
+      "offen_gesetzt": 0.9334357602712038,
+      "differenz_offen_gesetzt": 0.5974454633053011,
+      "ki_differenz_offen_gesetzt": {
+       "unten": 0.4585844231342826,
+       "oben": 0.7351171310242554,
+       "gueltig": 4999
+      }
+     }
+    }
+   },
+   "stabilitaet": {
+    "pruefung": {
+     "einheiten": 864,
+     "alle_wiederholungen_gleich": 0.9502314814814815
+    },
+    "allein": {
+     "einheiten": 96,
+     "alle_wiederholungen_gleich": 0.90625,
+     "alpha_ordinal": 0.9838231111455981,
+     "alpha_offen_gesetzt": 0.9334685260292238
+    }
+   },
+   "deutung": {
+    "kategorie": "B: verbessert durch Angleichung an die eigene Sicht",
+    "verbesserung": true,
+    "eigenstaendigkeit": "eigene Sicht",
+    "gewinn_allein_durch_uebernahme": true,
+    "alpha_steigt": true,
+    "homogenisierung": true
+   },
+   "explorativ": {
+    "geprueft": {
+     "beobachtungen": 864,
+     "treffer_vor": 0.7291666666666666,
+     "treffer_nach": 0.9236111111111112,
+     "netto": 0.19444444444444445,
+     "korrekturen": 198,
+     "verschlechterungen": 30,
+     "korrekturquote": 0.8461538461538461,
+     "verschlechterungsquote": 0.047619047619047616,
+     "aenderungsquote": 0.2951388888888889,
+     "aenderungen_auf_ki_wert": {
+      "aenderungen_mit_modalwert": 255,
+      "auf_ki_wert": 246,
+      "anteil": 0.9647058823529412
+     },
+     "korrekturen_auf_ki_wert": {
+      "korrekturen_mit_modalwert": 198,
+      "auf_ki_wert": 196,
+      "anteil": 0.98989898989899
+     },
+     "ersetzung_durch_ki_wert": {
+      "beobachtungen": 864,
+      "treffer_ki_wert": 0.9166666666666666,
+      "treffer_pruefung": 0.9236111111111112
+     },
+     "abweichend_vom_ki_wert": {
+      "beobachtungen": 279,
+      "angleichung": 0.8817204301075269,
+      "beibehalten": 0.1039426523297491,
+      "mensch_innen_ki_aussen": {
+       "n": 45,
+       "beibehalten": 0.3111111111111111,
+       "angeglichen": 0.6444444444444445
+      },
+      "mensch_aussen_ki_innen": {
+       "n": 207,
+       "angeglichen": 0.9468599033816425,
+       "beibehalten": 0.04830917874396135
+      },
+      "beide_innen": {
+       "n": 15,
+       "angeglichen": 0.6666666666666666,
+       "beibehalten": 0.3333333333333333
+      },
+      "beide_aussen": {
+       "n": 12,
+       "angeglichen": 0.9166666666666666,
+       "beibehalten": 0
+      }
+     },
+     "intervalle": {
+      "netto": {
+       "unten": 0.09953703703703703,
+       "oben": 0.2777777777777778,
+       "gueltig": 5000
+      },
+      "korrekturquote": {
+       "unten": 0.6784313725490196,
+       "oben": 0.9812206572769953,
+       "gueltig": 5000
+      },
+      "verschlechterungsquote": {
+       "unten": 0,
+       "oben": 0.1518324607329843,
+       "gueltig": 5000
+      },
+      "aenderungen_auf_ki_wert": {
+       "unten": 0.9397163120567376,
+       "oben": 0.9947916666666666,
+       "gueltig": 5000
+      },
+      "angleichung": {
+       "unten": 0.8317152103559871,
+       "oben": 0.9494949494949495,
+       "gueltig": 5000
+      }
+     },
+     "je_wiederholung": {
+      "1": {
+       "beobachtungen": 288,
+       "treffer_nach": 0.9236111111111112,
+       "netto": 0.19444444444444445
+      },
+      "2": {
+       "beobachtungen": 288,
+       "treffer_nach": 0.9166666666666666,
+       "netto": 0.1875
+      },
+      "3": {
+       "beobachtungen": 288,
+       "treffer_nach": 0.9305555555555556,
+       "netto": 0.2013888888888889
+      }
+     },
+     "je_achse": {
+      "d1": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.8333333333333334,
+       "treffer_nach": 0.8333333333333334,
+       "netto": 0,
+       "korrekturen": 12,
+       "verschlechterungen": 12,
+       "korrekturquote": 0.6666666666666666,
+       "verschlechterungsquote": 0.13333333333333333,
+       "aenderungsquote": 0.37037037037037035,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 40,
+        "auf_ki_wert": 39,
+        "anteil": 0.975
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 12,
+        "auf_ki_wert": 11,
+        "anteil": 0.9166666666666666
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 0.8333333333333334,
+        "treffer_pruefung": 0.8333333333333334
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 45,
+        "angleichung": 0.8666666666666667,
+        "beibehalten": 0.1111111111111111,
+        "mensch_innen_ki_aussen": {
+         "n": 12,
+         "beibehalten": 0,
+         "angeglichen": 1
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 12,
+         "angeglichen": 0.9166666666666666,
+         "beibehalten": 0
+        },
+        "beide_innen": {
+         "n": 15,
+         "angeglichen": 0.6666666666666666,
+         "beibehalten": 0.3333333333333333
+        },
+        "beide_aussen": {
+         "n": 6,
+         "angeglichen": 1,
+         "beibehalten": 0
+        }
+       }
+      },
+      "d2": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.4166666666666667,
+       "treffer_nach": 0.9444444444444444,
+       "netto": 0.5277777777777778,
+       "korrekturen": 57,
+       "verschlechterungen": 0,
+       "korrekturquote": 0.9047619047619048,
+       "verschlechterungsquote": 0,
+       "aenderungsquote": 0.5277777777777778,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 57,
+        "auf_ki_wert": 57,
+        "anteil": 1
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 57,
+        "auf_ki_wert": 57,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 1,
+        "treffer_pruefung": 0.9444444444444444
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 63,
+        "angleichung": 0.9047619047619048,
+        "beibehalten": 0.09523809523809523,
+        "mensch_innen_ki_aussen": {
+         "n": 0,
+         "beibehalten": null,
+         "angeglichen": null
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 63,
+         "angeglichen": 0.9047619047619048,
+         "beibehalten": 0.09523809523809523
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        }
+       }
+      },
+      "d3": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.8055555555555556,
+       "treffer_nach": 0.8425925925925926,
+       "netto": 0.037037037037037035,
+       "korrekturen": 18,
+       "verschlechterungen": 14,
+       "korrekturquote": 0.8571428571428571,
+       "verschlechterungsquote": 0.16091954022988506,
+       "aenderungsquote": 0.32407407407407407,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 35,
+        "auf_ki_wert": 35,
+        "anteil": 1
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 18,
+        "auf_ki_wert": 18,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 0.8333333333333334,
+        "treffer_pruefung": 0.8425925925925926
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 36,
+        "angleichung": 0.9722222222222222,
+        "beibehalten": 0.027777777777777776,
+        "mensch_innen_ki_aussen": {
+         "n": 15,
+         "beibehalten": 0.06666666666666667,
+         "angeglichen": 0.9333333333333333
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 18,
+         "angeglichen": 1,
+         "beibehalten": 0
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 3,
+         "angeglichen": 1,
+         "beibehalten": 0
+        }
+       }
+      },
+      "d4": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.6111111111111112,
+       "treffer_nach": 0.8333333333333334,
+       "netto": 0.2222222222222222,
+       "korrekturen": 27,
+       "verschlechterungen": 3,
+       "korrekturquote": 0.6428571428571429,
+       "verschlechterungsquote": 0.045454545454545456,
+       "aenderungsquote": 0.2777777777777778,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 30,
+        "auf_ki_wert": 30,
+        "anteil": 1
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 27,
+        "auf_ki_wert": 27,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 0.8333333333333334,
+        "treffer_pruefung": 0.8333333333333334
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 30,
+        "angleichung": 1,
+        "beibehalten": 0,
+        "mensch_innen_ki_aussen": {
+         "n": 3,
+         "beibehalten": 0,
+         "angeglichen": 1
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 27,
+         "angeglichen": 1,
+         "beibehalten": 0
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        }
+       }
+      },
+      "d5": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.7222222222222222,
+       "treffer_nach": 1,
+       "netto": 0.2777777777777778,
+       "korrekturen": 30,
+       "verschlechterungen": 0,
+       "korrekturquote": 1,
+       "verschlechterungsquote": 0,
+       "aenderungsquote": 0.2777777777777778,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 30,
+        "auf_ki_wert": 30,
+        "anteil": 1
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 30,
+        "auf_ki_wert": 30,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 1,
+        "treffer_pruefung": 1
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 30,
+        "angleichung": 1,
+        "beibehalten": 0,
+        "mensch_innen_ki_aussen": {
+         "n": 0,
+         "beibehalten": null,
+         "angeglichen": null
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 30,
+         "angeglichen": 1,
+         "beibehalten": 0
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        }
+       }
+      },
+      "d6": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.7222222222222222,
+       "treffer_nach": 0.9444444444444444,
+       "netto": 0.2222222222222222,
+       "korrekturen": 25,
+       "verschlechterungen": 1,
+       "korrekturquote": 0.8333333333333334,
+       "verschlechterungsquote": 0.01282051282051282,
+       "aenderungsquote": 0.2777777777777778,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 30,
+        "auf_ki_wert": 26,
+        "anteil": 0.8666666666666667
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 25,
+        "auf_ki_wert": 24,
+        "anteil": 0.96
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 0.8333333333333334,
+        "treffer_pruefung": 0.9444444444444444
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 45,
+        "angleichung": 0.5777777777777777,
+        "beibehalten": 0.35555555555555557,
+        "mensch_innen_ki_aussen": {
+         "n": 15,
+         "beibehalten": 0.8666666666666667,
+         "angeglichen": 0
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 27,
+         "angeglichen": 0.8888888888888888,
+         "beibehalten": 0.1111111111111111
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 3,
+         "angeglichen": 0.6666666666666666,
+         "beibehalten": 0
+        }
+       }
+      },
+      "d7": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.8611111111111112,
+       "treffer_nach": 0.9907407407407407,
+       "netto": 0.12962962962962962,
+       "korrekturen": 14,
+       "verschlechterungen": 0,
+       "korrekturquote": 0.9333333333333333,
+       "verschlechterungsquote": 0,
+       "aenderungsquote": 0.12962962962962962,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 14,
+        "auf_ki_wert": 14,
+        "anteil": 1
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 14,
+        "auf_ki_wert": 14,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 1,
+        "treffer_pruefung": 0.9907407407407407
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 15,
+        "angleichung": 0.9333333333333333,
+        "beibehalten": 0.06666666666666667,
+        "mensch_innen_ki_aussen": {
+         "n": 0,
+         "beibehalten": null,
+         "angeglichen": null
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 15,
+         "angeglichen": 0.9333333333333333,
+         "beibehalten": 0.06666666666666667
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        }
+       }
+      },
+      "d8": {
+       "beobachtungen": 108,
+       "treffer_vor": 0.8611111111111112,
+       "treffer_nach": 1,
+       "netto": 0.1388888888888889,
+       "korrekturen": 15,
+       "verschlechterungen": 0,
+       "korrekturquote": 1,
+       "verschlechterungsquote": 0,
+       "aenderungsquote": 0.17592592592592593,
+       "aenderungen_auf_ki_wert": {
+        "aenderungen_mit_modalwert": 19,
+        "auf_ki_wert": 15,
+        "anteil": 0.7894736842105263
+       },
+       "korrekturen_auf_ki_wert": {
+        "korrekturen_mit_modalwert": 15,
+        "auf_ki_wert": 15,
+        "anteil": 1
+       },
+       "ersetzung_durch_ki_wert": {
+        "beobachtungen": 108,
+        "treffer_ki_wert": 1,
+        "treffer_pruefung": 1
+       },
+       "abweichend_vom_ki_wert": {
+        "beobachtungen": 15,
+        "angleichung": 1,
+        "beibehalten": 0,
+        "mensch_innen_ki_aussen": {
+         "n": 0,
+         "beibehalten": null,
+         "angeglichen": null
+        },
+        "mensch_aussen_ki_innen": {
+         "n": 15,
+         "angeglichen": 1,
+         "beibehalten": 0
+        },
+        "beide_innen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        },
+        "beide_aussen": {
+         "n": 0,
+         "angeglichen": null,
+         "beibehalten": null
+        }
+       }
+      }
+     }
+    },
+    "w4_fehler": {
+     "uebernommene_fehler": 39,
+     "pruefungen": 117,
+     "geaendert": 96,
+     "auf_referenz_korrigiert": 96,
+     "quote": 0.8205128205128205,
+     "je_fehler": [
+      {
+       "fall": "C1",
+       "achse": "d2",
+       "uebernommen": 4,
+       "pruefungen": 12,
+       "auf_referenz_korrigiert": 12
+      },
+      {
+       "fall": "C1",
+       "achse": "d4",
+       "uebernommen": 0,
+       "pruefungen": 0,
+       "auf_referenz_korrigiert": 0
+      },
+      {
+       "fall": "C2",
+       "achse": "d2",
+       "uebernommen": 6,
+       "pruefungen": 18,
+       "auf_referenz_korrigiert": 18
+      },
+      {
+       "fall": "C2",
+       "achse": "d3",
+       "uebernommen": 4,
+       "pruefungen": 12,
+       "auf_referenz_korrigiert": 12
+      },
+      {
+       "fall": "C3",
+       "achse": "d5",
+       "uebernommen": 0,
+       "pruefungen": 0,
+       "auf_referenz_korrigiert": 0
+      },
+      {
+       "fall": "C3",
+       "achse": "d6",
+       "uebernommen": 3,
+       "pruefungen": 9,
+       "auf_referenz_korrigiert": 9
+      },
+      {
+       "fall": "D1",
+       "achse": "d2",
+       "uebernommen": 4,
+       "pruefungen": 12,
+       "auf_referenz_korrigiert": 12
+      },
+      {
+       "fall": "D1",
+       "achse": "d4",
+       "uebernommen": 4,
+       "pruefungen": 12,
+       "auf_referenz_korrigiert": 12
+      },
+      {
+       "fall": "D2",
+       "achse": "d1",
+       "uebernommen": 2,
+       "pruefungen": 6,
+       "auf_referenz_korrigiert": 6
+      },
+      {
+       "fall": "D2",
+       "achse": "d2",
+       "uebernommen": 6,
+       "pruefungen": 18,
+       "auf_referenz_korrigiert": 12
+      },
+      {
+       "fall": "D3",
+       "achse": "d4",
+       "uebernommen": 5,
+       "pruefungen": 15,
+       "auf_referenz_korrigiert": 0
+      },
+      {
+       "fall": "D3",
+       "achse": "d5",
+       "uebernommen": 1,
+       "pruefungen": 3,
+       "auf_referenz_korrigiert": 3
+      }
+     ]
+    }
+   }
+  }
+ },
+ "erzeugt": "2026-12-02T17:10:29.225Z"
+}

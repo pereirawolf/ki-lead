@@ -629,6 +629,7 @@ Ziel: `tests/pipeline/vergleich.test.ts`
 | Modellbewertung: Schemata › die Bewertung verlangt alle Kriterien, Noten 1–5 und Begründungen | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › vorhandene Ergebnisse entsprechen dem Bewertungsschema | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › zusammengefasste Auswertungen einer Erprobung enthalten keine Kennungen, Dateinamen oder Eingangsbefunde | `tests/evaluation/schemata.test.ts` |
+| Modellbewertung: Schemata › Auswertungen der KI-Gegenprüfung enthalten keine Laufkennungen, nennen Plan und Eingabedatensatz und haben einen Bericht | `tests/evaluation/schemata.test.ts` |
 | Modellbewertung: Schemata › enthält keine API-Schlüssel | `tests/evaluation/schemata.test.ts` |
 | KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › Kodierhilfe und Fallmaterial sind aktuell aus den Teilnahmedateien übernommen | `tests/evaluation/gegenpruefung.test.ts` |
 | KI-Gegenprüfung: Werkzeug, eingebettete Daten und Plan › enthält keine Referenz, Begründungen der Referenz und keine KI-Entwürfe, aber alle zwölf Messfälle | `tests/evaluation/gegenpruefung.test.ts` |
