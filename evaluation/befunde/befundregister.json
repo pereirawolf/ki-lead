@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-01",
+  "stand": "2026-12-02",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -6016,6 +6016,141 @@
       "kurz": "Versatz „-00:00“ beim Lesen wie „Z“ als UTC werten.",
       "status": "umgesetzt",
       "pr": 195
+    },
+    {
+      "id": "EL-2026-W49-01",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 1, Grundregel 5 und Prüfreihenfolge je Achse (Z. 17, 26–31)"
+        },
+        {
+          "datei": "evaluation/ergebnisse/2026-12-02-erprobung-lagenradar.md",
+          "stelle": "W2"
+        }
+      ],
+      "kurz": "Offene Achsen: Feldhinweis in der Maske (offen nur nach der Prüfreihenfolge, Unsicherheit in die Begründung) und Kurzbeispiele in künftigen Kodierhilfen von Erprobungen.",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-02",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D8 (Z. 133–140); Abschnitt 2, Stufentexte D8 (Z. 49–55)"
+        }
+      ],
+      "kurz": "D8: Bezugszeitraum und Abgrenzung der Stufen 1 bis 6 als Anhaltspunkte; Referenzen der ws2026-Fälle unverändert bis zu einer Zweitreferenz.",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-03",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D6 (Z. 113–121); Abschnitt 2, Stufentexte D6 (Z. 49–55)"
+        }
+      ],
+      "kurz": "D6: Abgrenzung der Stufen 2 bis 6 und Kurzbeispiel Strom → Mobilfunk (D6 = 4).",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-04",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D5 (Z. 102–111), Mindestprognose (Z. 109)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Prüfreihenfolge, Schritt 3 (Z. 30)"
+        },
+        {
+          "datei": "evaluation/faelle/ws2026-a2-abkochgebot.json",
+          "stelle": "erwartungen.radar.d5"
+        }
+      ],
+      "kurz": "D5: Eine Prognosebandbreite über einer Stufengrenze bleibt offen, auch mit „frühestens“; Mindestprognose nur ohne genannte Obergrenze; Kurzbeispiel.",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-05",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D3, Auswahl der Funktion bei mehreren Ebenen (Z. 84)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 7, Kurzbeispiel Gesundheitsamt (Z. 279)"
+        }
+      ],
+      "kurz": "D3: Anordnende Funktion geht der Bewältigung auf anderer Ebene vor; gemeinsame Einrichtungen nach der Ebene der übertragenen Aufgabe; zwei Kurzbeispiele.",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-06",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D7 (Z. 123–130); Abschnitt 7, Kurzbeispiel Netzbetreiber (Z. 267)"
+        }
+      ],
+      "kurz": "D7: Kurzbeispiel für die oberen Stufen (widersprüchliche Meldungen, gestörte Meldewege: D7 = 5).",
+      "status": "umgesetzt",
+      "pr": 198
+    },
+    {
+      "id": "EL-2026-W49-07",
+      "agent": "erprobung-lagenradar",
+      "befunddatei": "ki-lead-befund_erprobung-lagenradar_2026-W49.json",
+      "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.5, Absatz „Fachliche Prüfung und Freigabe“ (Z. 138)"
+        }
+      ],
+      "kurz": "SOP-LEAD A.5: Radarwerte eines KI-Entwurfs je Achse gegen Bezugsgegenstand und Kodierfrage prüfen, bevor sie übernommen werden.",
+      "status": "umgesetzt",
+      "pr": 198
     }
   ]
 }
