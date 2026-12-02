@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/pereirawolf/kritis-lead/formate/lead-kritis-v2/module/lead-kritis-meldung.schema.json",
-  "title": "LEAD-Meldung v2 – Meldungsmodul lead-kritis-meldung 0.3",
+  "$id": "https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/lead-kritis-meldung.schema.json",
+  "title": "LEAD-Meldung v2 – Meldungsmodul lead-kritis-meldung 0.4",
   "description": "Meldungsmodul von KRITIS-LEAD für Angaben, die für die ganze Meldung eines KRITIS-Betreibers gelten: Stellung im Meldeverlauf, Anlass, Datenart, Vertraulichkeit, Empfänger, parallele Pflichtmeldungen. Steht unter module.lead-kritis-meldung auf oberster Ebene (LEAD-MELDUNG-V2.md, Abschnitt 7). Meldungskennung, Bezug auf die Vormeldung, Herkunftsebene und Zeitzone tragen die Kernfelder meldung_id, beziehungen, absender.ebene und zeitzone. Nachfolger des Meldekopfs kritis der Erweiterung lead-kritis/0.2.",
   "type": "object",
   "additionalProperties": false,
@@ -16,7 +16,7 @@
   ],
   "properties": {
     "fassung": {
-      "const": "0.3"
+      "const": "0.4"
     },
     "meldeart": {
       "enum": [
@@ -36,6 +36,7 @@
           "drohende Beeinträchtigung",
           "eingetretene Einschränkung",
           "wesentliche Änderung",
+          "Berichtigung",
           "verkürzte Reichweite eines Ersatzverfahrens",
           "neuer Unterstützungsbedarf",
           "Zielzustand erreicht",

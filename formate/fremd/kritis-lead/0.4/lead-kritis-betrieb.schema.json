@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/pereirawolf/kritis-lead/formate/lead-kritis-v2/module/lead-kritis-betrieb.schema.json",
-  "title": "LEAD-Meldung v2 – Modul lead-kritis-betrieb 0.3",
-  "description": "Fachmodul von KRITIS-LEAD je Sachverhalt einer Betreibermeldung: Betreiber, Sektor, kritische Dienstleistung, Istzustand, Ersatzverfahren, Prognose, Unterstützungsbedarf, BCM-Angaben, Abhängigkeiten sowie die betriebliche Einschätzung mit Folgemeldeanlässen, Änderung zur Vormeldung und Abschluss (die Bewertung nach LEAD setzt die verarbeitende Stelle). Steht unter sachverhalte[].module.lead-kritis-betrieb. Nicht im Modul, weil der Kern sie trägt: betroffener Raum (raum, Regionalschlüssel in raum.gebiete[].schluessel), Ausfallbeginn (eintritt), Zahlen (kennzahlen; das Modul verweist unter kennzahlen auf sie), Belege (quellen). Nachfolger des Blocks betrieb der Erweiterung lead-kritis/0.2.",
+  "$id": "https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/lead-kritis-betrieb.schema.json",
+  "title": "LEAD-Meldung v2 – Modul lead-kritis-betrieb 0.4",
+  "description": "Fachmodul von KRITIS-LEAD je Sachverhalt einer Betreibermeldung: Betreiber, Sektor, kritische Dienstleistung, Istzustand, Ersatzverfahren, Prognose, Unterstützungsbedarf, BCM-Angaben, Abhängigkeiten sowie die betriebliche Einschätzung mit Folgemeldeanlässen, Änderung zur Vormeldung und Abschluss (die Bewertung nach LEAD setzt die verarbeitende Stelle). Steht unter sachverhalte[].module.lead-kritis-betrieb. Nicht im Modul, weil der Kern sie trägt: betroffener Raum (raum, Regionalschlüssel in raum.gebiete[].schluessel), Ausfallbeginn (eintritt), Zahlen (kennzahlen; das Modul verweist unter kennzahlen auf sie), Belege (quellen). Nachfolger des Blocks betrieb der Erweiterung lead-kritis/0.2. Seit 0.4: einheitliche Schreibweise der Status- und Zustandswerte (klein, ohne Umlaute, mit Unterstrich), weitere Kennzahlen, Anteil der Betroffenen, geografisch isoliertes Gebiet und grenzüberschreitende Auswirkungen.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,7 +19,7 @@
   ],
   "properties": {
     "fassung": {
-      "const": "0.3"
+      "const": "0.4"
     },
     "betreiber": {
       "type": "object",
@@ -33,7 +33,7 @@
         },
         "traegerschaft": {
           "enum": [
-            "öffentlich",
+            "oeffentlich",
             "privat",
             "gemischt"
           ]
@@ -80,6 +80,48 @@
       "maximum": 100,
       "description": "Anteil des Versorgungsgebiets am Raum des Sachverhalts in Prozent; null = unbekannt."
     },
+    "anteil_betroffene_prozent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Seit 0.4: Anteil der vom Vorfall Betroffenen an allen Versorgten in Prozent (vgl. § 18 Abs. 2 Nr. 1 KRITISDachG); null = unbekannt. Mit Zahl ist anteil_betroffene_bezug Pflicht."
+    },
+    "anteil_betroffene_bezug": {
+      "type": "string",
+      "description": "Seit 0.4: Bezugsgröße des Anteils der Betroffenen, etwa „alle Hausanschlüsse im Versorgungsgebiet“."
+    },
+    "gebiet_isoliert": {
+      "enum": [
+        "ja",
+        "nein",
+        "unbekannt"
+      ],
+      "description": "Seit 0.4: Ist das betroffene Gebiet geografisch isoliert, etwa eine Insel oder ein Tal ohne zweite Zufahrt (vgl. § 18 Abs. 2 Nr. 3 KRITISDachG)?"
+    },
+    "grenzueberschreitend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "description": "Seit 0.4: grenzüberschreitende Auswirkungen auf andere Staaten (vgl. § 18 Abs. 2 KRITISDachG).",
+      "properties": {
+        "status": {
+          "enum": [
+            "ja",
+            "nein",
+            "unbekannt"
+          ]
+        },
+        "beschreibung": {
+          "type": "string",
+          "description": "welche Staaten, welche Auswirkungen"
+        }
+      }
+    },
     "ist": {
       "type": "object",
       "additionalProperties": false,
@@ -123,10 +165,10 @@
         "eskalationsstufe_betrieblich": {
           "enum": [
             "keine",
-            "Störung",
-            "Notfall",
-            "Krise",
-            "ungeklärt"
+            "stoerung",
+            "notfall",
+            "krise",
+            "ungeklaert"
           ]
         }
       },
@@ -261,6 +303,29 @@
               "type": "null"
             }
           ]
+        },
+        "weitere": {
+          "type": "array",
+          "description": "Seit 0.4: weitere Zahlen des Sachverhalts, die keiner festen Rolle entsprechen (etwa für Sektoren ohne passende Rolle), je Eintrag ein Verweis auf eine Kennzahl des Sachverhalts mit Bezeichnung.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kennzahl",
+              "bezeichnung"
+            ],
+            "properties": {
+              "kennzahl": {
+                "type": "string",
+                "pattern": "^K[1-9][0-9]*$"
+              },
+              "bezeichnung": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Was die Zahl beschreibt, etwa „ausgefallene Zahlungsterminals“."
+              }
+            }
+          }
         }
       }
     },
@@ -474,7 +539,7 @@
         "notfallplaene": {
           "enum": [
             "vorhanden",
-            "nicht vorhanden"
+            "nicht_vorhanden"
           ]
         },
         "standardbezug": {
@@ -488,7 +553,7 @@
         "zertifizierung": {
           "enum": [
             "zertifiziert",
-            "nicht zertifiziert"
+            "nicht_zertifiziert"
           ]
         },
         "planung": {
@@ -739,8 +804,8 @@
         },
         "status": {
           "enum": [
-            "vorläufig",
-            "bestätigt",
+            "vorlaeufig",
+            "bestaetigt",
             "unbekannt"
           ]
         }
@@ -748,10 +813,10 @@
     },
     "bestaetigungsgrad": {
       "enum": [
-        "bestätigt",
-        "vorläufige Eigenangabe",
-        "indirekt berichtet",
-        "widersprüchlich"
+        "bestaetigt",
+        "vorlaeufige_eigenangabe",
+        "indirekt_berichtet",
+        "widerspruechlich"
       ]
     },
     "einschaetzung": {
@@ -839,7 +904,7 @@
               "enum": [
                 "erreichbar",
                 "eingeschraenkt",
-                "nicht erreichbar",
+                "nicht_erreichbar",
                 "unbekannt"
               ]
             }
@@ -848,6 +913,30 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "anteil_betroffene_prozent": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "anteil_betroffene_prozent"
+        ]
+      },
+      "then": {
+        "required": [
+          "anteil_betroffene_bezug"
+        ],
+        "properties": {
+          "anteil_betroffene_bezug": {
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "zeitangabe": {
       "type": "string",

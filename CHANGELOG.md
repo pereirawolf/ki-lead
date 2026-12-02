@@ -137,6 +137,15 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.11 | letzter Commit des Pull Requests „Erfassungsmaske: Nummern vergibt die App, Verweise und Belege als Auswahl; 0.9.11“ |
 | 0.9.12 | letzter Commit des Pull Requests „Dokumentationsprüfung KW 49: Entwurfsvermerk und SOP-Nachweis nach LEAD-Meldung-v2, Doku nachgezogen; 0.9.12“ |
 | 0.9.13 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 48: Bedingung nur_wenn, Zeitfelder, Kodierleitfaden 2.3.0; 0.9.13“ |
+## [Unveröffentlicht]
+
+Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
+
+### Geändert
+
+- **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
+- `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
+
 ## [0.9.13] – 01.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_offen_2026-W48.json` (Sammellauf offener Befunde KW 48, Commit `404d1a8`), freigegeben vom Herausgeber am 01.12.2026: alle sechs Befunde, KL-2026-W47-02 mit Variante B (Maske und Referenzprüfung), OB-2026-W48-01 und -02 mit Variante A. Aufbauend auf Pull Request #194 (Fristenwächter KW 49, Profile 2.7.0).

@@ -1,7 +1,7 @@
 // Eingebettete Module von KRITIS-LEAD (KL-2026-W45-02): Meldungsmodul lead-kritis-meldung und Fachmodul
-// lead-kritis-betrieb 0.3 unverändert mit Herkunft und Prüfsumme (formate/fremd/kritis-lead/), in sich geschlossen,
+// lead-kritis-betrieb (seit 02.12.2026 Fassung 0.4) unverändert mit Herkunft und Prüfsumme (formate/fremd/kritis-lead/), in sich geschlossen,
 // zusammen mit dem Kern zu einem Schema verbindbar, das der eigene Prüfer verwendet und das eine Betreibermeldung
-// im Urteil gleich Ajv prüft. Unabhängiges Soll: die Fassung 0.3 und die Prüfsummen aus herkunft.json.
+// im Urteil gleich Ajv prüft. Unabhängiges Soll: die Fassung 0.4 und die Prüfsummen aus herkunft.json.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -23,8 +23,8 @@ const ZUSAMMENSTELLUNG = {
   $id: "https://github.com/pereirawolf/ki-lead/tests/kritis-module.schema.json",
   title: "Test: Kern mit den Modulen von KRITIS-LEAD",
   kern: "kern.schema.json",
-  module: { "lead-kritis-betrieb": { datei: "../fremd/kritis-lead/0.3/lead-kritis-betrieb.schema.json", pflicht: false } },
-  meldungsmodule: { "lead-kritis-meldung": { datei: "../fremd/kritis-lead/0.3/lead-kritis-meldung.schema.json", pflicht: false } },
+  module: { "lead-kritis-betrieb": { datei: "../fremd/kritis-lead/0.4/lead-kritis-betrieb.schema.json", pflicht: false } },
+  meldungsmodule: { "lead-kritis-meldung": { datei: "../fremd/kritis-lead/0.4/lead-kritis-meldung.schema.json", pflicht: false } },
 };
 
 /** Kleinste Betreibermeldung mit beiden Modulen (fiktiv, nach dem Minimalbeispiel von KRITIS-LEAD) */
@@ -39,7 +39,7 @@ const BETREIBERMELDUNG = {
   meldezeitraum: { von: "2026-10-13T21:40+02:00", bis: "2026-10-13T22:30+02:00" },
   module: {
     "lead-kritis-meldung": {
-      fassung: "0.3",
+      fassung: "0.4",
       meldeart: "Erstmeldung",
       meldeanlass: ["eingetretene Einschränkung"],
       datenart: "synthetisch",
@@ -86,7 +86,7 @@ const BETREIBERMELDUNG = {
       ],
       module: {
         "lead-kritis-betrieb": {
-          fassung: "0.3",
+          fassung: "0.4",
           betreiber: { name: "Verteilnetzbetreiber Netzgebiet Südthüringen (FIKTIV)" },
           sektor: "Energie",
           kritische_dienstleistung: "Stromverteilung",
@@ -95,7 +95,7 @@ const BETREIBERMELDUNG = {
           ersatzverfahren: [],
           prognose: { stand: "2026-10-13T22:30+02:00", status: "keine_prognose_moeglich" },
           unterstuetzungsbedarf: [],
-          bestaetigungsgrad: "vorläufige Eigenangabe",
+          bestaetigungsgrad: "vorlaeufige_eigenangabe",
         },
       },
     },
@@ -108,7 +108,7 @@ const BETREIBERMELDUNG = {
 };
 
 describe("KL-2026-W45-02: eingebettete Module von KRITIS-LEAD", () => {
-  it("Kopien unverändert (Prüfsumme wie herkunft.json), Fassung 0.3, Herkunft mit vollem Commit und Quellpfad", () => {
+  it("Kopien unverändert (Prüfsumme wie herkunft.json), Fassung 0.4, Herkunft mit vollem Commit und Quellpfad", () => {
     expect(HERKUNFT.commit).toMatch(/^[0-9a-f]{40}$/);
     expect(HERKUNFT.module.map((m: any) => m.modul).sort()).toEqual(["lead-kritis-betrieb", "lead-kritis-meldung"]);
     for (const m of HERKUNFT.module) {
@@ -116,8 +116,8 @@ describe("KL-2026-W45-02: eingebettete Module von KRITIS-LEAD", () => {
       expect(sha(roh), m.modul).toBe(m.sha256);
       expect(m.commit, m.modul).toMatch(/^[0-9a-f]{40}$/);
       expect(m.quelle, m.modul).toBe(`formate/lead-kritis-v2/module/${m.modul}.schema.json`);
-      expect(JSON.parse(roh).properties.fassung.const, m.modul).toBe("0.3");
-      expect(m.fassung, m.modul).toBe("0.3");
+      expect(JSON.parse(roh).properties.fassung.const, m.modul).toBe("0.4");
+      expect(m.fassung, m.modul).toBe("0.4");
     }
   });
 
