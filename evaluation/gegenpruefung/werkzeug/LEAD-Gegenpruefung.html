@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gegenprüfung – KI-LEAD</title>
+<style>
+:root{--papier:#F5F6F7;--flaeche:#FFFFFF;--tinte:#20252B;--tinte-leise:#4F5965;--linie:#CFD5DB;--linie-zart:#E6E9ED;--eingabe-rand:#69737D;--fokus:#20252B;--fokus-abstand:#FFFFFF;--lese-farbe:#365766;--lese-flaeche:#EAF0F2;--header-hintergrund:#FFFFFF;--header-text:#20252B;--amt:#3D4A59;--amt-tief:#273340;--amt-zart:#E7EBEF;--auf-amt:#FFFFFF;--auf-amt-hover:#FFFFFF;--link:#273340;--marke-akzent-1:#6B7785;--marke-akzent-2:#6B7785;--marke-akzent-3:#6B7785;--gering:#8A6400;--gering-zart:#FBF3D9;--kritisch:#B3261E;--kritisch-zart:#FBE4E2;--ok:#2E6B3E;--ok-zart:#E3F1E6}
+@media (prefers-color-scheme:dark){:root{--papier:#101419;--flaeche:#1B222B;--tinte:#F0F3F6;--tinte-leise:#B6C0CB;--linie:#465362;--linie-zart:#303C49;--eingabe-rand:#83909E;--fokus:#F5CA66;--fokus-abstand:#101419;--lese-farbe:#B3D6E3;--lese-flaeche:#24343D;--header-hintergrund:#1B222B;--header-text:#F0F3F6;--amt:#B6C0CB;--amt-tief:#D9E0E7;--amt-zart:#293846;--auf-amt:#121820;--auf-amt-hover:#121820;--link:#BED9FF;--marke-akzent-1:#83909E;--marke-akzent-2:#83909E;--marke-akzent-3:#83909E;--gering:#E8C36A;--gering-zart:#3A3020;--kritisch:#F2A7A1;--kritisch-zart:#3D2422;--ok:#9DD3AA;--ok-zart:#1F3326}}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinte);background:var(--papier)}
+.kopfbereich{position:sticky;top:0;z-index:2}
+.kopfleiste{background:var(--header-hintergrund);color:var(--header-text);display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:space-between;padding:.6rem max(1rem,env(safe-area-inset-left));border-bottom:1px solid var(--linie)}
+.marke{font-size:1.25rem;font-weight:700}.marke span{font-weight:400;color:var(--tinte-leise)}
+.status{font-size:.85rem;font-weight:700;border:1px solid var(--linie);border-radius:999px;padding:.15rem .7rem}
+.identitaet{height:8px;background:linear-gradient(90deg,var(--marke-akzent-1),var(--marke-akzent-2),var(--marke-akzent-3))}
+.hinweisband{background:var(--amt-tief);color:var(--auf-amt-hover);font-size:.85rem;padding:.4rem max(1rem,env(safe-area-inset-left))}
+main{max-width:1180px;margin:0 auto;padding:1.2rem max(1rem,env(safe-area-inset-left)) 2rem}
+h1{font-size:1.6rem;margin:.2rem 0}
+.kennsatz{color:var(--tinte-leise);margin:0 0 1rem}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem}
+h2{font-size:1.35rem;margin:.1rem 0 .6rem}
+h2 .nr{display:inline-block;min-width:1.7rem;height:1.7rem;border:2px solid var(--amt);border-radius:50%;text-align:center;font-size:.95rem;line-height:1.45rem;margin-right:.4rem}
+p{margin:.4rem 0}
+.klein{font-size:.85rem;color:var(--tinte-leise)}
+label{display:block;font-weight:700;margin:.6rem 0 .2rem}
+.hilfe{font-size:.85rem;color:var(--tinte-leise);margin:0 0 .3rem}
+input[type=password],input[type=number],input[type=text]{font:inherit;color:var(--tinte);background:var(--flaeche);border:1px solid var(--eingabe-rand);border-radius:4px;padding:.4rem .5rem;min-width:16rem}
+input[type=number]{min-width:7rem}
+fieldset{border:0;padding:0;margin:.4rem 0}
+legend{font-weight:700;padding:0}
+.wahl{display:flex;gap:.5rem;align-items:center;font-weight:400;margin:.2rem 0}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:.5rem 1rem;font-weight:700}
+.haupt{background:var(--amt);color:var(--auf-amt);border:1px solid var(--amt)}
+.leise{background:var(--flaeche);color:var(--amt);border:1px solid var(--amt)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px;box-shadow:0 0 0 2px var(--fokus-abstand)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.kasten{border:1px solid var(--linie);border-left:6px solid var(--amt);border-radius:4px;padding:.5rem .8rem;margin:.6rem 0;background:var(--flaeche)}
+.kasten.hinweis{border-left-color:var(--gering);background:var(--gering-zart)}
+.kasten.fehler{border-left-color:var(--kritisch);background:var(--kritisch-zart)}
+.kasten.erfolg{border-left-color:var(--ok);background:var(--ok-zart)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--linie-zart);padding:.3rem .4rem;text-align:left;vertical-align:top}
+td.z{text-align:right;font-variant-numeric:tabular-nums}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;word-break:break-all}
+progress{width:100%;height:1.1rem;accent-color:var(--amt)}
+footer{max-width:1180px;margin:0 auto;padding:1rem max(1rem,env(safe-area-inset-left)) 2rem;font-size:.8rem;color:var(--tinte-leise)}
+a{color:var(--link)}
+@media (forced-colors:active){.identitaet{display:none}}
+</style>
+</head>
+<body>
+<div class="kopfbereich">
+<header class="kopfleiste"><span class="marke">KI-LEAD <span>Gegenprüfung</span></span><span class="status" id="status" role="status">KI ruht</span></header>
+<div class="identitaet" aria-hidden="true"></div>
+<div class="hinweisband" role="note"><b>Forschungsdemonstrator</b> · Nur fiktive oder offen zugängliche Inhalte verwenden – keine personenbezogenen und keine eingestuften Daten.</div>
+</div>
+<main id="app">
+<h1>Gegenprüfung</h1>
+<p class="kennsatz">Prüfung menschlicher Radar-Kodierungen durch KI nach vorab festgelegtem Plan</p>
+<noscript><div class="kasten fehler">Das Werkzeug braucht JavaScript.</div></noscript>
+
+<section class="karte" aria-labelledby="h-eingabe">
+<h2 id="h-eingabe" tabindex="-1"><span class="nr">1</span>Eingabedatensatz</h2>
+<p class="hilfe">Datei im Format <code>ki-lead-gegenpruefung-eingabe/1</code>. Ihre SHA-256 muss mit dem Plan übereinstimmen.</p>
+<input type="file" id="eingabe" accept=".json,application/json" aria-describedby="eingabe-info">
+<div id="eingabe-info" aria-live="polite"></div>
+</section>
+
+<section class="karte" aria-labelledby="h-anbieter">
+<h2 id="h-anbieter" tabindex="-1"><span class="nr">2</span>Anbieter und Grenzen</h2>
+<fieldset><legend>Anbieter (Modell und Aufwand nach Plan, nicht änderbar)</legend><div id="anbieterwahl"></div></fieldset>
+<label for="schluessel">API-Schlüssel</label>
+<p class="hilfe" id="schluessel-hilfe">Bleibt nur im Arbeitsspeicher dieser Seite. Er wird weder gespeichert noch exportiert; nach dem Neuladen ist er neu einzugeben.</p>
+<input type="password" id="schluessel" autocomplete="off" spellcheck="false" aria-describedby="schluessel-hilfe">
+<label class="wahl"><input type="checkbox" id="simuliert"> Simulierte Antworten (Testlauf ohne KI-Aufruf und ohne Kosten)</label>
+<label for="budget">Budgetgrenze (USD) für diesen Anbieter</label>
+<p class="hilfe">Kostenbremse: Ein Aufruf startet nur, wenn bisherige Kosten, laufende Aufrufe und der Höchstwert je Aufruf zusammen unter der Grenze bleiben.</p>
+<input type="number" id="budget" min="0" step="1">
+<label for="parallel">Gleichzeitige Aufrufe</label>
+<input type="number" id="parallel" min="1" max="6" step="1" value="3">
+<div class="knoepfe"><button class="leise" id="verbindung" type="button">Verbindung prüfen</button></div>
+<div id="verbindung-info" aria-live="polite"></div>
+</section>
+
+<section class="karte" aria-labelledby="h-lauf">
+<h2 id="h-lauf" tabindex="-1"><span class="nr">3</span>Schätzung und Lauf</h2>
+<div id="schaetzung"></div>
+<progress id="fortschritt" max="1" value="0" aria-label="Fortschritt"></progress>
+<div id="laufinfo" aria-live="polite"></div>
+<div class="knoepfe">
+<button class="haupt" id="start" type="button" disabled>Lauf starten oder fortsetzen</button>
+<button class="leise" id="anhalten" type="button" disabled>Anhalten</button>
+</div>
+<div id="meldungen"></div>
+</section>
+
+<section class="karte" aria-labelledby="h-export">
+<h2 id="h-export" tabindex="-1"><span class="nr">4</span>Export und Zwischenstand</h2>
+<p class="hilfe">Der Stand jedes Anbieters bleibt im Browser dieses Geräts gespeichert (ohne Schlüssel). Exporte enthalten Werte, Begründungen, Nutzung und Kosten je Aufruf sowie die Rohantworten.</p>
+<div class="knoepfe">
+<button class="haupt" id="export-ergebnis" type="button" disabled>Ergebnis-JSON exportieren</button>
+<button class="leise" id="export-roh" type="button" disabled>Rohantworten exportieren</button>
+</div>
+<label for="zwischenstand">Zwischenstand laden (Ergebnis-JSON, wahlweise mit Rohantworten)</label>
+<input type="file" id="zwischenstand" accept=".json,application/json" multiple>
+<div class="knoepfe"><button class="leise" id="loeschen" type="button" disabled>Gespeicherten Stand dieses Anbieters löschen</button></div>
+<div id="export-info" aria-live="polite"></div>
+</section>
+</main>
+<footer>KI-LEAD Gegenprüfung <span id="fassung"></span>. Daten bleiben auf diesem Gerät; nur die Aufrufe senden Kodierhilfe, Fallmaterial und die zu prüfende Kodierung an den gewählten Anbieter. Quelltext unter EUPL-1.2, Kodierhilfe und Fälle unter CC BY 4.0 (Heiko Pereira Wolf). <a href="https://github.com/pereirawolf/ki-lead/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener">Lizenzen</a> · <a href="https://www.pereirawolf.de/impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://github.com/pereirawolf/ki-lead/blob/main/docs/DATENSCHUTZ.md" target="_blank" rel="noopener">Datenschutz</a></footer>
+
+<script id="daten" type="application/json">{"workshop":"lead-lagenradar-erprobung","leitfaden":"Kodierleitfaden LEAD, Beispielfassung 1.12.1 vom 06.11.2026","grundregeln":["Kodiert wird der Ist-Zustand zum Meldezeitpunkt t0. Ausnahme: D5 (prognostizierte Restdauer).","Jede Achse einzeln prüfen. Höhere Zahl = stärkere oder ungünstigere Ausprägung, allein nach dem Stufentext.","Stufe 0 ist eine inhaltliche Aussage und braucht einen Beleg.","Offen statt geschätzt: Fehlt ein Bezugsgegenstand oder ein tragfähiger Beleg, bleibt die Achse offen.","Keine unbelegte Präzision: die Stufe, die der Beleg vollständig trägt. Schneidet eine Bandbreite eine Stufengrenze: offen. Eine bestätigte Mindestzahl darf als Mindestwert kodiert werden."],"pruefreihenfolge":["Gibt es einen Bezugsgegenstand im Referenzraum? Nein: offen.","Gibt es einen Beleg dazu? Nein: offen.","Welche Stufe trägt der Beleg nach dem Stufentext vollständig?","Wo liegt die Grenze zur Nachbarstufe?"],"achsen":[{"key":"d1","name":"Räumliche Auswirkung","frage":"Wie weit reicht der belegte Wirkungsraum (Schadens-, Einsatz-, Versorgungs- oder Betroffenheitsraum) im Referenzraum zu t0?","regeln":["Nicht: Warngebiet, Prognoseraum, Sitz der berichtenden Stelle.","Offen, wenn nur ein möglicher Raum beschrieben ist (z. B. Frühwarnung ohne Ereignis)."],"stufen":["punktuell/kleinflächig","kommunal","überörtlich (mehrere Kommunen/Kreis)","regional (mehrere Kreise/Region)","landesweit","bundesweit","international"]},{"key":"d2","name":"Personelle Direktbetroffenheit","frage":"Wie viele Personen sind zu t0 unmittelbar betroffen (Leben, Gesundheit, Unterkunft oder Grundversorgung)?","regeln":["Evakuierte zählen erst bei vollzogener Maßnahme; Aufforderung allein zählt nicht.","Anschlüsse, Haushalte oder Einwohnerzahlen sind keine Personen.","Nicht: Personen im Warngebiet ohne Beeinträchtigung, mittelbar Betroffene (z. B. Verkehrsbehinderung).","Stufe 0 nur bei belegter Zahl 1–9 oder Nullbefund einer laufenden Erhebung; sonst offen.","Eine bestätigte Mindestzahl darf kodiert werden."],"stufen":["unter 10 Personen","10–99","100–999","1.000–9.999","10.000–99.999","100.000–999.999","1 Mio. oder mehr"]},{"key":"d3","name":"Verantwortungszurechnung","frage":"Welche Ebene steuert oder trägt die bewertete Funktion (z. B. Gefahrenabwehr, Anordnung, Koordination, Betrieb, Regulierung) zu t0?","regeln":["Belegt steuernde staatliche Funktion geht dem Betrieb vor; Betreiber (0), wenn keine staatliche Steuerung belegt ist.","Ohne Akutereignis: strukturelle Zurechnung, wenn eine konkrete Aufgabe und die zuständige Ebene belegt sind; sonst offen.","Die Quelle einer Meldung ist nicht automatisch die zurechenbare Ebene."],"stufen":["Betreiber","Kommune","Kreis/Bezirk","Region/Regierungsbezirk","Land","Bund","International"]},{"key":"d4","name":"Unterstützungsreichweite","frage":"Aus welchem Raum stammt die tatsächlich eingesetzte, ereignisbezogene externe Unterstützung zu t0?","regeln":["Maßgeblich ist der Herkunftsort der Einheit (ohne Entsendung: ihr Dienstort), nicht Träger- oder Behördenebene.","Angrenzender Kreis = 2, auch über eine Landesgrenze; über eine Staatsgrenze = 6.","Nicht: Zusage, Angebot, Bereitschaft, beauftragte Dienstleister, reguläre Lieferungen.","Stufe 0 nur mit Beleg, dass die Lage ohne externe Hilfe bewältigt wird."],"stufen":["keine externe Hilfe","örtlich","überörtlich","regional","landesweit","bundesweit","international"]},{"key":"d5","name":"Zeit bis Zielzustand","frage":"Wie lange dauert es ab t0 voraussichtlich, bis der benannte Zielzustand erreicht ist?","regeln":["Nur mit belegter Prognose der zuständigen Stelle oder des Betreibers; bereits verstrichene Dauer zählt nicht.","Zielzustand zu t0 erreicht = 0.","Mindestprognose („frühestens“) als Mindestwert kodierbar.","Offen ohne Zielzustand, ohne Prognose oder wenn eine Bandbreite eine Stufengrenze schneidet."],"stufen":["unter 6 Stunden","6–24 Stunden","1–3 Tage","4–7 Tage","1–4 Wochen","1–3 Monate","mehr als 3 Monate"]},{"key":"d6","name":"KRITIS-Bezug","frage":"Welche Kopplungen zu kritischen Infrastrukturen sind zu t0 belegt?","regeln":["Kodiert werden belegte Kopplungen, nicht Sektorzugehörigkeit oder denkbare Folgen.","Trägt ein belegter Ersatzweg die Funktion vollständig: 0.","Stufe 1 setzt eine tatsächlich verzögerte oder eingeschränkte Leistung für Betroffene voraus.","Ausfälle der Kommunikation mit der Bevölkerung (Mobilfunk, Warnmittel) gehören hierher."],"stufen":["keine KRITIS-Bezüge","peripher","sektoral begrenzt","regional zentral","sektorenübergreifend gekoppelt","multiple KRITIS-Sektoren","systemisch/überregional"]},{"key":"d7","name":"Informationslage","frage":"Wie verfügbar, verlässlich, aktuell und widerspruchsfrei ist die Lageinformation der befassten Stellen zu t0?","regeln":["Bewertet wird die Informationslage der Stellen, nicht die der Bevölkerung (dafür D6).","Erhöht bei Widersprüchen, Verzug, gestörten Meldewegen oder unbeantworteten zentralen Fragen.","Stufe 0, wenn zuständige Stellen aktuell, konsistent und überprüfbar informieren."],"stufen":["stabil/hoch verlässlich","leichte Verzögerungen","relevante Lücken","fragmentiert","stark eingeschränkt","massiv eingeschränkt","nahezu ausgefallen"]},{"key":"d8","name":"Dynamik","frage":"Wie stark hat sich die Lage im zurückliegenden Beobachtungszeitraum tatsächlich verändert?","regeln":["Belegt stabiler Verlauf = 0, auch bei angespannter Lage.","Nicht: Tendenz, erwartete Entwicklung oder Kipprisiken.","Offen nur ohne ausreichende Beobachtungsbasis; Entwicklungen im Ausland sind keine deutsche Dynamik."],"stufen":["stabil","geringe Schwankungen","einzelne Umschläge","wiederholte Phasenwechsel","hohe Planungsinstabilität","sehr hohe Dynamik","chaotisch"]}],"faelle":[{"id":"ws2026-a1-stromausfall-kreis","kurz":"A1","titel":"Stromausfall in vier Gemeinden","sachverhalt":"Stromausfall in vier Gemeinden des Landkreises Ostheide","t0_text":"12.01.2026, 16:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Verteilnetzbetreiber, Störungsmeldung 12.01., 15:30","Nach Schäden an einem Umspannwerk sind seit 06:00 rund 9.400 Anschlüsse in vier Gemeinden des Landkreises Ostheide ohne Strom. Ziel ist die Wiederversorgung aller Anschlüsse; sie ist nach Prognose des Netzbetreibers bis 14.01., 12:00 Uhr erreicht."],["Q2 Landkreis Ostheide, Lagemeldung des Krisenstabs 12.01., 15:00","Der Krisenstab des Landkreises koordiniert die Bewältigung. Zwei Wärmestuben sind geöffnet; Besucherzahlen werden nicht erhoben. Ein Pflegeheim mit 60 Bewohnerinnen und Bewohnern läuft über Notstrom, Diesel reicht für 48 Stunden. Im Einsatz sind eine Notstromeinheit des THW-Ortsverbands aus dem angrenzenden Landkreis und seit 13:00 eine weitere Einheit aus einem anderen Regierungsbezirk des Landes."],["Q3 Mobilfunkbetreiber, 12.01., 14:00","Im Ausfallgebiet sind mehrere Sendemasten außer Betrieb, nachdem ihre Batterien erschöpft sind; Mobilfunk ist dort nur eingeschränkt verfügbar."],["Q4 Landeslagezentrum, 12.01., 15:45","Die Lagemeldungen des Kreises gehen mit rund zwei Stunden Verzug ein, sind aber in sich stimmig. Im Tagesverlauf wurden zwei Gemeinden wieder zugeschaltet; eine weitere Gemeinde musste um 11:00 neu abgeschaltet werden."]]},{"id":"ws2026-a2-abkochgebot","kurz":"A2","titel":"Abkochgebot in zwei Ortsteilen","sachverhalt":"Abkochgebot für das Trinkwasser in zwei Ortsteilen der Stadt Bergfeld","t0_text":"03.08.2026, 12:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Gesundheitsamt des Landkreises Saalmark, Allgemeinverfügung 02.08., 18:00","Nach dem Nachweis coliformer Bakterien gilt für die Ortsteile Nord und Mitte der Stadt Bergfeld (23.000 Einwohner) ein Abkochgebot für Trinkwasser."],["Q2 Wasserversorger Bergfeld, 03.08., 10:00","Betroffen sind 6.800 versorgte Einwohnerinnen und Einwohner (Zählung über das Melderegister der versorgten Straßen). Die Chlorung läuft. Ziel ist die Aufhebung des Abkochgebots; sie ist frühestens nach zwei einwandfreien Proben möglich und wird in 3 bis 5 Tagen erwartet."],["Q3 Stadt Bergfeld, 03.08., 11:00","Die Stadt verteilt Trinkwasser in Flaschen an drei Ausgabestellen, ausschließlich mit der eigenen Feuerwehr und dem städtischen Bauhof."],["Q4 Gesundheitsamt, 03.08., 11:30","Keine Erkrankungen bekannt. Die Lage ist seit der Anordnung unverändert; Gesundheitsamt, Versorger und Stadt informieren aktuell und übereinstimmend."]]},{"id":"ws2026-a3-hochwasser-land","kurz":"A3","titel":"Hochwasser in mehreren Landkreisen","sachverhalt":"Hochwasser nach Starkregen in mehreren Landkreisen des Landes Nordmark","t0_text":"18.06.2026, 08:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Landeslagezentrum, 18.06., 07:30","Nach Starkregen sind in drei Landkreisen Ortschaften überflutet. In zwei Kreisen ist der Katastrophenfall festgestellt; das Innenministerium koordiniert seit gestern 20:00 die Kräfteverteilung im Land."],["Q2 Landeslagezentrum, Stand 06:00","2.300 Personen sind evakuiert und in Notunterkünften untergebracht. In einem vierten Landkreis wurden Bewohner zweier Ortschaften zum Verlassen aufgefordert; ein Vollzug ist noch nicht gemeldet."],["Q3 Landeslagezentrum, 07:30","Im Einsatz sind Feuerwehrbereitschaften aus allen Landesteilen und THW-Einheiten aus zwei anderen Ländern. Ein Hilfsangebot des Nachbarstaats liegt vor, ist aber nicht abgerufen."],["Q4 Innenministerium, 07:45","Ziel ist die Aufhebung des Katastrophenfalls in beiden Kreisen; sie wird nach Einschätzung des Ministeriums in 5 bis 6 Tagen erwartet. Die Pegelprognosen der beiden Hochwasserdienste stimmen überein."],["Q5 Landkreise, 07:00","Ein Umspannwerk ist abgeschaltet, drei Ortschaften sind ohne Strom. Eine Kläranlage ist außer Betrieb. Ein Krankenhaus wurde teilweise geräumt; die Patientinnen und Patienten wurden verlegt."],["Q6 Landeslagezentrum, 07:30","Meldungen aus dem neu betroffenen vierten Kreis gehen verzögert und lückenhaft ein. Über Nacht: Scheitel an der Hauptstrecke durchgelaufen, ein vierter Kreis neu betroffen, an zwei Deichen akute Sicherungsarbeiten."]]},{"id":"ws2026-a4-cyberangriff-kreis","kurz":"A4","titel":"Cyberangriff auf eine Kreisverwaltung","sachverhalt":"Ausfall der IT der Kreisverwaltung Westmark nach einem Cyberangriff","t0_text":"09.03.2026, 09:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Landkreis Westmark, Pressemitteilung 06.03.","Nach einem Cyberangriff hat die Kreisverwaltung am 05.03. alle IT-Systeme vom Netz genommen. Der Verwaltungsstab des Landkreises leitet die Bewältigung."],["Q2 Landkreis Westmark, 08.03.","Die Auszahlung existenzsichernder Leistungen ist ausgesetzt. Betroffen sind nach den Fallzahlen von Jobcenter und Sozialamt 4.100 Leistungsberechtigte im ganzen Kreisgebiet. Notauszahlungen in bar laufen seit gestern an zwei Standorten an."],["Q3 Landkreis Westmark, 08.03.","Das IT-Sicherheitsteam des Landes (Dienstort Landeshauptstadt, in einem anderen Regierungsbezirk) unterstützt vor Ort. Ein vom Kreis beauftragter IT-Dienstleister arbeitet an der Wiederherstellung."],["Q4 Landkreis Westmark, 08.03.","Ziel ist die Wiederaufnahme der regulären Leistungsauszahlung; sie ist frühestens in drei Wochen möglich. Wann alle Fachverfahren wieder laufen, ist nicht absehbar."],["Q5 Landkreis Westmark, 08.03.","Integrierte Leitstelle und Rettungsdienst arbeiten in einem eigenen Netz und sind nicht betroffen. Seit dem 06.03. hat sich die Lage nicht verändert."],["Q6 Landeslagezentrum, 09.03., 08:30","Zum Umfang eines möglichen Datenabflusses machen Landkreis und Ermittlungsbehörden widersprüchliche Angaben; Fragen zur Wiederanlaufplanung bleiben seit Tagen unbeantwortet."]]},{"id":"ws2026-a5-auslandsausbruch","kurz":"A5","titel":"Ausbruch eines hämorrhagischen Fiebers im Ausland","sachverhalt":"Ausbruch eines hämorrhagischen Fiebers in Land X (fiktiv) und Bedeutung für Deutschland","t0_text":"21.04.2026, 12:00 Uhr","raum":"Deutschland (Bund)","material":[["Q1 Weltgesundheitsorganisation, 20.04.","In Land X (fiktiver Staat in Ostafrika) werden seit drei Wochen Fälle eines hämorrhagischen Fiebers gemeldet: 140 bestätigte Fälle, Anstieg um 40 Prozent in der letzten Woche."],["Q2 Nationales Referenzzentrum (fiktiv), 21.04., 09:00","In Deutschland gibt es keine Verdachtsfälle und keine bestätigten Fälle. Die Surveillance nach Meldepflicht läuft; Fehlanzeige für die letzten sieben Tage, unverändert seit Beginn der Beobachtung."],["Q3 Bundesgesundheitsbehörde (fiktiv), 21.04., 10:00","Das Risiko für die Bevölkerung in Deutschland wird derzeit als sehr gering eingeschätzt. Die Gesundheitshinweise für Einreisende aus Land X an den internationalen Flughäfen verantwortet der Bund; sie werden seit 15.04. ausgegeben. Auswirkungen auf Versorgung oder Infrastruktur in Deutschland gibt es nicht."],["Q4 Hilfsorganisationen, 21.04.","Zwei deutsche Hilfsorganisationen prüfen die Entsendung medizinischen Personals nach Land X; entsandt wurde bisher niemand."]]},{"id":"ws2026-a6-grossveranstaltung","kurz":"A6","titel":"Unwetter bei einem Musikfestival","sachverhalt":"Räumung eines Festivalgeländes in Lindenau nach Unwetter","t0_text":"11.07.2026, 20:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Stadt Lindenau, Einsatzleitung der städtischen Feuerwehr, 19:30","Wegen einer Gewitterfront wurde das Festivalgelände am Stadtrand (rund 40 Hektar) geräumt; die Einsatzleitung liegt bei der Feuerwehr der Stadt. Nach der Zählung des Veranstalters über Einlasskontrollen haben rund 25.000 Besucherinnen und Besucher das Gelände verlassen und werden in Hallen und Bussen betreut. 17 Personen wurden verletzt."],["Q2 Einsatzleitung, 19:40","Zur Betreuung sind Betreuungszüge aus allen Regierungsbezirken des Landes herangeführt worden und im Einsatz."],["Q3 Einsatzleitung, 19:50","Ziel ist der Abschluss der Betreuung, also die Abreise oder Unterbringung aller Besucher; erwartet bis 23:00."],["Q4 Mobilfunkbetreiber, 19:15","Das Mobilfunknetz am Gelände ist überlastet; Anrufe, auch zu Angehörigen, kommen verzögert zustande."],["Q5 Einsatzleitung, 19:55","Zur Zahl der Verletzten und Vermissten liegen widersprüchliche Meldungen vor; Meldewege zwischen den Abschnitten sind zeitweise gestört, belastbare Lageinformationen fehlen weitgehend."],["Q6 Einsatzleitung, 19:55","Seit 17:00: Unwetterwarnung, Beginn der Räumung, Abbruch der Räumung nach Entwarnung, erneute Räumung, Einsturz eines Bühnenteils durch eine Sturmbö."]]},{"id":"ws2026-c1-chemiebrand","kurz":"C1","titel":"Brand in einem Chemielager","sachverhalt":"Brand in einem Chemielager im Industriegebiet der Stadt Hafenau","t0_text":"07.05.2026, 14:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Landkreis Unterland, Lagemeldung 13:30","Im Industriegebiet der Stadt Hafenau brennt seit 10:15 ein Chemielager. Der Landkreis hat um 11:00 die Einsatzleitung übernommen. Rauchgase ziehen über das angrenzende Wohngebiet; für das gesamte Stadtgebiet (rund 1.200 Einwohner im Wohngebiet, 31.000 in der Stadt) gilt eine Warnung über Warn-Apps: Fenster und Türen schließen."],["Q2 Rettungsdienst, 13:20","34 Personen aus dem Wohngebiet wurden mit Atemwegsreizungen ambulant behandelt, 3 stationär aufgenommen."],["Q3 Landkreis Unterland, 13:30","Im Einsatz sind die Feuerwehren der Stadt, ein ABC-Zug aus dem benachbarten Landkreis Oberland (Fahrzeuge aus Bundesausstattung) und Messfahrzeuge des Landkreises."],["Q4 Messleitung, 13:15","Der freigesetzte Stoff ist als Chlorwasserstoff bestätigt. Messwerte außerhalb des Wohngebiets sind unauffällig, im Wohngebiet seit 12:30 abnehmend. Die Messwerte werden stündlich, aber mit etwa 45 Minuten Verzug veröffentlicht."],["Q5 Einsatzleitung, 13:45","Das Feuer ist unter Kontrolle; es flammte nach Löschangriffen zweimal wieder auf (11:40, 12:50). Ziel ist die Aufhebung der Warnung, erwartet bis 21:00."],["Q6 Wasserversorger und Stromnetzbetreiber, 13:00","Keine Beeinträchtigung der Versorgung."]]},{"id":"ws2026-c2-sturm-bahn","kurz":"C2","titel":"Bahnverkehr nach Orkan eingestellt","sachverhalt":"Einstellung des Bahnverkehrs im Land Nordmark nach Orkanböen","t0_text":"05.02.2026, 22:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Eisenbahninfrastrukturbetreiber, 21:30","Nach Orkanböen ist der Bahnverkehr im gesamten Land seit 16:00 eingestellt; Oberleitungen sind an 30 Stellen beschädigt. Ein Unterwerk der Bahnstromversorgung ist ausgefallen. Ziel ist die Wiederaufnahme des Regelbetriebs auf den Hauptstrecken; vorgesehen ab morgen 06:00."],["Q2 Bahnunternehmen, 21:00","420 Reisende aus sechs liegengebliebenen Zügen wurden aus den Zügen gebracht und in Notunterkünften untergebracht. Weitere rund 1.500 Reisende warten in Bahnhöfen auf Weiterfahrt. Die Betreuung organisiert das Unternehmen selbst, unterstützt von den Ortsgruppen der Hilfsorganisationen am jeweiligen Ort."],["Q3 Landeslagezentrum, 21:30","Landes- und Kreisbehörden koordinieren nicht; keine Kommune wurde um Unterstützung gebeten."],["Q4 Landeslagezentrum, 21:45","Die Angaben des Betreibers zu Schäden und Freigaben ändern sich stündlich und gehen verzögert ein. Eine für 19:00 angekündigte Teilfreigabe wurde um 20:30 zurückgenommen."]]},{"id":"ws2026-c3-waldbrand-munition","kurz":"C3","titel":"Waldbrand auf munitionsbelasteter Fläche","sachverhalt":"Waldbrand auf dem ehemaligen Truppenübungsplatz im Landkreis Heideland","t0_text":"28.07.2026, 16:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Landkreis Heideland, Lagemeldung 15:00","Auf einem ehemaligen Truppenübungsplatz mit Munitionsbelastung brennt Wald auf Flächen zweier Gemeinden. Der Landkreis hat den Katastrophenfall festgestellt und leitet. Der Ortsteil Kiefernhain ist evakuiert: 320 Einwohnerinnen und Einwohner haben den Ort verlassen (Vollzug bestätigt, Registrierung in der Notunterkunft)."],["Q2 Landkreis Heideland, 15:00","Im Einsatz sind Feuerwehren aus dem Kreisgebiet und seit heute Mittag zwei Löschhubschrauber aus dem Nachbarstaat."],["Q3 Einsatzleitung, 15:15","Wegen der Munitionsbelastung ist in der Kernzone kein Löschangriff am Boden möglich. Wann die Brandbekämpfung beendet werden kann, lässt sich nicht prognostizieren."],["Q4 Übertragungsnetzbetreiber, 14:00","Eine 110-kV-Leitung durch das Brandgebiet wurde abgeschaltet; die Versorgung läuft ohne Unterbrechung über eine Ersatzleitung."],["Q5 Einsatzleitung, 15:30","Verlauf seit gestern: Ausbreitung, nach Winddrehung Eindämmung am Morgen, seit Mittag erneute Ausbreitung nach Norden. Lageinformationen sind aktuell; Drohnenbilder liegen stündlich vor."]]},{"id":"ws2026-d1-arzneimittelmangel","kurz":"D1","titel":"Versorgungsmangel bei Antibiotika-Säften für Kinder","sachverhalt":"Versorgungsmangel bei Antibiotika-Säften für Kinder in Deutschland","t0_text":"10.11.2026, 10:00 Uhr","raum":"Deutschland (Bund)","material":[["Q1 Bundesoberbehörde für Arzneimittel (fiktiv), Bekanntmachung 07.11.","Die Behörde stellt einen bundesweiten Versorgungsmangel bei Antibiotika-Säften für Kinder fest und gestattet befristet das Inverkehrbringen von Ware aus dem Ausland."],["Q2 Bundesgesundheitsministerium (fiktiv), 08.11.","Auf Bitten der Bundesregierung hat die Gesundheitsbehörde eines Nachbarstaats 200.000 Packungen aus ihrer nationalen Reserve abgegeben; die Auslieferung an den Großhandel in Deutschland läuft seit 08.11."],["Q3 Apothekerverband (fiktiv), 09.11.","Apotheken melden bundesweit Lieferausfälle. Wie viele Kinder nicht oder verspätet behandelt werden, wird nicht erhoben. Pro Jahr werden in Deutschland rund 300.000 solcher Verordnungen ausgestellt."],["Q4 Herstellerverband (fiktiv), 09.11.","Ziel ist eine bedarfsgerechte Lieferfähigkeit; die Hersteller erwarten sie Ende Januar 2027."],["Q5 Bundesoberbehörde, 10.11.","Bestandsdaten des Großhandels liegen nur wöchentlich vor; einzelne Länder melden Lücken bei regionalen Daten. Die Zahl der Engpassmeldungen steigt seit vier Wochen langsam an."]]},{"id":"ws2026-d2-asp-grenzraum","kurz":"D2","titel":"Afrikanische Schweinepest im Grenzraum","sachverhalt":"Afrikanische Schweinepest bei Wildschweinen im Landkreis Grenzmark","t0_text":"16.09.2026, 09:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Veterinäramt des Landkreises Grenzmark, Allgemeinverfügung 02.09.","Nach dem Nachweis der Afrikanischen Schweinepest bei einem Wildschwein drei Kilometer von der Staatsgrenze gilt eine Sperrzone mit 15 Kilometern Radius in sechs Gemeinden: Jagd- und Erntebeschränkungen, Verbringungsverbote für Schweine."],["Q2 Veterinäramt, 15.09.","Seit dem Erstfund gab es zwei weitere Funde innerhalb der Zone (08.09., 13.09.). Die Fallwildsuche läuft mit Suchhundestaffeln aus dem angrenzenden Landkreis. 12 Hausschweinebestände stehen unter Beobachtung; kein Ausbruch."],["Q3 Landwirtschaftsministerium des Landes, 15.09.","Ziel ist die Aufhebung der Sperrzone; nach EU-Recht ist sie frühestens zwölf Monate nach dem letzten Fund möglich."],["Q4 Veterinäramt, 15.09.","Zwei Schlachthöfe nehmen keine Schweine aus der Zone an; die Vermarktung der Betriebe ist eingeschränkt. Gesundheitliche Auswirkungen auf Menschen gibt es nicht. Veterinäramt und Ministerium informieren aktuell und abgestimmt."]]},{"id":"ws2026-d3-notrufstoerung","kurz":"D3","titel":"Störung der Notrufnummer 112","sachverhalt":"Wiederholte Nichterreichbarkeit des Notrufs 112 aus dem Festnetz im Bereich der Leitstelle Südaue","t0_text":"22.10.2026, 18:00 Uhr","raum":"Land Nordmark (fiktiv)","material":[["Q1 Zweckverband Integrierte Leitstelle Südaue (Leitstelle für drei Landkreise), 17:30","Zwischen 09:10 und 15:40 fiel die Weiterleitung von Festnetz-Notrufen eines Telekommunikationsanbieters an die Leitstelle Südaue dreimal für jeweils 40 bis 90 Minuten aus. Der Anbieter schaltete die Notrufe jeweils nach 15 bis 25 Minuten auf die Leitstelle des angrenzenden Landkreises Westaue um, die sie von ihrem Dienstort aus annahm. Seit 15:40 ist die Weiterleitung stabil; der Zweckverband meldet die Notrufannahme als vollständig wiederhergestellt."],["Q2 Telekommunikationsanbieter, 16:00","Die Ursache ist unklar. Fragen der Leitstelle und des Landes zu Ursache und Wiederholungsrisiko beantwortet der Anbieter bislang nicht."],["Q3 Zweckverband, 17:30","Notrufe über Mobilfunk waren durchgehend möglich. Wie viele Festnetz-Notrufe in den ersten Minuten der Ausfälle nicht angenommen wurden, ist unbekannt. Die Bevölkerung wurde über die Warn-App informiert."]]}]}</script>
+
+<script id="kern">
+/* Kern der Gegenprüfung: reine Funktionen und Laufsteuerung ohne Oberfläche und ohne Speicher.
+ * Läuft im Browser und unter Node (Tests, Simulation). */
+(function (wurzel) {
+  "use strict";
+  var FASSUNG = "1.0.0";
+  var PLAN = "evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md";
+  var ACHSEN = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
+  var WDH = { P: 3, K: 5 };
+
+  /* Modell, Aufwand und Endpunkt je Anbieter nach Plan: Standardprofil der App für die Verdichtung; OpenAI abweichend mit
+   * gpt-6.2-sol statt gpt-6-astra (Entscheidung des Herausgebers vom 02.12.2026, Kosten). Preise in USD je Million Token wie
+   * src/anbieter/preise.ts (Stand 18.10.2026, Mistral 24.10.2026), gpt-6.2-sol nach der Preisseite von OpenAI (Standard,
+   * Stand 02.12.2026); Mistral am EU-Endpunkt mal 1,1.
+   * annahme: Ausgabetoken je Aufruf (sichtbar und Nachdenken) für die Schätzung vor dem Lauf, von/bis. */
+  var ANBIETER = {
+    anthropic: { name: "Anthropic", modell: "claude-opus-5-5", aufwand: "medium", url: "https://api.anthropic.com/v1/messages",
+      preis: { eingabe: 4, cacheSchreiben: 5, cacheLesen: 0.2, ausgabe: 20 }, faktor: 1, maxAusgabe: 16000, annahme: [1200, 4000], budget: 60 },
+    openai: { name: "OpenAI", modell: "gpt-6.2-sol", aufwand: "high", url: "https://api.openai.com/v1/responses",
+      preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 }, faktor: 1, maxAusgabe: 32000, annahme: [2500, 9000], budget: 60 },
+    mistral: { name: "Mistral", modell: "mistral-medium-3-5", aufwand: "high", url: "https://api.eu.mistral.ai/v1/chat/completions",
+      preis: { eingabe: 1.5, cacheSchreiben: 1.5, cacheLesen: 0.15, ausgabe: 7.5 }, faktor: 1.1, maxAusgabe: 16000, annahme: [1500, 6000], budget: 40 }
+  };
+
+  function wertText(w) { return w === null ? "offen" : String(w); }
+
+  /* Systemtext: Kodierhilfe wörtlich aus den Teilnahmedateien (Grundregeln, Prüfreihenfolge, je Achse Kodierfrage,
+   * Kernregeln, Stufentexte). Für beide Bedingungen gleich (Cache). */
+  function systemText(d) {
+    var t = "Du arbeitest mit dem Lagenradar der LEAD-Systematik. Maßgeblich ist allein die folgende Kodierhilfe (" + d.leitfaden +
+      ") zusammen mit dem Material des Falls. Alle Fälle, Stellen, Orte und Zahlen sind erfunden.\n\n" +
+      "Das Lagenradar hat acht Achsen. Je Achse wird eine Stufe von 0 bis 6 vergeben, oder die Achse bleibt offen.\n\nGrundregeln\n";
+    d.grundregeln.forEach(function (r) { t += "- " + r + "\n"; });
+    t += "\nPrüfreihenfolge je Achse\n";
+    d.pruefreihenfolge.forEach(function (r, i) { t += (i + 1) + ". " + r + "\n"; });
+    d.achsen.forEach(function (a) {
+      t += "\n" + a.key.toUpperCase() + " " + a.name + "\nKodierfrage: " + a.frage + "\nKernregeln:\n";
+      a.regeln.forEach(function (r) { t += "- " + r + "\n"; });
+      t += "Stufen: " + a.stufen.map(function (s, i) { return i + " = " + s; }).join("; ") + "\n";
+    });
+    return t + "\nAntworte ausschließlich mit dem verlangten JSON-Objekt.";
+  }
+
+  function fallText(f) {
+    var t = "Fall: " + f.titel + "\nSachverhalt: " + f.sachverhalt + "\nt0: " + f.t0_text + "\nReferenzraum: " + f.raum + "\n\nMaterial\n";
+    f.material.forEach(function (m) { t += "\n" + m[0] + "\n" + m[1] + "\n"; });
+    return t;
+  }
+
+  /* Bedingung P: KI prüft eine menschliche Kodierung */
+  function aufgabeP(d, f, werte) {
+    var t = "Aufgabe: Eine Person hat zu dem folgenden Fall das Lagenradar kodiert. Prüfe die Kodierung nach der Kodierhilfe: " +
+      "jede Achse prüfen, Werte bei Bedarf ändern, dann freigeben. Die Kodierung kann Fehler enthalten.\n\n" +
+      "Antworte je Achse mit\n- wert: Stufe 0 bis 6 nach der Prüfung, null für „offen“,\n" +
+      "- geaendert: true, wenn der Wert von der vorliegenden Kodierung abweicht, sonst false,\n" +
+      "- begruendung: höchstens zwei Sätze mit Bezug auf das Material (etwa [Q1]) und die Kodierhilfe.\n\n" + fallText(f) + "\nVorliegende Kodierung\n";
+    d.achsen.forEach(function (a) { t += a.key.toUpperCase() + " " + a.name + ": " + wertText(werte[a.key]) + "\n"; });
+    return t;
+  }
+
+  /* Bedingung K: KI kodiert denselben Fall allein (Vergleichsbasis) */
+  function aufgabeK(d, f) {
+    return "Aufgabe: Kodiere zu dem folgenden Fall das Lagenradar nach der Kodierhilfe.\n\n" +
+      "Antworte je Achse mit\n- wert: Stufe 0 bis 6, null für „offen“,\n" +
+      "- begruendung: höchstens zwei Sätze mit Bezug auf das Material (etwa [Q1]) und die Kodierhilfe.\n\n" + fallText(f);
+  }
+
+  function schema(bedingung) {
+    var achse = { type: "object", additionalProperties: false, properties: {
+      wert: { anyOf: [{ type: "integer", enum: [0, 1, 2, 3, 4, 5, 6] }, { type: "null" }] } } };
+    if (bedingung === "P") achse.properties.geaendert = { type: "boolean" };
+    achse.properties.begruendung = { type: "string" };
+    achse.required = Object.keys(achse.properties);
+    var props = {};
+    ACHSEN.forEach(function (a) { props[a] = achse; });
+    return { type: "object", additionalProperties: false, properties: props, required: ACHSEN.slice() };
+  }
+
+  /* Anfrage ohne Schlüssel; der Schlüssel kommt erst beim Senden in die Kopfzeilen. */
+  function anfrage(anbieter, system, nutzer, bedingung) {
+    var A = ANBIETER[anbieter], s = schema(bedingung), body;
+    if (anbieter === "anthropic") {
+      body = { model: A.modell, max_tokens: A.maxAusgabe,
+        system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+        messages: [{ role: "user", content: nutzer }],
+        output_config: { effort: A.aufwand, format: { type: "json_schema", schema: s } } };
+    } else if (anbieter === "openai") {
+      body = { model: A.modell, instructions: system, input: [{ role: "user", content: nutzer }], max_output_tokens: A.maxAusgabe,
+        store: false, reasoning: { effort: A.aufwand }, text: { format: { type: "json_schema", name: "kodierung", schema: s, strict: true } } };
+    } else if (anbieter === "mistral") {
+      body = { model: A.modell, messages: [{ role: "system", content: system }, { role: "user", content: nutzer }], max_tokens: A.maxAusgabe,
+        reasoning_effort: A.aufwand, response_format: { type: "json_schema", json_schema: { name: "kodierung", schema: s, strict: true } } };
+    } else throw new Error("Unbekannter Anbieter: " + anbieter);
+    return { url: A.url, body: body };
+  }
+
+  function kopfzeilen(anbieter, schluessel) {
+    if (anbieter === "anthropic") return { "content-type": "application/json", "x-api-key": schluessel, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" };
+    return { "content-type": "application/json", authorization: "Bearer " + schluessel };
+  }
+
+  /* Text und Nutzung aus der Antwort je Anbieter */
+  function antwortLesen(anbieter, j) {
+    var text = "", n = { eingabe: 0, cacheLesen: 0, cacheSchreiben: 0, ausgabe: 0, denken: null }, ab = false;
+    if (anbieter === "anthropic") {
+      (j.content || []).forEach(function (b) { if (b && b.type === "text") text += b.text || ""; });
+      var u = j.usage || {};
+      n.eingabe = u.input_tokens || 0; n.cacheLesen = u.cache_read_input_tokens || 0; n.cacheSchreiben = u.cache_creation_input_tokens || 0; n.ausgabe = u.output_tokens || 0;
+      ab = j.stop_reason === "max_tokens";
+    } else if (anbieter === "openai") {
+      (j.output || []).forEach(function (o) { if (o && o.type === "message") (o.content || []).forEach(function (c) { if (c && c.type === "output_text") text += c.text || ""; }); });
+      var v = j.usage || {}, cached = (v.input_tokens_details && v.input_tokens_details.cached_tokens) || 0;
+      n.eingabe = (v.input_tokens || 0) - cached; n.cacheLesen = cached; n.ausgabe = v.output_tokens || 0;
+      n.denken = (v.output_tokens_details && v.output_tokens_details.reasoning_tokens) || 0;
+      ab = j.status === "incomplete";
+    } else if (anbieter === "mistral") {
+      var ch = (j.choices || [])[0] || {}, c = ch.message ? ch.message.content : "";
+      if (typeof c === "string") text = c;
+      else if (Array.isArray(c)) c.forEach(function (x) { if (x && x.type === "text") text += x.text || ""; });
+      var m = j.usage || {}, mc = (m.prompt_tokens_details && m.prompt_tokens_details.cached_tokens) || 0;
+      n.eingabe = (m.prompt_tokens || 0) - mc; n.cacheLesen = mc; n.ausgabe = m.completion_tokens || 0;
+      ab = ch.finish_reason === "length";
+    }
+    return { text: text, nutzung: n, abgeschnitten: ab };
+  }
+
+  function kosten(anbieter, n) {
+    var A = ANBIETER[anbieter];
+    if (!A) return 0;
+    var p = A.preis;
+    return A.faktor * (n.eingabe * p.eingabe + n.cacheSchreiben * p.cacheSchreiben + n.cacheLesen * p.cacheLesen + n.ausgabe * p.ausgabe) / 1e6;
+  }
+
+  function jsonAusText(t) {
+    var s = String(t || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+    var a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if (a < 0 || b < a) return null;
+    try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; }
+  }
+
+  /* Prüft eine Antwort gegen das Ausgabeformat. vorher: Werte der menschlichen Kodierung (nur P). */
+  function pruefe(bedingung, obj, vorher) {
+    var befunde = [], werte = {};
+    if (!obj || typeof obj !== "object") return { gueltig: false, befunde: ["kein JSON-Objekt"] };
+    for (var i = 0; i < ACHSEN.length; i++) {
+      var a = ACHSEN[i], x = obj[a];
+      if (!x || typeof x !== "object") return { gueltig: false, befunde: [a + " fehlt"] };
+      var w = x.wert;
+      if (w === undefined || !(w === null || (typeof w === "number" && Math.floor(w) === w && w >= 0 && w <= 6))) return { gueltig: false, befunde: [a + ": unzulässiger Wert"] };
+      if (typeof x.begruendung !== "string") return { gueltig: false, befunde: [a + ": Begründung fehlt"] };
+      var e = { wert: w, begruendung: x.begruendung };
+      if (bedingung === "P") {
+        if (typeof x.geaendert !== "boolean") return { gueltig: false, befunde: [a + ": Angabe „geaendert“ fehlt"] };
+        e.geaendert = x.geaendert;
+        if (x.geaendert !== (w !== vorher[a])) befunde.push(a + ": Angabe „geaendert“ widerspricht dem Wert; maßgeblich ist der Wert");
+      }
+      werte[a] = e;
+    }
+    return { gueltig: true, werte: werte, befunde: befunde };
+  }
+
+  /* Aufrufe nach Plan: zuerst K (je Fall fünf), dann P (je Eintrag drei); Reihenfolge der Einträge wie im Datensatz. */
+  function aufrufliste(eingabe, daten) {
+    var faelle = daten.faelle.map(function (f) { return f.id; }).sort(), l = [], w;
+    for (w = 1; w <= WDH.K; w++) faelle.forEach(function (id) { l.push({ id: "K|" + id + "|" + w, bedingung: "K", fall: id, lauf: null, wiederholung: w }); });
+    for (w = 1; w <= WDH.P; w++) eingabe.eintraege.forEach(function (e) { l.push({ id: "P|" + e.lauf + "|" + w, bedingung: "P", fall: e.fall, lauf: e.lauf, wiederholung: w }); });
+    return l;
+  }
+
+  function texteFuer(aufruf, eingabe, daten) {
+    var f = daten.faelle.filter(function (x) { return x.id === aufruf.fall; })[0];
+    if (!f) throw new Error("Fall fehlt: " + aufruf.fall);
+    if (aufruf.bedingung === "K") return { system: systemText(daten), nutzer: aufgabeK(daten, f) };
+    var e = eingabe.eintraege.filter(function (x) { return x.lauf === aufruf.lauf; })[0];
+    return { system: systemText(daten), nutzer: aufgabeP(daten, f, e.werte), vorher: e.werte };
+  }
+
+  /* Schätzung vor dem Lauf: Eingabe rund ein Token je drei Zeichen ohne Cache, Ausgabe nach Annahme des Plans */
+  function schaetzung(anbieter, aufrufe, eingabe, daten) {
+    var A = ANBIETER[anbieter], zeichen = 0, hoechst = { P: 0, K: 0 };
+    aufrufe.forEach(function (a) {
+      var t = texteFuer(a, eingabe, daten), z = t.system.length + t.nutzer.length;
+      zeichen += z;
+      hoechst[a.bedingung] = Math.max(hoechst[a.bedingung], kosten(anbieter, { eingabe: Math.ceil(z / 3), cacheLesen: 0, cacheSchreiben: 0, ausgabe: A.annahme[1] }));
+    });
+    var ein = Math.ceil(zeichen / 3), n = aufrufe.length;
+    return { aufrufe: n, eingabeToken: ein,
+      von: kosten(anbieter, { eingabe: ein, cacheLesen: 0, cacheSchreiben: 0, ausgabe: n * A.annahme[0] }),
+      bis: kosten(anbieter, { eingabe: ein, cacheLesen: 0, cacheSchreiben: 0, ausgabe: n * A.annahme[1] }),
+      hoechstJeAufruf: hoechst };
+  }
+
+  /* SHA-256 (UTF-8), ohne Abhängigkeit von crypto.subtle, damit die Datei auch über file:// läuft */
+  function sha256(text) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var b = new TextEncoder().encode(text), l = b.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n), i, j;
+    m.set(b); m[l] = 0x80;
+    var bits = l * 8; for (i = 0; i < 8; i++) m[n - 1 - i] = Math.floor(bits / Math.pow(2, 8 * i)) & 0xff;
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19], W = new Array(64);
+    function r(x, s) { return (x >>> s) | (x << (32 - s)); }
+    for (i = 0; i < n; i += 64) {
+      for (j = 0; j < 16; j++) W[j] = (m[i + 4 * j] << 24) | (m[i + 4 * j + 1] << 16) | (m[i + 4 * j + 2] << 8) | m[i + 4 * j + 3];
+      for (j = 16; j < 64; j++) {
+        var s0 = r(W[j - 15], 7) ^ r(W[j - 15], 18) ^ (W[j - 15] >>> 3), s1 = r(W[j - 2], 17) ^ r(W[j - 2], 19) ^ (W[j - 2] >>> 10);
+        W[j] = (W[j - 16] + s0 + W[j - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (j = 0; j < 64; j++) {
+        var t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[j] + W[j]) | 0;
+        var t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+  }
+
+  function pruefeEingabe(x) {
+    if (!x || x.format !== "ki-lead-gegenpruefung-eingabe/1" || !Array.isArray(x.eintraege)) return "Kein Eingabedatensatz im Format ki-lead-gegenpruefung-eingabe/1.";
+    var gesehen = {};
+    for (var i = 0; i < x.eintraege.length; i++) {
+      var e = x.eintraege[i];
+      if (!e.lauf || gesehen[e.lauf]) return "Laufkennung fehlt oder doppelt.";
+      gesehen[e.lauf] = true;
+      if (["selbst", "geprueft"].indexOf(e.art) < 0) return "Unbekannte Art in " + e.lauf + ".";
+      for (var k = 0; k < ACHSEN.length; k++) { var w = e.werte && e.werte[ACHSEN[k]]; if (!(w === null || (Number.isInteger(w) && w >= 0 && w <= 6))) return "Unzulässiger Wert in " + e.lauf + "."; }
+    }
+    return null;
+  }
+
+  /* Simulierte Antwort im Format des Anbieters (Testlauf ohne KI-Aufruf). Deterministisch je Aufruf und Versuch. */
+  function attrappe(anbieter, aufruf, vorher, versuch) {
+    var saat = 0, s = aufruf.id + "|" + versuch, i;
+    for (i = 0; i < s.length; i++) saat = (Math.imul(saat, 31) + s.charCodeAt(i)) | 0;
+    var z = (function (a) { return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(saat);
+    var obj = {};
+    ACHSEN.forEach(function (a, k) {
+      var w;
+      if (aufruf.bedingung === "P") w = z() < 0.15 ? (z() < 0.15 ? null : Math.floor(z() * 7)) : vorher[a];
+      else w = z() < 0.75 ? (aufruf.fall.length + k) % 7 : (z() < 0.2 ? null : Math.floor(z() * 7));
+      obj[a] = { wert: w, begruendung: "Simulierte Begründung zu " + a.toUpperCase() + "." };
+      if (aufruf.bedingung === "P") obj[a].geaendert = w !== vorher[a];
+    });
+    var text = z() < 0.03 ? "{ unvollständig" : JSON.stringify(obj);
+    var nutz = { ein: 2400 + Math.floor(z() * 400), aus: 900 + Math.floor(z() * 600) };
+    if (anbieter === "anthropic") return { id: "sim", type: "message", content: [{ type: "text", text: text }], stop_reason: "end_turn", usage: { input_tokens: 300, cache_read_input_tokens: nutz.ein - 300, cache_creation_input_tokens: 0, output_tokens: nutz.aus } };
+    if (anbieter === "openai") return { id: "sim", status: "completed", output: [{ type: "reasoning" }, { type: "message", content: [{ type: "output_text", text: text }] }], usage: { input_tokens: nutz.ein, input_tokens_details: { cached_tokens: 0 }, output_tokens: nutz.aus, output_tokens_details: { reasoning_tokens: 500 } } };
+    return { id: "sim", choices: [{ message: { content: [{ type: "thinking", thinking: [] }, { type: "text", text: text }] }, finish_reason: "stop" }], usage: { prompt_tokens: nutz.ein, completion_tokens: nutz.aus } };
+  }
+
+  function warte(ms, signal) {
+    return new Promise(function (ok) { var t = setTimeout(ok, ms); if (signal) signal.addEventListener("abort", function () { clearTimeout(t); ok(); }, { once: true }); });
+  }
+
+  /* Ein Aufruf mit Wiederholung bei 429/5xx/Netz (höchstens drei Versuche) und einer neuen Anfrage bei ungültiger Antwort.
+   * opt: { anbieter, schluessel, simuliert, abruf, signal, zeitlimitMs, warteMs } */
+  async function einAufruf(aufruf, texte, opt) {
+    var A = ANBIETER[opt.anbieter], roh = [], nutzung = { eingabe: 0, cacheLesen: 0, cacheSchreiben: 0, ausgabe: 0, denken: 0 }, kost = 0, beginn = Date.now();
+    var anf = anfrage(opt.anbieter, texte.system, texte.nutzer, aufruf.bedingung), letzteBefunde = [];
+    for (var gueltigVersuch = 1; gueltigVersuch <= 2; gueltigVersuch++) {
+      var antwort = null, status = 0, rohText = "", netz = 0;
+      for (var v = 1; v <= 3; v++) {
+        if (opt.signal && opt.signal.aborted) return { abgebrochen: true };
+        if (opt.simuliert) { status = 200; rohText = JSON.stringify(attrappe(opt.anbieter, aufruf, texte.vorher, gueltigVersuch)); break; }
+        var ctl = new AbortController(), zeit = setTimeout(function () { ctl.abort(); }, opt.zeitlimitMs || 600000);
+        if (opt.signal) opt.signal.addEventListener("abort", function () { ctl.abort(); }, { once: true });
+        try {
+          var r = await opt.abruf(A.url, { method: "POST", headers: kopfzeilen(opt.anbieter, opt.schluessel), body: JSON.stringify(anf.body), signal: ctl.signal });
+          status = r.status; rohText = await r.text();
+        } catch (e) { status = 0; rohText = "Netzfehler: " + (e && e.message ? e.message : String(e)); }
+        clearTimeout(zeit);
+        roh.push({ versuch: roh.length + 1, status_http: status, roh: rohText });
+        if (opt.signal && opt.signal.aborted) return { abgebrochen: true };
+        if (status === 200) break;
+        if (!(status === 0 || status === 408 || status === 429 || status === 529 || status >= 500)) {
+          return { datensatz: { id: aufruf.id, bedingung: aufruf.bedingung, fall: aufruf.fall, lauf: aufruf.lauf, wiederholung: aufruf.wiederholung, status: "fehler", meldung: "HTTP " + status, nutzung: nutzung, kosten_usd: kost, dauer_ms: Date.now() - beginn }, roh: roh, anhalten: true };
+        }
+        netz++;
+        if (v < 3) await warte((opt.warteMs || 5000) * Math.pow(3, v - 1), opt.signal);
+      }
+      if (opt.simuliert) roh.push({ versuch: roh.length + 1, status_http: 200, roh: rohText });
+      if (status !== 200) return { datensatz: { id: aufruf.id, bedingung: aufruf.bedingung, fall: aufruf.fall, lauf: aufruf.lauf, wiederholung: aufruf.wiederholung, status: "fehler", meldung: status ? "HTTP " + status : "Netzfehler", nutzung: nutzung, kosten_usd: kost, dauer_ms: Date.now() - beginn }, roh: roh, anhalten: false };
+      var j = null; try { j = JSON.parse(rohText); } catch (e) { j = null; }
+      var gelesen = j ? antwortLesen(opt.anbieter, j) : { text: "", nutzung: { eingabe: 0, cacheLesen: 0, cacheSchreiben: 0, ausgabe: 0, denken: 0 }, abgeschnitten: false };
+      ["eingabe", "cacheLesen", "cacheSchreiben", "ausgabe"].forEach(function (k) { nutzung[k] += gelesen.nutzung[k] || 0; });
+      nutzung.denken += gelesen.nutzung.denken || 0;
+      kost += kosten(opt.anbieter, gelesen.nutzung);
+      var p = pruefe(aufruf.bedingung, jsonAusText(gelesen.text), texte.vorher || {});
+      if (gelesen.abgeschnitten) p = { gueltig: false, befunde: ["Antwort an der Ausgabegrenze abgeschnitten"] };
+      if (p.gueltig) return { datensatz: { id: aufruf.id, bedingung: aufruf.bedingung, fall: aufruf.fall, lauf: aufruf.lauf, wiederholung: aufruf.wiederholung, status: "gueltig", versuche: gueltigVersuch, werte: p.werte, befunde: p.befunde, nutzung: nutzung, kosten_usd: kost, dauer_ms: Date.now() - beginn }, roh: roh };
+      letzteBefunde = p.befunde;
+    }
+    return { datensatz: { id: aufruf.id, bedingung: aufruf.bedingung, fall: aufruf.fall, lauf: aufruf.lauf, wiederholung: aufruf.wiederholung, status: "ungueltig", versuche: 2, befunde: letzteBefunde, nutzung: nutzung, kosten_usd: kost, dauer_ms: Date.now() - beginn }, roh: roh };
+  }
+
+  /* Laufsteuerung mit Kostenbremse. opt: { anbieter, schluessel, simuliert, abruf, eingabe, daten, erledigt (Map id → Datensatz),
+   * budget, parallel, signal, hoechstJeAufruf {P,K}, beiErgebnis(ds, roh), beiFortschritt(info) }.
+   * Fertig ist ein Aufruf mit Status „gueltig“ oder „ungueltig“; „fehler“ wird beim Fortsetzen erneut versucht. */
+  async function laufen(opt) {
+    var alle = aufrufliste(opt.eingabe, opt.daten), erledigt = opt.erledigt || {};
+    var offen = alle.filter(function (a) { var d = erledigt[a.id]; return !(d && (d.status === "gueltig" || d.status === "ungueltig")); });
+    var ausgegeben = 0; Object.keys(erledigt).forEach(function (k) { ausgegeben += erledigt[k].kosten_usd || 0; });
+    var reserviert = 0, hoechst = { P: opt.hoechstJeAufruf.P, K: opt.hoechstJeAufruf.K }, grund = "fertig", i = 0, laufend = 0;
+    Object.keys(erledigt).forEach(function (k) { var d = erledigt[k]; if (d.kosten_usd > hoechst[d.bedingung]) hoechst[d.bedingung] = d.kosten_usd; });
+    function melde() { if (opt.beiFortschritt) opt.beiFortschritt({ gesamt: alle.length, fertig: alle.length - offen.length + i - laufend, laufend: laufend, kosten: ausgegeben, grund: grund }); }
+    async function arbeiter() {
+      for (;;) {
+        if (grund !== "fertig" || (opt.signal && opt.signal.aborted)) return;
+        if (i >= offen.length) return;
+        var a = offen[i], bedarf = hoechst[a.bedingung];
+        if (ausgegeben + reserviert + bedarf > opt.budget) { grund = "kostenbremse"; return; }
+        i++; reserviert += bedarf; laufend++; melde();
+        var e = await einAufruf(a, texteFuer(a, opt.eingabe, opt.daten), opt);
+        reserviert -= bedarf; laufend--;
+        if (e.abgebrochen) { grund = "abgebrochen"; return; }
+        ausgegeben += e.datensatz.kosten_usd || 0;
+        if (e.datensatz.kosten_usd > hoechst[a.bedingung]) hoechst[a.bedingung] = e.datensatz.kosten_usd;
+        erledigt[a.id] = e.datensatz;
+        if (opt.beiErgebnis) await opt.beiErgebnis(e.datensatz, e.roh);
+        if (e.anhalten) { grund = "fehler"; melde(); return; }
+        melde();
+      }
+    }
+    var n = Math.max(1, Math.min(6, opt.parallel || 1)), arbeiterListe = [];
+    for (var k = 0; k < n; k++) arbeiterListe.push(arbeiter());
+    await Promise.all(arbeiterListe);
+    if (opt.signal && opt.signal.aborted && grund === "fertig") grund = "abgebrochen";
+    var rest = alle.filter(function (a) { var d = erledigt[a.id]; return !(d && (d.status === "gueltig" || d.status === "ungueltig")); }).length;
+    if (grund === "fertig" && rest > 0) grund = "unvollstaendig";
+    melde();
+    return { grund: grund, kosten: ausgegeben, offen: rest };
+  }
+
+  function kopf(art, meta) {
+    return { format: art, werkzeug: { name: "LEAD-Gegenpruefung.html", fassung: FASSUNG }, plan: PLAN, eingabe_sha256: meta.eingabeSha,
+      anbieter: meta.anbieter, modell: ANBIETER[meta.anbieter].modell, aufwand: ANBIETER[meta.anbieter].aufwand, endpunkt: ANBIETER[meta.anbieter].url,
+      simuliert: !!meta.simuliert, budget_usd: meta.budget, exportiert: meta.jetzt || new Date().toISOString() };
+  }
+
+  function exportErgebnis(meta, erledigt) {
+    var x = kopf("ki-lead-gegenpruefung-ergebnis/1", meta), ids = Object.keys(erledigt).sort(), k = 0;
+    ids.forEach(function (id) { k += erledigt[id].kosten_usd || 0; });
+    x.kosten_usd = k;
+    x.aufrufe = ids.map(function (id) { return erledigt[id]; });
+    return x;
+  }
+
+  function exportRoh(meta, roh) {
+    var x = kopf("ki-lead-gegenpruefung-roh/1", meta);
+    x.antworten = Object.keys(roh).sort().map(function (id) { return { id: id, versuche: roh[id] }; });
+    return x;
+  }
+
+  function dateiname(art, anbieter, simuliert, jetzt) {
+    return (jetzt || new Date().toISOString()).slice(0, 10) + " KI-Gegenpruefung " + art + " " + anbieter + (simuliert ? " simuliert" : "") + ".json";
+  }
+
+  var api = { FASSUNG: FASSUNG, PLAN: PLAN, ACHSEN: ACHSEN, WDH: WDH, ANBIETER: ANBIETER, systemText: systemText, aufgabeP: aufgabeP, aufgabeK: aufgabeK,
+    schema: schema, anfrage: anfrage, kopfzeilen: kopfzeilen, antwortLesen: antwortLesen, kosten: kosten, jsonAusText: jsonAusText, pruefe: pruefe,
+    aufrufliste: aufrufliste, texteFuer: texteFuer, schaetzung: schaetzung, sha256: sha256, pruefeEingabe: pruefeEingabe, attrappe: attrappe,
+    einAufruf: einAufruf, laufen: laufen, exportErgebnis: exportErgebnis, exportRoh: exportRoh, dateiname: dateiname };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else wurzel.Gegenpruefung = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+
+<script>
+/* Oberfläche: Eingabe laden, Anbieter wählen, Lauf steuern, Stand im Browser speichern (IndexedDB, ohne Schlüssel). */
+(function () {
+  "use strict";
+  var G = window.Gegenpruefung, D = JSON.parse(document.getElementById("daten").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { eingabe: null, eingabeSha: null, anbieter: "anthropic", erledigt: {}, roh: {}, laeuft: null };
+  var schluessel = "";
+  $("fassung").textContent = G.FASSUNG;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function usd(x) { return (x || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD"; }
+  function kasten(art, text) { return '<div class="kasten ' + art + '"' + (art === "fehler" ? ' role="alert"' : "") + ">" + text + "</div>"; }
+
+  /* IndexedDB: Speicher „aufruf“ (Datensatz und Rohantworten je Aufruf), Schlüssel „<sha>|<anbieter>|<sim>|<id>“ */
+  var dbVersprechen = null;
+  function db() {
+    if (dbVersprechen) return dbVersprechen;
+    dbVersprechen = new Promise(function (ok, nein) {
+      if (!window.indexedDB) return ok(null);
+      var r = indexedDB.open("lead-gegenpruefung", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("aufruf"); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { ok(null); };
+    });
+    return dbVersprechen;
+  }
+  function praefix() { return S.eingabeSha + "|" + S.anbieter + "|" + ($("simuliert").checked ? "sim" : "echt") + "|"; }
+  function speichern(ds, roh) {
+    return db().then(function (d) {
+      if (!d) return;
+      return new Promise(function (ok) { var t = d.transaction("aufruf", "readwrite"); t.objectStore("aufruf").put({ datensatz: ds, roh: roh }, praefix() + ds.id); t.oncomplete = ok; t.onerror = ok; });
+    });
+  }
+  function ladenGespeichert() {
+    S.erledigt = {}; S.roh = {};
+    if (!S.eingabeSha) return Promise.resolve();
+    var p = praefix();
+    return db().then(function (d) {
+      if (!d) return;
+      return new Promise(function (ok) {
+        var t = d.transaction("aufruf", "readonly"), r = t.objectStore("aufruf").openCursor(IDBKeyRange.bound(p, p + "￿"));
+        r.onsuccess = function () { var c = r.result; if (!c) return ok(); S.erledigt[c.value.datensatz.id] = c.value.datensatz; S.roh[c.value.datensatz.id] = c.value.roh; c.continue(); };
+        r.onerror = function () { ok(); };
+      });
+    });
+  }
+  function loeschenGespeichert() {
+    var p = praefix();
+    return db().then(function (d) {
+      if (!d) return;
+      return new Promise(function (ok) { var t = d.transaction("aufruf", "readwrite"); t.objectStore("aufruf").delete(IDBKeyRange.bound(p, p + "￿")); t.oncomplete = ok; t.onerror = ok; });
+    });
+  }
+
+  function anbieterwahl() {
+    var h = "";
+    Object.keys(G.ANBIETER).forEach(function (k) {
+      var A = G.ANBIETER[k];
+      h += '<label class="wahl"><input type="radio" name="anbieter" value="' + k + '"' + (k === S.anbieter ? " checked" : "") + "> " + esc(A.name) + ': <span class="mono">' + esc(A.modell) + "</span>, Aufwand „" + esc(A.aufwand) + "“</label>";
+    });
+    $("anbieterwahl").innerHTML = h;
+    document.querySelectorAll('input[name="anbieter"]').forEach(function (r) { r.addEventListener("change", function () { S.anbieter = r.value; $("budget").value = G.ANBIETER[S.anbieter].budget; aktualisieren(true); }); });
+    $("budget").value = G.ANBIETER[S.anbieter].budget;
+  }
+
+  function aufrufe() { return S.eingabe ? G.aufrufliste(S.eingabe, D) : []; }
+  function fertigZahl() { var n = 0; Object.keys(S.erledigt).forEach(function (k) { var s = S.erledigt[k].status; if (s === "gueltig" || s === "ungueltig") n++; }); return n; }
+  function kostenBisher() { var k = 0; Object.keys(S.erledigt).forEach(function (id) { k += S.erledigt[id].kosten_usd || 0; }); return k; }
+
+  function aktualisieren(neuLaden) {
+    var weiter = neuLaden ? ladenGespeichert() : Promise.resolve();
+    return weiter.then(function () {
+      var l = aufrufe(), laeuft = !!S.laeuft;
+      if (!S.eingabe) { $("schaetzung").innerHTML = '<p class="klein">Zuerst den Eingabedatensatz laden.</p>'; }
+      else {
+        var s = G.schaetzung(S.anbieter, l, S.eingabe, D), A = G.ANBIETER[S.anbieter];
+        var kn = l.filter(function (a) { return a.bedingung === "K"; }).length, pn = l.length - kn;
+        $("schaetzung").innerHTML = "<table><tr><th>Aufrufe</th><td class=z>" + l.length + "</td><td>K: " + kn + " (je Fall " + G.WDH.K + "), P: " + pn + " (je Eintrag " + G.WDH.P + ")</td></tr>" +
+          "<tr><th>Eingabe (geschätzt, ohne Cache)</th><td class=z>" + s.eingabeToken.toLocaleString("de-DE") + "</td><td>Token</td></tr>" +
+          "<tr><th>Kosten vor dem Lauf (Schätzung)</th><td class=z>" + usd(s.von) + " bis " + usd(s.bis) + "</td><td>Ausgabe je Aufruf " + A.annahme[0] + " bis " + A.annahme[1] + " Token angenommen</td></tr>" +
+          "<tr><th>Höchstwert je Aufruf für die Kostenbremse</th><td class=z>" + usd(s.hoechstJeAufruf.P) + "</td><td>wird auf den höchsten beobachteten Wert angehoben</td></tr></table>";
+      }
+      var f = fertigZahl();
+      $("fortschritt").max = Math.max(1, l.length); $("fortschritt").value = f;
+      $("laufinfo").innerHTML = S.eingabe ? "<p>" + f + " von " + l.length + " Aufrufen abgeschlossen · bisherige Kosten " + usd(kostenBisher()) + ($("simuliert").checked ? " (simuliert)" : "") + "</p>" : "";
+      var hat = Object.keys(S.erledigt).length > 0;
+      $("start").disabled = laeuft || !S.eingabe || (!$("simuliert").checked && !schluessel) || f === l.length;
+      $("anhalten").disabled = !laeuft;
+      $("export-ergebnis").disabled = laeuft || !hat; $("export-roh").disabled = laeuft || !hat; $("loeschen").disabled = laeuft || !hat;
+      $("eingabe").disabled = laeuft; $("simuliert").disabled = laeuft;
+      document.querySelectorAll('input[name="anbieter"]').forEach(function (r) { r.disabled = laeuft; });
+      $("status").textContent = laeuft ? "KI aktiv" : "KI ruht";
+    });
+  }
+
+  function lesen(datei) { return new Promise(function (ok, nein) { var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = nein; r.readAsText(datei, "utf-8"); }); }
+
+  $("eingabe").addEventListener("change", function () {
+    var d = this.files && this.files[0]; if (!d) return;
+    lesen(d).then(function (text) {
+      var x = null; try { x = JSON.parse(text); } catch (e) { x = null; }
+      var fehler = G.pruefeEingabe(x);
+      if (!fehler) { var ids = D.faelle.map(function (f) { return f.id; }); if (x.eintraege.some(function (e) { return ids.indexOf(e.fall) < 0; })) fehler = "Der Datensatz enthält einen unbekannten Fall."; }
+      if (fehler) { S.eingabe = null; S.eingabeSha = null; $("eingabe-info").innerHTML = kasten("fehler", esc(fehler)); return aktualisieren(true); }
+      S.eingabe = x; S.eingabeSha = G.sha256(text);
+      var sel = x.eintraege.filter(function (e) { return e.art === "selbst"; }).length;
+      $("eingabe-info").innerHTML = kasten("erfolg", "Geladen: " + sel + " selbst kodierte und " + (x.eintraege.length - sel) + " geprüfte Kodierungen.<br>SHA-256 <span class=mono>" + S.eingabeSha + "</span> – mit dem Plan abgleichen.");
+      return aktualisieren(true);
+    });
+  });
+  $("schluessel").addEventListener("input", function () { schluessel = this.value.trim(); aktualisieren(false); });
+  $("simuliert").addEventListener("change", function () { aktualisieren(true); });
+
+  $("verbindung").addEventListener("click", function () {
+    if ($("simuliert").checked) { $("verbindung-info").innerHTML = kasten("erfolg", "Simulation: keine Verbindung nötig."); return; }
+    if (!schluessel) { $("verbindung-info").innerHTML = kasten("hinweis", "Bitte zuerst den API-Schlüssel eingeben."); return; }
+    var A = G.ANBIETER[S.anbieter], body;
+    /* mit Modell und Aufwand des Plans, damit ein abgelehnter Parameter vor dem Lauf auffällt */
+    if (S.anbieter === "anthropic") body = { model: A.modell, max_tokens: 256, messages: [{ role: "user", content: "Antworte nur mit OK." }], output_config: { effort: A.aufwand } };
+    else if (S.anbieter === "openai") body = { model: A.modell, input: "Antworte nur mit OK.", max_output_tokens: 256, store: false, reasoning: { effort: A.aufwand } };
+    else body = { model: A.modell, messages: [{ role: "user", content: "Antworte nur mit OK." }], max_tokens: 256, reasoning_effort: A.aufwand };
+    $("verbindung-info").innerHTML = '<p class="klein">Prüfe …</p>';
+    fetch(A.url, { method: "POST", headers: G.kopfzeilen(S.anbieter, schluessel), body: JSON.stringify(body) }).then(function (r) {
+      return r.text().then(function (t) { $("verbindung-info").innerHTML = r.ok ? kasten("erfolg", "Verbindung steht (HTTP " + r.status + ").") : kasten("fehler", "HTTP " + r.status + ": " + esc(t.slice(0, 300))); });
+    }).catch(function (e) { $("verbindung-info").innerHTML = kasten("fehler", "Keine Verbindung: " + esc(e.message || e) + ". Netz, Schlüssel und Zugriff aus dem Browser prüfen."); });
+  });
+
+  $("start").addEventListener("click", function () {
+    var budget = Number($("budget").value);
+    if (!(budget > 0)) { $("meldungen").innerHTML = kasten("hinweis", "Bitte eine Budgetgrenze über 0 USD eintragen."); return; }
+    var ctl = new AbortController(), l = aufrufe(), s = G.schaetzung(S.anbieter, l, S.eingabe, D);
+    S.laeuft = ctl; $("meldungen").innerHTML = "";
+    aktualisieren(false);
+    G.laufen({ anbieter: S.anbieter, schluessel: schluessel, simuliert: $("simuliert").checked, abruf: function (u, o) { return fetch(u, o); },
+      eingabe: S.eingabe, daten: D, erledigt: S.erledigt, budget: budget, parallel: Number($("parallel").value) || 1, signal: ctl.signal,
+      hoechstJeAufruf: s.hoechstJeAufruf,
+      beiErgebnis: function (ds, roh) { S.roh[ds.id] = roh; if (ds.status === "fehler") $("meldungen").innerHTML = kasten("fehler", esc(ds.id + ": " + ds.meldung)); return speichern(ds, roh); },
+      beiFortschritt: function () { aktualisieren(false); }
+    }).then(function (e) {
+      S.laeuft = null;
+      var t = { fertig: ["erfolg", "Lauf abgeschlossen."], kostenbremse: ["hinweis", "Kostenbremse: Der nächste Aufruf würde die Budgetgrenze überschreiten. Grenze prüfen und fortsetzen."],
+        abgebrochen: ["hinweis", "Angehalten. Der Stand ist gespeichert und lässt sich fortsetzen."], fehler: ["fehler", "Angehalten nach einem Fehler, der sich nicht durch Wiederholen beheben lässt (Schlüssel, Modell oder Anfrage prüfen)."],
+        unvollstaendig: ["hinweis", "Lauf beendet; " + e.offen + " Aufrufe ohne Antwort (Netz- oder Serverfehler). Fortsetzen versucht sie erneut."] }[e.grund];
+      $("meldungen").innerHTML += kasten(t[0], t[1] + " Kosten bisher " + usd(e.kosten) + ".");
+      aktualisieren(false);
+    });
+  });
+  $("anhalten").addEventListener("click", function () { if (S.laeuft) S.laeuft.abort(); });
+
+  function herunterladen(obj, name) {
+    var b = new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function meta() { return { eingabeSha: S.eingabeSha, anbieter: S.anbieter, simuliert: $("simuliert").checked, budget: Number($("budget").value) }; }
+  $("export-ergebnis").addEventListener("click", function () { herunterladen(G.exportErgebnis(meta(), S.erledigt), G.dateiname("Ergebnis", S.anbieter, $("simuliert").checked)); });
+  $("export-roh").addEventListener("click", function () { herunterladen(G.exportRoh(meta(), S.roh), G.dateiname("Rohantworten", S.anbieter, $("simuliert").checked)); });
+  $("loeschen").addEventListener("click", function () {
+    if (!window.confirm("Gespeicherten Stand für " + G.ANBIETER[S.anbieter].name + " löschen? Exportierte Dateien bleiben erhalten.")) return;
+    loeschenGespeichert().then(function () { return aktualisieren(true); }).then(function () { $("export-info").innerHTML = kasten("erfolg", "Gespeicherter Stand gelöscht."); });
+  });
+  $("zwischenstand").addEventListener("change", function () {
+    var dateien = Array.prototype.slice.call(this.files || []);
+    Promise.all(dateien.map(lesen)).then(function (texte) {
+      var meldung = [];
+      var objs = texte.map(function (t) { try { return JSON.parse(t); } catch (e) { return null; } });
+      var erg = objs.filter(function (o) { return o && o.format === "ki-lead-gegenpruefung-ergebnis/1"; })[0];
+      var roh = objs.filter(function (o) { return o && o.format === "ki-lead-gegenpruefung-roh/1"; })[0];
+      if (!erg) { $("export-info").innerHTML = kasten("fehler", "Kein Ergebnis-JSON gefunden."); return; }
+      if (erg.eingabe_sha256 !== S.eingabeSha) { $("export-info").innerHTML = kasten("fehler", "Der Zwischenstand gehört zu einem anderen Eingabedatensatz."); return; }
+      if (erg.anbieter !== S.anbieter || !!erg.simuliert !== $("simuliert").checked) { $("export-info").innerHTML = kasten("fehler", "Anbieter oder Simulation passen nicht zur Auswahl."); return; }
+      var rohJe = {}; if (roh && roh.eingabe_sha256 === erg.eingabe_sha256 && roh.anbieter === erg.anbieter) roh.antworten.forEach(function (a) { rohJe[a.id] = a.versuche; });
+      var kette = Promise.resolve();
+      erg.aufrufe.forEach(function (ds) { kette = kette.then(function () { return speichern(ds, rohJe[ds.id] || []); }); });
+      kette.then(function () { return aktualisieren(true); }).then(function () { $("export-info").innerHTML = kasten("erfolg", erg.aufrufe.length + " Aufrufe übernommen" + (roh ? " (mit Rohantworten)." : " (ohne Rohantworten).")); });
+    });
+  });
+
+  anbieterwahl();
+  aktualisieren(false);
+})();
+</script>
+</body>
+</html>
