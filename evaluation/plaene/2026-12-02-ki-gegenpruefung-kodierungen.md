@@ -195,7 +195,7 @@ Ausgabeformat (JSON-Schema, strikt, im Werkzeug `schema()`): Objekt mit `d1` bis
 - **Fehlerregeln:** HTTP 408, 429, 5xx und Netzfehler: bis zu drei Versuche mit wachsender Wartezeit; danach bleibt der Aufruf offen und wird beim Fortsetzen erneut gestellt. Ungültige Antwort (kein JSON, Format verletzt, an der Ausgabegrenze abgeschnitten): eine neue Anfrage; danach „ungültig“ und in der Auswertung fehlend. Andere HTTP-Fehler halten den Lauf an.
 - **Kostenbremse:** Ein Aufruf startet nur, wenn bisherige Kosten, reservierte Kosten laufender Aufrufe und der Höchstwert je Aufruf zusammen unter der Budgetgrenze bleiben. Der Höchstwert ist anfangs die obere Schätzung und steigt auf den höchsten beobachteten Wert.
 - **Export:** `ki-lead-gegenpruefung-ergebnis/1` (je Aufruf Werte, Begründungen, Befunde, Nutzung, Kosten, Dauer) und `ki-lead-gegenpruefung-roh/1` (Rohantworten aller Versuche). Beide tragen die SHA-256 des Eingabedatensatzes.
-- **Auswertung:** ausschließlich mit [`../gegenpruefung/auswertung/auswerten.mjs`](../gegenpruefung/auswertung/auswerten.mjs), SHA-256 `f5d1f1c36f4113210dfe7cee19f87b942eaa34c9afd1d55bcc5c3faed7175e7f`; Alpha mit `kern.js` der Erprobung. Aufruf: `node auswerten.mjs --eingabe <Eingabedatensatz> --ergebnisse <Ordner der Exporte> [--zweitreferenz <Datei>]`.
+- **Auswertung:** ausschließlich mit [`../gegenpruefung/auswertung/auswerten.mjs`](../gegenpruefung/auswertung/auswerten.mjs), SHA-256 `81d1edb6b38f7187f924dff3a996709ff508420d3ba51400c873ae50ffbd0c6e`; Alpha mit `kern.js` der Erprobung. Aufruf: `node auswerten.mjs --eingabe <Eingabedatensatz> --ergebnisse <Ordner der Exporte> [--zweitreferenz <Datei>]`.
 
 ## Kosten
 

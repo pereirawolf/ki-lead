@@ -13,6 +13,8 @@ const HTML = repoPfad(ORDNER, "werkzeug", "LEAD-Gegenpruefung.html");
 const PLAN = repoPfad("evaluation", "plaene", "2026-12-02-ki-gegenpruefung-kodierungen.md");
 const SCHLUESSEL = "sk-test-NICHT-EXPORTIEREN-7f3a";
 const ACHSEN = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
+/** Bootstrap-Wiederholungen in Tests; die Auswertung nach Plan rechnet mit 5.000 */
+const WDH_TEST = 200;
 
 const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
 const html = () => readFileSync(HTML, "utf-8");
@@ -307,6 +309,7 @@ describe("KI-Gegenprüfung: Lauf mit simulierten Antworten", () => {
       exporte: [{ name: "a.json", inhalt: JSON.parse(ergebnis) }],
       referenz: referenzLaden(),
       simuliert: true,
+      wiederholungen: WDH_TEST,
     });
     expect(erg.anbieter.anthropic.aufrufe.soll).toBe(alle.length);
     expect(JSON.stringify(erg)).not.toMatch(/L-T\d{5}/);
@@ -405,6 +408,7 @@ describe("KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen", ()
         ),
       ],
       referenz: referenzLaden(),
+      wiederholungen: WDH_TEST,
     });
     const m = erg.anbieter.mistral;
     expect(m.pruefung.treffer_nach).toBe(1);
@@ -438,6 +442,7 @@ describe("KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen", ()
         ),
       ],
       referenz: referenzLaden(),
+      wiederholungen: WDH_TEST,
     });
     const o = erg.anbieter.openai;
     expect(o.pruefung.netto).toBe(0);
@@ -454,7 +459,13 @@ describe("KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen", ()
     const falsch = (fall: string) => Object.fromEntries(ACHSEN.map((a) => [a, ref[fall][a] === null ? 6 : ref[fall][a]![1] === 6 ? 0 : 6]));
     // Prüfung: richtige Werte bleiben, falsche werden auf die Referenz korrigiert; allein liegt die KI überall daneben
     const pruef = (e: any) => Object.fromEntries(ACHSEN.map((a) => [a, refWert(ref[e.fall][a])]));
-    const erg = auswerten({ eingabe: E, eingabeSha: s, exporte: [export_("anthropic", s, E, pruef, falsch)], referenz: referenzLaden() });
+    const erg = auswerten({
+      eingabe: E,
+      eingabeSha: s,
+      exporte: [export_("anthropic", s, E, pruef, falsch)],
+      referenz: referenzLaden(),
+      wiederholungen: WDH_TEST,
+    });
     const a = erg.anbieter.anthropic;
     expect(a.pruefung.abweichend_vom_ki_wert.mensch_innen_ki_aussen.beibehalten).toBe(1);
     expect(a.deutung).toMatchObject({ verbesserung: true, eigenstaendigkeit: "eigenständig", kategorie: "A: verbessert und prüft eigenständig" });
@@ -471,8 +482,10 @@ describe("KI-Gegenprüfung: Kennzahlen und Deutung an konstruierten Fällen", ()
       (e) => e.werte,
       () => Object.fromEntries(ACHSEN.map((a) => [a, 1])),
     );
-    expect(() => auswerten({ eingabe: E, eingabeSha: "0".repeat(64), exporte: [ex], referenz: referenzLaden() })).toThrow(/Eingabedatensatz/);
+    expect(() => auswerten({ eingabe: E, eingabeSha: "0".repeat(64), exporte: [ex], referenz: referenzLaden(), wiederholungen: WDH_TEST })).toThrow(
+      /Eingabedatensatz/,
+    );
     const anders = { ...ex, inhalt: { ...ex.inhalt, modell: "mistral-small-2603" } };
-    expect(() => auswerten({ eingabe: E, eingabeSha: s, exporte: [anders], referenz: referenzLaden() })).toThrow(/Modell/);
+    expect(() => auswerten({ eingabe: E, eingabeSha: s, exporte: [anders], referenz: referenzLaden(), wiederholungen: WDH_TEST })).toThrow(/Modell/);
   });
 });

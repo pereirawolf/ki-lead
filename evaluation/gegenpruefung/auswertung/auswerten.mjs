@@ -220,7 +220,7 @@ function referenzLaden(zweitDatei) {
 }
 
 /** Kennzahlen eines Anbieters für eine Menge von Einträgen */
-function kennzahlen(eintraege, p, kModal, ref) {
+function kennzahlen(eintraege, p, kModal, ref, wdh = WIEDERHOLUNGEN) {
   const gesamt = leer();
   const jeAchse = Object.fromEntries(ACHSEN.map((a) => [a, leer()]));
   const jeFall = {};
@@ -241,7 +241,7 @@ function kennzahlen(eintraege, p, kModal, ref) {
     }
   }
   const gruppen = Object.values(jeFall);
-  const ki = (fn) => clusterBootstrap(gruppen, fn);
+  const ki = (fn) => clusterBootstrap(gruppen, fn, wdh);
   const r = quoten(gesamt);
   r.intervalle = {
     netto: ki((s) => (s.n ? (s.nachInnen - s.vorInnen) / s.n : null)),
@@ -255,13 +255,13 @@ function kennzahlen(eintraege, p, kModal, ref) {
   return r;
 }
 
-function alphaVergleich(eintraege, p, faelleIds) {
+function alphaVergleich(eintraege, p, faelleIds, wdh = WIEDERHOLUNGEN) {
   const vorAlle = [];
   for (const id of faelleIds) for (const a of ACHSEN) vorAlle.push(eintraege.filter((e) => e.fall === id).map((e) => e.werte[a]));
   const r = {
     vor: {
-      ordinal: KERN.alphaOrdinal(vorAlle), ki_ordinal: KERN.bootstrap(vorAlle, KERN.alphaOrdinal, WIEDERHOLUNGEN, 20261201),
-      offen_gesetzt: KERN.alphaNominal(offenGesetzt(vorAlle)), ki_offen_gesetzt: KERN.bootstrap(offenGesetzt(vorAlle), KERN.alphaNominal, WIEDERHOLUNGEN, 20261201),
+      ordinal: KERN.alphaOrdinal(vorAlle), ki_ordinal: KERN.bootstrap(vorAlle, KERN.alphaOrdinal, wdh, 20261201),
+      offen_gesetzt: KERN.alphaNominal(offenGesetzt(vorAlle)), ki_offen_gesetzt: KERN.bootstrap(offenGesetzt(vorAlle), KERN.alphaNominal, wdh, 20261201),
     },
     nach: {},
   };
@@ -280,13 +280,13 @@ function alphaVergleich(eintraege, p, faelleIds) {
       eintraege: mit.length,
       vor_ordinal: KERN.alphaOrdinal(vor),
       ordinal: KERN.alphaOrdinal(nach),
-      ki_ordinal: KERN.bootstrap(nach, KERN.alphaOrdinal, WIEDERHOLUNGEN, 20261201),
+      ki_ordinal: KERN.bootstrap(nach, KERN.alphaOrdinal, wdh, 20261201),
       differenz_ordinal: (KERN.alphaOrdinal(nach) ?? NaN) - (KERN.alphaOrdinal(vor) ?? NaN),
-      ki_differenz_ordinal: paarBootstrap(vor, nach, KERN.alphaOrdinal),
+      ki_differenz_ordinal: paarBootstrap(vor, nach, KERN.alphaOrdinal, wdh),
       vor_offen_gesetzt: KERN.alphaNominal(offenGesetzt(vor)),
       offen_gesetzt: KERN.alphaNominal(offenGesetzt(nach)),
       differenz_offen_gesetzt: (KERN.alphaNominal(offenGesetzt(nach)) ?? NaN) - (KERN.alphaNominal(offenGesetzt(vor)) ?? NaN),
-      ki_differenz_offen_gesetzt: paarBootstrap(offenGesetzt(vor), offenGesetzt(nach), KERN.alphaNominal),
+      ki_differenz_offen_gesetzt: paarBootstrap(offenGesetzt(vor), offenGesetzt(nach), KERN.alphaNominal, wdh),
     };
   }
   return r;
@@ -376,8 +376,8 @@ function w4Fehler(eintraege, p, faelle) {
   return { uebernommene_fehler: distinkt, pruefungen: n, geaendert, auf_referenz_korrigiert: korrigiert, quote: quote(korrigiert, n), je_fehler: zeilen };
 }
 
-/** Hauptfunktion; rein, für Tests */
-export function auswerten({ eingabe, eingabeSha, exporte, referenz, simuliert = false }) {
+/** Hauptfunktion; rein, für Tests. wiederholungen: Bootstrap-Wiederholungen, nach Plan 5.000 (Tests rechnen mit weniger) */
+export function auswerten({ eingabe, eingabeSha, exporte, referenz, simuliert = false, wiederholungen = WIEDERHOLUNGEN }) {
   const { je, befunde } = exporteEinlesen(exporte, eingabeSha, { simuliert });
   const ref = referenz.zweit || referenz.bisher;
   const faelleIds = Object.keys(referenz.bisher).sort();
@@ -391,7 +391,7 @@ export function auswerten({ eingabe, eingabeSha, exporte, referenz, simuliert = 
     simuliert,
     umfang: { selbst: selbst.length, geprueft: geprueft.length },
     schwellen: SCHWELLEN,
-    bootstrap: { wiederholungen: WIEDERHOLUNGEN, startwert: STARTWERT, einheit: "Fall (Kennzahlen der Prüfung); Fall × Achse (Alpha)" },
+    bootstrap: { wiederholungen, startwert: STARTWERT, einheit: "Fall (Kennzahlen der Prüfung); Fall × Achse (Alpha)" },
     befunde,
     anbieter: {},
   };
@@ -429,8 +429,8 @@ export function auswerten({ eingabe, eingabeSha, exporte, referenz, simuliert = 
     }
     const soll = faelleIds.length * WDH.K + eingabe.eintraege.length * WDH.P;
     const ohneWert = soll - status.gueltig;
-    const haupt = kennzahlen(selbst, p, kModal, ref);
-    const alpha = alphaVergleich(selbst, p, faelleIds);
+    const haupt = kennzahlen(selbst, p, kModal, ref, wiederholungen);
+    const alpha = alphaVergleich(selbst, p, faelleIds, wiederholungen);
     const r = {
       modell: PLAN_MODELLE[anbieter].modell,
       aufwand: PLAN_MODELLE[anbieter].aufwand,
@@ -444,11 +444,11 @@ export function auswerten({ eingabe, eingabeSha, exporte, referenz, simuliert = 
       stabilitaet: stabilitaet(selbst, p, k, faelleIds),
       deutung: deutung(haupt, alpha),
       explorativ: {
-        geprueft: kennzahlen(geprueft, p, kModal, ref),
+        geprueft: kennzahlen(geprueft, p, kModal, ref, wiederholungen),
         w4_fehler: w4Fehler(eingabe.eintraege, p, referenz.faelle),
       },
     };
-    if (referenz.zweit) r.sekundaer_bisherige_referenz = kennzahlen(selbst, p, kModal, referenz.bisher);
+    if (referenz.zweit) r.sekundaer_bisherige_referenz = kennzahlen(selbst, p, kModal, referenz.bisher, wiederholungen);
     erg.anbieter[anbieter] = r;
   }
   return erg;
