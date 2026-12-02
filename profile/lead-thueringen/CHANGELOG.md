@@ -4,6 +4,13 @@ Profil-ID `lead.beispiel.thueringen`, Inhalte unter CC BY 4.0. Die jüngsten Än
 
 **Versionierung:** wie beim Beispielprofil der Koordinierungsstelle (Semantic Versioning). **Abgeleitete Dateien:** Schema, Darstellungsdatei, Kontakte, Arbeitsanweisungen und Kodierleitfaden entstehen mit `npm run profil:land` aus dem Beispielprofil (`scripts/landesprofil.mjs`); ein Test prüft, dass sie aktuell sind. Ändert sich eine dieser Dateien im Beispielprofil, wird das Landesprofil neu abgeleitet und hier mit einer neuen Version vermerkt. **SOP-Sammelmappe:** geteilt mit dem Beispielprofil; Änderungen stehen in dessen `sop/CHANGELOG.md`.
 
+## 2.9.0 – 02.12.2026
+
+Grundlage: wie Beispielprofil 2.9.0 (Erprobung zur Reliabilität der Radar-Kodierung, EL-2026-W49-01 bis -07). Zweite Stelle wie dort.
+
+- **Abgeleitete Dateien:** Kodierleitfaden 2.4.0 und Darstellungsdatei (Hinweis zu offenen Achsen) neu abgeleitet (`npm run profil:land`).
+- **Geteilte SOP-Sammelmappe 3.28.0:** A.5 und Gültigkeitsstand in Teil A.
+
 ## 2.8.0 – 01.12.2026
 
 Grundlage: wie Beispielprofil 2.8.0 (Sammellauf offener Befunde KW 48, OB-2026-W48-01 und -02). Zweite Stelle wie dort.

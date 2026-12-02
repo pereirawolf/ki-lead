@@ -8,6 +8,15 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.9.0 – 02.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json` (Auswertung der Erprobung zur Reliabilität der Radar-Kodierung, Commit `ce146bf`), vom Herausgeber am 02.12.2026 freigegeben: alle sieben Befunde, EL-2026-W49-01 Variante C, EL-2026-W49-02 Variante A ohne Änderung der Referenzen, die übrigen Variante A. Zweite Stelle: geänderte Kodierregeln und neuer Feldhinweis; Schema unverändert, bestehende Meldungen bleiben gültig.
+
+- **Kodierleitfaden 2.4.0:** D3 Anordnung vor Bewältigung und gemeinsame Einrichtungen (EL-2026-W49-05); D5 Bandbreite vor Mindestprognose (EL-2026-W49-04); D6 Abgrenzung der Stufen 2 bis 6 (EL-2026-W49-03); D8 Bezugszeitraum und Abgrenzung der Stufen (EL-2026-W49-02); Kurzbeispiele zu D3, D5, D6 und D7 (EL-2026-W49-03 bis -06).
+- **Darstellungsdatei:** Hinweis am Feld „Grund (offen)“ der Radarachsen: offen nur ohne Bezugsgegenstand, ohne Beleg oder bei einer Schätzbandbreite über einer Stufengrenze; Unsicherheit in die Begründung, nicht in den Status (EL-2026-W49-01).
+- **SOP-LEAD-Sammelmappe 3.28.0:** A.5, Prüfung der Radarwerte eines KI-Entwurfs je Achse (EL-2026-W49-07), und Gültigkeitsstand in Teil A. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie verweisen auf den Kodierleitfaden und wiederholen dessen Regeln nicht). Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert; die Referenzen der Fälle `evaluation/faelle/ws2026-*.json` bleiben auf dem Stand des Kodierleitfadens 1.12.1.
+
 ## 2.8.0 – 01.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_offen_2026-W48.json` (Sammellauf offener Befunde KW 48/2026, Commit `404d1a8`; umgesetzt auf dem Stand nach Profil 2.7.0 und Sammelmappe 3.27.0), vom Herausgeber am 01.12.2026 freigegeben: alle sechs Befunde, KL-2026-W47-02 Variante B, OB-2026-W48-01 und -02 Variante A (App 0.9.13, Profilformat 1.40). Zweite Stelle: geänderte Kodierregeln im Kodierleitfaden; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
