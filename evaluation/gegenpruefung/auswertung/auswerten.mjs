@@ -17,10 +17,10 @@ const REFERENZDATEN = join(HIER, "..", "..", "erprobung-lagenradar", "auswertung
 export const ACHSEN = KERN.ACHSEN;
 export const WIEDERHOLUNGEN = 5000;
 export const STARTWERT = 20261202;
-/** Modell und Aufwand je Anbieter nach Plan; Exporte mit anderem Modell werden abgewiesen */
+/** Modell und Aufwand je Anbieter nach Plan (OpenAI mit gpt-6.2-sol); Exporte mit anderem Modell werden abgewiesen */
 export const PLAN_MODELLE = {
   anthropic: { modell: "claude-opus-5-5", aufwand: "medium" },
-  openai: { modell: "gpt-6-astra", aufwand: "high" },
+  openai: { modell: "gpt-6.2-sol", aufwand: "high" },
   mistral: { modell: "mistral-medium-3-5", aufwand: "high" },
 };
 const WDH = { P: 3, K: 5 };

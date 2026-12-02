@@ -185,7 +185,7 @@ describe("KI-Gegenprüfung: Anfragen, Antworten, Kosten", () => {
     expect(a.body.output_config.format.schema.properties.d1.required).toEqual(["wert", "geaendert", "begruendung"]);
     expect(a.body.system[0].cache_control).toEqual({ type: "ephemeral" });
     const o = G.anfrage("openai", "S", "N", "K");
-    expect(o.body).toMatchObject({ model: "gpt-6-astra", store: false, reasoning: { effort: "high" } });
+    expect(o.body).toMatchObject({ model: "gpt-6.2-sol", store: false, reasoning: { effort: "high" } });
     expect(o.body.text.format.strict).toBe(true);
     expect(o.body.text.format.schema.properties.d1.required).toEqual(["wert", "begruendung"]);
     const m = G.anfrage("mistral", "S", "N", "P");

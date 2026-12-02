@@ -22,12 +22,12 @@ Alle Kennzahlen werden je Anbieter getrennt berichtet, ohne Mittel über Anbiete
 - **Eingabedatensatz:** `ki-lead-gegenpruefung-eingabe/1`, gebaut mit [`../gegenpruefung/eingabe-bauen.mjs`](../gegenpruefung/eingabe-bauen.mjs). Je Kodierung ein Eintrag mit zufälliger Laufkennung, Fall-ID, Art (`selbst` oder `geprueft`) und den acht Werten, nach Laufkennung sortiert; keine Kennung, keine Erfahrungsangabe, keine Zeiten, keine Reihenfolge. Der Datensatz bleibt außerhalb des Repositorys. SHA-256: `57c63fa13b6b02c28c74095e1eda37e733c66630a6cf130c8ad8d621d5557d96` (108 selbst kodiert, 36 geprüft). Muss nach Ablauf der Widerspruchsfrist eine Kennung herausgenommen werden, wird der Datensatz vor dem ersten Lauf mit `--ohne` neu gebaut und die Prüfsumme hier als Abweichung fortgeschrieben.
 - **Bedingung P (Prüfung):** Die KI erhält Kodierhilfe, Fallmaterial und eine menschliche Kodierung (nur die Werte) und behält oder ändert jeden Wert mit kurzer Begründung. Hinweis wie in W4: Die Kodierung kann Fehler enthalten. Die KI erfährt nicht, ob die Kodierung selbst erstellt oder geprüft wurde. Drei Wiederholungen je Eintrag.
 - **Bedingung K (allein):** Die KI kodiert denselben Fall ohne menschliche Werte. Fünf Wiederholungen je Fall; der Modalwert je Fall und Achse ist der „KI-Wert“ (Vergleichsbasis für G2).
-- **Anbieter:** das Standardprofil der App je Anbieter für die Verdichtung, in der KI-LEAD das Radar kodiert. Modell, Aufwand und Endpunkt sind im Werkzeug fest.
+- **Anbieter:** je Anbieter Modell und Aufwand des Standardprofils der App für die Verdichtung, in der KI-LEAD das Radar kodiert. Abweichend davon arbeitet OpenAI mit `gpt-6.2-sol` statt `gpt-6-astra` (Entscheidung des Herausgebers vom 02.12.2026, Kosten); das Modell ist in der App noch nicht hinterlegt, der Aufwand „high“ bleibt. Modell, Aufwand und Endpunkt sind im Werkzeug fest.
 
 | Anbieter | Modell | Aufwand | Endpunkt |
 |---|---|---|---|
 | Anthropic | `claude-opus-5-5` | `medium` | Messages API |
-| OpenAI | `gpt-6-astra` | `high` | Responses API, `store: false` |
+| OpenAI | `gpt-6.2-sol` | `high` | Responses API, `store: false` |
 | Mistral | `mistral-medium-3-5` | `high` | Chat Completions am EU-Endpunkt |
 
 - **Aufrufe:** je Anbieter 60 in K (12 Fälle × 5) und 432 in P (144 Einträge × 3), zusammen 492; K zuerst, dann P in Reihenfolge der Laufkennungen. Ausgabe als strukturierte Antwort nach JSON-Schema (strikt), ohne Websuche. Der Systemtext ist für beide Bedingungen gleich und wird zwischengespeichert (Anthropic ausdrücklich, OpenAI und Mistral selbsttätig).
@@ -190,23 +190,23 @@ Ausgabeformat (JSON-Schema, strikt, im Werkzeug `schema()`): Objekt mit `d1` bis
 
 ## Ausführung
 
-- **Werkzeug:** [`../gegenpruefung/werkzeug/LEAD-Gegenpruefung.html`](../gegenpruefung/werkzeug/LEAD-Gegenpruefung.html), eigenständig im Browser, SHA-256 `c1410adbe50a3d14a9b778810cb548cc380bb6892b12a6ed61cd322ac5eea4e7`. Der API-Schlüssel bleibt im Arbeitsspeicher der Seite und erscheint in keiner Datei. Der Stand je Anbieter liegt im Browser (IndexedDB) und lässt sich nach Abbruch fortsetzen oder als Zwischenstand laden.
+- **Werkzeug:** [`../gegenpruefung/werkzeug/LEAD-Gegenpruefung.html`](../gegenpruefung/werkzeug/LEAD-Gegenpruefung.html), eigenständig im Browser, SHA-256 `c65c9362a370eda69a85ce63363e08afff1660a692bf20ab3b1481a6cb2b7053`. Der API-Schlüssel bleibt im Arbeitsspeicher der Seite und erscheint in keiner Datei. Der Stand je Anbieter liegt im Browser (IndexedDB) und lässt sich nach Abbruch fortsetzen oder als Zwischenstand laden.
 - **Vor dem Lauf:** Prüfsumme des Eingabedatensatzes im Werkzeug mit diesem Plan abgleichen; „Verbindung prüfen“ (ein kurzer Aufruf außerhalb der Messung).
 - **Fehlerregeln:** HTTP 408, 429, 5xx und Netzfehler: bis zu drei Versuche mit wachsender Wartezeit; danach bleibt der Aufruf offen und wird beim Fortsetzen erneut gestellt. Ungültige Antwort (kein JSON, Format verletzt, an der Ausgabegrenze abgeschnitten): eine neue Anfrage; danach „ungültig“ und in der Auswertung fehlend. Andere HTTP-Fehler halten den Lauf an.
 - **Kostenbremse:** Ein Aufruf startet nur, wenn bisherige Kosten, reservierte Kosten laufender Aufrufe und der Höchstwert je Aufruf zusammen unter der Budgetgrenze bleiben. Der Höchstwert ist anfangs die obere Schätzung und steigt auf den höchsten beobachteten Wert.
 - **Export:** `ki-lead-gegenpruefung-ergebnis/1` (je Aufruf Werte, Begründungen, Befunde, Nutzung, Kosten, Dauer) und `ki-lead-gegenpruefung-roh/1` (Rohantworten aller Versuche). Beide tragen die SHA-256 des Eingabedatensatzes.
-- **Auswertung:** ausschließlich mit [`../gegenpruefung/auswertung/auswerten.mjs`](../gegenpruefung/auswertung/auswerten.mjs), SHA-256 `d104a2a70103f893806e47cd2a8bd4aead565fbcd741d348e8a7c7bae9f380c6`; Alpha mit `kern.js` der Erprobung. Aufruf: `node auswerten.mjs --eingabe <Eingabedatensatz> --ergebnisse <Ordner der Exporte> [--zweitreferenz <Datei>]`.
+- **Auswertung:** ausschließlich mit [`../gegenpruefung/auswertung/auswerten.mjs`](../gegenpruefung/auswertung/auswerten.mjs), SHA-256 `f5d1f1c36f4113210dfe7cee19f87b942eaa34c9afd1d55bcc5c3faed7175e7f`; Alpha mit `kern.js` der Erprobung. Aufruf: `node auswerten.mjs --eingabe <Eingabedatensatz> --ergebnisse <Ordner der Exporte> [--zweitreferenz <Datei>]`.
 
 ## Kosten
 
-Schätzung des Werkzeugs vor dem Lauf: Eingabe rund ein Token je drei Zeichen ohne Cache (rund 1,3 Millionen Token je Anbieter), Ausgabe einschließlich Nachdenken nach Annahme je Aufruf; Listenpreise wie `src/anbieter/preise.ts`. Der Cache senkt die Eingabekosten; maßgeblich ist die Abrechnung des Anbieters.
+Schätzung des Werkzeugs vor dem Lauf: Eingabe rund ein Token je drei Zeichen ohne Cache (rund 1,3 Millionen Token je Anbieter), Ausgabe einschließlich Nachdenken nach Annahme je Aufruf; Listenpreise wie `src/anbieter/preise.ts`, für `gpt-6.2-sol` nach der Preisseite von OpenAI (Standard, Stand 02.12.2026: 2 USD Eingabe, 0,10 USD aus dem Cache, 10 USD Ausgabe je Million Token). Der Cache senkt die Eingabekosten; maßgeblich ist die Abrechnung des Anbieters.
 
 | Anbieter | Ausgabe je Aufruf (Annahme) | Schätzung | Budgetgrenze |
 |---|---|---|---|
 | Anthropic | 1.200–4.000 Token | 17–45 USD | 60 USD |
-| OpenAI | 2.500–9.000 Token | 75–234 USD | 300 USD |
+| OpenAI | 2.500–9.000 Token | 15–47 USD | 60 USD |
 | Mistral (EU-Endpunkt, Faktor 1,1) | 1.500–6.000 Token | 8–27 USD | 40 USD |
-| **Zusammen** | | **100–306 USD** | **400 USD** |
+| **Zusammen** | | **40–118 USD** | **160 USD** |
 
 Erreicht ein Anbieter seine Grenze, wird er nicht über die Grenze fortgesetzt; eine Anhebung ist eine Abweichung und wird mit Grund berichtet.
 

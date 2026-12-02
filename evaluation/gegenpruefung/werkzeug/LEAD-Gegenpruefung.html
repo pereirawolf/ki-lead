@@ -123,14 +123,16 @@ a{color:var(--link)}
   var ACHSEN = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
   var WDH = { P: 3, K: 5 };
 
-  /* Modell, Aufwand und Endpunkt je Anbieter nach Plan (Standardprofil der App, Aufgabe Verdichtung). Preise in USD je
-   * Million Token wie src/anbieter/preise.ts (Stand 18.10.2026, Mistral 24.10.2026); Mistral am EU-Endpunkt mal 1,1.
+  /* Modell, Aufwand und Endpunkt je Anbieter nach Plan: Standardprofil der App für die Verdichtung; OpenAI abweichend mit
+   * gpt-6.2-sol statt gpt-6-astra (Entscheidung des Herausgebers vom 02.12.2026, Kosten). Preise in USD je Million Token wie
+   * src/anbieter/preise.ts (Stand 18.10.2026, Mistral 24.10.2026), gpt-6.2-sol nach der Preisseite von OpenAI (Standard,
+   * Stand 02.12.2026); Mistral am EU-Endpunkt mal 1,1.
    * annahme: Ausgabetoken je Aufruf (sichtbar und Nachdenken) für die Schätzung vor dem Lauf, von/bis. */
   var ANBIETER = {
     anthropic: { name: "Anthropic", modell: "claude-opus-5-5", aufwand: "medium", url: "https://api.anthropic.com/v1/messages",
       preis: { eingabe: 4, cacheSchreiben: 5, cacheLesen: 0.2, ausgabe: 20 }, faktor: 1, maxAusgabe: 16000, annahme: [1200, 4000], budget: 60 },
-    openai: { name: "OpenAI", modell: "gpt-6-astra", aufwand: "high", url: "https://api.openai.com/v1/responses",
-      preis: { eingabe: 10, cacheSchreiben: 10, cacheLesen: 1, ausgabe: 50 }, faktor: 1, maxAusgabe: 32000, annahme: [2500, 9000], budget: 300 },
+    openai: { name: "OpenAI", modell: "gpt-6.2-sol", aufwand: "high", url: "https://api.openai.com/v1/responses",
+      preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 }, faktor: 1, maxAusgabe: 32000, annahme: [2500, 9000], budget: 60 },
     mistral: { name: "Mistral", modell: "mistral-medium-3-5", aufwand: "high", url: "https://api.eu.mistral.ai/v1/chat/completions",
       preis: { eingabe: 1.5, cacheSchreiben: 1.5, cacheLesen: 0.15, ausgabe: 7.5 }, faktor: 1.1, maxAusgabe: 16000, annahme: [1500, 6000], budget: 40 }
   };
@@ -595,9 +597,10 @@ a{color:var(--link)}
     if ($("simuliert").checked) { $("verbindung-info").innerHTML = kasten("erfolg", "Simulation: keine Verbindung nötig."); return; }
     if (!schluessel) { $("verbindung-info").innerHTML = kasten("hinweis", "Bitte zuerst den API-Schlüssel eingeben."); return; }
     var A = G.ANBIETER[S.anbieter], body;
-    if (S.anbieter === "anthropic") body = { model: A.modell, max_tokens: 16, messages: [{ role: "user", content: "Antworte nur mit OK." }] };
-    else if (S.anbieter === "openai") body = { model: A.modell, input: "Antworte nur mit OK.", max_output_tokens: 64, store: false, reasoning: { effort: "low" } };
-    else body = { model: A.modell, messages: [{ role: "user", content: "Antworte nur mit OK." }], max_tokens: 16 };
+    /* mit Modell und Aufwand des Plans, damit ein abgelehnter Parameter vor dem Lauf auffällt */
+    if (S.anbieter === "anthropic") body = { model: A.modell, max_tokens: 256, messages: [{ role: "user", content: "Antworte nur mit OK." }], output_config: { effort: A.aufwand } };
+    else if (S.anbieter === "openai") body = { model: A.modell, input: "Antworte nur mit OK.", max_output_tokens: 256, store: false, reasoning: { effort: A.aufwand } };
+    else body = { model: A.modell, messages: [{ role: "user", content: "Antworte nur mit OK." }], max_tokens: 256, reasoning_effort: A.aufwand };
     $("verbindung-info").innerHTML = '<p class="klein">Prüfe …</p>';
     fetch(A.url, { method: "POST", headers: G.kopfzeilen(S.anbieter, schluessel), body: JSON.stringify(body) }).then(function (r) {
       return r.text().then(function (t) { $("verbindung-info").innerHTML = r.ok ? kasten("erfolg", "Verbindung steht (HTTP " + r.status + ").") : kasten("fehler", "HTTP " + r.status + ": " + esc(t.slice(0, 300))); });
