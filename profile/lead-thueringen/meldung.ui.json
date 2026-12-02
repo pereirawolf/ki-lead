@@ -791,7 +791,8 @@
       "label": "Status"
     },
     "sachverhalte[].module.lead-bevoelkerungsschutz.lagenradar.*.offen_grund": {
-      "label": "Grund (offen)"
+      "label": "Grund (offen)",
+      "hinweis": "Offen nur, wenn kein Bezugsgegenstand, kein Beleg oder eine Schätzbandbreite über einer Stufengrenze vorliegt. Trägt ein Beleg eine Stufe, wird sie gesetzt; Unsicherheit steht in der Begründung, nicht im Status. Stufe 0 braucht einen Beleg wie jede andere Stufe."
     },
     "sachverhalte[].module.lead-bevoelkerungsschutz.lagenradar.*.begruendung": {
       "label": "Begründung",

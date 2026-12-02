@@ -1540,3 +1540,9 @@ Soll unabhängig vom Code: Befunddatei `ki-lead-befund_offen_2026-W48.json` mit 
 | „-00:00“ ergibt in UTC kein „umgerechnet aus“, in Europe/Berlin „… Uhr UTC“ | Zeitfelder: Befunde KW 47/48 › OB-2026-W48-03 … | `tests/kern/zeit-wanduhr.test.ts` |
 
 Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.8.0). OB-2026-W48-01 und -02 ändern nur den Kodierleitfaden; ein eigener Test entfällt (`automatisierbar` nicht gesetzt), die Ableitung des Landesprofils prüft `tests/profil/landesprofil.test.ts`.
+
+## Erprobung zur Radar-Kodierung, Befunde KW 49 (Profile 2.9.0)
+
+Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026. EL-2026-W49-01 bis -07 ändern Kodierleitfaden, einen Feldhinweis der Darstellungsdatei und SOP-LEAD A.5; `automatisierbar` ist nicht gesetzt, ein eigener Test entfällt. Die Ableitung des Landesprofils prüfen die vorhandenen Profiltests, die Feldhinweise `tests/profil/maske-texte.test.ts`.
+
+Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.9.0).
