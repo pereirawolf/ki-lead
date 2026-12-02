@@ -1,0 +1,102 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "ki-gegenpruefung",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-02T17:30:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "fe03ec925541ac1ac66087cc81d955d27863a8ad",
+  "pruefumfang": "Auswertung der KI-Gegenprüfung menschlicher Radar-Kodierungen nach Plan evaluation/plaene/2026-12-02-ki-gegenpruefung-kodierungen.md, Lauf mit Anthropic (claude-opus-5-5, medium), Bezug bisherige Referenz; Zahlen aus dem eingecheckten Auswertungsskript (Bericht evaluation/ergebnisse/2026-12-02-ki-gegenpruefung-kodierungen.md auf dem Branch evaluation/ki-gegenpruefung-ergebnis); Fundstellen im Kodierleitfaden 2.4.0 und in SOP-LEAD Teil A auf main. Offene Befunde: 2; Staugrenze nicht aktiv",
+  "nicht_geprueft": [
+    "Läufe mit OpenAI und Mistral: liegen nicht vor; Befunde beruhen auf einem Anbieter",
+    "Unabhängige Zweitreferenz: liegt nicht vor; Treffer und Korrekturen sind gegen eine KI-gestützt mit Anthropic entworfene Referenz gemessen",
+    "Wirkung des Kodierleitfadens 2.4.0 auf die KI: nicht gemessen; die KI arbeitete nach der Kodierhilfe 1.12.1 der Erprobung"
+  ],
+  "befunde": [
+    {
+      "id": "GP-2026-W49-01",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D4, „Herkunftsort“ (Z. 99)", "ist": "Für jede eingesetzte Kraft bestimmt sich die Stufe nach dem kleinsten Gebietsrahmen, der ihren Herkunftsort und ihren Einsatzort umfasst"},
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 7, Kurzbeispiele D4 (Z. 272)", "ist": "Landesfachstelle entsendet Kräfte aus einem anderen Regierungsbezirk zur Beratung einer Stadtverwaltung | D4 = 3"},
+        {"datei": "profile/lead-thueringen/kodierleitfaden.md", "stelle": "Abschnitt 3, D4, „Herkunftsort“ (Z. 99), und Abschnitt 7 (Z. 272), gleichlautend", "ist": "wie im Beispielprofil"},
+        {"datei": "evaluation/faelle/ws2026-a1-stromausfall-kreis.json", "stelle": "erwartungen.radar.d4", "ist": "am weitesten herangeführte Kraft aus anderem Regierungsbezirk: regional"},
+        {"datei": "evaluation/faelle/ws2026-a4-cyberangriff-kreis.json", "stelle": "erwartungen.radar.d4", "ist": "Landesteam aus anderem Regierungsbezirk: regional; beauftragter Dienstleister zählt nicht"}
+      ],
+      "beobachtung": "Wörtlich gelesen ergibt die Standortregel für eine Kraft aus einem anderen Regierungsbezirk desselben Landes den Rahmen „Land“ und damit Stufe 4, weil das Land der kleinste Gebietsrahmen ist, der zwei Regierungsbezirke umfasst. Kurzbeispiel und Referenz der Fälle A1 und A4 setzen dagegen „regional“ (3). In der Erprobung kodierten bei A4 7 von 12 Personen „landesweit“. Claude kodiert allein bei A1 und A4 „landesweit“ und begründet das mit dem anderen Regierungsbezirk (Sichtung der Begründungen). In der Gegenprüfung ist D4 die Achse mit den meisten Verschlechterungen (23 von 37), und wo der menschliche Wert die Referenz trifft und der KI-Wert nicht, behält Claude ihn bei D4 nur in 3 von 24 Beobachtungen. Die Kodierhilfe der Erprobung enthielt das Kurzbeispiel nicht. Die Unschärfe trifft Personen und KI gleichermaßen.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Grenze zwischen regional und landesweit innerhalb eines Landes ausdrücklich regeln, parallel zur Regel für angrenzende Kreise; Kurzbeispiel und Referenzen bleiben unverändert. Einfügen im Absatz „Herkunftsort“ nach „… auch über eine Landesgrenze hinweg;“.",
+        "neuer_text": "Hilfe aus einem nicht angrenzenden Kreis oder einem anderen Regierungsbezirk desselben Landes ist regional (Stufe 3); landesweit (Stufe 4) ist sie erst, wenn Kräfte aus mehreren Regionen des Landes zusammengezogen sind;"
+      },
+      "folgeaenderungen": [
+        "profile/lead-thueringen/kodierleitfaden.md gleichlautend",
+        "Fassung des Kodierleitfadens im Kopf und in der Versionstabelle, Gültigkeitsstand in SOP-LEAD Teil A",
+        "Profilverläufe und Profilversionen (profil.json), tests/profil/v2-umstellung.test.ts",
+        "CHANGELOG.md; Stufentexte und Darstellungsdatei unverändert"
+      ],
+      "entscheidungsfrage": "D4: Wie wird eine Kraft aus einem anderen Regierungsbezirk desselben Landes eingestuft? A (Empfehlung): regional (3) wie im Kurzbeispiel und in den Referenzen, Standortregel um den vorgeschlagenen Satz ergänzt; begründet mit der Mobilisierungstiefe, nicht der Verwaltungsgliederung. B: landesweit (4) nach dem Wortlaut der Standortregel; dann Kurzbeispiel Z. 272 ändern und die Referenzen A1 und A4 erst über eine Zweitreferenz anpassen. C: zurückstellen, bis eine Zweitreferenz vorliegt.",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "GP-2026-W49-02",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md", "stelle": "A.5, Absatz „Fachliche Prüfung und Freigabe“ (Z. 138)", "ist": "Eine schlüssig klingende Begründung ersetzt diesen Abgleich nicht."}
+      ],
+      "beobachtung": "A.5 regelt die Prüfung von Radarwerten aus KI-Entwürfen, nicht den umgekehrten Fall, dass eine KI bereits gesetzte Radarwerte prüft, etwa vor der Freigabe als zweite Meinung. In der Gegenprüfung endeten 97,1 % der Korrekturen auf dem Wert, den Claude allein vergibt; die Trefferquote nach der Prüfung (90,2 %) lag nicht über der beim bloßen Ersetzen durch diesen Wert (90,3 %). Wo der menschliche Wert die Referenz traf und der KI-Wert nicht, behielt Claude den menschlichen Wert nur in 38,3 % von 60 Beobachtungen. Dieses Feld ist gegen die Zirkularität der Referenz unempfindlich. Eine KI-Prüfung bereits gesetzter Werte ist also ein weiterer KI-Entwurf, kein unabhängiger Abgleich.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Satz nach „Eine schlüssig klingende Begründung ersetzt diesen Abgleich nicht.“ einfügen.",
+        "neuer_text": "Das gilt ebenso, wenn eine KI bereits gesetzte Radarwerte prüft: Jede vorgeschlagene Änderung ist ein Entwurf und wird je Achse abgeglichen, bevor sie übernommen wird; eine KI-Prüfung neigt dazu, auch zutreffende Werte an die eigene Kodierung der KI anzugleichen."
+      },
+      "folgeaenderungen": [
+        "profile/lead-beispiel/sop/CHANGELOG.md mit Anlass und Erledigungsnachweis",
+        "Fassung der SOP-Sammelmappe, Gültigkeitsstand Teil A, Lesefassung neu erzeugen",
+        "Profilverläufe; Prüfvermerk zu den Arbeitsanweisungen nach A.10.2"
+      ],
+      "entscheidungsfrage": "A.5 jetzt ergänzen (Empfehlung: Der maßgebliche Befund hängt nicht an der Referenz, die Regel kostet nichts und gilt anbieterunabhängig) oder erst nach Läufen weiterer Anbieter?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "GP-2026-W49-03",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md", "stelle": "A.10.3 Kalibrierung und Übung der Radarkodierung (Z. 219)", "ist": "dokumentierte Beispiellagen werden unabhängig je Achse beurteilt … Hohe Übereinstimmung allein belegt keine fachliche Richtigkeit."}
+      ],
+      "beobachtung": "Nach der KI-Prüfung stieg Krippendorffs Alpha (ordinal) der 108 Kodierungen von 0,623 auf 0,984 bis 0,990, also auf die Übereinstimmung von Claude mit sich selbst (0,984); 90,4 % der vom KI-Wert abweichenden Werte wurden angeglichen. Lassen Bearbeitende ihre Kodierungen vor dem Abgleich in der Kalibrierung von einer KI prüfen, misst der Abgleich die Sicht der KI, nicht die Anwendung der Regeln, und unklare Begriffe bleiben verdeckt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Satz nach „Hohe Übereinstimmung allein belegt keine fachliche Richtigkeit.“ einfügen.",
+        "neuer_text": "Kodierungen werden vor dem Abgleich nicht von einer KI geprüft oder angepasst; eine so erreichte Übereinstimmung zeigt die Sicht der KI, nicht die Anwendung der Regeln."
+      },
+      "folgeaenderungen": [
+        "profile/lead-beispiel/sop/CHANGELOG.md; mit GP-2026-W49-02 in derselben Fassung der Sammelmappe"
+      ],
+      "entscheidungsfrage": "A.10.3 wie vorgeschlagen ergänzen (Empfehlung, zusammen mit GP-2026-W49-02) oder als Hinweis im Ergebnisbericht belassen?",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    }
+  ],
+  "unauffaellig": [
+    "Prüfsummen von Eingabedatensatz, Werkzeug und Auswertungsskript gleich dem Plan; Kontrollwerte Alpha vor der Prüfung gleich dem Ergebnis der Erprobung (0,623 und 0,336)",
+    "492 von 492 Aufrufen gültig im ersten Versuch, kein Widerspruch zwischen „geaendert“ und Wert, Kosten 20,39 USD innerhalb der Schätzung",
+    "npm test auf dem Branch des Ergebnisses: 2.100 Tests bestanden",
+    "Weitere Beobachtung: D4 „Meldezeitraum statt t0“ und D1 im Fall D3 (Störung zu t0 behoben): Claude vergibt allein und in der Prüfung Stufen, Referenz offen; den in W4 übernommenen Fehler bei D4 korrigiert Claude in keiner von 15 Prüfungen. Seit Kodierleitfaden 2.2.0 durch das Kurzbeispiel zum Nachlauf (D4 offen) erfasst; ob es bei der KI wirkt, ließe sich mit einem Lauf nach Fassung 2.4.0 in der Fallreihe prüfen.",
+    "Weitere Beobachtung: A6 (D7, D8): Claude allein unter den oberen Stufen der Referenz; durch EL-2026-W49-02 und EL-2026-W49-06 (Kodierleitfaden 2.4.0) bereits aufgegriffen.",
+    "Weitere Beobachtung: Für eine anbieterübergreifende Antwort nach Plan fehlen Läufe mit OpenAI und Mistral; für eine Messung ohne Zirkularität eine unabhängige Zweitreferenz (Plan, Abschnitt „Bezug“)."
+  ]
+}
