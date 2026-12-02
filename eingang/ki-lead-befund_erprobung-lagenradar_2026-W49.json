@@ -1,0 +1,176 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "erprobung-lagenradar",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-02T13:15:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "ce146bfc48015245442e5809d7e2562bf04d5761",
+  "pruefumfang": "Auswertung der Erprobung zur Reliabilität der Radar-Kodierung nach Plan evaluation/plaene/2026-11-13-erprobung-lagenradar.md (Regelstand Kodierleitfaden 1.12.1, verkürzte Kodierhilfe); Ergebnis evaluation/ergebnisse/2026-12-02-erprobung-lagenradar.md. Befunde nach Abschnitt „Folgen“ des Plans: Achsen unter 0,667, Fälle mit großer Streuung, W4 für Frage 5. Fundstellen gegen den aktuellen Kodierleitfaden 2.3.0 und SOP-LEAD Teil A auf main gelesen (Abschnitte 1, 3, 7 vollständig; A.5 vollständig). Ausgeführt: node auswerten.mjs (Paket), vitest tests/evaluation tests/lizenzen (111 bestanden). Kürzel EL neu, ohne Kollision mit Register und Eingang. Offene Befunde: nicht ermittelt; Staugrenze nicht geprüft.",
+  "nicht_geprueft": [
+    "Hinweise aus der Diskussion in den Sitzungen: lagen zur Auswertung nicht vor.",
+    "Ob die Referenz an den Stellen systematischer Abweichung zutrifft: nur gegen Material und Regeltext gelesen, keine zweite fachliche Referenz.",
+    "Wirkung der seit 1.12.1 hinzugekommenen Regeln und Kurzbeispiele (u. a. D8-Umschlag, Kodierleitfaden 2.2.0) auf die Übereinstimmung: nicht messbar mit diesen Daten.",
+    "Offene Befund-Branches und Pull Requests: nicht abgefragt (kein Zugriff über gh)."
+  ],
+  "befunde": [
+    {
+      "id": "EL-2026-W49-01",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 1, Grundregel 5 und Prüfreihenfolge je Achse (Z. 17, 26–31)", "ist": "Fehlt ein Bezugsgegenstand oder ein tragfähiger Beleg, bleibt die Achse offen"},
+        {"datei": "evaluation/ergebnisse/2026-12-02-erprobung-lagenradar.md", "stelle": "W2", "ist": "Alpha offen oder gesetzt 0,336 (95 %: 0,206–0,453), 96 Einheiten"}
+      ],
+      "beobachtung": "Die Einigkeit, wann eine Achse offen bleibt, ist die schwächste Kennzahl der Erprobung (Alpha nominal 0,336, ganzes Intervall unter 0,667). Drei Muster: offen trotz belegter Prognose oder Mindestprognose (D5: A4 8 von 12, C2 und D1 je 4 von 6 offen); gesetzt trotz fehlender Grundgesamtheit (A1 D2 Anschlüsse 9 von 12, D2 D2 3 von 6 auf 0); Nullbefund oder Ist-Zustand zu t0 (A5 D2 und D6 etwa hälftig, D3 D1 alle gesetzt bei Referenz offen). Die meisten dieser Konstellationen haben im Kodierleitfaden 2.3.0 bereits ein Kurzbeispiel (Abschnitt 7: Anschlüsse, Nullbefund, Mindestprognose, Nachlauf); die Kodierhilfe der Erprobung enthielt keine Kurzbeispiele. Die Regel selbst scheint klar, ihre Anwendung beim Kodieren nicht: „offen“ wurde offenbar auch als Ausdruck eigener Unsicherheit gewählt, obwohl die Kodierhilfe dafür eine eigene Markierung „unsicher“ bot (nicht ausgewertet). Prüfweg: Ausführung node auswerten.mjs; Ergebnis: siehe Fundstelle. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "nur_hinweis",
+        "beschreibung": "In der Kalibrierung nach SOP-LEAD A.10.3 behandeln. Varianten: (A) Prüfreihenfolge als kurze Entscheidungsfolge dort zeigen, wo „keine Angabe“ gewählt wird (Hilfetext der Maske), mit dem Satz, dass „offen“ keine Unsicherheit ausdrückt; (B) bei künftigen Erprobungen die Kurzbeispiele aus Abschnitt 7 in die Kodierhilfe aufnehmen; (C) beides. Abnahme: Entscheidung des Herausgebers, Umsetzung in eigenem Pull Request.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["bei (A): profile/lead-beispiel/meldung.ui.json, Landesprofil, Profilverläufe, docs/PROFILFORMAT.md nicht berührt"],
+      "entscheidungsfrage": "(A) Hilfetext in der Maske, (B) Kurzbeispiele in künftigen Kodierhilfen, (C) beides, (D) nur beobachten bis zur nächsten Erprobung?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-02",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D8 (Z. 133–140); Abschnitt 2, Stufentexte D8 (Z. 49–55)", "ist": "Ein Umschlag ist ein belegter Wechsel des Lagezustands im Referenzraum (Gefahr, Betroffenheit oder Versorgung)"}
+      ],
+      "beobachtung": "D8 ist die einzige Achse, deren ganzes Intervall unter 0,667 liegt (Alpha 0,432; 0,111–0,643; 12 Einheiten); 37,0 % der Kodierungen treffen die Referenz. Systematische Abweichungen in A1, A3, A6, C1, D1 und D2, häufiger nach unten (A1: Referenz 2, 0 von 12, sieben auf 1; A6: Referenz 5, vier auf 2), große Streuung in A3 (0 bis 5). Seit Kodierleitfaden 2.2.0 (ET-2026-W47-03) ist der Umschlag definiert; die Kodierhilfe der Erprobung (1.12.1) hatte diese Definition noch nicht. Offen bleibt auch danach, was „geringe Schwankungen“ (1) von „einzelnen Umschlägen“ (2) trennt und wie viele Wechsel in welchem Zeitraum die Stufen 3 bis 6 tragen; ebenso, auf welchen Beobachtungszeitraum sich D8 bezieht. Prüfweg: Ausführung node auswerten.mjs; Regeltext statisch. Herkunft: Umschlag-Definition Commit 8ee3d6e vom 20.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Abgrenzungshilfe zu D8 ergänzen: (1) Stufe 1 gegenüber 2 (Schwankung ohne Wechsel des Lagezustands gegenüber belegtem Umschlag), (2) Anhaltspunkte für die Stufen 3 bis 6 nach Zahl und Takt der Umschläge, (3) Bezugszeitraum (seit der Vormeldung oder seit Ereignisbeginn bis t0). Dazu Referenz der Fälle A1, A3, A6, C1 nach der neuen Abgrenzung prüfen. Abnahme: Abgrenzung im Kodierleitfaden, Referenzen der ws2026-Fälle geprüft, Kodierleitfaden-Fassung und Verläufe fortgeschrieben.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/kodierleitfaden.md (Fassung), Profilverläufe, Landesprofil, evaluation/faelle/ws2026-*.json bei geänderter Referenz"],
+      "entscheidungsfrage": "(A) Abgrenzungshilfe jetzt erarbeiten, (B) erst die Wirkung der Umschlag-Definition aus 2.2.0 in einer weiteren Kodierrunde prüfen, (C) Referenz der auffälligen Fälle zuerst prüfen?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-03",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D6 (Z. 113–121); Abschnitt 2, Stufentexte D6 (Z. 49–55)", "ist": "Kodiert wird nach belegten Kopplungen, nicht nach Sektorzugehörigkeit oder Listen denkbarer Folgen."}
+      ],
+      "beobachtung": "D6: Alpha 0,537 (0,154–0,721), Referenztreffer 40,7 %, der zweitniedrigste Wert. Belegte Kopplungen zwischen Sektoren wurden meist niedriger kodiert als in der Referenz (A1 Strom → Mobilfunk, Referenz 4: 2 von 12; C2 Bahnstrom-Unterwerk, Referenz 3–4: 0 von 6, vier auf 2); ein vollständig tragender Ersatzweg wurde selten als 0 erkannt (C3: 1 von 6; im Prüfen 3 von 6 den falschen Wert 3 übernommen). Die Abgrenzung 0/1 ist geregelt (Ersatzweg), die Abgrenzung zwischen „sektoral begrenzt“ (2), „regional zentral“ (3) und „sektorenübergreifend gekoppelt“ (4) nur über die Stufentexte. Prüfweg: Ausführung node auswerten.mjs; Regeltext statisch. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Abgrenzung der Stufen 2 bis 4 von D6 ergänzen (wann eine belegte Folgewirkung in einem zweiten Sektor Stufe 4 trägt, was „regional zentral“ verlangt) und ein Kurzbeispiel „Stromausfall mit belegtem Mobilfunkausfall“ mit Stufe in Abschnitt 7. Abnahme: Abgrenzung und Kurzbeispiel im Kodierleitfaden, Referenzen A1 und C2 geprüft.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/kodierleitfaden.md (Fassung), Profilverläufe, Landesprofil"],
+      "entscheidungsfrage": "(A) Abgrenzung 2/3/4 und Kurzbeispiel ergänzen, (B) nur Kurzbeispiel, (C) zurückstellen bis zur nächsten Erprobung?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-04",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D5 (Z. 102–111), Mindestprognose (Z. 109)", "ist": "Nennt der Prognosegeber nur eine Mindestdauer („mindestens bis …“), darf sie als Mindestwert kodiert"},
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Prüfreihenfolge, Schritt 3 (Z. 30)", "ist": "bei einer Schätzbandbreite über eine Stufengrenze: offen (bandbreite_ueber_stufengrenze)"},
+        {"datei": "evaluation/faelle/ws2026-a2-abkochgebot.json", "stelle": "erwartungen.radar.d5", "ist": "Prognose 3–5 Tage schneidet die Grenze zwischen Stufe 2 und 3: offen"}
+      ],
+      "beobachtung": "Widerspruch: Im Fall A2 erwartet der Versorger die Aufhebung „frühestens nach zwei einwandfreien Proben … in 3 bis 5 Tagen“. Die Referenz setzt D5 offen (Bandbreite über die Grenze 2/3); 9 von 12 kodierten 2 oder 3, eine Person 4, zwei offen. Bedingung: Prognose als Bandbreite, deren untere Grenze zugleich als Mindestdauer gelesen werden kann. Auswirkung: Bandbreitenregel (offen) und Mindestprognose (D5 = 2, Mindestwert) führen zu verschiedenen Werten; die Regel sagt nicht, welche vorgeht. Maßgeblich: offen, bis der Herausgeber entscheidet. Prüfweg: statisch; Ausführung node auswerten.mjs. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Im Abschnitt D5 klarstellen, wie eine Prognosebandbreite über einer Stufengrenze zu kodieren ist, wenn ihre untere Grenze als Mindestdauer belegt ist, und ein Kurzbeispiel in Abschnitt 7 ergänzen. Abnahme: Regel und Kurzbeispiel im Kodierleitfaden; Referenz ws2026-a2 D5 danach bestätigt oder angepasst.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/kodierleitfaden.md (Fassung), Profilverläufe, Landesprofil, evaluation/faelle/ws2026-a2-abkochgebot.json"],
+      "entscheidungsfrage": "(A) Bandbreite geht vor: offen, Kurzbeispiel ergänzen; (B) belegte Untergrenze trägt einen Mindestwert: D5 = 2 (Mindestwert), Referenz A2 anpassen?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-05",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D3, Auswahl der Funktion bei mehreren Ebenen (Z. 84)", "ist": "wird die Funktion bewertet, auf die sich Kernaussage und Beurteilung des Sachverhalts stützen"},
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 7, Kurzbeispiel Gesundheitsamt (Z. 279)", "ist": "Gesundheitsamt einer kreisfreien Stadt ordnet ein Abkochgebot an | D3 = 2"}
+      ],
+      "beobachtung": "D3: Alpha 0,649 (0,344–0,804). In A2 ordnet das Gesundheitsamt des Kreises das Abkochgebot an, die Stadt verteilt Trinkwasser mit eigenen Kräften; Referenz D3 = 2, kodiert 11 von 12 auf 1 (0 Treffer). In D3 nimmt ein Zweckverband dreier Kreise die Notrufannahme wahr; Kodierungen von 0 bis 4 und offen. Die Regel löst den Fall zweier staatlicher Funktionen verschiedener Ebenen (Anordnung durch den Kreis, Bewältigung durch die Gemeinde) nur über „Kernaussage und Beurteilung“; die Vorrangregel betrifft staatliche Steuerung gegenüber Betrieb. Gemeinsame Einrichtungen mehrerer Kreise sind nicht geregelt. Das Kurzbeispiel zum Gesundheitsamt war nicht Teil der Kodierhilfe. Prüfweg: statisch; Ausführung node auswerten.mjs. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "In D3 ergänzen: (1) Vorrang bei zwei staatlichen Funktionen verschiedener Ebenen (anordnende Fachbehörde gegenüber bewältigender Gemeinde); (2) gemeinsame Einrichtung mehrerer Gebietskörperschaften (Zweckverband) nach der Ebene der übertragenen Aufgabe. Abnahme: Regeltext und je ein Kurzbeispiel; Referenzen A2 und D3 danach bestätigt.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/kodierleitfaden.md (Fassung), Profilverläufe, Landesprofil"],
+      "entscheidungsfrage": "(A) beide Ergänzungen, (B) nur (1), (C) nur in der Kalibrierung besprechen, Regel unverändert?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-06",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/kodierleitfaden.md", "stelle": "Abschnitt 3, D7 (Z. 123–130); Abschnitt 7, Kurzbeispiel Netzbetreiber (Z. 267)", "ist": "Netzbetreiber nennt widersprüchliche Wiederversorgungszeiten, Land meldet verzögert | D7 = 2 oder 3 nach Belegen"}
+      ],
+      "beobachtung": "D7: Alpha 0,636 (0,318–0,807). In A6 liegen widersprüchliche Meldungen zu Verletzten und Vermissten vor, Meldewege sind zeitweise gestört, belastbare Lageinformationen fehlen weitgehend; Referenz 5 („massiv eingeschränkt“), kodiert 7 von 12 auf 2 („relevante Lücken“). In D1 (wöchentliche Bestandsdaten, regionale Lücken; Referenz 2) streuen die Kodierungen von 0 bis 4. Die Regel benennt, was die Stufe erhöht, aber keine Anhaltspunkte, ab wann Stufe 4 oder 5 statt 2 oder 3 gilt; das einzige Kurzbeispiel mit Stufe liegt bei 2 oder 3. Prüfweg: statisch; Ausführung node auswerten.mjs. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Ein Kurzbeispiel für die oberen Stufen von D7 ergänzen (zentrale Lagefragen unbeantwortet, Meldewege gestört) und die Referenz A6 dagegen prüfen. Abnahme: Kurzbeispiel im Kodierleitfaden.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/kodierleitfaden.md (Fassung), Profilverläufe, Landesprofil"],
+      "entscheidungsfrage": "(A) Kurzbeispiel ergänzen, (B) zurückstellen?",
+      "sicherheit": "niedrig",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    },
+    {
+      "id": "EL-2026-W49-07",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {"datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md", "stelle": "A.5, Absatz „Fachliche Prüfung und Freigabe“ (Z. 138)", "ist": "Vor der finalen Freigabe werden insbesondere alle urteilsprägenden Zahlen, Zeitbezüge, Quellen, Zuständigkeiten, Prognosen, Schlussfolgerungen und Radarwerte geprüft"}
+      ],
+      "beobachtung": "W4 (explorativ): Beim Prüfen von KI-Entwürfen blieben 39 von 72 eingebauten Fehlern stehen (54,2 %); an diesen Achsen trafen Prüfende die Referenz in 29,2 % der Fälle, Personen, die denselben Fall selbst kodierten, in 47,2 %. Fast vollständig übernommen wurden Fehler mit schlüssig wirkender Begründung: mittelbar Betroffene gezählt (6 von 6), 0 statt offen (6 von 6), Meldezeitraum statt t0 (5 von 6); erkannt wurden Fehler gegen eine offen sichtbare Kernregel (Trägerebene 0 von 6, Zukunft ohne Prognose 0 und 1 von 6). A.5 verlangt die Prüfung der Radarwerte, sagt aber nicht, wie: etwa je Achse die Begründung gegen Kodierfrage und Bezugsgegenstand zu lesen statt den Wert auf Plausibilität. Prüfweg: Ausführung node auswerten.mjs. Herkunft: nicht ermittelt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "In A.5 (Fachliche Prüfung und Freigabe) einen Satz zur Prüfung der Radarwerte eines KI-Entwurfs ergänzen: je Achse prüfen, ob die Begründung den Bezugsgegenstand der Kodierfrage zu t0 nennt (wer oder was zählt, welcher Raum, welche Prognose), bevor der Wert übernommen wird; offene Achsen und Stufe 0 gesondert. Abnahme: Satz in A.5, Sammelmappe und Lesefassung fortgeschrieben.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": ["profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md, sop/CHANGELOG.md, Gültigkeitsstand Teil A, SOP-LEAD_Sammelmappe_Lesefassung.md (erzeugt), Landesprofil"],
+      "entscheidungsfrage": "(A) Prüfsatz in A.5 ergänzen, (B) zusätzlich in der App die Begründung je Achse beim Prüfen neben dem Wert zeigen (eigener Befund), (C) zurückstellen bis zu einer Erprobung ohne eingebaute Fehler?",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {"status": "offen", "anmerkung": ""}
+    }
+  ],
+  "unauffaellig": [
+    "Eingangsprüfung der 24 Exporte ohne Befund (Format, Sitzung, Fallsatz-Prüfsumme, Doppelungen, Vollständigkeit, Bedingungen, Angabe „geändert“).",
+    "Rechenweg: alphaOrdinal in kern.js gleich krippendorffAlphaOrdinal in src/pipeline/vergleich.ts (18.214 Zufallsdatensätze, Abweichung 0).",
+    "D2 (0,769) und D5 (0,880): Punktwerte über 0,667, Intervalle zu weit für eine Aussage; Schwäche von D5 liegt bei offen oder gesetzt (EL-2026-W49-01, -04).",
+    "Weitere Beobachtung: D4 (0,545; Treffer 47,2 %): In A4 kodierten 7 von 12 ein Landesteam aus einem anderen Regierungsbezirk als landesweit (Referenz 3). Regel (Herkunftsort) und passendes Kurzbeispiel (Z. 266, Landesfachstelle) bestehen in 2.3.0; die Kodierhilfe enthielt das Kurzbeispiel nicht. Kein Regelbedarf erkennbar, Anwendung in der Kalibrierung besprechen.",
+    "Weitere Beobachtung: D1 (0,542): Streuung in A5 (Auslandslage: 0, 6 und offen) und D2 (Fundorte gegenüber Raum der Beschränkungen, 0 bis 6); Regel und Kurzbeispiele zu Auslandslagen bestehen. In der Kalibrierung zusammen mit EL-2026-W49-01 besprechen.",
+    "Weitere Beobachtung: Teilnahmedateien zeigen das Hinweisband der Erprobung, nicht das einheitliche Hinweisband der App-Familie; als unveränderte Paketdateien belassen."
+  ]
+}
