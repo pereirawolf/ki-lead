@@ -148,7 +148,7 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 
 ### Profile
 
-- Beispiel- und Landesprofil 2.9.0 nach der Erprobung zur Reliabilität der Radar-Kodierung (Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026, EL-2026-W49-01 bis -07): Kodierleitfaden 2.4.0 (D3, D5, D6, D8 präzisiert, Kurzbeispiele zu D3, D5, D6, D7), Hinweis zu offenen Achsen in der Darstellungsdatei, SOP-Sammelmappe 3.28.0 (A.5: Radarwerte eines KI-Entwurfs je Achse prüfen). Ohne Änderung der App; Einzelheiten in den Profilverläufen. Die Referenzen der Fälle `evaluation/faelle/ws2026-*.json` bleiben auf dem Stand 1.12.1. `evaluation/README.md`: Kodierhilfen künftiger Erprobungen mit Kurzbeispielen (EL-2026-W49-01). Befundregister fortgeschrieben.
+- Beispiel- und Landesprofil 2.9.0 nach der Erprobung zur Reliabilität der Radar-Kodierung (Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026, EL-2026-W49-01 bis -07): Kodierleitfaden 2.4.0 (D3, D5, D6, D8 präzisiert, Kurzbeispiele zu D3, D5, D6, D7), Hinweis zu offenen Achsen in der Darstellungsdatei (gleichlautend in der Vorlage `formate/lead-meldung-v2/beispiel/meldung.ui.json`), SOP-Sammelmappe 3.28.0 (A.5: Radarwerte eines KI-Entwurfs je Achse prüfen). Ohne Änderung der App; Einzelheiten in den Profilverläufen. Die Referenzen der Fälle `evaluation/faelle/ws2026-*.json` bleiben auf dem Stand 1.12.1. `evaluation/README.md`: Kodierhilfen künftiger Erprobungen mit Kurzbeispielen (EL-2026-W49-01). Befundregister fortgeschrieben.
 - `tests/profil/v2-umstellung.test.ts`: Profilversionen 2.9.0.
 
 ### Hinzugefügt
