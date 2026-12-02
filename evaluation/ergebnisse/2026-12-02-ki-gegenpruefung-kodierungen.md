@@ -160,7 +160,7 @@ Die Antwort auf die Fragestellung lautet nach Plan nur „verbessert“, wenn mi
 
 ## Folgen
 
-Befunde für Kodierleitfaden und SOP-LEAD (D4: Grenze zwischen regional und landesweit; A.5: KI-Prüfung bereits gesetzter Radarwerte; A.10.3: Kalibrierung unabhängig von einer KI-Prüfung) sind als Befunddatei (`ki-lead-befund/1`, Kennungen `GP-2026-W49-…`) zur Freigabe vorgelegt; Regeländerungen folgen nicht in diesem Pull Request (Plan, Abschnitt „Folgen“).
+Befunde für Kodierleitfaden und SOP-LEAD (D4: Grenze zwischen regional und landesweit; A.5: KI-Prüfung bereits gesetzter Radarwerte; A.10.3: Kalibrierung unabhängig von einer KI-Prüfung) sind als Befunddatei (`ki-lead-befund/1`, Kennungen `GP-2026-W49-…`) vorgelegt und vom Herausgeber am 02.12.2026 freigegeben (GP-2026-W49-01 Variante A); umgesetzt mit Kodierleitfaden 2.5.0 und SOP-Sammelmappe 3.29.0 in einem eigenen Pull Request, nicht in diesem (Plan, Abschnitt „Folgen“).
 
 ## Literatur
 
