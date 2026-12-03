@@ -6151,6 +6151,73 @@
       "kurz": "SOP-LEAD A.5: Radarwerte eines KI-Entwurfs je Achse gegen Bezugsgegenstand und Kodierfrage prüfen, bevor sie übernommen werden.",
       "status": "umgesetzt",
       "pr": 198
+    },
+    {
+      "id": "GP-2026-W49-01",
+      "agent": "ki-gegenpruefung",
+      "befunddatei": "ki-lead-befund_ki-gegenpruefung_2026-W49.json",
+      "commit": "fe03ec925541ac1ac66087cc81d955d27863a8ad",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D4, „Herkunftsort“ (Z. 99)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 7, Kurzbeispiele D4 (Z. 272)"
+        },
+        {
+          "datei": "profile/lead-thueringen/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D4, „Herkunftsort“ (Z. 99), und Abschnitt 7 (Z. 272), gleichlautend"
+        },
+        {
+          "datei": "evaluation/faelle/ws2026-a1-stromausfall-kreis.json",
+          "stelle": "erwartungen.radar.d4"
+        },
+        {
+          "datei": "evaluation/faelle/ws2026-a4-cyberangriff-kreis.json",
+          "stelle": "erwartungen.radar.d4"
+        }
+      ],
+      "kurz": "D4: Hilfe aus einem nicht angrenzenden Kreis oder anderen Regierungsbezirk desselben Landes regional (3), landesweit (4) erst bei Kräften aus mehreren Regionen; Standortregel und Kurzbeispiel in Einklang (Variante A).",
+      "status": "umgesetzt",
+      "pr": 201
+    },
+    {
+      "id": "GP-2026-W49-02",
+      "agent": "ki-gegenpruefung",
+      "befunddatei": "ki-lead-befund_ki-gegenpruefung_2026-W49.json",
+      "commit": "fe03ec925541ac1ac66087cc81d955d27863a8ad",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.5, Absatz „Fachliche Prüfung und Freigabe“ (Z. 138)"
+        }
+      ],
+      "kurz": "SOP-LEAD A.5: Prüft eine KI bereits gesetzte Radarwerte, ist jede vorgeschlagene Änderung ein Entwurf und wird je Achse abgeglichen.",
+      "status": "umgesetzt",
+      "pr": 201
+    },
+    {
+      "id": "GP-2026-W49-03",
+      "agent": "ki-gegenpruefung",
+      "befunddatei": "ki-lead-befund_ki-gegenpruefung_2026-W49.json",
+      "commit": "fe03ec925541ac1ac66087cc81d955d27863a8ad",
+      "entschieden_am": "2026-12-02",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.10.3 Kalibrierung und Übung der Radarkodierung (Z. 219)"
+        }
+      ],
+      "kurz": "SOP-LEAD A.10.3: Kodierungen werden vor dem Abgleich der Kalibrierung nicht von einer KI geprüft oder angepasst.",
+      "status": "umgesetzt",
+      "pr": 201
     }
   ]
 }

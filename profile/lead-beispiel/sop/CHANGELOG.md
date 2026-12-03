@@ -10,13 +10,24 @@ Dieser Verlauf führt ausschließlich SOP-Änderungen. Änderungen an Kodierleit
 
 | Datei oder Ordner | Fassung | Status |
 |---|---|---|
-| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.28.0 vom 02.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
+| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.29.0 vom 02.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
 | `quellenregister.json` | Stand 20.11.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
-| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.28.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
+| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.29.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
 | `archiv/SOP-LEAD_Sammelmappe_v2.0.1.md` | 2.0.1 vom 19.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v2.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe_v2.0.md`; SHA-256 `f2ebf614ea54cf977173d0026f2ee2e501467b53646fac2c25b5a089289a9b93`) |
 | `archiv/SOP-LEAD_Sammelmappe_v1.0.1.md` | 1.0.1 vom 17.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v1.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe.md`; SHA-256 `6c4d27a42845758661ae285837585373f8122e5481e4017b61d929dddb4b0626`) |
 
 **Kennungen in älteren Einträgen:** Einträge bis Fassung 2.0.1 nennen die damaligen Nummern („SOP 08“, „N05“); die Zuordnung zu B01–B17 und C01–C17 steht in der Konkordanz der README. Historische Angaben in Meldungen und Review-Dokumenten werden nicht umgeschrieben.
+
+## [3.29.0] – 02.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_ki-gegenpruefung_2026-W49.json` (Auswertung der KI-Gegenprüfung menschlicher Radar-Kodierungen, Lauf mit Anthropic, Commit `fe03ec9`; Ergebnis `evaluation/ergebnisse/2026-12-02-ki-gegenpruefung-kodierungen.md`), vom Herausgeber am 02.12.2026 freigegeben: alle drei Befunde, GP-2026-W49-01 Variante A
+
+### Geändert
+
+- **Teil A, A.5 (Fachliche Prüfung und Freigabe):** Prüft eine KI bereits gesetzte Radarwerte, ist jede vorgeschlagene Änderung ein Entwurf und wird je Achse abgeglichen, bevor sie übernommen wird; eine KI-Prüfung neigt dazu, auch zutreffende Werte an die eigene Kodierung anzugleichen (GP-2026-W49-02). Anlass: In der Gegenprüfung endeten 97,1 % der Korrekturen auf dem Wert, den die KI allein vergab; richtige menschliche Werte behielt sie gegen ihre abweichende Sicht nur in 38,3 %. Erledigungsnachweis: A.5, Absatz „Fachliche Prüfung und Freigabe“.
+- **Teil A, A.10.3 (Kalibrierung):** Kodierungen werden vor dem Abgleich nicht von einer KI geprüft oder angepasst; eine so erreichte Übereinstimmung zeigt die Sicht der KI, nicht die Anwendung der Regeln (GP-2026-W49-03). Anlass: Krippendorffs Alpha stieg nach der KI-Prüfung von 0,623 auf 0,984–0,990, die Übereinstimmung der KI mit sich selbst. Erledigungsnachweis: A.10.3.
+- **Teil A, Gültigkeitsstand:** Sammelmappe 3.29.0, Kodierleitfaden 2.5.0 (D4, Grenze zwischen regional und landesweit, GP-2026-W49-01). Tabelle „Dateien in diesem Ordner“ und `README.md` nachgezogen, Lesefassung neu erzeugt.
+- **Teil A, A.10.2, geprüft:** Teil A wiederholt die Achsenregel zu D4 nicht und verweist auf den Kodierleitfaden; Teil B und Teil C nennen keine Abgrenzung zwischen regional und landesweit. Kein weiterer Anpassungsbedarf.
 
 ## [3.28.0] – 02.12.2026
 

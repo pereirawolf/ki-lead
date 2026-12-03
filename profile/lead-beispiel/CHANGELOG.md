@@ -8,6 +8,14 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.10.0 – 02.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_ki-gegenpruefung_2026-W49.json` (Auswertung der KI-Gegenprüfung menschlicher Radar-Kodierungen, Commit `fe03ec9`), vom Herausgeber am 02.12.2026 freigegeben: alle drei Befunde, GP-2026-W49-01 Variante A. Zweite Stelle: geänderte Kodierregel und SOP-Regeln; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
+
+- **Kodierleitfaden 2.5.0:** D4, Herkunftsort: Hilfe aus einem nicht angrenzenden Kreis oder einem anderen Regierungsbezirk desselben Landes ist regional (Stufe 3), landesweit (Stufe 4) erst bei Kräften aus mehreren Regionen des Landes (GP-2026-W49-01). Die Regel entspricht dem bestehenden Kurzbeispiel zur Landesfachstelle und den Referenzen der Fälle A1 und A4.
+- **SOP-LEAD-Sammelmappe 3.29.0:** A.5, KI-Prüfung bereits gesetzter Radarwerte (GP-2026-W49-02); A.10.3, Kalibrierung ohne vorherige KI-Prüfung (GP-2026-W49-03); Gültigkeitsstand in Teil A. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie verweisen auf Kodierleitfaden und Teil A und wiederholen deren Regeln nicht). Darstellungsdatei, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.9.0 – 02.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json` (Auswertung der Erprobung zur Reliabilität der Radar-Kodierung, Commit `ce146bf`), vom Herausgeber am 02.12.2026 freigegeben: alle sieben Befunde, EL-2026-W49-01 Variante C, EL-2026-W49-02 Variante A ohne Änderung der Referenzen, die übrigen Variante A. Zweite Stelle: geänderte Kodierregeln und neuer Feldhinweis; Schema unverändert, bestehende Meldungen bleiben gültig.
