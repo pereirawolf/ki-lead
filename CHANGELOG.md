@@ -143,6 +143,7 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 
 ### Geändert
 
+- **DOMPurify 3.5.1** (über jsPDF 4.2.1; GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j, Umgehung von `SAFE_FOR_TEMPLATES`): nur `package-lock.json`, mit `npm audit fix`; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) nachgezogen. Die App ruft DOMPurify nicht selbst auf. Der Audit-Schritt in `pages.yml` brach seit Veröffentlichung der Meldung jeden Lauf ab. `npm audit --omit=dev` meldet danach nichts mehr.
 - **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
 - `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
 
