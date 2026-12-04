@@ -249,9 +249,11 @@ Gleich für alle Fälle; angezeigt nach dem Ersturteil zu beiden Fokusachsen, oh
 
 ## Anhang C: Prüfsummen der zurückgehaltenen Inhalte
 
+Dateinamen ohne Leerzeichen; Kennungen der Teilnehmenden in der Form `00-XXXXXXX` (Folge, Zufallsteil, Prüfzeichen), ohne Kürzel.
+
 | Inhalt | SHA-256 |
 |---|---|
-| Teilnahmedatei `2026-12-04 SA-2026 Teilnahme.html` (Fassung 1.0.0) | `04ccf08cdf4b3bcdbd5727cb077bed73c269540b89378a7418e9893346ba0be8` |
-| eingebettete Daten der Teilnahmedatei (Material, KI-Inhalte, Sachstandsfragen ohne Lösung; ohne Referenz) | `e3923b93d19fe06af80e5257f7a5ee6bffa38f2e757ea624b6d96c45e2f57b9a` |
-| eingefrorene KI-Inhalte `2026-12-04 KI-Inhalte eingefroren.json` | `27d8ed61a516351ef704c2586d2b41f656a39dc3c2c8dc624561e89a2fcb0682` |
-| Manifest des Pakets (SHA-256 und Pfad aller 29 Dateien, sortiert nach Pfad) | `b3643df6a46c8974f2e9f3b0d60238882383398338bf482770baf5427fdf8bbb` |
+| Teilnahmedatei `2026-12-04_Erprobung_KI-Unterstuetzung_Teilnahme.html` (Fassung 1.0.0) | `67003967091595bace7a1c0e94159cd422a341a67bdd06127168932d0a82e317` |
+| eingebettete Daten der Teilnahmedatei (Material, KI-Inhalte, Sachstandsfragen ohne Lösung; ohne Referenz) | `d89c85e5d5732bc2ecb556e8d93e3b6cce1e5ec741894e6b695ed9ed0188f3f3` |
+| eingefrorene KI-Inhalte `2026-12-04_KI-Inhalte_eingefroren.json` | `27d8ed61a516351ef704c2586d2b41f656a39dc3c2c8dc624561e89a2fcb0682` |
+| Manifest des Pakets (SHA-256 und Pfad aller 29 Dateien, sortiert nach Pfad) | `7877cbd377d03405641c45b17487b98b95a72555498ef174b8fc2f4fbbff4bff` |
