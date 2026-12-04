@@ -41,7 +41,7 @@ Einbindung:
 | `core-js` | 3.50.0 | MIT | MIT | Denis Pushkarev | nachgeladen |
 | `core-util-is` | 1.0.3 | MIT | MIT | Node.js contributors | nicht ausgeliefert |
 | `css-line-break` | 2.1.0 | MIT | MIT | Niklas von Hertzen | im html2canvas-Bundle |
-| `dompurify` | 3.4.17 | (MPL-2.0 OR Apache-2.0) | Apache-2.0 | Cure53 und Mitwirkende | nachgeladen |
+| `dompurify` | 3.5.1 | (MPL-2.0 OR Apache-2.0) | Apache-2.0 | Cure53 und Mitwirkende | nachgeladen |
 | `entities` | 8.1.0 | BSD-2-Clause | BSD-2-Clause | Felix Böhm | Web-Build |
 | `fast-png` | 6.4.0 | MIT | MIT | Michaël Zasso | Web-Build |
 | `fflate` | 0.8.3 | MIT | MIT | Arjun Barrett | Web-Build |
