@@ -1,0 +1,59 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "lesefassung",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-05T09:00:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "e4da7dda55836bac3d6436eeb04ae6aac630388b",
+  "pruefumfang": "Anlassbezogen, kein Wochenlauf: Beim Erzeugen eigenständiger Lesefassungen je Quelldatei (Kodierleitfaden, Teil A, 17 Dach-SOPs, 18 Bausteine des Profils lead-beispiel) zur fachlichen Sichtung fiel auf, dass die Kürzel der Spalte „Prüfen für“ in den Einzeldateien nicht aufgelöst sind. Geprüft: alle 35 Dateien unter sop/teil-b und sop/teil-c auf die Spalte und auf einen Verweis zur Erklärung; Teil A, A.3 und A.10.1; Verwendung des Spaltenkopfs in src/, tests/, scripts/ und evaluation/abnahmen/. Offene Befunde: 3; Staugrenze nicht aktiv",
+  "nicht_geprueft": [
+    "Offene Pull Requests und Befund-Branches außer befunde/eingang (kein API-Zugriff beim Erstellen der Datei)",
+    "Wirkung eines geänderten Spaltenkopfs auf KI-Ausgaben (kein KI-Lauf)",
+    "Profile lead-justiz und muster (führen die Spalte nicht)"
+  ],
+  "befunde": [
+    {
+      "id": "LF-2026-W49-01",
+      "kategorie": "abdeckung",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "stelle": "Abschnitt 2, Kopf der Recherchetabelle (stellvertretend für alle 39 Recherchetabellen in den 35 Dateien unter sop/teil-b und sop/teil-c)",
+          "ist": "| ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.3, letzter Absatz",
+          "ist": "Kürzel: L = Lage & Ereignis · R = Risiken & Auswirkungen · M = Maßnahmen & Handlungsempfehlungen · I = Abhängigkeiten & Interdependenzen."
+        }
+      ],
+      "beobachtung": "Die Spalte „Prüfen für“ steht in allen 39 Recherchetabellen der Dach-SOPs und Bausteine mit Einträgen wie „L/R/I; D2/D6“. Die Kürzel L, R, M und I erklärt nur Teil A, A.3; keine der 35 Dateien verweist an der Tabelle darauf. Andere Bezüge auf A.3 sind in denselben Tabellen ausgewiesen, etwa „Lagemeldungen (A.3)“. A.10.1 verlangt, dass Teil A verfügbar ist, wenn eine SOP einzeln weitergegeben wird; wer eine einzelne SOP liest, erfährt aber nicht, dass die Auflösung der Kürzel dort steht. Aufgefallen ist das bei der Sichtung einer einzelnen Lesefassung: Die Frage, was „L/R/I; D2/D6“ bedeutet, ließ sich aus dem Dokument nicht beantworten. Für die App besteht kein Fehler, weil Teil A jeder KI-Anfrage beiliegt. Der Spaltenkopf wird in src/, tests/, scripts/ und evaluation/abnahmen/ nicht ausgewertet.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "In allen 39 Recherchetabellen den Spaltenkopf um den Verweis ergänzen, in der Schreibweise, die die Tabellen für A.3 schon verwenden. Die Regel bleibt an einem Ort (A.3); die Einzeldateien erhalten nur den Verweis.",
+        "neuer_text": "| ID | Leitfrage | Quelle & Aktualität | Prüfen für (A.3) | Hinweis/Stolperstelle |"
+      },
+      "folgeaenderungen": [
+        "version und stand im Dateikopf der 35 Dateien",
+        "profile/lead-beispiel/sop/README.md (Fassungen der Übersicht) und Gültigkeitsstand in Teil A",
+        "profile/lead-beispiel/sop/CHANGELOG.md",
+        "profile/lead-beispiel/sop/SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "A.3: im Satz zu „Prüfen für“ ergänzen, dass die Angaben D1 bis D8 die Achsen des Lagenradars nach dem Kodierleitfaden bezeichnen, falls gewünscht"
+      ],
+      "entscheidungsfrage": "(A) Spaltenkopf „Prüfen für (A.3)“ in allen 39 Tabellen, (B) stattdessen ein Satz unter der ersten Recherchetabelle jeder Datei („Kürzel der Spalte „Prüfen für“: Teil A, A.3“) oder (C) keine Änderung, weil A.10.1 Teil A bei Einzelweitergabe voraussetzt und die Lesefassungen für die fachliche Sichtung eine eigene Lesehilfe tragen?",
+      "sicherheit": "mittel",
+      "automatisierbar": "Test nach docs/TESTS.md: Jede Datei unter sop/teil-b und sop/teil-c, deren Recherchetabelle die Spalte „Prüfen für“ führt, enthält an der Tabelle den Verweis auf A.3.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": "Vom Herausgeber am 05.12.2026 für den Freitagslauf vorgemerkt; noch nicht entschieden."
+      }
+    }
+  ],
+  "unauffaellig": [
+    "Alle 35 Dateien unter sop/teil-b und sop/teil-c lassen sich mit Teil A und Kodierleitfaden ohne Wortverlust in eigenständige Lesefassungen überführen (maschineller Abgleich der Wortfolge je Datei).",
+    "Weitere Beobachtung: A.10.1 („wird eine SOP einzeln weitergegeben, muss Teil A verfügbar sein“) steht nur in Teil A; eine einzeln weitergegebene SOP weist darauf nicht hin. Mit Befund LF-2026-W49-01, Variante A oder B, wäre das mit erledigt."
+  ]
+}
