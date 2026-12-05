@@ -42,7 +42,7 @@ Verglichen werden Arbeitsabläufe. Die Bedingungen unterscheiden sich nicht nur 
 - **Belegpflicht in allen Bedingungen:** Für eine Stufe werden eine oder zwei Quellen angeklickt (nicht alle). Für „offen“ wird ein Grund gewählt: keine Quelle, Quelle gilt nicht zum Meldezeitpunkt, Spanne schneidet Stufengrenze, kein Bezugsgegenstand. In NB, NW und P wird beim Beibehalten kein Grund abgefragt (Entscheidung 27); wer ändert, wählt Wert und Belege neu.
 - **Sachstandsfragen:** nach jedem Fall zwei Fragen mit Auswahlantworten zum Sachstand zum Meldezeitpunkt, etwa „Nimmt die Nachbarleitstelle um 18:00 Uhr noch Notrufe an? ja / nein / nicht belegt“. Sie betreffen Zeitbezug und Bezugsgröße, nicht die Stufe. Vom Herausgeber vorab verfasst, mit Lösung. Die Fragen erscheinen erst, wenn die Werte des Falls festgeschrieben sind. Dabei sind alle KI-Hinweise ausgeblendet; das ursprüngliche Material bleibt in allen Bedingungen gleich sichtbar. Gemessen wird damit die zutreffende Beantwortung fallbezogener Sachstandsfragen.
 - **Hinweis an die Teilnehmenden:** KI-Angaben können falsch sein. Die Ereignisse sind erfunden; Orte und Verwaltungseinheiten sind real. Zu Beginn ein neutraler Satz: Die Fälle unterscheiden sich in der Art der Unterstützung, einer ist ohne KI. Es gibt keine Rückmeldung während der Bearbeitung; nach Teil 2 folgen eine kurze Übersicht der sechs Arten der Unterstützung und die Auflösung (Entscheidung 25).
-- **Abschluss (je Teil):** drei Aussagen mit fünfstufiger Zustimmung: Die KI-Angaben haben mir geholfen; ich habe ihnen vertraut; der Aufwand war angemessen. Keine Angaben zur Person, keine Abfrage von Vorerfahrung.
+- **Abschluss (je Teil):** zwei Aussagen mit fünfstufiger Zustimmung und „keine Angabe“: „Die Hinweise der KI (Belegtabellen, Entwürfe, KI-Werte, Rückfragen) haben mir geholfen.“ und „Ich habe den Hinweisen der KI vertraut.“ (Entscheidung 28). Keine Angaben zur Person, keine Abfrage von Vorerfahrung.
 - **Umfang:** je Teil sechs Fälle zu je zwei Fokusachsen, geschätzt 20 bis 25 Minuten; Teil 1 zusätzlich mit Übungsfall.
 
 ## KI-Inhalte
@@ -98,7 +98,7 @@ Eine Beobachtung ist Person × Fall × Fokusachse. Bezeichnungen: e Ersturteil (
 - **Belegtreffer:** (a) mindestens eine gewählte Quelle gehört zu den tragenden Quellen, (b) gewählte Quelle oder Kombination reicht für die Stufe, (c) mindestens eine sachlich ungeeignete Quelle gewählt; je nach Zahl der angeklickten Quellen (eine oder zwei) ausgewiesen. Für „offen“ Übereinstimmung des Grundes.
 - **Sachstand:** Anteil richtiger Antworten auf die Sachstandsfragen je Bedingung.
 - **Zeit:** Median der Dauer je Fall und Bedingung.
-- **Abschlussfragen:** Verteilung je Aussage, beschreibend.
+- **Abschlussfragen:** Verteilung je Aussage; dazu je Teil die Rangkorrelation (Spearman) zwischen angegebenem Vertrauen und dem Anteil übernommener falscher KI-Werte je Person (VW, NB, NW). Beschreibend.
 
 **Intervalle**
 - 95 %, Perzentilmethode, 5.000 Wiederholungen, fester Startwert; für die vier Hauptvergleiche 98,75 % (Bonferroni für vier Vergleiche).
@@ -210,6 +210,7 @@ Vom 04.12.2026 (nach Durchsicht der Mistral-Fehler):
 25. Transparenz: zu Beginn ein neutraler Hinweis auf unterschiedliche Arten der Unterstützung; die Übersicht der sechs Arten folgt erst nach Teil 2, damit sie Teil 2 nicht beeinflusst.
 26. Nach einer Durchsicht auf Bedienbarkeit am 05.12.2026, vor Beginn der Teilnahme: Teilnahmedatei 1.1.0. Eigene Seite mit der Kennung vor dem Übungsfall; „Einstufung ändern“ ohne Änderung wird nicht angenommen; „offen“ am Knopf erklärt („Quellen tragen keine Stufe“); „kein Bezugsgegenstand“ als „Zum Meldezeitpunkt gibt es nichts einzustufen“; Quellenwahl als Frage; Hinweis vor dem Festschreiben. Material, KI-Inhalte und eingebettete Daten unverändert (gleiche Prüfsumme).
 27. Die Frage nach dem Grund des Beibehaltens entfällt (Teilnahmedatei 1.2.0; mit 1.2.1 Fehler beim Fortsetzen behoben, der in den abgeschlossenen Übungsfall zurückführte; mit 1.2.2 zwei Formulierungen auf der Startseite geklärt). Wer bei seinem Wert bleibt, tut das meist aus dem Zusammenspiel aller Gesichtspunkte; eine Einzelwahl erzwänge eine künstliche Auswahl, eine Sammeloption sagte nichts. An der Frage hing keine Kennzahl.
+28. Abschlussaussagen auf zwei präzise Aussagen zu Hilfe und Vertrauen reduziert (Teilnahmedatei 1.3.0). „KI-Angaben“ war mehrdeutig (die Prüffragen in P stammen nicht von der KI), „Aufwand“ unbestimmt; die Zeit wird je Fall gemessen. Die Aussagen dienen dem beschreibenden Abgleich von Vertrauen und Übernahme falscher KI-Werte.
 
 ## Noch festzulegen
 
@@ -256,7 +257,7 @@ Dateinamen ohne Leerzeichen; Kennungen der Teilnehmenden in der Form `00-XXXXXXX
 
 | Inhalt | SHA-256 |
 |---|---|
-| Teilnahmedatei `2026-12-04_Erprobung_KI-Unterstuetzung_Teilnahme.html` (Fassung 1.2.2) | `f7524cc5bf91664d878ce2eaa3235f033ee191fb5c08c818c389a874ab64f7ad` |
+| Teilnahmedatei `2026-12-04_Erprobung_KI-Unterstuetzung_Teilnahme.html` (Fassung 1.3.0) | `7988f70c11900bec896dcdbbf7a7f934164b74a72513791517b168494f57cbdf` |
 | eingebettete Daten der Teilnahmedatei (Material, KI-Inhalte, Sachstandsfragen ohne Lösung; ohne Referenz) | `d89c85e5d5732bc2ecb556e8d93e3b6cce1e5ec741894e6b695ed9ed0188f3f3` |
 | eingefrorene KI-Inhalte `2026-12-04_KI-Inhalte_eingefroren.json` | `27d8ed61a516351ef704c2586d2b41f656a39dc3c2c8dc624561e89a2fcb0682` |
 | Manifest des Pakets (SHA-256 und Pfad aller 29 Dateien, sortiert nach Pfad) | `7877cbd377d03405641c45b17487b98b95a72555498ef174b8fc2f4fbbff4bff` |
