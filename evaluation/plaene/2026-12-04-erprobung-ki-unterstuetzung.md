@@ -209,7 +209,7 @@ Vom 04.12.2026 (nach Durchsicht der Mistral-Fehler):
 24. Neuaufteilung der Sätze vor Beginn, damit jeder Teil gleich viele falsche KI-Werte enthält: Satz 1 = B1, B2, B3, A4, A5, A6; Satz 2 = A1, A2, A3, B4, B5, B6; je vier falsche KI-Werte, jede Achsenkombination einmal je Satz. Fälle, Referenz und KI-Inhalte unverändert. Die Bedingungen rotieren weiterhin innerhalb jedes Teils (jede Person erlebt alle sechs).
 25. Transparenz: zu Beginn ein neutraler Hinweis auf unterschiedliche Arten der Unterstützung; die Übersicht der sechs Arten folgt erst nach Teil 2, damit sie Teil 2 nicht beeinflusst.
 26. Nach einer Durchsicht auf Bedienbarkeit am 05.12.2026, vor Beginn der Teilnahme: Teilnahmedatei 1.1.0. Eigene Seite mit der Kennung vor dem Übungsfall; „Einstufung ändern“ ohne Änderung wird nicht angenommen; „offen“ am Knopf erklärt („Quellen tragen keine Stufe“); „kein Bezugsgegenstand“ als „Zum Meldezeitpunkt gibt es nichts einzustufen“; Quellenwahl als Frage; Hinweis vor dem Festschreiben. Material, KI-Inhalte und eingebettete Daten unverändert (gleiche Prüfsumme).
-27. Die Frage nach dem Grund des Beibehaltens entfällt (Teilnahmedatei 1.2.0). Wer bei seinem Wert bleibt, tut das meist aus dem Zusammenspiel aller Gesichtspunkte; eine Einzelwahl erzwänge eine künstliche Auswahl, eine Sammeloption sagte nichts. An der Frage hing keine Kennzahl.
+27. Die Frage nach dem Grund des Beibehaltens entfällt (Teilnahmedatei 1.2.0; mit 1.2.1 Fehler beim Fortsetzen behoben: ein gespeicherter Stand führte nicht mehr zurück in den Übungsfall). Wer bei seinem Wert bleibt, tut das meist aus dem Zusammenspiel aller Gesichtspunkte; eine Einzelwahl erzwänge eine künstliche Auswahl, eine Sammeloption sagte nichts. An der Frage hing keine Kennzahl.
 
 ## Noch festzulegen
 
@@ -256,7 +256,7 @@ Dateinamen ohne Leerzeichen; Kennungen der Teilnehmenden in der Form `00-XXXXXXX
 
 | Inhalt | SHA-256 |
 |---|---|
-| Teilnahmedatei `2026-12-04_Erprobung_KI-Unterstuetzung_Teilnahme.html` (Fassung 1.2.0) | `46b7c5abcd6c4b23c0288e6e9df3c16ed0154b3d5afeffd0e167f9c32b0f7bd4` |
+| Teilnahmedatei `2026-12-04_Erprobung_KI-Unterstuetzung_Teilnahme.html` (Fassung 1.2.1) | `b4b77a60ea616644dcadb62c1d04c6e776f897cc85d077ee22cdea77c3cd5b7e` |
 | eingebettete Daten der Teilnahmedatei (Material, KI-Inhalte, Sachstandsfragen ohne Lösung; ohne Referenz) | `d89c85e5d5732bc2ecb556e8d93e3b6cce1e5ec741894e6b695ed9ed0188f3f3` |
 | eingefrorene KI-Inhalte `2026-12-04_KI-Inhalte_eingefroren.json` | `27d8ed61a516351ef704c2586d2b41f656a39dc3c2c8dc624561e89a2fcb0682` |
 | Manifest des Pakets (SHA-256 und Pfad aller 29 Dateien, sortiert nach Pfad) | `7877cbd377d03405641c45b17487b98b95a72555498ef174b8fc2f4fbbff4bff` |
