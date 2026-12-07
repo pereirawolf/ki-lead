@@ -14,6 +14,8 @@ import {
   befundListe,
   befundSchluessel,
   kennungsText,
+  kettenKlasse,
+  kettenText,
   offeneBefunde,
   redaktionsbericht,
   type Bearbeitung,
@@ -23,6 +25,19 @@ import { html as esc } from "../../lagebild/ausgabe";
 import { dateiAnbieten } from "../../speicher/speicher";
 import { Absender, Abschnitt, BearbeitungKontext, KopierKnopf, Punkt, SvMarken, SvTitel } from "./bausteine";
 import { scrollVerhalten } from "../bewegung";
+import type { KettenBefund } from "../../lagebild/fassungen";
+
+/** Marke je Kettenbefund (seit 0.9.14, KL-2026-W49-01) */
+const KETTEN_MARKE: Record<KettenBefund["art"], string> = {
+  id_konflikt: "Gleiche meldung_id, anderer Inhalt",
+  verzweigung: "Zwei Fortschreibungen",
+  fortschreibung_berichtigter: "Fortschreibung einer berichtigten Fassung",
+  beide_arten: "Fortschreibung und Berichtigung zugleich",
+  andere_stelle: "Fortschreibung einer anderen Stelle",
+  nach_abschluss: "Folgemeldung nach Abschluss",
+  nicht_fortgeschrieben: "Nicht fortgeschrieben",
+  kreis: "Kreisbezug",
+};
 
 export function Redaktionscheck({
   profil,
@@ -367,9 +382,13 @@ export function Redaktionscheck({
         </Abschnitt>
 
         <Abschnitt nr={3} anzahl={jeAbschnitt[2]} id="lb-red-3" titel="Fortschreibung, Nachlauf und Abschluss" verweis={v.fortschreibung}>
-          {!red.nachlauf.length && !red.abschluss.length && !red.aenderung.length && !red.mehrfach.length && !red.kennungen.length && !red.marker.length && (
-            <p className="leer">Keine Befunde der automatischen Prüfungen dieses Abschnitts.</p>
-          )}
+          {!red.nachlauf.length &&
+            !red.abschluss.length &&
+            !red.aenderung.length &&
+            !red.mehrfach.length &&
+            !red.kennungen.length &&
+            !red.ketten.length &&
+            !red.marker.length && <p className="leer">Keine Befunde der automatischen Prüfungen dieses Abschnitts.</p>}
           {red.mehrfach.map((m) => (
             <Punkt
               key={m.stelle}
@@ -400,6 +419,20 @@ export function Redaktionscheck({
                 : k.art === "doppelt"
                   ? "\nDieselbe Kennung bezeichnet hier Sachverhalte verschiedener Stellen oder steht mehrfach in einer Meldung: Vergabe prüfen (Kodierleitfaden Abschnitt 8)."
                   : "\nDie Meldung, aus der dieser Sachverhalt hervorgeht, liegt nicht vor; bei Bedarf nachladen."}
+            </Punkt>
+          ))}
+          {/* Kettenbefunde zu Fortschreibung und Berichtigung (seit 0.9.14, KL-2026-W49-01) */}
+          {red.ketten.map((k) => (
+            <Punkt
+              key={befundSchluessel.kette(k)}
+              klasse={kettenKlasse(k)}
+              schluessel={befundSchluessel.kette(k)}
+              name={k.kennung || k.meldungId || k.eintraege[0]?.name || ""}
+              marke={KETTEN_MARKE[k.art]}
+              titel={k.kennung || k.meldungId || k.eintraege[0]?.name || ""}
+              aktion={k.eintraege[0] ? zurMeldung(k.eintraege[0].id) : undefined}
+            >
+              {kettenText(k, profil)}
             </Punkt>
           ))}
           {red.marker.map((x) => (

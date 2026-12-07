@@ -77,7 +77,7 @@ Jedes Issue aus der Erprobung wird gesichtet, einer Kategorie zugeordnet und mit
 | Fachrückmeldung zu SOP oder Teil A | Pflege nach Teil A der SOP-Sammelmappe: Prüffrage, Prüfpunkt oder Stolperstelle (A.10.2); Kalibrierung der Radarkodierung (A.10.3); eine neue Ereignisart nur unter den Voraussetzungen von A.10.4 | Änderungsverlauf der SOPs (`profile/lead-beispiel/sop/CHANGELOG.md`) |
 | Fachrückmeldung zu Arbeitsanweisung, Kodierleitfaden, Schema | Neue Fassung im Profil | `profile/lead-beispiel/CHANGELOG.md` |
 | Fall, der eine Lücke zeigt | Vollständig fiktionalisierter Bewertungsfall nach [fall.schema.json](../evaluation/faelle/fall.schema.json), ohne Texte Dritter und ohne personenbezogene Daten | `evaluation/faelle/` |
-| Modellqualität, Kosten, Dauer | Eingang in einen Bewertungsplan oder die Schätzung der App ([Modellbewertung](../evaluation/README.md), Schritt 5) | `evaluation/plaene/`, `evaluation/ergebnisse/` |
+| Modellqualität, Kosten, Dauer | Eingang in einen Bewertungsplan oder die Schätzung der App ([Modellbewertung](../evaluation/README.md), Schritt 6) | `evaluation/plaene/`, `evaluation/ergebnisse/` |
 
 Aus einer einzelnen Rückmeldung folgt keine Regeländerung. Ereignisfakten gehören nicht in SOP-Texte; übernommen wird die allgemeine Prüffrage.
 

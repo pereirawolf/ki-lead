@@ -1,6 +1,6 @@
 # KI-LEAD – Austauschvertrag für LEAD-Meldungen (Entwurf)
 
-Fassung 0.9 vom 01.12.2026, **Entwurf, nicht abgestimmt** · gilt für App-Version 0.9.12 (Absätze „Heute“: Stand LEAD-Meldung-v1) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 0.10 vom 07.12.2026, **Entwurf, nicht abgestimmt** · gilt für App-Version 0.9.14 (Absätze „Heute“: Stand LEAD-Meldung-v1) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 LEAD folgt einem rekursiven Prinzip: Die Meldungen nachgeordneter und lateraler Stellen ergeben die eigene Meldung, die wiederum andere Stellen nutzen ([SPEZIFIKATION.md](SPEZIFIKATION.md), Abschnitt 3). Dafür muss eine Meldung mehr tragen als ihren Inhalt. Dieser Entwurf beschreibt, was eine Meldung mitbringen soll, damit eine andere Stelle oder ein anderes System sie verlässlich übernehmen kann. Er beschreibt zuerst, wie KI-LEAD heute arbeitet, und macht dann Vorschläge. Abgestimmt wird er erst in der Erprobung mit anderen Stellen (Teil C des Arbeitskonzepts). Bis dahin ändern seine Vorschläge keine Schemata.
 
@@ -42,7 +42,7 @@ LEAD folgt einem rekursiven Prinzip: Die Meldungen nachgeordneter und lateraler 
 
 ## 4. Zeitstände
 
-**Heute.** `meldezeitpunkt` ist Wanduhrzeit ohne Zeitzone; die Zone steht nur im Profil (`variablen.zeitzone`). `meldezeitraum` grenzt den Berichtszeitraum ein. Datenstände stehen je Quelle im Quellenverzeichnis („Datenstand: …“), Kenntniszeiten je Zeile im Zeitstrahl. Bei der Verdichtung gilt der jüngste Eingang als t0; einen deutlich späteren oder früheren Vorschlag setzt die App zurück (`src/pipeline/s1.ts`, 24 Stunden Spielraum).
+**Heute.** `meldezeitpunkt` ist Wanduhrzeit ohne Zeitzone; die Zone steht nur im Profil (`variablen.zeitzone`). `meldezeitraum` grenzt den Berichtszeitraum ein. Datenstände stehen je Quelle im Quellenverzeichnis („Datenstand: …“), Kenntniszeiten je Zeile im Zeitstrahl. Bei der Verdichtung gilt der jüngste Eingang als t0; einen Vorschlag der KI vor dem jüngsten Eingang oder mehr als 24 Stunden danach setzt die App auf den Eingang zurück und nennt das als Hinweis, der sich in der Durchsicht übersteuern lässt. Ein im Auftrag vorgegebenes t0 geht stets vor, auch für historische Auswertungen (`src/pipeline/s1.ts`, Regeln R1 und R2).
 
 **Vorschlag.** Die Zeitzone (IANA, etwa `Europe/Berlin`) steht in der Meldung, wie bei KRITIS-LEAD. Fehlt sie, nimmt die empfangende Stelle ihre eigene Profilzone an und vermerkt das. Der Datenstand bleibt je Quelle Pflicht; er ist für den Vergleich von Eingängen wichtiger als der Meldezeitpunkt.
 
@@ -134,5 +134,6 @@ Drei Schwesterdemonstratoren liefern KI-LEAD zu, auf verschiedenen Wegen. Alle s
 | 0.6 | 13.11.2026 | Abschnitte 8 und 9: Kennzahlen-Bausteine aus KSNV als dritter Zulieferer (App 0.7.19) |
 | 0.8 | 14.11.2026 | Abschnitt 8: Kennzahlen-Bausteine als Material im Lagebild mit Rechenhilfe und Rolle „material“ in der Übergabe (App 0.8.2, UP-2026-W45-05); offener Punkt zu Kennzahlen im Lagebild eingegrenzt |
 | 0.9 | 01.12.2026 | Einleitung: Absätze „Heute“ als Stand nach LEAD-Meldung-v1 (bis App 0.8.3), Profile seit App 0.9.0 nach v2; Abschnitt 8: Eingangsweg des Beispielprofils (Migration und Eingangsschema v2) und Betreiberkennungen im Bezug seit der Umstellung (DK-2026-W49-07) |
+| 0.10 | 07.12.2026 | Abschnitt 4, „Heute“: t0-Regel der Verdichtung genau beschrieben (Rücksetzung vor dem jüngsten Eingang oder mehr als 24 Stunden danach, Hinweis, Vorrang des Auftrags; OB-2026-W49-06); Inhalt sonst unverändert |
 | 0.7 | 14.11.2026 | Abschnitt 9: Kennungen der Einsatzmeldungen und Verweis Kennzahl → Baustein im Fachmodul `lead-baustein` (App 0.8.0, UP-2026-W45-04) |
 | 0.4 | 03.11.2026 | Abschnitt 8: Migration nach LEAD-Meldung-v2 beim Einlesen, Grundform v2 für fremde Meldungen (App 0.7.0, UP-2026-W45-02) |

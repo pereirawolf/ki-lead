@@ -16,6 +16,7 @@ import { BAUSTEIN_FORMATE } from "../kern/baustein";
 import { belegachsen } from "../kern/bausteinverdichtung";
 import { MODUL_BAUSTEIN, SCHEMA_ID as SCHEMA_V2 } from "../kern/meldung-v2.js";
 import { UEBERGREIFEND } from "../kern/v2darstellung";
+import { fassungsstand, type KettenBefund } from "./fassungen";
 import { zeitDE } from "../kern/baustein";
 import type { Profil } from "../kern/typen";
 import {
@@ -119,6 +120,8 @@ export interface Redaktion {
   mehrfach: { stelle: string; eintraege: LagebildEintrag[] }[];
   /** Befunde zur Sachverhaltskennung (seit 0.6.12, nur bei Rolle „sv_kennung“) */
   kennungen: KennungsBefund[];
+  /** Kettenbefunde zu Fortschreibung und Berichtigung über `beziehungen` (seit 0.9.14, KL-2026-W49-01) */
+  ketten: KettenBefund[];
   kern: { sv: SvEintrag; fehlt: string[] }[];
   /** Für Abschnitt 4 verwendete hohe Beurteilungen */
   hoch: { stufen: string[]; abgeleitet: boolean };
@@ -334,7 +337,11 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
   const ks = kennsaetzeFuer(profil);
   const zone = zoneOder(profil.manifest.variablen?.zeitzone);
   const aus = ausgabeAufloesen(naechsteAusgabe, zone);
-  const svs = alleSachverhalte(eintraege, profil);
+  // Nur aktuelle Stände (seit 0.9.14, KL-2026-W49-01): Was eine Fortschreibung oder Berichtigung überholt, erzeugt keine
+  // Befunde mehr; die Zuordnung über die Kennung sieht alle Fassungen, die Kettenbefunde kommen aus dem Fassungsstand.
+  const alleSvs = alleSachverhalte(eintraege, profil);
+  const svs = alleSvs.filter((s) => !s.ueberholt);
+  const fassungen = fassungsstand(eintraege, profil);
   const hoch = hochStufen(profil);
   const hochSet = new Set(hoch.stufen);
   const marker: MarkerBefund[] = [];
@@ -343,7 +350,7 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
   // (seit 0.8.3, UP-2026-W45-06) jede Frist der Liste handlungsbedarf.fristen, auch in der übergreifenden Lage.
   const zeit: Zeitfenster[] = [];
   const v2 = (s: SvEintrag) => istV2(s.eintrag.daten, ui);
-  const ueber = uebergreifendeEintraege(eintraege, profil);
+  const ueber = uebergreifendeEintraege(eintraege, profil).filter((s) => !fassungen.meldungen.has(s.eintrag.id));
   for (const sv of [...svs.filter(v2), ...ueber])
     for (const f of listeVon(sv.sv?.handlungsbedarf?.fristen)) {
       const g = fristV2(f, zone);
@@ -480,7 +487,7 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
   const mitKennung = new Set<string>();
   if (r.sv_kennung) {
     const nachKennung = new Map<string, SvEintrag[]>();
-    for (const sv of svs) {
+    for (const sv of alleSvs) {
       const k = String(holeWert(sv.sv, r.sv_kennung) ?? "").trim();
       // Zufallsteil 4 bis 8 Zeichen (LEAD-Meldung-v2; v1 hat 4), seit 0.8.3
       if (istKennungV2(k)) {
@@ -494,6 +501,8 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
       const stellen = new Set(liste.map((s) => absender(s.eintrag, profil)));
       const meldungen = new Set(liste.map((s) => s.eintrag.id));
       const art = stellen.size > 1 || meldungen.size < liste.length ? "doppelt" : "fortschreibung";
+      // Formal aufgelöste Fortschreibung (seit 0.9.14, KL-2026-W49-01): Über `beziehungen` bleibt genau ein aktueller Stand
+      if (art === "fortschreibung" && liste.filter((s) => !s.ueberholt).length === 1) continue;
       kennungen.push({ art, kennung, sachverhalte: [...liste].sort((a, b) => zeit(a).localeCompare(zeit(b))) });
     }
     if (r.sv_bezug)
@@ -596,7 +605,7 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
   const abschnitte: Redaktion["abschnitte"] = [
     zeit.filter((z) => z.klasse === "alert" || z.klasse === "warn").length,
     gruppen.filter((g) => g.abweichend || g.tendenzGegenlaeufig).length,
-    nachlauf.length + mehrfach.length + marker.length + kennungen.filter((k) => k.art !== "bezug").length,
+    nachlauf.length + mehrfach.length + marker.length + kennungen.filter((k) => k.art !== "bezug").length + fassungen.ketten.length,
     kern.length,
     quellen.filter((q) => q.klasse !== "info").length,
   ];
@@ -621,6 +630,7 @@ export function redaktionscheck(eintraege: LagebildEintrag[], profil: Profil, na
     marker,
     mehrfach,
     kennungen,
+    ketten: fassungen.ketten,
     kern,
     hoch,
     quellen,
@@ -652,6 +662,7 @@ export const befundSchluessel = {
   vermerkt: (x: { sv: SvEintrag }) => `2v|${svId(x.sv)}`,
   mehrfach: (m: { stelle: string; eintraege: LagebildEintrag[] }) => `3m|${m.stelle}|${m.eintraege.map((e) => e.id).join(",")}`,
   kennung: (k: KennungsBefund) => `3k|${k.art}|${k.kennung}|${k.sachverhalte.map(svId).join(",")}`,
+  kette: (k: KettenBefund) => `3c|${k.art}|${k.kennung ?? ""}|${k.eintraege.map((e) => e.id).join(",")}`,
   marker: (x: MarkerBefund) => `3s|${svId(x.sv)}|${x.kennsatz}`,
   nachlauf: (s: SvEintrag) => `3n|${svId(s)}`,
   abschluss: (x: { sv: SvEintrag }) => `3a|${svId(x.sv)}`,
@@ -690,6 +701,36 @@ export function kennungsText(k: KennungsBefund, profil: Profil): string {
   if (k.art === "fortschreibung") return `Fortschreibung desselben Sachverhalts (Kennung ${k.kennung}): ${wo}`;
   if (k.art === "doppelt") return `Kennung ${k.kennung} mehrfach vergeben oder übernommen: ${wo}`;
   return `Bezug auf ${k.kennung}, im Lagebild nicht geladen: ${wo}`;
+}
+
+/** Einstufung eines Kettenbefunds: gleiche meldung_id mit anderem Inhalt ist ein Fehler, alles andere zu klären */
+export function kettenKlasse(k: KettenBefund): Klasse {
+  return k.art === "id_konflikt" ? "alert" : "warn";
+}
+
+/** Kettenbefund in Worten, mit den beteiligten Meldungen (seit 0.9.14, KL-2026-W49-01) */
+export function kettenText(k: KettenBefund, profil: Profil): string {
+  const m = (e: LagebildEintrag) => `${absender(e, profil)} (${datumDE(zeitpunktVon(e, profil)) || e.name})`;
+  const [a, ...rest] = k.eintraege;
+  const weitere = rest.map(m).join(", ");
+  switch (k.art) {
+    case "id_konflikt":
+      return `Gleiche meldung_id ${k.meldungId} mit verschiedenem Inhalt: ${k.eintraege.map(m).join(", ")}. Eine Fassung ist falsch gekennzeichnet; keine wird als Vorgänger ausgewertet.`;
+    case "verzweigung":
+      return `Zwei oder mehr Fortschreibungen derselben Vormeldung ${m(a!)}: ${weitere}. Welche gilt? Die App überholt die Vormeldung, führt beide Folgemeldungen aber als aktuell.`;
+    case "fortschreibung_berichtigter":
+      return `Fortschreibung einer berichtigten Fassung: ${m(a!)} ist berichtigt, ${weitere} schreibt dennoch sie fort statt der Berichtigung.`;
+    case "beide_arten":
+      return `${m(a!)} nennt zugleich „fortschreibung_von“ und „berichtigung_von“. Eine Meldung ist entweder neuer Stand oder Berichtigung.`;
+    case "andere_stelle":
+      return `Fortschreibung durch eine andere Stelle: ${weitere} schreibt ${m(a!)} fort. Fortschreibung ist ein neuer Stand derselben Stelle.`;
+    case "nach_abschluss":
+      return `Folgemeldung nach Abschluss: Sachverhalt ${k.kennung || "ohne Kennung"} ist in ${m(a!)} abgeschlossen und steht in ${weitere} erneut.`;
+    case "nicht_fortgeschrieben":
+      return `Sachverhalt ${k.kennung || "ohne Kennung"} aus ${m(a!)} fehlt in der Folgemeldung ${weitere}. Er bleibt als aktueller Stand stehen, bis eine Meldung ihn fortschreibt oder abschließt.`;
+    case "kreis":
+      return `Kreisbezug in den Beziehungen ab ${m(a!)}: Fortschreibung oder Berichtigung verweist auf sich selbst zurück.`;
+  }
 }
 
 /** Alle Befunde als Zeilen; zeitkritisch und zu klären ergeben zusammen die Anzahl des Checks. */
@@ -738,6 +779,16 @@ export function befundListe(red: Redaktion, profil: Profil): Befundzeile[] {
       ...sv(k.sachverhalte[0]!),
       bezug: k.kennung,
       text: kennungsText(k, profil),
+    });
+  for (const k of red.ketten)
+    out.push({
+      schluessel: befundSchluessel.kette(k),
+      abschnitt: 3,
+      klasse: kettenKlasse(k),
+      datei: k.eintraege[0]?.name,
+      meldung: k.eintraege[0]?.id,
+      bezug: k.kennung || k.meldungId || absender(k.eintraege[0]!, profil),
+      text: kettenText(k, profil),
     });
   for (const x of red.marker)
     out.push({ schluessel: befundSchluessel.marker(x), abschnitt: 3, klasse: "warn", ...sv(x.sv), text: `„${x.kennsatz}“ – ${x.text}` });

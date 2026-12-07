@@ -16,6 +16,7 @@ export function LagebildUebergabe({
   eintraege,
   material = [],
   eigen,
+  ueberholt = () => undefined,
   dateiZu,
   uebergeben,
   abbrechen,
@@ -26,6 +27,11 @@ export function LagebildUebergabe({
   material?: LagebildMaterial[];
   /** Eigene Meldung (Stelle des Profils, nicht fremdes Schema) */
   eigen: (e: LagebildEintrag) => boolean;
+  /**
+   * Ganz überholte Fassung (seit 0.9.14, KL-2026-W49-01): Hinweis in Worten; sie ist nicht vorausgewählt, damit die
+   * KI-Verdichtung denselben Sachverhalt nicht in alter und neuer Fassung liest. Wählbar bleibt sie.
+   */
+  ueberholt?: (e: LagebildEintrag) => string | undefined;
   dateiZu: (e: { id: string }) => { name: string; text: string } | undefined;
   uebergeben: (dateien: UebergabeMeldung[]) => void;
   /** Schließen ohne Übergabe („Abbrechen“, Escape); der Fokus geht an den auslösenden Knopf zurück */
@@ -37,8 +43,8 @@ export function LagebildUebergabe({
     if (eigen(e) && o.meldung.moeglich) return "meldung";
     return o.eingang.moeglich ? "eingang" : "meldung";
   };
-  // Beim Öffnen: alle fremden Meldungen gewählt, Rolle nach Vorschlag
-  const [uebergabeWahl, setUebergabeWahl] = useState<Set<string>>(() => new Set(eintraege.filter((e) => !eigen(e)).map((e) => e.id)));
+  // Beim Öffnen: alle fremden Meldungen gewählt, außer ganz überholten Fassungen; Rolle nach Vorschlag
+  const [uebergabeWahl, setUebergabeWahl] = useState<Set<string>>(() => new Set(eintraege.filter((e) => !eigen(e) && !ueberholt(e)).map((e) => e.id)));
   const [rollen, setRollen] = useState<Map<string, MeldungsRolle>>(() => new Map(eintraege.map((e) => [e.id, vorschlag(e)])));
   const rolleVon = (e: LagebildEintrag): MeldungsRolle => rollen.get(e.id) ?? vorschlag(e);
   const gewaehlt = eintraege.filter((e) => uebergabeWahl.has(e.id));
@@ -113,6 +119,7 @@ export function LagebildUebergabe({
                   <span className="lb-marken">
                     <Marken e={e} profil={profil} eigen={eigen(e)} />
                   </span>
+                  {ueberholt(e) && <span className="material-meta">{ueberholt(e)}; nicht vorausgewählt</span>}
                 </span>
               </label>
               <fieldset className="lb-rolle" disabled={!an}>

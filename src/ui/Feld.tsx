@@ -10,7 +10,7 @@ import { RadarFeld } from "./Radar";
 import { QuellenFeld } from "./QuellenFeld";
 import { ZeitstrahlFeld } from "./ZeitstrahlFeld";
 import { jetztLokal } from "../kern/ausgabe";
-import { kennungenDerMeldung, neueKennung } from "../kern/kennung";
+import { kennungenDerMeldung, kennungenDerMeldungV2, neueKennung, zufallslaengeFuer } from "../kern/kennung";
 import { alleZeitzonen, NAHE_ZEITZONEN, zeitartImSchema, zeitzonenBezeichnung, zoneOder } from "../kern/zeit";
 import { MeldungWurzelKontext } from "./meldungWurzel";
 import { MeldungZoneKontext } from "./meldungZone";
@@ -26,7 +26,7 @@ import { bestaetigen } from "./bestaetigung";
 import { springeZu, useSprung } from "./sprung";
 import { elementTitel } from "../kern/listen";
 import { naechsteNummer, nummerPraefix, nummerVon, verweisZiele, werteAmPfad, type VerweisZiel } from "../kern/nummern";
-import { nachName, normSchluessel } from "../kern/gebiete";
+import { beschreibungMitVerband, nachName, normSchluessel, verbandAufloesen, type GebietVerzeichnis, type VerbandEintrag } from "../kern/gebiete";
 import { GEBIETE_KERN } from "../pipeline/gebieteDaten";
 import { GebietSuche, useVerzeichnisFuer, vorrangDesProfils, zuordnungText } from "./GebietSuche";
 
@@ -518,12 +518,18 @@ function EingabehilfenFuer({
   return <Eingabehilfen profil={profil} segs={segs} label={label} textId={textId} hilfe={hilfe} wert={wert} />;
 }
 
-/** Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone */
+/**
+ * Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone. Nach
+ * LEAD-Meldung-v2 mit sechs Zufallszeichen wie in der KI-Erfassung und gegen alle v2-Kennungen der Meldung geprüft
+ * (seit 0.9.14, OB-2026-W49-01); bestehende Kennungen bleiben unverändert.
+ */
 export function kennungFuerNeu(profil: Profil, meldung: Record<string, any> | undefined): string {
   const r = profil.ui.rollen;
   const herkunft = meldung && r.land ? holeWert(meldung, r.land) : profil.manifest.variablen?.[r.land || "land"];
   const heute = jetztLokal(zoneOder(profil.manifest.variablen?.zeitzone), new Date());
-  return neueKennung(profil.ui, herkunft, heute, kennungenDerMeldung(meldung, profil.ui));
+  const laenge = zufallslaengeFuer(profil.manifest.meldung?.schema_id);
+  const vergeben = laenge === 4 ? kennungenDerMeldung(meldung, profil.ui) : kennungenDerMeldungV2(meldung, profil.ui);
+  return neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
 }
 
 /** Eingabe einer Liste von Kennungen als eine Zeile; übernommen wird beim Verlassen des Felds */
@@ -795,6 +801,21 @@ function GebietObjekt(props: FeldProps & { label: string }) {
   const zuordnung = zuordnungText(v, name, schl);
   // Als Listenelement ohne eigenen Rahmen: Nummer, Titel und Knöpfe stehen schon im Kopf des Elements
   const element = typeof segs[segs.length - 1] === "number";
+  // Gemeindeverband (seit 0.9.14, KL-2026-W49-02): nur in einer Liste „gebiete“ eines Raums wählbar; die Wahl ersetzt den
+  // Eintrag durch die Gemeinden des Verbands (ohne doppelte), der Name des Verbands geht in die Beschreibung des Raums.
+  // Einzelne Gemeinden lassen sich danach wie jeder Listeneintrag entfernen, wenn nicht alle betroffen sind.
+  const wurzel = useContext(MeldungWurzelKontext);
+  const listeSegs = element ? segs.slice(0, -1) : [];
+  const raumSegs = listeSegs.slice(0, -1);
+  const liste = element && listeSegs[listeSegs.length - 1] === "gebiete" && raumSegs.length ? holeWert(wurzel, listeSegs) : undefined;
+  const raum = Array.isArray(liste) ? holeWert(wurzel, raumSegs) : undefined;
+  const onVerband =
+    Array.isArray(liste) && raum && typeof raum === "object" && !Array.isArray(raum)
+      ? (vb: VerbandEintrag, gv: GebietVerzeichnis) => {
+          const { liste: neu } = verbandAufloesen(liste, segs[segs.length - 1] as number, vb, gv);
+          setze(raumSegs, { ...raum, gebiete: neu, beschreibung: beschreibungMitVerband((raum as Record<string, unknown>).beschreibung, vb) });
+        }
+      : undefined;
   const inhalt = (
     <>
       <HilfeFeld
@@ -827,6 +848,7 @@ function GebietObjekt(props: FeldProps & { label: string }) {
               vorrang={vorrang}
               onText={(text) => setze(nameSegs, text)}
               onWahl={(e) => setzeGebiet(e.name, e.schluessel)}
+              onVerband={onVerband}
             />
           )
         }

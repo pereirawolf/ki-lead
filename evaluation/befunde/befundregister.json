@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-02",
+  "stand": "2026-12-07",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -5362,9 +5362,9 @@
       ],
       "kurz": "Format STATIS-LEAD einbetten (formate/fremd/statis-lead-kennzahlen/, BAUSTEIN_FORMATE) und Zeile im Austauschvertrag Abschnitt 9.",
       "status": "zurueckgestellt",
-      "entschieden_am": "2026-11-14",
-      "grund": "Baustein-Schema 0.1 von STATIS-LEAD liegt noch nicht vor (STATIS-LEAD 1d9d749); Umsetzung von B1 und B6 in einem Folge-PR, sobald es vorliegt (Entscheidung des Herausgebers vom 14.11.2026).",
-      "wieder_vorlegen_ab": "2026-11-28"
+      "entschieden_am": "2026-12-07",
+      "grund": "Baustein-Schema 0.1 von STATIS-LEAD liegt weiter nicht vor (STATIS-LEAD 24320ec vom 02.12.2026: Export als Kennzahlen-Baustein vorgesehen, nicht umgesetzt). Erneut zurückgestellt im Sammellauf KW 49 (Entscheidung des Herausgebers vom 07.12.2026, zuvor 14.11.2026); früher vorlegen, sobald das Schema mit Beispieldateien vorliegt.",
+      "wieder_vorlegen_ab": "2027-01-04"
     },
     {
       "id": "KL-2026-W46-01",
@@ -6218,6 +6218,267 @@
       "kurz": "SOP-LEAD A.10.3: Kodierungen werden vor dem Abgleich der Kalibrierung nicht von einer KI geprüft oder angepasst.",
       "status": "umgesetzt",
       "pr": 201
+    },
+    {
+      "id": "KL-2026-W49-01",
+      "agent": "kritis-lead",
+      "befunddatei": "ki-lead-befund_kritis_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/lagebild/redaktion.ts",
+          "stelle": "Fortschreibung (Z. 477 ff.)"
+        },
+        {
+          "datei": "src/lagebild/lagebild.ts",
+          "stelle": "mehrfachMeldungen (Z. 563)"
+        },
+        {
+          "datei": "docs/LEAD-MELDUNG-V2.md",
+          "stelle": "Abschnitt 1 Nr. 5; Tabelle Meldungskopf, beziehungen (Z. 42)"
+        }
+      ],
+      "kurz": "Lagebild zeigt je Sachverhalt den aktuellen Stand über beziehungen (nicht Zeitstempel); überholte Fassungen erhalten und eingeklappt, nicht in Zählung, Ausgaben und Übergabe-Vorschlag; Kettenbefunde im Redaktionscheck (Variante A, Dringlichkeit vom Herausgeber auf hoch gesetzt).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-01",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/LEAD-MELDUNG-V2.md",
+          "stelle": "Abschnitt 3, Tabelle Sachverhalt, Zeile kennung (Z. 63)"
+        },
+        {
+          "datei": "src/kern/kennung.ts",
+          "stelle": "neueKennung, Vorgabe laenge = 4 (Z. 68)"
+        },
+        {
+          "datei": "src/ui/Feld.tsx",
+          "stelle": "kennungFuerNeu (Z. 522–527)"
+        }
+      ],
+      "kurz": "Maske vergibt nach LEAD-Meldung-v2 wie die KI-Erfassung sechs Zufallszeichen und prüft gegen alle v2-Kennungen der Meldung; bestehende Kennungen bleiben (Variante B).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-02",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/DATENSCHUTZ.md",
+          "stelle": "Abschnitt 4, Zeile „Erinnerungen an meldende Stellen“ (Z. 65)"
+        },
+        {
+          "datei": "docs/DATENSCHUTZ.md",
+          "stelle": "Abschnitt 3, Tabelle, Zeile „Management Summary“ (Z. 41)"
+        }
+      ],
+      "kurz": "DATENSCHUTZ.md 1.17: Erinnerungen ohne echte Adresse als Text zum Kopieren; Speicherschlüssel kurzfassung:<profil> der Management Summary.",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-03",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/LEAD-MELDUNG-V2.md",
+          "stelle": "Abschnitt 5, Zeitstrahl (Z. 136)"
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "sachverhalte[].zeitstrahl[].erstmals_gemeldet, hinweis (Z. 762–764)"
+        }
+      ],
+      "kurz": "Ausgabe aus der Maske setzt erstmals_gemeldet = t0 der eigenen Meldung bei Zeitstrahlzeilen ohne Angabe; vorhandene bleiben, ohne t0 leer (Variante B).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-04",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/NATIV.md",
+          "stelle": "Was die native App zusätzlich kann, Schlüsselbund (Z. 7)"
+        }
+      ],
+      "kurz": "NATIV.md: Menüpfad „Einstellungen → KI-Anbieter und API → Ablage der API-Schlüssel“; Abnahmeprotokoll unverändert.",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-05",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Tabelle, Zeile Management Summary (Z. 205)"
+        },
+        {
+          "datei": "docs/TESTS.md",
+          "stelle": "Browsertests, hauptablauf.spec.ts (Z. 105)"
+        }
+      ],
+      "kurz": "SPEZIFIKATION und TESTS: Management Summary als letzter (seit 0.9.0 sechster) Schritt, KI-Chip „KI aktiv“.",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-06",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/AUSTAUSCH.md",
+          "stelle": "Abschnitt 4, Zeitstände, „Heute“ (Z. 45)"
+        }
+      ],
+      "kurz": "AUSTAUSCH.md 0.10: t0-Regel der Verdichtung genau (Rücksetzung des KI-Vorschlags vor dem jüngsten Eingang oder mehr als 24 h danach, Hinweis, Vorrang des Auftrags-t0).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-07",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Kennzahlen-Bausteine S0 (Z. 200)"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.4, Prüffall Reparatur (Z. 313)"
+        }
+      ],
+      "kurz": "SPEZIFIKATION: Thessa-Fassungen 0.3, 0.2, 0.1 und Musterfassung ilka-musterfassung.v2.json.",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-08",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/TESTS.md",
+          "stelle": "Browsertests, Playwright-Version (Z. 27)"
+        }
+      ],
+      "kurz": "TESTS.md: Playwright-Version 1.64.1 wie in package.json (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-09",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/TESTS.md",
+          "stelle": "Tabelle „Gemeinsame Hilfen“; Liste reiner Inhalte (Z. 40)"
+        }
+      ],
+      "kurz": "TESTS.md: Hilfe tests/support/v2profil.ts ergänzt, Liste reiner Inhalte nach NUR_INHALT vervollständigt (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-10",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/ERPROBUNG.md",
+          "stelle": "Tabelle Rückmeldungen, Modellqualität (Z. 80)"
+        }
+      ],
+      "kurz": "ERPROBUNG.md: Verweis auf Schritt 6 der Modellbewertung statt Schritt 5 (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "OB-2026-W49-11",
+      "agent": "offene-befunde",
+      "befunddatei": "ki-lead-befund_offen_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 4.4, Dateinamen (Z. 160)"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Modelle und Recherche, Kopfzeile (Z. 207)"
+        }
+      ],
+      "kurz": "SPEZIFIKATION: Beispiel-Dateiname nach LEAD-Meldung-v2 und Beispielkopfzeile mit S1 Sonnet 5.5 (mittel) (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
+      "status": "umgesetzt",
+      "pr": 205
+    },
+    {
+      "id": "KL-2026-W49-02",
+      "agent": "kritis-lead",
+      "befunddatei": "ki-lead-befund_kritis_2026-W49.json",
+      "commit": "1738f7e0ba9ec65b9b68545d473db2b67f885284",
+      "entschieden_am": "2026-12-07",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "formate/fremd/gv-isys/README.md",
+          "stelle": "Format (Z. 10)"
+        },
+        {
+          "datei": "scripts/gebietsverzeichnis.mjs",
+          "stelle": "Kopfkommentar (Z. 12)"
+        }
+      ],
+      "kurz": "Gemeindeverbände suchbar und bei Auswahl in ihre Gemeinden aufgelöst (ohne doppelte), Name in die Beschreibung, Hinweis bei Verbandsschlüssel; erweitert die Entscheidung vom 21.11.2026.",
+      "status": "umgesetzt",
+      "pr": 205
     }
   ]
 }

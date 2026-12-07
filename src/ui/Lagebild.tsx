@@ -52,6 +52,7 @@ import { pdfVorladen } from "../dokumente/vorladen";
 import { exportStempel, mitDatum } from "../kern/ausgabe";
 import { Absender, KopierKnopf, Marke, Marken, SvMarken } from "./lagebild/bausteine";
 import { LagebildUebergabe } from "./lagebild/Uebergabe";
+import { fassungsstand, ueberholungsArt, type Ueberholung } from "../lagebild/fassungen";
 import { LagebildMaterialListe } from "./lagebild/Material";
 import { BAUSTEIN_SCHEMATA } from "../pipeline/bausteinschemata";
 import { Redaktionscheck } from "./lagebild/Redaktionscheck";
@@ -282,7 +283,15 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
   const herkunftGefiltert = herkunftWerte.some((w) => ausgeblendet.has(w));
   const eigeneGefiltert = eigeneAusblenden && nEigene > 0;
   const nAbweichungen = alleEintraege.filter((e) => e.schema.length).length;
-  const svs = useMemo(() => alleSachverhalte(eintraege, profil), [eintraege, profil]);
+  // Alle Fassungen für den Reiter „Meldungen“ und die Zuordnung der Kennungen; Übersicht, Sachverhalte, Lagenradar und
+  // Ausgaben nur mit den aktuellen Ständen (seit 0.9.14, KL-2026-W49-01)
+  const svsAlle = useMemo(() => alleSachverhalte(eintraege, profil), [eintraege, profil]);
+  const svs = useMemo(() => svsAlle.filter((s) => !s.ueberholt), [svsAlle]);
+  const fassungen = useMemo(() => fassungsstand(eintraege, profil), [eintraege, profil]);
+  // Für die Übergabe über alle Meldungen (der Herkunftsfilter gilt dort nicht)
+  const fassungAlle = useMemo(() => fassungsstand(alleEintraege, profil), [alleEintraege, profil]);
+  const ueberholtText = (u: Ueberholung) =>
+    `überholt durch ${ueberholungsArt(u)}: ${absender(u.durch, profil)} (${datumDE(zeitpunktVon(u.durch, profil)) || u.durch.name})`;
   const kz = useMemo(() => kennzahlen(eintraege, profil), [eintraege, profil]);
   const status = useMemo(() => meldestatus(alleEintraege, profil), [alleEintraege, profil]);
   const zone = zoneOder(profil.manifest.variablen?.zeitzone);
@@ -315,9 +324,9 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
   /** Kennung → meldende Stelle aller geladenen Sachverhalte, zum Auflösen des Bezugs (seit 0.6.9) */
   const kennungsStelle = useMemo(() => {
     const m = new Map<string, string>();
-    if (r.sv_kennung) for (const s of svs) m.set(String(holeWert(s.sv, r.sv_kennung) ?? ""), absender(s.eintrag, profil));
+    if (r.sv_kennung) for (const s of svsAlle) m.set(String(holeWert(s.sv, r.sv_kennung) ?? ""), absender(s.eintrag, profil));
     return m;
-  }, [svs, profil, r.sv_kennung]);
+  }, [svsAlle, profil, r.sv_kennung]);
 
   const radarFeld = r.sv_radar ? feldUi(ui, `${r.sachverhalte}[].${r.sv_radar}`) : undefined;
   const radarDef = radarFeld ? radarFuer(ui, radarFeld) : undefined;
@@ -477,6 +486,8 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
           ["Quelldatei", e.name],
           ...(r.herkunft ? [["Herkunft", herkunftsrolleAnzeige(profil, herkunftsrolleVon(e, profil))]] : []),
           ["Schemaprüfung", e.schema.length ? `${e.schema.length} Abweichung(en)` : "ohne Befund"],
+          // Überholte Fassung im Anhang gekennzeichnet (seit 0.9.14, KL-2026-W49-01); die Übersicht oben zählt sie nicht
+          ...(fassungen.meldungen.has(e.id) ? [["Fassung", ueberholtText(fassungen.meldungen.get(e.id)!)]] : []),
         ],
       }));
     try {
@@ -543,6 +554,85 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
   const kompakt = alleEintraege.length + material.length > 0;
   const materialListe = <LagebildMaterialListe material={material} entfernen={entfernen} />;
 
+  /** Karte einer Meldung im Reiter „Meldungen“; überholte Sachverhalte mit Hinweis auf die Fassung, die sie ersetzt */
+  const meldungsKarte = (e: LagebildEintrag) => {
+    const eigene = svsAlle.filter((s) => s.eintrag.id === e.id);
+    const nQuellen = r.quellen ? parseQuellen(holeWert(e.daten, r.quellen)).length : 0;
+    return (
+      <article
+        key={e.id}
+        id={`lb-meldung-${e.id}`}
+        tabIndex={-1}
+        className={["lb-karte", eigen(e) ? "lb-karte-eigen" : "", markiert === e.id ? "lb-karte-markiert" : ""].filter(Boolean).join(" ")}
+      >
+        <header>
+          <p className="lb-karte-titel">
+            <Absender e={e} profil={profil} />
+          </p>
+          <p className="lb-karte-meta">{zeitpunktVon(e, profil) ? datumDE(zeitpunktVon(e, profil)) : "ohne Meldezeitpunkt"}</p>
+        </header>
+        <div className="lb-karte-inhalt">
+          <p className="lb-marken">
+            <Marken e={e} profil={profil} eigen={eigen(e)} />
+          </p>
+          {e.fremd ? (
+            <>
+              <p className="hinweis">
+                Schema „{e.herkunft}“ mit {e.fremd.sachverhalte} Sachverhalt(en). Nicht auswertbar nach diesem Profil, aber an die KI-Verdichtung übergebbar.
+              </p>
+              <p className="lb-karte-meta lb-dateiname">Datei: {e.name}</p>
+            </>
+          ) : (
+            <>
+              <p className="lb-karte-meta">
+                {eigene.length} Sachverhalt{eigene.length === 1 ? "" : "e"}
+                {r.quellen ? ` · ${nQuellen} Quelle${nQuellen === 1 ? "" : "n"}` : ""}
+              </p>
+              {eigene.map((s) => (
+                <div key={s.index} className={`lb-sv lb-rand-${farbeBeurteilung(profil, s.beurteilung)}`}>
+                  <p className="lb-sv-titel">{s.bezeichnung || `Sachverhalt ${s.index + 1}`}</p>
+                  {(s.ort || s.arten.length > 0) && <p className="lb-karte-meta">{[s.arten.join(", "), s.ort].filter(Boolean).join(" · ")}</p>}
+                  <SvMarken s={s} profil={profil} />
+                  {s.ueberholt && (
+                    <p className="lb-karte-meta lb-ueberholt-durch">
+                      Überholt durch {ueberholungsArt(s.ueberholt)}: {absender(s.ueberholt.durch, profil)} (
+                      {datumDE(zeitpunktVon(s.ueberholt.durch, profil)) || s.ueberholt.durch.name})
+                    </p>
+                  )}
+                </div>
+              ))}
+              {e.hinweise.map((h, i) => (
+                <p key={i} className="hinweis">
+                  {h}
+                </p>
+              ))}
+              {entstehungBlock(e)}
+            </>
+          )}
+        </div>
+        <footer className="aktionen">
+          {!e.fremd && (
+            <button
+              type="button"
+              className="knopf klein"
+              aria-label={`${absender(e, profil)} · ${e.name} in der Erfassung öffnen`}
+              onClick={() => oeffnen(e.daten)}
+            >
+              In der Erfassung öffnen
+            </button>
+          )}
+          <button
+            type="button"
+            className="knopf klein leise"
+            aria-label={`${absender(e, profil)} · ${e.name} aus dem Lagebild entfernen`}
+            onClick={() => entfernen(e.id)}
+          >
+            Entfernen
+          </button>
+        </footer>
+      </article>
+    );
+  };
   return (
     <div
       className="lagebild"
@@ -686,6 +776,10 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
               eintraege={alleEintraege}
               material={material}
               eigen={eigen}
+              ueberholt={(e) => {
+                const u = fassungAlle.meldungen.get(e.id);
+                return u ? ueberholtText(u) : undefined;
+              }}
               dateiZu={dateiZu}
               uebergeben={(liste) => {
                 setUebergabeOffen(0);
@@ -1018,81 +1112,17 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
                   </select>
                 </label>
               </div>
-              <div className="lb-karten">
-                {meldungenGeordnet.map((e) => {
-                  const eigene = svs.filter((s) => s.eintrag.id === e.id);
-                  const nQuellen = r.quellen ? parseQuellen(holeWert(e.daten, r.quellen)).length : 0;
-                  return (
-                    <article
-                      key={e.id}
-                      id={`lb-meldung-${e.id}`}
-                      tabIndex={-1}
-                      className={["lb-karte", eigen(e) ? "lb-karte-eigen" : "", markiert === e.id ? "lb-karte-markiert" : ""].filter(Boolean).join(" ")}
-                    >
-                      <header>
-                        <p className="lb-karte-titel">
-                          <Absender e={e} profil={profil} />
-                        </p>
-                        <p className="lb-karte-meta">{zeitpunktVon(e, profil) ? datumDE(zeitpunktVon(e, profil)) : "ohne Meldezeitpunkt"}</p>
-                      </header>
-                      <div className="lb-karte-inhalt">
-                        <p className="lb-marken">
-                          <Marken e={e} profil={profil} eigen={eigen(e)} />
-                        </p>
-                        {e.fremd ? (
-                          <>
-                            <p className="hinweis">
-                              Schema „{e.herkunft}“ mit {e.fremd.sachverhalte} Sachverhalt(en). Nicht auswertbar nach diesem Profil, aber an die KI-Verdichtung
-                              übergebbar.
-                            </p>
-                            <p className="lb-karte-meta lb-dateiname">Datei: {e.name}</p>
-                          </>
-                        ) : (
-                          <>
-                            <p className="lb-karte-meta">
-                              {eigene.length} Sachverhalt{eigene.length === 1 ? "" : "e"}
-                              {r.quellen ? ` · ${nQuellen} Quelle${nQuellen === 1 ? "" : "n"}` : ""}
-                            </p>
-                            {eigene.map((s) => (
-                              <div key={s.index} className={`lb-sv lb-rand-${farbeBeurteilung(profil, s.beurteilung)}`}>
-                                <p className="lb-sv-titel">{s.bezeichnung || `Sachverhalt ${s.index + 1}`}</p>
-                                {(s.ort || s.arten.length > 0) && <p className="lb-karte-meta">{[s.arten.join(", "), s.ort].filter(Boolean).join(" · ")}</p>}
-                                <SvMarken s={s} profil={profil} />
-                              </div>
-                            ))}
-                            {e.hinweise.map((h, i) => (
-                              <p key={i} className="hinweis">
-                                {h}
-                              </p>
-                            ))}
-                            {entstehungBlock(e)}
-                          </>
-                        )}
-                      </div>
-                      <footer className="aktionen">
-                        {!e.fremd && (
-                          <button
-                            type="button"
-                            className="knopf klein"
-                            aria-label={`${absender(e, profil)} · ${e.name} in der Erfassung öffnen`}
-                            onClick={() => oeffnen(e.daten)}
-                          >
-                            In der Erfassung öffnen
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="knopf klein leise"
-                          aria-label={`${absender(e, profil)} · ${e.name} aus dem Lagebild entfernen`}
-                          onClick={() => entfernen(e.id)}
-                        >
-                          Entfernen
-                        </button>
-                      </footer>
-                    </article>
-                  );
-                })}
-              </div>
+              <div className="lb-karten">{meldungenGeordnet.filter((e) => !fassungen.meldungen.has(e.id)).map(meldungsKarte)}</div>
+              {/* Überholte Fassungen (seit 0.9.14, KL-2026-W49-01): erhalten und nachvollziehbar, aber eingeklappt */}
+              {meldungenGeordnet.some((e) => fassungen.meldungen.has(e.id)) && (
+                <details className="lb-ueberholt" open={!!markiert && fassungen.meldungen.has(markiert)}>
+                  <summary>
+                    Überholte Fassungen ({meldungenGeordnet.filter((e) => fassungen.meldungen.has(e.id)).length}): durch Fortschreibung oder Berichtigung
+                    ersetzt, nicht in Übersicht, Zählung und Ausgaben
+                  </summary>
+                  <div className="lb-karten">{meldungenGeordnet.filter((e) => fassungen.meldungen.has(e.id)).map(meldungsKarte)}</div>
+                </details>
+              )}
             </>
           )}
 
@@ -1109,6 +1139,24 @@ export function LagebildAnsicht({ profil, uebergeben, oeffnen, reiter: vorgabeRe
                 offen={svOffen}
               />
             ))}
+          {reiter === "sachverhalte" && svsAlle.some((s) => s.ueberholt) && (
+            // Überholte Fassungen (seit 0.9.14, KL-2026-W49-01): nachvollziehbar, aber eingeklappt und ohne Zählung
+            <details className="lb-ueberholt">
+              <summary>Überholte Fassungen von Sachverhalten ({svsAlle.filter((s) => s.ueberholt).length})</summary>
+              <ul className="lb-ueberholt-liste">
+                {svsAlle
+                  .filter((s) => s.ueberholt)
+                  .map((s) => (
+                    <li key={`${s.eintrag.id}-${s.index}`}>
+                      {s.bezeichnung || `Sachverhalt ${s.index + 1}`} – {absender(s.eintrag, profil)} (
+                      {datumDE(zeitpunktVon(s.eintrag, profil)) || s.eintrag.name}){s.beurteilung ? `, „${s.beurteilung}“` : ""}; überholt durch{" "}
+                      {ueberholungsArt(s.ueberholt!)}: {absender(s.ueberholt!.durch, profil)} (
+                      {datumDE(zeitpunktVon(s.ueberholt!.durch, profil)) || s.ueberholt!.durch.name})
+                    </li>
+                  ))}
+              </ul>
+            </details>
+          )}
 
           {reiter === "radar" &&
             (!radarDef ? (

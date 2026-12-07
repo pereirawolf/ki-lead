@@ -13,6 +13,8 @@ import { holeWert } from "./pfad";
 import { istKennung } from "./kennung";
 import type { Befund, Meldung, UiKonfig, ZeitstrahlKonfig } from "./typen";
 import { feldUi } from "./ui";
+import { istV2 } from "./referenzen";
+import { vergleicheZeit } from "./meldung-v2.js";
 
 /** Typen, wenn das Profil keine festlegt (die des Beispielprofils) */
 export const STANDARD_TYPEN = ["Ereignis", "Warnung", "Maßnahme", "Wendepunkt", "Wiederherstellung", "Bewertung", "Berichtigung"];
@@ -271,4 +273,34 @@ export function zeitstrahlHinweise(d: Meldung, ui: UiKonfig): Befund[] {
         text: `${name(kennungen.get(k)![0]!)}: ${n} Zeilen, Richtwert ${kz.richtwert_je_sachverhalt}. Neu aufnehmen nur Wendepunkte; frühere Zeilen bleiben stehen.`,
       });
   return out;
+}
+
+/**
+ * `erstmals_gemeldet` nach LEAD-Meldung-v2 bei Handerfassung (seit 0.9.14, OB-2026-W49-03, Variante B): Die Ausgabe
+ * aus der Maske setzt bei jeder Zeitstrahlzeile ohne Angabe den Meldezeitpunkt t0 der Meldung, wie die KI-Erfassung bei
+ * neuen Zeilen (Kodierleitfaden Abschnitt 8.3 Nr. 2). Vorhandene Angaben bleiben, auch die aus einer Vormeldung. Ohne t0
+ * bleibt das Feld leer; eine Zeile, deren Ereigniszeit nach t0 liegt, bleibt ohne Angabe (die Referenzprüfung meldet die
+ * Ereigniszeit). Liefert eine Kopie; ohne Änderung dieselbe Meldung. Meldungen anderer Formate bleiben unverändert.
+ */
+export function erstmalsGemeldetErgaenzen(d: Meldung, ui: UiKonfig, zone = "Europe/Berlin"): Meldung {
+  if (!istV2(d, ui)) return d;
+  const t0 = holeWert(d, ui.rollen.meldezeitpunkt || "meldezeitpunkt");
+  if (typeof t0 !== "string" || !t0) return d;
+  const z = typeof d.zeitzone === "string" && d.zeitzone ? d.zeitzone : zone;
+  const svs = Array.isArray(d.sachverhalte) ? d.sachverhalte : [];
+  let geaendert = false;
+  const neu = svs.map((sv: any) => {
+    if (!sv || typeof sv !== "object" || !Array.isArray(sv.zeitstrahl)) return sv;
+    let svGeaendert = false;
+    const zeilen = sv.zeitstrahl.map((zeile: any) => {
+      if (!zeile || typeof zeile !== "object" || zeile.erstmals_gemeldet) return zeile;
+      if (vergleicheZeit(t0, zeile.zeit, z) === -1) return zeile;
+      svGeaendert = true;
+      return { ...zeile, erstmals_gemeldet: t0 };
+    });
+    if (!svGeaendert) return sv;
+    geaendert = true;
+    return { ...sv, zeitstrahl: zeilen };
+  });
+  return geaendert ? { ...d, sachverhalte: neu } : d;
 }

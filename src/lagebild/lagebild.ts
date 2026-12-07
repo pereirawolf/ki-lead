@@ -12,6 +12,7 @@ import { istV2, moduleImSchema, referenzBefunde } from "../kern/referenzen";
 import { bewertungTextV2 } from "../kern/v2darstellung";
 import { erkenneBaustein, type BausteinErkennung, type BausteinInfo } from "../kern/baustein";
 import type { Befund, Kontakte, Meldung, Profil } from "../kern/typen";
+import { fassungsstand, svSchluessel, type Ueberholung } from "./fassungen";
 
 export interface LagebildDatei {
   name: string;
@@ -74,6 +75,11 @@ export interface SvEintrag {
   beurteilung: string;
   tendenz: string;
   bewertungText: string;
+  /**
+   * Durch Fortschreibung oder Berichtigung überholt (seit 0.9.14, KL-2026-W49-01): bleibt erhalten und nachvollziehbar,
+   * zählt aber in Übersichten, Ausgaben und Redaktionscheck nicht mehr (aktuelleSachverhalte)
+   */
+  ueberholt?: Ueberholung;
 }
 
 export type Farbe = "rot" | "orange" | "gelb" | "gruen" | "grau";
@@ -339,10 +345,14 @@ function arten(v: unknown): string[] {
   return text(v) ? [text(v)] : [];
 }
 
-/** Alle Sachverhalte der Meldungen im Profilschema, flach mit Herkunft. */
+/**
+ * Alle Sachverhalte der Meldungen im Profilschema, flach mit Herkunft; seit 0.9.14 (KL-2026-W49-01) mit der Angabe, ob
+ * eine nachfolgende Fassung sie überholt (lagebild/fassungen.ts).
+ */
 export function alleSachverhalte(eintraege: LagebildEintrag[], profil: Profil): SvEintrag[] {
   const r = profil.ui.rollen;
   const wert = (sv: any, rolle?: string) => (rolle ? text(holeWert(sv, rolle)) : "");
+  const stand = fassungsstand(eintraege, profil);
   const out: SvEintrag[] = [];
   for (const e of eintraege) {
     if (e.fremd) continue;
@@ -362,10 +372,16 @@ export function alleSachverhalte(eintraege: LagebildEintrag[], profil: Profil): 
         tendenz: wert(sv, r.sv_tendenz),
         // LEAD-Meldung-v2 (seit 0.8.3, UP-2026-W45-06): ohne Textfeld aus den Feldern erzeugt, in der Form der Kennsätze
         bewertungText: r.sv_bewertung_text ? wert(sv, r.sv_bewertung_text) : istV2(e.daten, profil.ui) ? bewertungTextV2(sv) : "",
+        ...(stand.sachverhalte.has(svSchluessel(e.id, index)) ? { ueberholt: stand.sachverhalte.get(svSchluessel(e.id, index)) } : {}),
       });
     });
   }
   return out;
+}
+
+/** Nur die aktuellen Stände: ohne Sachverhalte, die eine Fortschreibung oder Berichtigung überholt (seit 0.9.14, KL-2026-W49-01) */
+export function aktuelleSachverhalte(eintraege: LagebildEintrag[], profil: Profil): SvEintrag[] {
+  return alleSachverhalte(eintraege, profil).filter((s) => !s.ueberholt);
 }
 
 export function svKennung(s: SvEintrag, profil: Profil): string {
@@ -453,6 +469,8 @@ export interface Kennzahlen {
   meldungen: number;
   fremd: number;
   sachverhalte: number;
+  /** Überholte Fassungen von Sachverhalten, nicht in den Zahlen (seit 0.9.14, KL-2026-W49-01) */
+  ueberholt: number;
   hoch: { stufe: string; anzahl: number; farbe: Farbe }[];
   verschaerfung?: { wert: string; anzahl: number };
   schemaAbweichungen: number;
@@ -472,7 +490,9 @@ export function hochStufen(profil: Profil): { stufen: string[]; abgeleitet: bool
 }
 
 export function kennzahlen(eintraege: LagebildEintrag[], profil: Profil): Kennzahlen {
-  const svs = alleSachverhalte(eintraege, profil);
+  const alle = alleSachverhalte(eintraege, profil);
+  // Nur aktuelle Stände (seit 0.9.14, KL-2026-W49-01): überholte Fassungen zählen nicht doppelt
+  const svs = alle.filter((s) => !s.ueberholt);
   const r = profil.ui.rollen;
   const hoch = hochStufen(profil).stufen;
   const vs = verschaerfungsWert(profil);
@@ -480,6 +500,7 @@ export function kennzahlen(eintraege: LagebildEintrag[], profil: Profil): Kennza
     meldungen: eintraege.filter((e) => !e.fremd).length,
     fremd: eintraege.filter((e) => e.fremd).length,
     sachverhalte: svs.length,
+    ueberholt: alle.length - svs.length,
     hoch: hoch.map((stufe) => ({ stufe, anzahl: svs.filter((s) => s.beurteilung === stufe).length, farbe: farbeBeurteilung(profil, stufe) })),
     verschaerfung: vs ? { wert: vs, anzahl: svs.filter((s) => s.tendenz === vs).length } : undefined,
     schemaAbweichungen: eintraege.filter((e) => e.schema.length).length,

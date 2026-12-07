@@ -77,6 +77,26 @@ export function neueKennung(ui: UiKonfig, herkunft: unknown, datum: string, verg
   throw new Error("Keine freie Kennung gefunden.");
 }
 
+/**
+ * Länge des Zufallsteils neuer Kennungen für ein Profil (seit 0.9.14, OB-2026-W49-01): sechs Zeichen nach LEAD-Meldung-v2
+ * (Kodierleitfaden Abschnitt 8), sonst vier. Maske und KI-Erfassung vergeben damit dieselbe Länge.
+ */
+export function zufallslaengeFuer(schemaId: string | undefined): number {
+  return schemaId === "LEAD-Meldung-v2" ? ZUFALL_V2 : 4;
+}
+
+/**
+ * Vergebene Kennungen einer Meldung nach LEAD-Meldung-v2 (Zufallsteil 4 bis 8 Zeichen), etwa als Kollisionsmenge für eine
+ * neue Kennung (seit 0.9.14, OB-2026-W49-01; `kennungenDerMeldung` kennt nur vier Zeichen).
+ */
+export function kennungenDerMeldungV2(d: Meldung | undefined, ui: UiKonfig): string[] {
+  const r = ui.rollen;
+  if (!d || !r.sv_kennung) return [];
+  const liste = holeWert(d, r.sachverhalte);
+  if (!Array.isArray(liste)) return [];
+  return liste.map((sv) => holeWert(sv, r.sv_kennung!)).filter(istKennungV2);
+}
+
 /** Kennungen aller Sachverhalte einer Meldung (nur gültige, in der Reihenfolge der Liste) */
 export function kennungenDerMeldung(d: Meldung | undefined, ui: UiKonfig): string[] {
   const r = ui.rollen;

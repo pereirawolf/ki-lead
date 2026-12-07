@@ -56,11 +56,13 @@ Schemakennung `LEAD-Meldung-v2`. Dateien: [formate/lead-meldung-v2/](../formate/
 
 **Gebietsschlüssel** (`schluessel`, optional): in Deutschland der amtliche Schlüssel in Ziffern nach dem Gemeindeverzeichnis GV-ISys der Statistischen Ämter des Bundes und der Länder: Land 2-stellig (`16`), Regierungsbezirk 3-stellig, Kreis 5-stellig (`16072`), Gemeinde 8-stellig als Amtlicher Gemeindeschlüssel (`16072018`). So liegt jedes Gebiet am Präfix erkennbar in seinem übergeordneten (16 ⊃ 16072 ⊃ 16072018). Staaten tragen ISO 3166-1 (`DE` für den Bund, `CZ`). Länder nach ISO 3166-2 (`DE-TH`) und der 12-stellige Regionalschlüssel bleiben zulässig und werden beim Vergleich umgerechnet (`DE-TH` → `16`; Regionalschlüssel ohne die Stellen des Gemeindeverbands); neu erfasste Meldungen tragen die Ziffern (Regel seit Nachtrag 16; die Beschreibung im Kernschema folgt mit der nächsten Änderung des Kernschemas, damit Thessa und KSNV nicht allein dafür neu pinnen). Nicht jeder Wirkungsraum folgt Verwaltungsgrenzen; dafür steht `raum.beschreibung`, und ein Gebiet darf ohne Schlüssel stehen.
 
+
+**Auswertung im Lagebild (seit App 0.9.14, KL-2026-W49-01):** Das Lagebild erkennt Fortschreibung und Berichtigung an `beziehungen` und `meldung_id`, nicht am jüngsten Zeitstempel. Ein Sachverhalt einer Fassung ist überholt, sobald eine nachfolgende Fassung (auch über mehrere Glieder) denselben Sachverhalt (`kennung`) enthält; ein Sachverhalt ohne gültige Kennung, sobald die Fassung einen Nachfolger hat. Überholte Fassungen bleiben erhalten und eingeklappt sichtbar; Übersicht, Zählungen, Lagenradar, Ausgaben und Redaktionscheck beruhen auf den aktuellen Ständen, die Übergabe an die KI-Verdichtung wählt ganz überholte Fassungen nicht vor. Eine Fortschreibung ist eine vollständige Meldung; ein Gesamtstand aus Änderungen wird nicht zusammengesetzt. Was sich nicht eindeutig auflösen lässt, meldet der Redaktionscheck als Kettenbefund: gleiche `meldung_id` mit anderem Inhalt (der Zeitstempel `entstehung.erstellt` zählt nicht), zwei Fortschreibungen derselben Vormeldung, Fortschreibung einer berichtigten Fassung, beide Beziehungsarten in einer Meldung, Fortschreibung durch eine andere Stelle, Folgemeldung nach Abschluss, ein Sachverhalt, den die Folgemeldung nicht mehr enthält (er bleibt aktuell), und Kreisbezüge (`src/lagebild/fassungen.ts`).
 ## 3. Sachverhalt
 
 | Feld | Pflicht | Inhalt |
 |---|---|---|
-| `kennung` | ja | `Präfix-JJJJMMTT-Zufall` (Kodierleitfaden 8.1; bei Betreibern Präfix `KRITIS-` mit Kürzel, [AUSTAUSCH.md](AUSTAUSCH.md) Abschnitt 9); Zufallsteil 4–8 Zeichen, neu vergebene Kennungen 6 Zeichen; im Entwurf auch `""` oder Platzhalter `NEU-n` |
+| `kennung` | ja | `Präfix-JJJJMMTT-Zufall` (Kodierleitfaden 8.1; bei Betreibern Präfix `KRITIS-` mit Kürzel, [AUSTAUSCH.md](AUSTAUSCH.md) Abschnitt 9); Zufallsteil 4–8 Zeichen, neu vergebene Kennungen 6 Zeichen (KI-Erfassung und, seit App 0.9.14, Maske; OB-2026-W49-01); im Entwurf auch `""` oder Platzhalter `NEU-n` |
 | `bezug` | – | `[{kennung, meldung_id?, art?: verdichtung \| teilung \| zusammenfuehrung}]` |
 | `bezeichnung` | ja | Kurztitel |
 | `eintritt` | ja | `{zeit, genauigkeit: belegt \| ungefaehr \| unbekannt}`; `unbekannt` verlangt `zeit: null` |
@@ -133,7 +135,7 @@ Kategorie (Herkunft bzw. Rolle), Zugang und Aussagekompetenz sind verschiedene D
 
 ### 5.2 Zeitstrahl je Sachverhalt
 
-`id` (`Z1` …, eindeutig in der Meldung), `zeit` (Ereigniszeit), `typ` (Ereignis, Warnung, Maßnahme, Wendepunkt, Wiederherstellung, Bewertung, Berichtigung), `text` (ein Satz ohne Verweis), `quellen` (Pflicht außer bei „Bewertung“), `erstmals_gemeldet` (setzt die App), `berichtigt` (Pflicht bei „Berichtigung“). Die übrigen Regeln (nur Eingetretenes bis t0, Auswahl, Fortschreibung, Verdichtung) bleiben im Kodierleitfaden, Abschnitt 8.
+`id` (`Z1` …, eindeutig in der Meldung), `zeit` (Ereigniszeit), `typ` (Ereignis, Warnung, Maßnahme, Wendepunkt, Wiederherstellung, Bewertung, Berichtigung), `text` (ein Satz ohne Verweis), `quellen` (Pflicht außer bei „Bewertung“), `erstmals_gemeldet` (setzt die App: die KI-Erfassung und seit App 0.9.14 die Ausgabe aus der Maske, jeweils den Meldezeitpunkt t0 für Zeilen ohne Angabe; ohne t0 bleibt das Feld leer; OB-2026-W49-03), `berichtigt` (Pflicht bei „Berichtigung“). Die übrigen Regeln (nur Eingetretenes bis t0, Auswahl, Fortschreibung, Verdichtung) bleiben im Kodierleitfaden, Abschnitt 8.
 
 ## 6. Status, Freigabe, Entstehung
 
@@ -282,6 +284,7 @@ Die Tests überführen alle mitgelieferten v1-Meldungen (Orkantief „Ilka“, H
 
 | Fassung | Datum | Änderung |
 |---|---|---|
+| 2.0 (Entwurf), Nachtrag 18 | 07.12.2026 | Format und Schemata unverändert: Auswertung von `beziehungen` im Lagebild (Abschnitt 2, KL-2026-W49-01), sechsstellige Kennungen auch aus der Maske (Abschnitt 3, OB-2026-W49-01), `erstmals_gemeldet` auch bei Handerfassung (Abschnitt 5.2, OB-2026-W49-03); App 0.9.14 |
 | 2.0 (Entwurf), Nachtrag 17 | 01.12.2026 | Format und Schemata unverändert: Die Referenzprüfung meldet Kalendertage, die das Schemamuster zulässt, die es aber nicht gibt (etwa 30.02.), als Fehler (Abschnitt 8, Ebene 2; KL-2026-W47-02, App 0.9.13) |
 | 2.0 (Entwurf), Nachtrag 16 | 21.11.2026 | Format und Schemata unverändert: Regel für Gebietsschlüssel (Abschnitt 2): Ziffern nach dem Gemeindeverzeichnis, ISO 3166-1 für Staaten; `DE-TH` und Regionalschlüssel bleiben zulässig und werden umgerechnet. Migration und KI-Nachbearbeitung setzen für Länder die Ziffern; die App ergänzt Schlüssel aus dem Verzeichnis (App 0.9.8, Entscheidungen des Herausgebers vom 21.11.2026). Beispiele mit Ziffern |
 | 2.0 (Entwurf), Nachtrag 15 | 21.11.2026 | Modul `lead-bevoelkerungsschutz` (und Modul der Vorlage): Vorgabe `"default": "offen"` für `status` einer Radarachse, eine reine Annotation; neue Achsen sind damit offen statt „belegt“ ohne Stufe (Abschnitt 7, Entscheidung des Herausgebers vom 21.11.2026). Zusammengestellte Schemata neu erzeugt (App 0.9.7). Bestehende Meldungen bleiben gültig |

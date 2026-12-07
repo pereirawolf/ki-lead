@@ -1798,3 +1798,23 @@ fieldset:is(.lb-herkunft, .lb-eigene) {
   overflow: hidden;
   min-width: 10rem;
 }
+
+/* Überholte Fassungen (seit 0.9.14, KL-2026-W49-01): eingeklappt unter der Liste, ruhig ohne eigene Farbmarke */
+.lb-ueberholt {
+  margin-top: 1rem;
+}
+.lb-ueberholt > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--tinte-leise);
+  font-weight: 700;
+}
+.lb-ueberholt > .lb-karten,
+.lb-ueberholt-liste {
+  margin-top: 0.75rem;
+}
+.lb-ueberholt-liste li + li {
+  margin-top: 0.25rem;
+}
