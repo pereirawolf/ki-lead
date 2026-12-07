@@ -1,6 +1,6 @@
 # KI-LEAD – Datenschutzerklärung, Datenschutzhinweise und Verarbeitungsbeschreibung
 
-Fassung 1.16 vom 01.12.2026, gilt für App-Version 0.7.15 (Abschnitt 4 für 0.9.12) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 1.17 vom 07.12.2026, gilt für App-Version 0.7.15 (Abschnitte 3 und 4 für 0.9.14) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Diese Hinweise beschreiben, welche Daten KI-LEAD wo verarbeitet und wohin sie gehen. **Die Datenschutzerklärung nach Art. 13 DSGVO für alles, was der Herausgeber selbst verantwortet, steht in [Abschnitt 12](#12-datenschutzerklärung).** Verantwortlicher und Kontakt: [Impressum](https://www.pereirawolf.de/impressum.html). Die Hinweise sind keine Rechtsberatung. Wer KI-LEAD dienstlich erprobt, prüft die Einordnung mit der eigenen Datenschutzbeauftragten oder dem eigenen Datenschutzbeauftragten.
 
@@ -38,7 +38,7 @@ Alles, was die App speichert, liegt **auf dem Gerät**: im Browser (IndexedDB, f
 | Lagebild | `lagebild:<profil>` | eingelesene Meldungen, Prüfstand | bis zur Änderung oder Löschung |
 | Laufprotokolle | `lauf:<id>` | siehe Abschnitt 8 | bis zur Löschung durch die Person |
 | Profile und Profilarchiv | `profil:<schlüssel>`, `aktives-profil`, `profilarchiv:…` | importierte Profile mit Prüfsumme, gewähltes Profil, ersetzte Profilstände | bis zur Löschung |
-| Management Summary | je Profil | zuletzt erstellte Fassung | bis zum Leeren oder Ersetzen |
+| Management Summary | `kurzfassung:<profil>` | zuletzt erstellte Fassung | bis zum Leeren oder Ersetzen |
 | Archiv der Testläufe | eigene Datenbank `ki-lead-testlaeufe`: `eintrag:<id>`, `zip:<id>` | ZIP-Datei je Testlauf am fiktiven Fall „Ilka“ oder je Fallreihe (seit 0.7.2) mit Laufprotokollen (seit 0.5.17) | bis zur Löschung durch die Person |
 | Fallpakete der Fallreihe (seit 0.7.2) | Datenbank `ki-lead-testlaeufe`: `fallpaket:<sha256>` | importierte ZIP-Datei mit Bewertungsfällen und Material (etwa der Kontrollsatz), wie importiert; an einen Anbieter gehen nur die Fälle eines gestarteten Laufs | bis zur Löschung durch die Person |
 | API-Schlüssel | `schluessel:<anbieter>`, verschlüsselt `schluessel-verschluesselt:<anbieter>` mit `schluessel-passphrase` (Salz, Iterationen, Prüfwert; keine Passphrase) oder Schlüsselbund; gewählte Ablage unter `schluessel-ablage` | siehe Abschnitt 9 | bis zur Löschung |
@@ -62,7 +62,7 @@ Browser ──(Aufruf der Web-App)──▶ GitHub Pages (Programmdateien)
 - **Andere Verbindungen gibt es nicht.** Die Content-Security-Policy der App (`index.html`) erlaubt Verbindungen nur zur eigenen Adresse, zu den drei Cloud-Anbietern und seit 0.6.3 zu Ollama auf dem eigenen Gerät (`http://localhost:11434`, `http://127.0.0.1:11434`; Begründung in [SICHERHEIT.md](SICHERHEIT.md), Abschnitt 3.9). Es gibt keine Telemetrie, keine Analytics, keine Absturzberichte, kein CDN und keine nachgeladenen Schriften; alle Bibliotheken und die Schrift sind gebündelt.
 - **Was an den Anbieter geht:** die für die Stufe zusammengestellten Inhalte. Das sind Arbeitsanweisung, Profilregeln, gewählte SOPs, Kodierleitfaden, Schema, der Auftrag und das bereitgestellte Material. PDF-Dateien gehen unverändert als Dokument mit, DOCX-Dateien als Text. Kennzahlen-Bausteine aus Thessa (seit 0.6.24) und KSNV (seit 0.7.19), auch aus dem Lagebild an die KI-Verdichtung übergeben (seit 0.8.2), gehen ohne ihre Herleitung (`herleitung`: Kennungen einzelner Einsatzmittel bzw. Bedarfsmeldungen) an den Anbieter, ab zwei Bausteinen oder bei einem erfassten Ausschnitt mit einer Rechenhilfe der App; sie enthalten nach ihrem Schema keine Personen, sondern Zahlen, Gebiete und Stichworte der Einsätze bzw. Bedarfe. In der Erprobung nur fiktive Bausteine verwenden. Die App begrenzt PDF auf 30 MB und andere Dateien auf 20 MB (`src/pipeline/material.ts`).
 - **Websuche und Seitenabruf** führt der Anbieter aus, nicht das Gerät. Suchanfragen gehen an den Anbieter und gegebenenfalls an dessen Suchdienst. Abgerufene Webseiten sehen eine Anfrage des Anbieters. Anthropic weist darauf hin, dass Seitenbetreiber abgerufene Adressen und Anfragedaten nach eigenen Regeln speichern können (Anthropic, o. J. a). Recherche ist nur aktiv, wenn der Auftrag sie erlaubt; die Verdichtung startet ohne Websuche.
-- **Erinnerungen an meldende Stellen** öffnen nur das Mailprogramm des Geräts (mailto). Die App versendet selbst nichts. Kontaktadressen stammen aus `kontakte.json` des Profils oder aus der nicht eingecheckten `kontakte.lokal.json`.
+- **Erinnerungen an meldende Stellen** öffnen das Mailprogramm des Geräts (mailto); fehlt eine echte Adresse, bietet die App den Text zum Kopieren in die Zwischenablage an. Die App versendet selbst nichts. Kontaktadressen stammen aus `kontakte.json` des Profils oder aus der nicht eingecheckten `kontakte.lokal.json`.
 
 ## 5. Bedingungen der KI-Anbieter
 
@@ -417,3 +417,4 @@ Zugriff, soweit nicht anders angegeben, am 24.10.2026.
 | 1.14 | 03.11.2026 | Abschnitte 3 und 10: Fallpakete der Fallreihe bleiben bis zur Löschung auf dem Gerät, Archiv auch für Fallreihen (App 0.7.2, TP-2026-W44-63) |
 | 1.15 | 06.11.2026 | Abschnitt 3: Speicherschlüssel `profil:<schlüssel>` und `schluessel-ablage`; Abschnitt 10: „Frühere Läufe mit diesem Profil“ (OB-2026-W45-03); Anhang D, D6: Ausnahme Management Summary bei „löscht nichts selbsttätig“ (OB-2026-W45-02) |
 | 1.16 | 01.12.2026 | Abschnitt 4: Kennzahlen-Bausteine aus KSNV (App 0.7.19), Übergabe aus dem Lagebild und Rechenhilfe der App (App 0.8.2) an den Anbieter (DK-2026-W49-04) |
+| 1.17 | 07.12.2026 | Abschnitt 3: Speicherschlüssel `kurzfassung:<profil>` der Management Summary; Abschnitt 4: Erinnerungen ohne echte Adresse als Text zum Kopieren (seit App 0.7.22, UX-2026-W46-01) (OB-2026-W49-02) |
