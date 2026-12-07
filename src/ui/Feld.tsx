@@ -26,7 +26,7 @@ import { bestaetigen } from "./bestaetigung";
 import { springeZu, useSprung } from "./sprung";
 import { elementTitel } from "../kern/listen";
 import { naechsteNummer, nummerPraefix, nummerVon, verweisZiele, werteAmPfad, type VerweisZiel } from "../kern/nummern";
-import { nachName, normSchluessel } from "../kern/gebiete";
+import { beschreibungMitVerband, nachName, normSchluessel, verbandAufloesen, type GebietVerzeichnis, type VerbandEintrag } from "../kern/gebiete";
 import { GEBIETE_KERN } from "../pipeline/gebieteDaten";
 import { GebietSuche, useVerzeichnisFuer, vorrangDesProfils, zuordnungText } from "./GebietSuche";
 
@@ -801,6 +801,21 @@ function GebietObjekt(props: FeldProps & { label: string }) {
   const zuordnung = zuordnungText(v, name, schl);
   // Als Listenelement ohne eigenen Rahmen: Nummer, Titel und Knöpfe stehen schon im Kopf des Elements
   const element = typeof segs[segs.length - 1] === "number";
+  // Gemeindeverband (seit 0.9.14, KL-2026-W49-02): nur in einer Liste „gebiete“ eines Raums wählbar; die Wahl ersetzt den
+  // Eintrag durch die Gemeinden des Verbands (ohne doppelte), der Name des Verbands geht in die Beschreibung des Raums.
+  // Einzelne Gemeinden lassen sich danach wie jeder Listeneintrag entfernen, wenn nicht alle betroffen sind.
+  const wurzel = useContext(MeldungWurzelKontext);
+  const listeSegs = element ? segs.slice(0, -1) : [];
+  const raumSegs = listeSegs.slice(0, -1);
+  const liste = element && listeSegs[listeSegs.length - 1] === "gebiete" && raumSegs.length ? holeWert(wurzel, listeSegs) : undefined;
+  const raum = Array.isArray(liste) ? holeWert(wurzel, raumSegs) : undefined;
+  const onVerband =
+    Array.isArray(liste) && raum && typeof raum === "object" && !Array.isArray(raum)
+      ? (vb: VerbandEintrag, gv: GebietVerzeichnis) => {
+          const { liste: neu } = verbandAufloesen(liste, segs[segs.length - 1] as number, vb, gv);
+          setze(raumSegs, { ...raum, gebiete: neu, beschreibung: beschreibungMitVerband((raum as Record<string, unknown>).beschreibung, vb) });
+        }
+      : undefined;
   const inhalt = (
     <>
       <HilfeFeld
@@ -833,6 +848,7 @@ function GebietObjekt(props: FeldProps & { label: string }) {
               vorrang={vorrang}
               onText={(text) => setze(nameSegs, text)}
               onWahl={(e) => setzeGebiet(e.name, e.schluessel)}
+              onVerband={onVerband}
             />
           )
         }

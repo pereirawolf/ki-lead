@@ -3,7 +3,7 @@
 // in den Dateien unter formate/fremd/gv-isys/ (scripts/gebietsverzeichnis.mjs).
 
 import kernDatei from "../../formate/fremd/gv-isys/gebiete-kern.json";
-import { verzeichnisAus, type GebietDatei, type GebietVerzeichnis } from "../kern/gebiete";
+import { verbaendeAus, verzeichnisAus, type GebietDatei, type GebietVerzeichnis, type VerbandDatei, type VerbandVerzeichnis } from "../kern/gebiete";
 
 export const GEBIETE_KERN: GebietVerzeichnis = verzeichnisAus(kernDatei as unknown as GebietDatei);
 
@@ -15,6 +15,14 @@ export function gebieteVoll(): Promise<GebietVerzeichnis> {
     verzeichnisAus(kernDatei as unknown as GebietDatei, (m.default ?? m) as unknown as GebietDatei),
   );
   return voll;
+}
+
+let verbaende: Promise<VerbandVerzeichnis> | null = null;
+
+/** Gemeindeverbände mit ihren Gemeinden (seit 0.9.14, KL-2026-W49-02); einmal geladen, erst bei Bedarf */
+export function verbaendeVoll(): Promise<VerbandVerzeichnis> {
+  verbaende ??= import("../../formate/fremd/gv-isys/gebiete-verbaende.json").then((m) => verbaendeAus((m.default ?? m) as unknown as VerbandDatei));
+  return verbaende;
 }
 
 /** Quellenvermerk für die Anzeige („Gemeindeverzeichnis GV-ISys, Gebietsstand 30.09.2026“) */

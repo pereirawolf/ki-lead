@@ -1,6 +1,7 @@
 // Kennsätze (SOP-LEAD A.4) und unverbindliche Ausfüllhinweise (A.4/A.5/A.8).
 
 import { referenzBefunde } from "./referenzen";
+import { schluesselFormHinweis } from "./gebiete";
 import { feldhilfeFelder, offenePlatzhalter } from "./feldhilfen";
 import { holeWert, mitFeld } from "./pfad";
 import { quellenHinweise, sachverhalte } from "./quellen";
@@ -235,7 +236,30 @@ export function ausfuellHinweise(d: Meldung, ui: UiKonfig, zeitzone?: string, re
   zeitstrahlHinweise(finalSicht, ui).forEach((b) => out.push({ ...b, text: `${b.code?.startsWith("ZEITSTRAHL") ? "Zeitstrahl" : "Kennung"}: ${b.text}` }));
   // LEAD-Meldung-v2 (seit 0.7.0, UP-2026-W45-02): Prüfebene 2 im Prüfschritt der Maske
   out.push(...referenzBefunde(d, ui, module));
+  // Form der Gebietsschlüssel (seit 0.9.14, KL-2026-W49-02): ein Verbandsschlüssel ist am Präfix nicht vergleichbar
+  out.push(...gebietsschluesselHinweise(d));
   return out;
+}
+
+/** Gebiete einer Meldung nach LEAD-Meldung-v2 mit Pfad (Absender, Berichtsraum, Raum je Sachverhalt) */
+function gebieteMitPfad(d: Meldung): { pfad: string; g: any }[] {
+  const out: { pfad: string; g: any }[] = [];
+  const liste = (x: unknown, pfad: string) => Array.isArray(x) && x.forEach((g, i) => g && typeof g === "object" && out.push({ pfad: `${pfad}[${i}]`, g }));
+  const a = holeWert(d, "absender.gebiet");
+  if (a && typeof a === "object") out.push({ pfad: "absender.gebiet", g: a });
+  liste(holeWert(d, "berichtsraum.gebiete"), "berichtsraum.gebiete");
+  const svs = holeWert(d, "sachverhalte");
+  if (Array.isArray(svs)) svs.forEach((sv, i) => liste(holeWert(sv, "raum.gebiete"), `sachverhalte[${i}].raum.gebiete`));
+  return out;
+}
+
+/** Hinweise auf Gebietsschlüssel in einer Form, die am Präfix nicht vergleichbar ist (nur LEAD-Meldung-v2) */
+export function gebietsschluesselHinweise(d: Meldung): Befund[] {
+  if (holeWert(d, "schema") !== "LEAD-Meldung-v2") return [];
+  return gebieteMitPfad(d).flatMap(({ pfad, g }) => {
+    const h = schluesselFormHinweis(g.schluessel);
+    return h ? [{ stufe: "hinweis" as const, pfad: `${pfad}.schluessel`, text: `Gebiet „${String(g.name ?? "")}“: ${h}` }] : [];
+  });
 }
 
 function rx(quelle: string): RegExp | null {

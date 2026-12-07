@@ -281,3 +281,103 @@ export function gebietDateiFehler(d: unknown): string[] {
   }
   return f;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Gemeindeverbände (seit 0.9.14, KL-2026-W49-02, Entscheidung des Herausgebers vom 07.12.2026)
+// ---------------------------------------------------------------------------------------------------------------
+// Ämter, Samtgemeinden, Verbandsgemeinden, Verwaltungsgemeinschaften usw. sind suchbar, werden bei der Auswahl aber in
+// ihre Gemeinden aufgelöst: Der 9-stellige Schlüssel eines Verbands ist kein Präfix der Gemeindeschlüssel seiner Mitglieder,
+// die Überschneidungsprüfung am Präfix bliebe sonst blind (Entscheidung vom 21.11.2026). Vorbild: KRITIS-LEAD 0.4.6.
+
+export const VERBAENDE_FORMAT = "ki-lead-verbaende/1";
+
+/** Datei der Gemeindeverbände: Einträge als [Schlüssel (9 Stellen), Name, Art, Gemeindeschlüssel] */
+export interface VerbandDatei {
+  format: string;
+  stand: string;
+  quelle: string;
+  rechte?: string;
+  inhalt?: string;
+  eintraege: [string, string, string, string[]][];
+}
+
+export interface VerbandEintrag {
+  schluessel: string;
+  name: string;
+  art: string;
+  gemeinden: string[];
+}
+
+export interface VerbandVerzeichnis {
+  stand: string;
+  eintraege: VerbandEintrag[];
+  nach: Map<string, VerbandEintrag>;
+  /** Dieselbe Suche wie für Gebiete (die Ebene ist ohne Bedeutung) */
+  suchverzeichnis: GebietVerzeichnis;
+}
+
+export function verbaendeAus(d: VerbandDatei | undefined): VerbandVerzeichnis {
+  const eintraege: VerbandEintrag[] = [];
+  if (d && d.format === VERBAENDE_FORMAT && Array.isArray(d.eintraege))
+    for (const [schluessel, name, art, gemeinden] of d.eintraege) eintraege.push({ schluessel, name, art, gemeinden: [...gemeinden] });
+  const nach = new Map(eintraege.map((v) => [v.schluessel, v]));
+  const suchverzeichnis = verzeichnisAus({
+    format: GEBIETE_FORMAT,
+    stand: d?.stand ?? "",
+    quelle: d?.quelle ?? "",
+    eintraege: eintraege.map((v) => [v.schluessel, v.name, "Gemeinde"]),
+  });
+  return { stand: d?.stand ?? "", eintraege, nach, suchverzeichnis };
+}
+
+/** Verbände zu einem Suchtext (ab drei Zeichen, nicht für Schlüssel), höchstens `max` */
+export function sucheVerbaende(vv: VerbandVerzeichnis, text: string, opt: SuchOptionen = {}): VerbandEintrag[] {
+  const t = text.trim();
+  if (t.length < 3 || /^\d/.test(t)) return [];
+  return suche(vv.suchverzeichnis, t, { ...opt, max: opt.max ?? 3 }).flatMap((e) => vv.nach.get(e.schluessel) ?? []);
+}
+
+/** Kreis und Land eines Verbands („Landkreis Hildburghausen, Thüringen“) */
+export function verbandKontext(gv: GebietVerzeichnis, v: VerbandEintrag): string {
+  const kreis = gv.nach.get(v.schluessel.slice(0, 5));
+  return kreis ? [kreis.name, kontext(gv, kreis)].filter(Boolean).join(", ") : "";
+}
+
+/** Gebiet einer Liste nach LEAD-Meldung-v2 */
+export interface GebietWert {
+  name?: unknown;
+  schluessel?: unknown;
+  [k: string]: unknown;
+}
+
+/**
+ * Verband an Stelle i einer Liste von Gebieten durch seine Gemeinden ersetzen. Gemeinden, die schon in der Liste stehen,
+ * kommen nicht doppelt hinzu; Namen aus dem Verzeichnis (sonst der Schlüssel). Die übrigen Einträge bleiben unverändert.
+ */
+export function verbandAufloesen(
+  liste: GebietWert[],
+  i: number,
+  v: VerbandEintrag,
+  gv: GebietVerzeichnis,
+): { liste: GebietWert[]; neu: number; schon: number } {
+  const vorhanden = new Set(liste.filter((_, j) => j !== i).map((g) => normSchluessel(g?.schluessel)));
+  const neu = v.gemeinden.filter((s) => !vorhanden.has(s)).map((s) => ({ name: gv.nach.get(s)?.name ?? s, schluessel: s }));
+  const out = [...liste];
+  out.splice(i, 1, ...neu);
+  return { liste: out, neu: neu.length, schon: v.gemeinden.length - neu.length };
+}
+
+/** Beschreibung des Raums mit dem Namen des Verbands (angehängt, wenn er noch nicht darin steht) */
+export function beschreibungMitVerband(beschreibung: unknown, v: VerbandEintrag): string {
+  const b = typeof beschreibung === "string" ? beschreibung.trim() : "";
+  if (b.includes(v.name)) return b;
+  return b ? `${b}; ${v.name}` : v.name;
+}
+
+/** Hinweis zur Form eines Schlüssels, der am Präfix nicht vergleichbar ist (9 Stellen: Gemeindeverband); sonst null */
+export function schluesselFormHinweis(s: unknown): string | null {
+  const n = normSchluessel(s);
+  if (/^\d{9}$/.test(n))
+    return `${n} hat neun Stellen wie der Schlüssel eines Gemeindeverbands. Überschneidungen erkennt die App nur am Präfix von Land, Kreis und Gemeinde; bitte die Gemeinden des Verbands eintragen.`;
+  return null;
+}

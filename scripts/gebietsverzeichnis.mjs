@@ -9,8 +9,14 @@
 // Ergebnis in formate/fremd/gv-isys/:
 //   gebiete-kern.json      – Bund, Länder, Regierungsbezirke (bzw. Statistische Regionen), Kreise und kreisfreie Städte
 //   gebiete-gemeinden.json – Gemeinden und gemeindefreie Gebiete (8-stelliger Amtlicher Gemeindeschlüssel)
-// Gemeindeverbände (Satzart 50) und die Regionen in Baden-Württemberg (Satzart 30) bleiben außen vor: Sie liegen nicht im
-// Präfix der Gemeindeschlüssel (Entscheidung vom 21.11.2026). Namen bleiben amtlich; nur die Art steht bei Kreisen vorn
+//   gebiete-verbaende.json – Gemeindeverbände (Satzart 50; Ämter, Samtgemeinden, Verbandsgemeinden,
+//                            Verwaltungsgemeinschaften, Kirchspielslandgemeinden, Verwaltungsverbände, erfüllende Gemeinden)
+//                            mit den Gemeindeschlüsseln ihrer Mitglieder (seit 0.9.14, KL-2026-W49-02)
+// Gemeindeverbände liegen nicht im Präfix der Gemeindeschlüssel (Entscheidung vom 21.11.2026). Sie stehen deshalb nicht im
+// Verzeichnis selbst, sondern in einer eigenen Datei: suchbar, bei der Auswahl in ihre Gemeinden aufgelöst, damit die
+// Überschneidungsprüfung am Präfix erhalten bleibt (Entscheidung des Herausgebers vom 07.12.2026, nach dem Vorbild von
+// KRITIS-LEAD 0.4.6). Verbandsfreie Gemeinden (Textkennzeichen 50) stehen schon als Gemeinde im Verzeichnis. Die Regionen
+// in Baden-Württemberg (Satzart 30) bleiben außen vor. Namen bleiben amtlich; nur die Art steht bei Kreisen vorn
 // („Landkreis Sonneberg“, „Kreisfreie Stadt Erfurt“), damit Kreis und gleichnamige Stadt unterscheidbar sind.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,6 +27,7 @@ import JSZip from "jszip";
 const hier = dirname(fileURLToPath(import.meta.url));
 export const ZIEL = resolve(hier, "..", "formate", "fremd", "gv-isys");
 export const FORMAT = "ki-lead-gebiete/1";
+export const VERBAENDE_FORMAT = "ki-lead-verbaende/1";
 export const QUELLE_PRAEFIX = "Statistische Ämter des Bundes und der Länder, Gemeindeverzeichnis-Informationssystem GV-ISys";
 
 const XML_ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -92,6 +99,24 @@ export function gemeindeName(name) {
     .replace(/gemfr\.\s*Bezirk/, "gemeindefreier Bezirk");
 }
 
+/** Art eines Gemeindeverbands nach Textkennzeichen der Satzart 50 (seit 0.9.14, KL-2026-W49-02) */
+export const VERBAND_ART = {
+  51: "Amt",
+  52: "Samtgemeinde",
+  53: "Verbandsgemeinde",
+  54: "Verwaltungsgemeinschaft",
+  55: "Kirchspielslandgemeinde",
+  56: "Verwaltungsverband",
+  58: "Erfüllende Gemeinde",
+};
+
+/** Anzeigename eines Verbands: Art vorn, außer der Name trägt sie schon („VVG der Stadt Herrenberg“, „GVV Aidlingen/Grafenau“) */
+export function verbandName(name, tk) {
+  const n = gemeindeName(name);
+  if (/^(VVG|VG|GVV|Amt|Samtgemeinde|Verbandsgemeinde|Verwaltungsgemeinschaft|Verwaltungsverband|Gemeindeverwaltungsverband)\b/.test(n)) return n;
+  return `${VERBAND_ART[tk]} ${n}`;
+}
+
 /** Verzeichnisdateien aus den Zeilen des Blatts „Onlineprodukt_Gemeinden…“ */
 export function verzeichnisAusZeilen(zeilen) {
   const titel = zeilen.find((z) => /am \d{2}\.\d{2}\.\d{4}/.test(z[0] ?? ""))?.[0] ?? "";
@@ -102,14 +127,22 @@ export function verzeichnisAusZeilen(zeilen) {
   const quelle = `${QUELLE_PRAEFIX}, Gebietsstand ${m[1]}.${m[2]}.${m[3]}${ausgabe}`;
   const kern = [["DE", "Bund", "Staat"]];
   const gemeinden = [];
+  const verbaende = new Map();
   for (const z of zeilen) {
-    const [satzart, tk, land, rb, kreis, , gem, name] = z.map((x) => String(x ?? "").trim());
+    const [satzart, tk, land, rb, kreis, vb, gem, name] = z.map((x) => String(x ?? "").trim());
     if (!/^\d{2}$/.test(satzart) || !/^\d{2}$/.test(land) || !name) continue;
     if (satzart === "10") kern.push([land, name, "Land"]);
     else if (satzart === "20") kern.push([`${land}${rb}`, bezirkName(name), "Regierungsbezirk"]);
     else if (satzart === "40") kern.push([`${land}${rb}${kreis}`, kreisName(name, tk), "Kreis"]);
-    else if (satzart === "60") gemeinden.push([`${land}${rb}${kreis}${gem}`, gemeindeName(name), "Gemeinde"]);
+    else if (satzart === "50" && VERBAND_ART[tk])
+      verbaende.set(`${land}${rb}${kreis}${vb}`, { name: verbandName(name, tk), art: VERBAND_ART[tk], gemeinden: [] });
+    if (satzart === "60") {
+      gemeinden.push([`${land}${rb}${kreis}${gem}`, gemeindeName(name), "Gemeinde"]);
+      verbaende.get(`${land}${rb}${kreis}${vb}`)?.gemeinden.push(`${land}${rb}${kreis}${gem}`);
+    }
   }
+  const leer = [...verbaende].filter(([, v]) => !v.gemeinden.length).map(([sl]) => sl);
+  if (leer.length) throw new Error(`Gemeindeverbände ohne Gemeinden: ${leer.join(", ")}`);
   const datei = (eintraege, was) => ({
     format: FORMAT,
     stand,
@@ -122,6 +155,13 @@ export function verzeichnisAusZeilen(zeilen) {
   return {
     kern: datei(kern, "Bund, Länder, Regierungsbezirke bzw. Statistische Regionen, Kreise und kreisfreie Städte"),
     gemeinden: datei(gemeinden, "Gemeinden und gemeindefreie Gebiete (Amtlicher Gemeindeschlüssel, 8 Stellen)"),
+    verbaende: {
+      ...datei(
+        [...verbaende].sort(([a], [b]) => a.localeCompare(b)).map(([sl, v]) => [sl, v.name, v.art, v.gemeinden.sort()]),
+        "Gemeindeverbände (Regionalschlüssel, 9 Stellen) mit Art und den Amtlichen Gemeindeschlüsseln ihrer Gemeinden",
+      ),
+      format: VERBAENDE_FORMAT,
+    },
   };
 }
 
@@ -139,9 +179,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(2);
   }
   const { zeilen } = await leseXlsx(readFileSync(quelle), /^Onlineprodukt_Gemeinden/);
-  const { kern, gemeinden } = verzeichnisAusZeilen(zeilen);
+  const { kern, gemeinden, verbaende } = verzeichnisAusZeilen(zeilen);
   mkdirSync(ziel, { recursive: true });
   writeFileSync(join(ziel, "gebiete-kern.json"), alsJson(kern));
   writeFileSync(join(ziel, "gebiete-gemeinden.json"), alsJson(gemeinden));
-  console.log(`${kern.quelle}: ${kern.eintraege.length} Einträge im Kern, ${gemeinden.eintraege.length} Gemeinden → ${ziel}`);
+  writeFileSync(join(ziel, "gebiete-verbaende.json"), alsJson(verbaende));
+  console.log(
+    `${kern.quelle}: ${kern.eintraege.length} Einträge im Kern, ${gemeinden.eintraege.length} Gemeinden, ${verbaende.eintraege.length} Gemeindeverbände → ${ziel}`,
+  );
 }
