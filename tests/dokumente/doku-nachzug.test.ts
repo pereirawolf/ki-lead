@@ -64,9 +64,8 @@ describe("Nachzug der Dokumentation (DK-2026-W49)", () => {
 
   it("DK-2026-W49-06: Menüpfade „Einstellungen → …“ in docs/ beginnen mit einem Bereich der Einstellungen", () => {
     const titel = new Set(BEREICHE.map((b) => b.titel));
-    // Offen, nicht freigegeben (Weitere Beobachtung der Dokumentationsprüfung KW 49): NATIV.md nennt die Ablage ohne Bereich.
-    // Wird die Stelle berichtigt, schlägt der Test fehl, bis die Ausnahme entfernt ist.
-    const ausnahmen = new Set(["NATIV.md: Ablage der API-Schlüssel"]);
+    // Seit OB-2026-W49-04 nennt auch NATIV.md den Bereich („KI-Anbieter und API“); keine Ausnahme mehr
+    const ausnahmen = new Set<string>();
     const gefunden: string[] = [];
     // TESTZUORDNUNG.md nennt Testnamen der Form „Einstellungen › …“, keine Menüpfade
     for (const datei of readdirSync(repoPfad("docs")).filter((d) => d.endsWith(".md") && d !== "TESTZUORDNUNG.md")) {
