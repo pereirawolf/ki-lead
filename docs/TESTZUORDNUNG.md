@@ -1566,3 +1566,30 @@ Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilve
 Befunddatei `ki-lead-befund_erprobung-lagenradar_2026-W49.json`, freigegeben vom Herausgeber am 02.12.2026. EL-2026-W49-01 bis -07 ändern Kodierleitfaden, einen Feldhinweis der Darstellungsdatei und SOP-LEAD A.5; `automatisierbar` ist nicht gesetzt, ein eigener Test entfällt. Die Ableitung des Landesprofils prüfen die vorhandenen Profiltests, die Feldhinweise `tests/profil/maske-texte.test.ts`.
 
 Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.9.0).
+
+## Sammellauf offener Befunde KW 49 (0.9.14)
+
+Soll unabhängig vom Code: Befunddatei `ki-lead-befund_offen_2026-W49.json` mit den Abnahmen der Befunde, Freigabe des Herausgebers vom 07.12.2026 (KL-2026-W49-01 Variante A, OB-2026-W49-01 und -03 Variante B); Verläufe von Hand aus der festen Beispielmeldung TH 10:30, Gemeindeverband nach GV-ISys 30.09.2026 (Verwaltungsgemeinschaft Heldburger Unterland, 160695004). Gegenprobe: die Tests zu KL-2026-W49-01 (5 von 8), OB-2026-W49-01 und -03 scheitern am Stand vor diesem Pull Request.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Verlauf Erstmeldung → Fortschreibung → Berichtigung: zwei aktuelle Stände aus der Berichtigung, vier überholte Fassungen gekennzeichnet, Zählung 2 statt 6 | Fassungen im Lagebild › KL-2026-W49-01: Verlauf … | `tests/lagebild/fassungen.test.ts` |
+| Rohtabelle mit Spalte „Fassung“ nur bei überholten Fassungen | Fassungen im Lagebild › KL-2026-W49-01: Rohtabelle … | `tests/lagebild/fassungen.test.ts` |
+| Ohne `beziehungen` keine Auflösung über den Zeitstempel, „Fortschreibung (Kennung)“ bleibt zu klären | Fassungen im Lagebild › KL-2026-W49-01: erkannt über die Beziehungen … | `tests/lagebild/fassungen.test.ts` |
+| Redaktionscheck ohne Befunde aus überholten Fassungen, formal aufgelöste Fortschreibung ohne Befund | Fassungen im Lagebild › KL-2026-W49-01: Redaktionscheck … | `tests/lagebild/fassungen.test.ts` |
+| Je Art ein Kettenbefund an einem konstruierten Fall; ohne Fehlbildung keiner | Fassungen im Lagebild › KL-2026-W49-01: Kettenbefunde … | `tests/lagebild/fassungen.test.ts` |
+| Nicht fortgeschriebener Sachverhalt bleibt aktuell, Befund Abschnitt 3 „zu klären“; ID-Konflikt ist ein Fehler | Fassungen im Lagebild › KL-2026-W49-01: nicht fortgeschriebener … | `tests/lagebild/fassungen.test.ts` |
+| Gleiche meldung_id, Inhalt nur in `entstehung.erstellt` verschieden: kein Konflikt | Fassungen im Lagebild › KL-2026-W49-01: gleiche meldung_id … | `tests/lagebild/fassungen.test.ts` |
+| Übergabe wählt ganz überholte Fassungen nicht vor und nennt den Grund | Fassungen im Lagebild › KL-2026-W49-01: Übergabe … | `tests/lagebild/fassungen.test.ts` |
+| Verbandsdatei aus derselben Ausgabe; jedes Mitglied im Verzeichnis und im Kreis des Verbands | Gemeindeverbände: Daten und Auflösung › KL-2026-W49-02: Verbandsdatei … | `tests/ui/gebietsverbaende.test.ts` |
+| Skript liest Satzart 50 mit Mitgliedern aus Satzart 60, ohne verbandsfreie Gemeinden | Gemeindeverbände: Daten und Auflösung › KL-2026-W49-02: Skript … | `tests/ui/gebietsverbaende.test.ts` |
+| Auflösung ohne doppelte, Namen aus dem Verzeichnis; Beschreibung nennt den Verband einmal | Gemeindeverbände: Daten und Auflösung › KL-2026-W49-02: Auflösung … | `tests/ui/gebietsverbaende.test.ts` |
+| Suche ab drei Zeichen, nicht für Schlüssel; Hinweis bei 9-stelligem Schlüssel, auch im Prüfschritt | Gemeindeverbände: Daten und Auflösung › KL-2026-W49-02: Suche … | `tests/ui/gebietsverbaende.test.ts` |
+| Maske: Verband als Vorschlag mit Art, Zahl der Gemeinden und Kreis; Wahl setzt Gemeinden und Beschreibung | Gemeindeverbände in der Maske › KL-2026-W49-02: Raum eines Sachverhalts … | `tests/ui/gebietsverbaende.test.ts` |
+| Beispiel- und Landesprofil vergeben in der Maske sechs Zufallszeichen; andere Formate vier | Kennungen aus der Maske › OB-2026-W49-01: … | `tests/ui/kennung-maske.test.ts` |
+| Kollisionsmenge der Maske enthält vier- und sechsstellige Kennungen; die Vergabe weicht aus | Kennungen aus der Maske › OB-2026-W49-01: Kollisionsmenge … | `tests/ui/kennung-maske.test.ts` |
+| Ausgabe aus der Maske: Zeilen ohne Angabe erhalten t0, vorhandene bleiben, nach t0 und ohne t0 keine Angabe; kein neuer Referenzbefund | erstmals_gemeldet bei Handerfassung › OB-2026-W49-03: … | `tests/ui/erstmals-gemeldet.test.ts` |
+| JSON-Ausgabe aus dem Prüfschritt trägt `erstmals_gemeldet` | erstmals_gemeldet bei Handerfassung › OB-2026-W49-03: die JSON-Ausgabe … | `tests/ui/erstmals-gemeldet.test.ts` |
+| NATIV.md nennt den Bereich der Einstellungen (Ausnahme entfällt) | Nachzug der Dokumentation › DK-2026-W49-06 … | `tests/dokumente/doku-nachzug.test.ts` |
+
+Die übrigen Doku-Befunde (OB-2026-W49-02, -05 bis -11) ändern nur Dokumente; `automatisierbar` ist dort entweder nicht gesetzt oder als Wächter allgemein (etwa Speicherschlüssel in DATENSCHUTZ.md) nicht Teil der Freigabe.
