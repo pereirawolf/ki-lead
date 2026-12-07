@@ -24,7 +24,7 @@ Weitere Befehle:
 
 ## WebKit und wiederholtes Neuladen
 
-Playwright ist auf 1.57.0 festgelegt. Die zuvor verwendete Version 1.56.1 enthält einen WebKit-Fehler bei wiederholtem Neuladen nach `history.pushState()` ([Playwright #37766](https://github.com/microsoft/playwright/issues/37766)). Er lässt sich ohne KI-LEAD und ohne IndexedDB reproduzieren. Nach einer Änderung der Playwright-Version sind die zugehörigen Browser mit `npx playwright install chromium webkit` neu zu installieren. Der Test `navigation-neuladen.spec.ts` hält das wiederholte Neuladen nach Ansichtswechseln fest.
+Playwright ist auf eine feste Version gelegt (derzeit 1.64.1, `package.json`), mindestens 1.57.0: Version 1.56.1 enthält einen WebKit-Fehler bei wiederholtem Neuladen nach `history.pushState()` ([Playwright #37766](https://github.com/microsoft/playwright/issues/37766)). Er lässt sich ohne KI-LEAD und ohne IndexedDB reproduzieren. Nach einer Änderung der Playwright-Version sind die zugehörigen Browser mit `npx playwright install chromium webkit` neu zu installieren. Der Test `navigation-neuladen.spec.ts` hält das wiederholte Neuladen nach Ansichtswechseln fest.
 
 Seit Playwright 1.57 laufen Anfragen des Service Workers in Chromium über den Browserkontext und unterliegen `context.setOffline`. Der Offline-Start in `pwa.spec.ts` prüft damit tatsächlich den Cache des Service Workers; unter 1.56.1 erreichten dessen Anfragen trotz Offline-Emulation den Server. Die Umgehung `PLAYWRIGHT_DISABLE_SERVICE_WORKER_NETWORK` nicht setzen: Sie würde diese Prüfung wieder aushebeln.
 
