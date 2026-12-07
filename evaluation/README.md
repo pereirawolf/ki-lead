@@ -11,6 +11,8 @@ Dieser Ordner beschreibt, wie KI-LEAD die **inhaltliche Qualität** verschiedene
 
 Läufe gegen echte KI-Anbieter gehören **nie** in `npm test`, in die Browsertests oder in den Prüfjob von GitHub Actions.
 
+Wie sich Bewertungen und Erprobungen zu einem Forschungsprogramm fügen (Forschungsstränge, maschinelle Empirie, Humanempirie und Simulation, Fahrplan), beschreibt [docs/FORSCHUNGSPROGRAMM.md](../docs/FORSCHUNGSPROGRAMM.md) als Vorschlag; verbindlich ist jeweils erst der einzelne Plan unter `plaene/`.
+
 ## Inhalt
 
 - `faelle/`: Bewertungsfälle, je Datei ein Auftrag mit Material und Erwartungen (`fall.schema.json`)
