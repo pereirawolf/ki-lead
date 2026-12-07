@@ -6241,7 +6241,8 @@
         }
       ],
       "kurz": "Lagebild zeigt je Sachverhalt den aktuellen Stand über beziehungen (nicht Zeitstempel); überholte Fassungen erhalten und eingeklappt, nicht in Zählung, Ausgaben und Übergabe-Vorschlag; Kettenbefunde im Redaktionscheck (Variante A, Dringlichkeit vom Herausgeber auf hoch gesetzt).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-01",
@@ -6265,7 +6266,8 @@
         }
       ],
       "kurz": "Maske vergibt nach LEAD-Meldung-v2 wie die KI-Erfassung sechs Zufallszeichen und prüft gegen alle v2-Kennungen der Meldung; bestehende Kennungen bleiben (Variante B).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-02",
@@ -6285,7 +6287,8 @@
         }
       ],
       "kurz": "DATENSCHUTZ.md 1.17: Erinnerungen ohne echte Adresse als Text zum Kopieren; Speicherschlüssel kurzfassung:<profil> der Management Summary.",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-03",
@@ -6305,7 +6308,8 @@
         }
       ],
       "kurz": "Ausgabe aus der Maske setzt erstmals_gemeldet = t0 der eigenen Meldung bei Zeitstrahlzeilen ohne Angabe; vorhandene bleiben, ohne t0 leer (Variante B).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-04",
@@ -6321,7 +6325,8 @@
         }
       ],
       "kurz": "NATIV.md: Menüpfad „Einstellungen → KI-Anbieter und API → Ablage der API-Schlüssel“; Abnahmeprotokoll unverändert.",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-05",
@@ -6341,7 +6346,8 @@
         }
       ],
       "kurz": "SPEZIFIKATION und TESTS: Management Summary als letzter (seit 0.9.0 sechster) Schritt, KI-Chip „KI aktiv“.",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-06",
@@ -6357,7 +6363,8 @@
         }
       ],
       "kurz": "AUSTAUSCH.md 0.10: t0-Regel der Verdichtung genau (Rücksetzung des KI-Vorschlags vor dem jüngsten Eingang oder mehr als 24 h danach, Hinweis, Vorrang des Auftrags-t0).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-07",
@@ -6377,7 +6384,8 @@
         }
       ],
       "kurz": "SPEZIFIKATION: Thessa-Fassungen 0.3, 0.2, 0.1 und Musterfassung ilka-musterfassung.v2.json.",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-08",
@@ -6393,7 +6401,8 @@
         }
       ],
       "kurz": "TESTS.md: Playwright-Version 1.64.1 wie in package.json (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-09",
@@ -6409,7 +6418,8 @@
         }
       ],
       "kurz": "TESTS.md: Hilfe tests/support/v2profil.ts ergänzt, Liste reiner Inhalte nach NUR_INHALT vervollständigt (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-10",
@@ -6425,7 +6435,8 @@
         }
       ],
       "kurz": "ERPROBUNG.md: Verweis auf Schritt 6 der Modellbewertung statt Schritt 5 (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "OB-2026-W49-11",
@@ -6445,7 +6456,8 @@
         }
       ],
       "kurz": "SPEZIFIKATION: Beispiel-Dateiname nach LEAD-Meldung-v2 und Beispielkopfzeile mit S1 Sonnet 5.5 (mittel) (Weitere Beobachtung, vom Herausgeber mit freigegeben).",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     },
     {
       "id": "KL-2026-W49-02",
@@ -6465,7 +6477,8 @@
         }
       ],
       "kurz": "Gemeindeverbände suchbar und bei Auswahl in ihre Gemeinden aufgelöst (ohne doppelte), Name in die Beschreibung, Hinweis bei Verbandsschlüssel; erweitert die Entscheidung vom 21.11.2026.",
-      "status": "umgesetzt"
+      "status": "umgesetzt",
+      "pr": 205
     }
   ]
 }
