@@ -30,6 +30,8 @@ export function Rohtabelle({
     const folge = [...sp.keys()]
       .filter((i) => sp[i]!.gruppe === "kern" || !sp[i]!.gruppe || gruppen.includes(sp[i]!.gruppe))
       .sort((a, b) => Number(sp[b]!.gruppe === "kern") - Number(sp[a]!.gruppe === "kern") || a - b);
+    // Spalte „Fassung“ bei überholten Fassungen (seit 0.9.14, KL-2026-W49-01) immer zuletzt
+    if (t[0]!.length > sp.length) folge.push(sp.length);
     return { kopf: folge.map((i) => t[0]![i]!), zeilen: t.slice(1).map((z) => folge.map((i) => z[i] ?? "")) };
   }, [eintraege, profil, sp, gruppen]);
   const [offen, setOffen] = useState<ReadonlySet<number>>(() => new Set());

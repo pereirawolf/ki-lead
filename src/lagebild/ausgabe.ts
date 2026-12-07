@@ -1,5 +1,6 @@
 // Ausgaben des Lagebilds: Rohtabelle und CSV (generisch aus dem Schema), Kopiervorlage für Word.
 
+import { fassungsstand, svSchluessel, ueberholungsArt } from "./fassungen";
 import { handlungsbedarfTextV2, kennzahlenTextV2, quellenverzeichnisV2, zeitstrahlTextV2 } from "../kern/v2darstellung";
 import { aufloesen } from "../kern/schema";
 import { holeWert, generischerPfad, type Segment } from "../kern/pfad";
@@ -207,12 +208,19 @@ export function spalten(profil: Profil): Spalte[] {
 /** Kopfzeile plus eine Zeile je Sachverhalt (Meldungen ohne Sachverhalt: eine Zeile). Fremde Schemata bleiben außen vor. */
 export function rohtabelle(eintraege: LagebildEintrag[], profil: Profil): string[][] {
   const sp = spalten(profil);
-  const zeilen: string[][] = [sp.map((s) => s.titel)];
+  // Rohdaten mit allen Fassungen; gibt es überholte, kennzeichnet sie eine letzte Spalte (seit 0.9.14, KL-2026-W49-01)
+  const stand = fassungsstand(eintraege, profil);
+  const mitFassung = stand.sachverhalte.size > 0;
+  const fassung = (e: LagebildEintrag, i: number) => {
+    const u = stand.sachverhalte.get(svSchluessel(e.id, i));
+    return u ? `überholt (${ueberholungsArt(u)})` : "aktuell";
+  };
+  const zeilen: string[][] = [[...sp.map((s) => s.titel), ...(mitFassung ? ["Fassung"] : [])]];
   for (const e of eintraege) {
     if (e.fremd) continue;
     const svs = sachverhalte(e.daten, profil.ui);
-    if (!svs.length) zeilen.push(sp.map((s) => s.wert(e, undefined)));
-    for (const sv of svs) zeilen.push(sp.map((s) => s.wert(e, sv)));
+    if (!svs.length) zeilen.push([...sp.map((s) => s.wert(e, undefined)), ...(mitFassung ? [""] : [])]);
+    svs.forEach((sv, i) => zeilen.push([...sp.map((s) => s.wert(e, sv)), ...(mitFassung ? [fassung(e, i)] : [])]));
   }
   return zeilen;
 }
