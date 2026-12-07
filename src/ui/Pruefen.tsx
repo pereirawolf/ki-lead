@@ -16,6 +16,8 @@ import { pdfVorladen } from "../dokumente/vorladen";
 import { rangBeurteilung } from "../lagebild/lagebild";
 import { bestaetigen } from "./bestaetigung";
 import { feldSchluessel } from "./feldBefunde";
+import { erstmalsGemeldetErgaenzen } from "../kern/zeitstrahl";
+import { zoneOder } from "../kern/zeit";
 
 /** Liste der Befunde; mit Pfad und `zumFeld` führt ein Befund per Klick zum Feld (seit 0.6.5, TP-2026-W44-15) */
 function Liste({
@@ -86,6 +88,13 @@ export function Pruefen({
   const radarDef = radarFeld ? radarFuer(profil.ui, radarFeld) : undefined;
   const elementName = feldUi(profil.ui, r.sachverhalte).element_label || "Eintrag";
 
+  /** Ausgegebene Fassung: Status nach Art der Ausgabe; nach LEAD-Meldung-v2 `erstmals_gemeldet` ergänzt (seit 0.9.14, OB-2026-W49-03) */
+  const ausgabeDaten = (final: boolean) =>
+    erstmalsGemeldetErgaenzen(
+      mitFeld(meldung, r.status_feld, ausgabeStatus(meldung, profil.ui, final)),
+      profil.ui,
+      zoneOder(profil.manifest.variablen?.zeitzone),
+    );
   /** Gemeinsame Freigabeprüfung für finale JSON- und PDF-Ausgaben */
   const finalFreigeben = async (final: boolean): Promise<boolean> =>
     !final ||
@@ -96,7 +105,7 @@ export function Pruefen({
     );
   const exportiere = async (final: boolean) => {
     const jetzt = new Date();
-    const daten = mitFeld(meldung, r.status_feld, ausgabeStatus(meldung, profil.ui, final));
+    const daten = ausgabeDaten(final);
     if (!(await finalFreigeben(final))) return;
     dateiAnbieten(JSON.stringify(daten, null, 2) + "\n", dateiname(daten, profil, !final, jetzt) + ".json", "application/json");
   };
@@ -106,7 +115,7 @@ export function Pruefen({
     // Exportzeitpunkt vor dem Nachladen der PDF-Ausgabe festhalten (Rückfall, wenn kein Meldezeitpunkt angegeben ist)
     const jetzt = new Date();
     if (!(await finalFreigeben(final))) return;
-    const daten = mitFeld(meldung, r.status_feld, ausgabeStatus(meldung, profil.ui, final));
+    const daten = ausgabeDaten(final);
     try {
       // Die PDF-Bibliothek wird erst bei Bedarf geladen (kleineres Haupt-JavaScript)
       const { meldungAlsPdf } = await import("../dokumente/pdf");
