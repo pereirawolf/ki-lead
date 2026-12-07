@@ -70,6 +70,7 @@ Schema- und Redaktionsprüfungen unterstützen die Bearbeitung, belegen aber wed
 | Bedrohungsmodell, Schwachstellen melden | [Sicherheit](docs/SICHERHEIT.md), [SECURITY.md](SECURITY.md) |
 | Stand und Lücken der Barrierefreiheit | [Barrierefreiheit](docs/BARRIEREFREIHEIT.md) |
 | An der Erprobung teilnehmen, Rückmeldung geben | [Erprobung im Testkreis](docs/ERPROBUNG.md) |
+| Forschungsprogramm zu LEAD und KI-LEAD: Stränge, Formen der Evidenz, Fahrplan (Vorschlag) | [Forschungsprogramm](docs/FORSCHUNGSPROGRAMM.md) |
 | Erprobung in einer Stelle vorbereiten: Anordnung, Personalvertretung, IT-Freigabe, Anbieter, Unterweisung, Bericht | [Vorlagen](docs/VORLAGEN.md) |
 | Meldungen zwischen Stellen austauschen: Kennungen, Versionen, Zeitstände, fremde Schemata (Entwurf) | [Austausch](docs/AUSTAUSCH.md) |
 | Meldungsformat LEAD-Meldung-v2: Kern, Fachmodule, Migration aus v1 (Entwurf) | [LEAD-Meldung v2](docs/LEAD-MELDUNG-V2.md) |
