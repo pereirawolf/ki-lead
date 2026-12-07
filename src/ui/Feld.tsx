@@ -10,7 +10,7 @@ import { RadarFeld } from "./Radar";
 import { QuellenFeld } from "./QuellenFeld";
 import { ZeitstrahlFeld } from "./ZeitstrahlFeld";
 import { jetztLokal } from "../kern/ausgabe";
-import { kennungenDerMeldung, neueKennung } from "../kern/kennung";
+import { kennungenDerMeldung, kennungenDerMeldungV2, neueKennung, zufallslaengeFuer } from "../kern/kennung";
 import { alleZeitzonen, NAHE_ZEITZONEN, zeitartImSchema, zeitzonenBezeichnung, zoneOder } from "../kern/zeit";
 import { MeldungWurzelKontext } from "./meldungWurzel";
 import { MeldungZoneKontext } from "./meldungZone";
@@ -518,12 +518,18 @@ function EingabehilfenFuer({
   return <Eingabehilfen profil={profil} segs={segs} label={label} textId={textId} hilfe={hilfe} wert={wert} />;
 }
 
-/** Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone */
+/**
+ * Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone. Nach
+ * LEAD-Meldung-v2 mit sechs Zufallszeichen wie in der KI-Erfassung und gegen alle v2-Kennungen der Meldung geprüft
+ * (seit 0.9.14, OB-2026-W49-01); bestehende Kennungen bleiben unverändert.
+ */
 export function kennungFuerNeu(profil: Profil, meldung: Record<string, any> | undefined): string {
   const r = profil.ui.rollen;
   const herkunft = meldung && r.land ? holeWert(meldung, r.land) : profil.manifest.variablen?.[r.land || "land"];
   const heute = jetztLokal(zoneOder(profil.manifest.variablen?.zeitzone), new Date());
-  return neueKennung(profil.ui, herkunft, heute, kennungenDerMeldung(meldung, profil.ui));
+  const laenge = zufallslaengeFuer(profil.manifest.meldung?.schema_id);
+  const vergeben = laenge === 4 ? kennungenDerMeldung(meldung, profil.ui) : kennungenDerMeldungV2(meldung, profil.ui);
+  return neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
 }
 
 /** Eingabe einer Liste von Kennungen als eine Zeile; übernommen wird beim Verlassen des Felds */
