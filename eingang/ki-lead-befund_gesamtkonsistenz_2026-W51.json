@@ -1,0 +1,784 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "gesamtkonsistenz",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-15T05:40:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+  "pruefumfang": "Modus automatisch → seit 94a5dac (Bezugscommit der letzten Befunddatei ki-lead-befund_gesamtkonsistenz_2026-W45.json vom 04.11.2026) bis 749b610 (07.12.2026): 313 Commits, 474 Dateien. Wechselbereich KW 51 mod 4 = 3: Schemata ↔ Import, Export und Beispieldaten. Prüftiefe: KI-Pipeline und Prompts (s1, s2s3, kontext, ausgabeschema, nachbearbeitung-v2, kurzfassung) vollständig gelesen; Arbeitsanweisungen und Kodierleitfaden des Beispielprofils vollständig, Landesprofil und Vorlage per Diff gegen das Beispielprofil; Darstellungsdateien aller v2-Profile strukturell gegen ihre Schemata (Pfade, pflicht, Rollen) und textlich; docs/AUSTAUSCH, LEAD-MELDUNG-V2, TESTS, BETRIEB, ERPROBUNG, FORSCHUNGSPROGRAMM, UEBERFUEHRUNG, NATIV, README und Evaluations-READMEs vollständig; SPEZIFIKATION, PROFILFORMAT, LEISTUNGSBESCHREIBUNG, TESTZUORDNUNG stichprobenhaft bzw. per Abgleich; formate/ (Zusammenstellungen, Herkunftsdateien, README) vollständig, Beispielmeldungen per Schemaprüfung; src/lagebild und CSV-Export nur Struktur. Befehle: npm ci (363 Pakete, ok); npm test (157 Testdateien: 156 bestanden, 1 übersprungen; 2120 Tests: 2119 bestanden, 1 übersprungen); temporärer Vitest-Probelauf zu Fristen der übergreifenden Lage (nicht eingecheckt, danach entfernt); Ajv-2020-Prüfung von Leerwerten gegen profile/lead-beispiel/meldung.schema.json; node scripts/lead-meldung-v2.mjs migriere auf eine v2-Beispielmeldung (Ausgabe in Arbeitsordner). Teilbereiche (Oberfläche, Pipeline, Methodik, Dokumentation) wurden zusätzlich von lesenden Prüfagenten durchsucht; jeder aufgenommene Befund wurde danach einzeln am Code und an den Dateien nachgeprüft. Offene Befunde: 1; Staugrenze nicht aktiv.",
+  "nicht_geprueft": [
+    "Build (npm run build) und Bedienpfade mit Playwright nicht ausgeführt; Befunde zur Oberfläche beruhen auf Darstellungsdateien, Code und Schemaprüfung.",
+    "Keine KI-Läufe (Grenze der Aufgabe); Auswirkungen in Befund 09 und 16 nicht durch Lauf belegt.",
+    "Grunddesign 1.4–1.11 (design/) und Lagebild-Komponenten nur stichprobenhaft; Profil „Lagebild Justiz“ nur auf Änderungen seit 94a5dac durchgesehen.",
+    "Werkzeug add_repo stand in dieser Sitzung nicht zur Verfügung; das Repository war bereits eingebunden, Schreibzugriff wurde mit der Eingangsablage geprüft.",
+    "Quartalsrückblick: Läufe ohne Befund hinterlassen keine Datei im Eingang; die Faustregel „zweimal hintereinander ohne Befund“ ist daraus nicht auswertbar."
+  ],
+  "befunde": [
+    {
+      "id": "GK-2026-W51-01",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/kurzfassung.ts",
+          "stelle": "fristenV2 (Z. 193–215), Schleife Z. 202",
+          "ist": "for (const sv of sachverhalte(d, profil.ui)) for (const f of … sv.handlungsbedarf.fristen …)"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-verdichtung.md",
+          "stelle": "Regel 8 (Z. 46)",
+          "ist": "Gilt eine Frist für mehrere eigene Sachverhalte, steht sie in der übergreifenden Lage (Regel 16)."
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-kurzfassung.md",
+          "stelle": "Grundregeln (Z. 16)",
+          "ist": "die Fristen („Handlungsrelevant bis“, `handlungsbedarf.fristen`) setzt die App aus der Meldung. Du wiederholst sie nicht"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.4 (Z. 108), A.7.3 (Z. 162)",
+          "ist": "Trägt ein Sachverhalt oder die übergreifende Lage eine Frist (`Handlungsrelevant bis`, A.4) …"
+        }
+      ],
+      "beobachtung": "Widerspruch: Arbeitsanweisung Verdichtung und Teil A legen gemeinsame Fristen in uebergreifende_lage.handlungsbedarf.fristen ab, und die Kurzfassung verbietet der KI, Fristen zu wiederholen, weil die App sie setzt; fristenV2 liest aber nur die Fristen der Sachverhalte. Bedingung: Meldung nach LEAD-Meldung-v2 mit übergreifender Lage, deren Frist in keinem Sachverhalt steht. Auswirkung: Die Frist fehlt im Fristenblock der Management Summary (fristenText) und in „Handlungsrelevant bis“ (fruehesteFrist); die Leitungsfassung verschweigt eine zeitkritische Aufgabe. Maßgeblich: Anweisungen und Teil A (A.4, A.7.3), weil sie die fachliche Regel setzen und der Redaktionscheck die übergreifende Lage bereits auswertet (src/lagebild/redaktion.ts, uebergreifendeEintraege). Prüfweg: Ausführung temporärer Vitest-Probelauf (nicht eingecheckt) mit der Thüringer Ilka-Meldung, Fristen der Sachverhalte geleert, eine Frist nur in uebergreifende_lage; Ergebnis: fristen() = [], fristenText() = \"\". Herkunft: Commit dcd03d5 vom 14.11.2026 (fristenV2) bzw. 986663c und fda0614 vom 14.11.2026 (übergreifende Lage und Regel 8); beim Einführen der übergreifenden Lage nicht in die Kurzfassung nachgezogen.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "fristenV2 durchläuft zusätzlich uebergreifende_lage.handlungsbedarf.fristen (gleiche Bildung von Termin, Aufgabe, Adressat und Bedingung, gemeinsame Dublettenprüfung, Sortierung nach Termin); Kommentar der Funktion anpassen; Test in tests/pipeline/v2-pipeline.test.ts. Abnahme: Eine v2-Meldung mit Frist nur in der übergreifenden Lage ergibt genau diese Frist in fristen() und im Fristenblock; eine gleichlautende Frist in Sachverhalt und übergreifender Lage erscheint einmal.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Fehlerbehebung, App-Patchversion)",
+        "docs/SPEZIFIKATION.md, Management Summary: Herkunft der Fristen",
+        "docs/TESTZUORDNUNG.md: neue Zeile"
+      ],
+      "entscheidungsfrage": "(A) Die App übernimmt auch die Fristen der übergreifenden Lage in Fristenblock und „Handlungsrelevant bis“ (empfohlen, entspricht Anweisungen und Teil A). (B) Gemeinsame Fristen stehen zusätzlich in jedem betroffenen Sachverhalt; Regel 8 der Verdichtung und A.4 werden entsprechend geändert.",
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/pipeline/v2-pipeline.test.ts: „Fristen der übergreifenden Lage erscheinen in fristen() und fristenText()“ mit einer Meldung, deren einzige Frist in uebergreifende_lage.handlungsbedarf.fristen steht.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-02",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/kontext.ts",
+          "stelle": "steuerungsBlock, Bezug (Z. 371)",
+          "ist": "(art „verdichtung“, bei mehreren Sachverhalten derselben Stelle auch „zusammenfuehrung“)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.2 (Z. 315), Beispiel (Z. 355)",
+          "ist": "`art` `verdichtung` für alle eingehenden Sachverhalte bei der Verdichtung (A.7.1) … je mit Art „verdichtung“"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-verdichtung.md",
+          "stelle": "Regel 15 (Z. 53)",
+          "ist": "Im Bezug nennst du alle Sachverhalte der Eingänge … mit ihrer Kennung und der Art „verdichtung“"
+        }
+      ],
+      "beobachtung": "Widerspruch: Der Steuerungsblock von S2 erlaubt bei der Verdichtung für mehrere Sachverhalte derselben Eingangsstelle die Art „zusammenfuehrung“; Kodierleitfaden 8.2, Arbeitsanweisung Verdichtung (Regel 15) und das Beispiel Ilka (Thüringen meldet zwei Sachverhalte, beide „verdichtung“) verlangen für alle eingehenden Sachverhalte „verdichtung“. Bedingung: Verdichtung, in der zwei oder mehr Sachverhalte einer Eingangsmeldung in einen eigenen Sachverhalt eingehen. Auswirkung: Die KI erhält im selben Systemauftrag unvereinbare Vorgaben; die Nachbearbeitung übernimmt die gewählte Art unverändert (src/pipeline/nachbearbeitung-v2.ts Z. 449), die Bezugsarten der erzeugten Meldungen werden uneinheitlich. Maßgeblich: Kodierleitfaden 8.2, weil er nach seinem Kopf der einzige Ort für die Regeln zu Kennung und Bezug ist und das Beispiel genau diesen Fall zeigt. Prüfweg: statisch (Code, Kodierleitfaden, Beispielmeldung profile/lead-beispiel/beispiele/orkantief-ilka/…Bund…json, Bezug von DE-20261014-7QKD); kein Test prüft die Art im Steuerungsblock; Ergebnis: bestätigt. Herkunft: Commit dcd03d5 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Im Steuerungsblock den Einschub zu „zusammenfuehrung“ streichen. Abnahme: steuerungsBlock enthält bei Verdichtung „(art „verdichtung“)“ und nicht „zusammenfuehrung“.",
+        "neuer_text": "Nenne je Sachverhalt die Kennungen der Sachverhalte aus den Eingangsmeldungen, die in ihn eingehen (art „verdichtung“). "
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Fehlerbehebung)",
+        "docs/TESTZUORDNUNG.md: neue Zeile"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/pipeline/kontext.test.ts: Steuerungsblock bei Verdichtung nennt für den Bezug nur die Art „verdichtung“ (Wortlaut gegen Kodierleitfaden 8.2).",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-03",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].kennung\"].hinweis (Z. 226; gleichlautend Landesprofil Z. 227, Vorlage Z. 226, formate/…/beispiel Z. 226)",
+          "ist": "Die App vergibt die Kennung … (Herkunft, Anlagedatum, vier Zeichen). … der Zeitstrahl ordnet seine Zeilen über sie zu."
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Kennung (Z. 243)",
+          "ist": "Kennung `Präfix-JJJJMMTT-XXXX` (… vier Zeichen Crockford-Base32 aus dem Zufallsgenerator des Geräts)"
+        },
+        {
+          "datei": "docs/PROFILFORMAT.md",
+          "stelle": "Darstellungsdatei, `kennung` (Z. 173)",
+          "ist": "Eine Kennung hat die Form `Präfix-JJJJMMTT-XXXX`: Anlagedatum … und vier Zufallszeichen"
+        },
+        {
+          "datei": "src/kern/kennung.ts",
+          "stelle": "zufallslaengeFuer (Z. 80–86), ZUFALL_V2 (Z. 27)",
+          "ist": "return schemaId === \"LEAD-Meldung-v2\" ? ZUFALL_V2 : 4;"
+        }
+      ],
+      "beobachtung": "Widerspruch: Feldhinweis der Maske (in allen vier v2-Darstellungsdateien), Spezifikation 5.1 und Profilformat nennen vier Zufallszeichen; nach LEAD-Meldung-v2 vergibt die KI-Erfassung seit 0.8.0 und die Maske seit 0.9.14 sechs, wie Kodierleitfaden 8.1 (Z. 307) und das Schema festlegen. Der Hinweis sagt zudem, der Zeitstrahl ordne seine Zeilen über die Kennung zu; nach v2 führt jeder Sachverhalt seinen Zeitstrahl selbst, Zeilen haben kein Kennungsfeld. Bedingung: Profil mit schema_id LEAD-Meldung-v2 (Beispiel-, Landesprofil, Vorlage). Auswirkung: Oberfläche und Dokumentation beschreiben die Form der Kennung falsch; wer ein v2-Profil nach PROFILFORMAT baut, übernimmt womöglich ein Muster mit {4}. Maßgeblich: Code, Schema und Kodierleitfaden (Entscheidung zu OB-2026-W49-01, durch tests/ui/kennung-maske.test.ts abgesichert). Prüfweg: statisch (grep „vier Zeichen“, Code gelesen); kein Test prüft Hinweis, SPEZIFIKATION Z. 243 oder PROFILFORMAT Z. 173; Ergebnis: bestätigt. Herkunft: Commit 98b37e3 vom 07.12.2026 (Maske sechs Zeichen, ohne Nachzug) und dcd03d5 vom 14.11.2026 (KI sechs Zeichen); Hinweistext aus fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Hinweis in profile/lead-beispiel/meldung.ui.json, profile/muster/meldung.ui.json und formate/lead-meldung-v2/beispiel/meldung.ui.json ersetzen und das Landesprofil mit `npm run profil:land` ableiten; SPEZIFIKATION Z. 243: „vier Zeichen Crockford-Base32 aus dem Zufallsgenerator des Geräts“ → „Zufallsteil Crockford-Base32 aus dem Zufallsgenerator des Geräts, sechs Zeichen bei Profilen nach LEAD-Meldung-v2 (seit 0.9.14, OB-2026-W49-01), sonst vier“; PROFILFORMAT Z. 173 nach „(ohne I, L, O, U).“ ergänzen: „Bei Profilen nach LEAD-Meldung-v2 hat der Zufallsteil vier bis acht Zeichen, neu vergibt die App sechs (Schema-Muster `…[0-9A-HJKMNP-TV-Z]{4,8}$`).“ Abnahme: Kein Hinweis einer v2-Darstellungsdatei und keine Ist-Aussage in SPEZIFIKATION/PROFILFORMAT nennt für v2 „vier Zeichen“.",
+        "neuer_text": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, sechs Zufallszeichen; bestehende vierstellige bleiben gültig). Bei der Fortschreibung bleibt sie unverändert."
+      },
+      "folgeaenderungen": [
+        "profile/lead-beispiel/profil.json, profile/lead-thueringen/profil.json, profile/muster/profil.json: Patchversion",
+        "Profil-CHANGELOGs",
+        "Gültigkeitsstand Teil A (Darstellungsdatei)",
+        "docs/SPEZIFIKATION.md und docs/PROFILFORMAT.md: Änderungsverlauf",
+        "CHANGELOG.md"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/profil/maske-texte.test.ts: Hinweis an sachverhalte[].kennung nennt bei schema_id LEAD-Meldung-v2 die Länge aus ZUFALL_V2 (als Wort) und nicht „vier Zeichen“.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-04",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].zeitstrahl[].zeit\"] (Z. 434), felder[\"sachverhalte[].handlungsbedarf.fristen[].bis\"] (Z. 406), felder[\"uebergreifende_lage.handlungsbedarf.fristen[].bis\"] (Z. 854)",
+          "ist": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.schema.json",
+          "stelle": "$defs zeitstrahl_zeile (required zeit), frist (required bis)",
+          "ist": "zeit und bis: Pflicht, Zeichenkette nach Muster, ohne null"
+        }
+      ],
+      "beobachtung": "Widerspruch: Der Feldhinweis erlaubt für Ereigniszeit einer Zeitstrahlzeile und Termin „bis“ einer Frist ausdrücklich „leer = unbekannt“; das Schema verlangt beide als Pflichtfeld mit gültiger Zeitangabe, weder \"\" noch null sind zulässig. Bedingung: Eine Person folgt dem Hinweis und lässt eines der Felder leer (gleichlautend im Landesprofil Z. 407/435/855, in der Vorlage Z. 406/434/853 und in formate/…/beispiel Z. 406/434/854). Auswirkung: Die Schemaprüfung meldet einen Fehler, den die Maske als zulässig angekündigt hat; Kodierleitfaden 8.3 sieht für unbekannte Ereigniszeiten keine leere Zeit vor. Bei den übrigen Feldern mit diesem Zusatz (etwa meldezeitraum, quellen[].veroeffentlicht, empfehlungen[].termin, eintritt.zeit bei Genauigkeit „unbekannt“) ist null zulässig; dort stimmt der Hinweis. Maßgeblich: Schema (Rangfolge im Kodierleitfaden), Kodierleitfaden 8.3 Regel 2 und für Fristen A.4 (ohne belegten Termin die Bedingung). Prüfweg: Ausführung Ajv 2020 gegen profile/lead-beispiel/meldung.schema.json mit der Bundesmeldung Ilka; Ergebnis: zeitstrahl[].zeit und fristen[].bis mit \"\" und null ungültig, die übrigen Felder mit null gültig. Herkunft: Commit fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Den Zusatz „leer = unbekannt“ an den drei Feldern streichen (Beispielprofil, Vorlage, formate/…/beispiel; Landesprofil ableiten). Abnahme: Kein Feld, dessen Schema weder null noch \"\" zulässt, trägt den Hinweis „leer = unbekannt“.",
+        "neuer_text": "Zeitstrahl-Zeit: „Tag, Uhrzeit nur, wenn sie belegt ist.“ · Frist „bis“ (Sachverhalt und übergreifende Lage): „Tag, Uhrzeit nur, wenn sie belegt ist; ohne belegten Termin die Bedingung angeben.“"
+      },
+      "folgeaenderungen": [
+        "Profilversionen und Profil-CHANGELOGs",
+        "Gültigkeitsstand Teil A (Darstellungsdatei)",
+        "CHANGELOG.md"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/profil/maske-texte.test.ts: Für jedes Feld mit „leer = unbekannt“ im Hinweis lässt das aufgelöste Schema null oder \"\" zu.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-05",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "quellIdentitaet (Z. 371–380)",
+          "ist": "/** Quellenidentität: Herausgeber, Titel und Fundstelle … */ [q?.herausgeber, q?.titel, q?.url]"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.3, Regel 8 (Z. 342)",
+          "ist": "dieselbe Quelle: gleicher Herausgeber, gleiches Datum, gleicher Titel und gleiche Fundstelle"
+        },
+        {
+          "datei": "src/pipeline/zeitstrahl.ts",
+          "stelle": "quellKern (Z. 59–63)",
+          "ist": "Quellenidentität … (GK-2026-W44-02, -09): Herausgeber, Datum, Titel und Fundstelle."
+        }
+      ],
+      "beobachtung": "Widerspruch: Nach Kodierleitfaden 8.3 Regel 8 (Herausgeberentscheidung GK-2026-W44-09, Option A) ist eine Quelle nur bei gleichem Datum dieselbe; der v1-Weg vergleicht das Datum, die v2-Nachbearbeitung vergleicht nur Herausgeber, Titel und URL. Bedingung: Fortschreibung nach v2; Qn der Vormeldung und der neuen Meldung stimmen in Herausgeber, Titel und URL überein, nicht aber in veroeffentlicht (etwa neue Fassung eines Lageberichts unter gleicher Adresse). Auswirkung: Die App meldet keinen Konflikt der Quellen-ID; wortgleich übernommene Zeitstrahlzeilen verweisen auf eine andere Fassung der Quelle als bei ihrer Aufnahme. Maßgeblich: Kodierleitfaden (Herausgeberentscheidung) und v1-Weg. Prüfweg: statisch; kein Test prüft die Identität mit abweichendem Datum (tests/pipeline/v2-pipeline.test.ts prüft nur die Umnummerierung); Ergebnis: bestätigt. Herkunft: Commit dcd03d5 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "quellIdentitaet um veroeffentlicht erweitern (auf den Kalendertag gekürzt, damit Tag und Zeitpunkt desselben Tags nicht als verschieden gelten – oder bewusst exakt; siehe Entscheidungsfrage) und den Kommentar anpassen. Abnahme: Test, in dem eine Quelle mit gleicher URL und anderem veroeffentlicht nicht als dieselbe gilt und die Nachbearbeitung den Konflikt wie bei v1 meldet.",
+        "neuer_text": "/** Quellenidentität: Herausgeber, Datum (veroeffentlicht), Titel und Fundstelle (ohne ID, Kategorie, Zugriff, Datenstand, Zugang; Kodierleitfaden 8.3, Regel 8) */\nconst quellIdentitaet = (q: any) =>\n  [q?.herausgeber, q?.veroeffentlicht, q?.titel, q?.url]"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md",
+        "docs/TESTZUORDNUNG.md: neue Zeile"
+      ],
+      "entscheidungsfrage": "Datum exakt vergleichen oder auf den Kalendertag kürzen? (A) Kalendertag (empfohlen: entspricht „gleiches Datum“ und toleriert nachgetragene Uhrzeiten). (B) exakter Wert.",
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/pipeline/v2-pipeline.test.ts: Fortschreibung mit gleicher URL und anderem `veroeffentlicht` ergibt den Konflikthinweis wie der v1-Weg.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-06",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "README.md",
+          "stelle": "Profile (Z. 96)",
+          "ist": "Meldungen der 17 Landkreise und 5 kreisfreien Städte, Schema `LEAD-Meldung-Land-v1`, fiktive Beispiellagen"
+        },
+        {
+          "datei": "README.md",
+          "stelle": "Funktionen, Zeitstrahl (Z. 40)",
+          "ist": "Auf der Seite „Quellen und Referenzen“ steht unter dem Quellenverzeichnis ein Zeitstrahl … (`[Zn] Zeitpunkt · Kennung · Typ – Kurztext …`)"
+        },
+        {
+          "datei": "profile/lead-thueringen/README.md",
+          "stelle": "Arbeitsweise und Meldung (Z. 5–6)",
+          "ist": "LEAD-Meldevorlage 1.2 … **Meldung:** Schema `LEAD-Meldung-Land-v1`; das Feld `kreis` nennt die meldende Gebietskörperschaft"
+        },
+        {
+          "datei": "profile/lead-thueringen/profil.json",
+          "stelle": "meldung.schema_id",
+          "ist": "\"schema_id\": \"LEAD-Meldung-v2\""
+        }
+      ],
+      "beobachtung": "Widerspruch: README und Profil-README des Landesprofils beschreiben noch den Stand nach LEAD-Meldung-v1 (Schema LEAD-Meldung-Land-v1, Feld kreis, Meldevorlage 1.2, Zeitstrahl als Bereich der Quellenseite mit Kennung je Zeile); seit Profil 2.0.0 (App 0.9.0) arbeiten Beispiel-, Landesprofil und Vorlage nach LEAD-Meldung-v2, der Zeitstrahl hängt am Sachverhalt (Darstellungsdatei Z. 47: „Den Zeitstrahl führt jeder Sachverhalt selbst.“) und hat keine Kennung je Zeile (Kodierleitfaden 8.3). Bedingung: mitgelieferte Profile ab App 0.9.0; für „Lagebild Justiz“ (Rolle zeitstrahl) stimmt die Zeitstrahl-Beschreibung weiterhin. Auswirkung: Nutzende suchen den Zeitstrahl an der falschen Stelle und nehmen für eigene Kreis- oder Landesmeldungen das falsche Schema. Maßgeblich: profil.json und Darstellungsdateien (bestimmen das Verhalten); SPEZIFIKATION Z. 186 ist bereits nachgezogen (DK-2026-W49-05). Prüfweg: statisch (node auf profil.json, git show fda0614^ zu meldung.ui.json: vorher Rolle zeitstrahl auf der Quellenseite, nachher nicht); kein Test prüft diese Zeilen; Ergebnis: bestätigt. Herkunft: Commit fda0614 vom 14.11.2026 (Umstellung ohne Nachzug der READMEs).",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Drei Stellen nachziehen. Abnahme: README und profile/lead-thueringen/README.md nennen für Beispiel- und Landesprofil LEAD-Meldung-v2 und den Zeitstrahl je Sachverhalt; v1 nur als früherer Stand.",
+        "neuer_text": "README Z. 96: „… Schema `LEAD-Meldung-v2` (seit Profil 2.0.0; bis dahin `LEAD-Meldung-Land-v1`), …“ · README Z. 40: „**Zeitstrahl je Sachverhalt** (seit 0.6.9; seit 0.9.0 nach LEAD-Meldung-v2 im Sachverhalt): Jeder Sachverhalt führt auf der Seite „Ereignisse und Sachverhalte“ seinen Zeitstrahl, eine Zeile je eingetretenem, belegtem Ereignis (`[Zn] Zeitpunkt · Typ – Text [Qn] · aufgenommen Zeitpunkt`); im Profil „Lagebild Justiz“ steht er unter dem Quellenverzeichnis. …“ (Rest des Absatzes, Beispielkennung `DE-TH-20261014-K7QM2X`) · profile/lead-thueringen/README.md Z. 5: „LEAD-Meldevorlage 1.2“ → „Meldungsformat LEAD-Meldung-v2“; Z. 6: „**Meldung:** Schema `LEAD-Meldung-v2` (bis Profil 1.x `LEAD-Meldung-Land-v1` mit Feld `kreis`); die meldende Gebietskörperschaft steht in `absender.gebiet.name`, bei der eigenen Meldung das Land.“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Dokumentation)",
+        "profile/lead-thueringen/CHANGELOG.md und profil.json: Patchversion"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente: README und Profil-READMEs nennen für Profile mit schema_id LEAD-Meldung-v2 keine v1-Schemakennung außerhalb von „bis …“-Angaben.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-07",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "formate/lead-meldung-v2/README.md",
+          "stelle": "Einleitung (Z. 5)",
+          "ist": "Die mitgelieferten Profile arbeiten bis zur Umstellung weiter mit `LEAD-Meldung-v1`."
+        },
+        {
+          "datei": "formate/lead-meldung-v2/README.md",
+          "stelle": "Werkzeug (Z. 27–28)",
+          "ist": "npm run meldung:v2 -- migriere profile/lead-beispiel/beispiele/orkantief-ilka/*.json --ziel privat/v2 --zeitzone Europe/Berlin"
+        }
+      ],
+      "beobachtung": "Widerspruch: Das README des Formats sagt, die mitgelieferten Profile arbeiteten noch nach v1, und nennt als Migrationsbeispiel die Ilka-Meldungen des Beispielprofils; seit App 0.9.0 sind Profile und diese Beispielmeldungen nach LEAD-Meldung-v2 (alle sieben Dateien mit schema LEAD-Meldung-v2 und meldung_id). Bedingung: Stand ab Commit fda0614. Auswirkung: Pflegende erhalten eine falsche Statusangabe; der dokumentierte Befehl überführt nichts. Maßgeblich: Verhalten und Dateien (docs/AUSTAUSCH.md Einleitung und SPEZIFIKATION sind nachgezogen). Prüfweg: Ausführung `node scripts/lead-meldung-v2.mjs migriere profile/lead-beispiel/beispiele/orkantief-ilka/LEAD-Meldung_TH_…json --ziel <scratch> --zeitzone Europe/Berlin`; Ergebnis: „Nicht migrierbar: Schemakennung „LEAD-Meldung-v2““, keine Ausgabedatei. v1-Beispiele liegen unter tests/fixtures/lead-beispiel-v1/beispiele/. Herkunft: Text aus Commit 785b623 vom 01.11.2026; unrichtig seit fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Einleitung auf den Stand seit App 0.9.0 setzen und das Migrationsbeispiel auf die eingefrorenen v1-Beispiele richten. Abnahme: Der dokumentierte migriere-Befehl erzeugt aus den genannten Dateien v2-Meldungen ohne Fehler.",
+        "neuer_text": "Z. 5: „Seit App 0.9.0 arbeiten Beispiel-, Landesprofil und Vorlage nach `LEAD-Meldung-v2`; Meldungen nach v1 überführt die App beim Einlesen. Die App liest v2 seit 0.7.0 (Migration, Referenzprüfung), …“ · Z. 28: „npm run meldung:v2 -- migriere tests/fixtures/lead-beispiel-v1/beispiele/orkantief-ilka/*.json --ziel privat/v2 --zeitzone Europe/Berlin“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Dokumentation)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/format/lead-meldung-v2.test.ts: Die im README genannten Eingabedateien des migriere-Beispiels existieren und tragen eine migrierbare Schemakennung.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-08",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/ui/GebietSuche.tsx",
+          "stelle": "vorrangDesProfils (Z. 31–35)",
+          "ist": "const s = LAENDER[profil.manifest.variablen?.land ?? \"\"];"
+        },
+        {
+          "datei": "profile/lead-thueringen/profil.json",
+          "stelle": "variablen",
+          "ist": "\"kreis\": \"Thüringen\", … \"absender.gebiet.name\": \"Thüringen\" (keine Variable land)"
+        },
+        {
+          "datei": "CHANGELOG.md",
+          "stelle": "0.9.8, Neu, Gebietssuche (Z. 319)",
+          "ist": "Gebietssuche in der Maske … das Land des Profils zuerst"
+        },
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "Gebietsschlüssel (Z. 100–104, 161–162)",
+          "ist": "variable(p, r.land, \"land\", \"kreis\") … zuerst im Land der meldenden Stelle"
+        }
+      ],
+      "beobachtung": "Widerspruch: Die Gebietssuche der Maske bevorzugt nur die Variable land; das Landesprofil Thüringen führt sein Land unter kreis und absender.gebiet.name, sodass die Maske dort kein Land bevorzugt, während die KI-Nachbearbeitung desselben Profils über die Rolle land bzw. kreis Thüringen bevorzugt. Bedingung: Landesprofil, Gebietssuche im Raum oder Berichtsraum, mehrdeutiger Name (etwa „Neustadt“). Auswirkung: Die Zusage „das Land des Profils zuerst“ greift im Landesprofil nicht; Maske und KI ordnen Treffer unterschiedlich, die Wahl eines falschen Schlüssels wird wahrscheinlicher. Maßgeblich: CHANGELOG-Zusage und Nachbearbeitung; docs/PROFILFORMAT.md Z. 109 nennt nur die Variable land, beschreibt den Code also zutreffend, das Profil nutzt sie aber nicht. Prüfweg: statisch (Code und profil.json); Ergebnis: variablen.land im Landesprofil undefiniert, vorrangDesProfils liefert undefined. Herkunft: Commit 67642e5 vom 21.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Entweder vorrangDesProfils wie die Nachbearbeitung auf die Variable der Rolle land bzw. kreis zurückfallen lassen oder im Landesprofil variablen.land = „Thüringen“ ergänzen. Abnahme: Im Landesprofil steht bei der Suche „Neustadt“ ein Thüringer Treffer vor Treffern anderer Länder.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md",
+        "ggf. docs/PROFILFORMAT.md (Vorrang) bzw. Landesprofil-Version"
+      ],
+      "entscheidungsfrage": "(A) Maske fällt wie die Nachbearbeitung auf die Rolle land bzw. kreis zurück (Code, wirkt für alle Profile). (B) Landesprofil erhält variablen.land (Profiländerung, wirkt nur hier).",
+      "sicherheit": "mittel",
+      "automatisierbar": "tests/ui: vorrangDesProfils(Landesprofil Thüringen) === \"16\".",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-09",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/s2s3.ts",
+          "stelle": "Reparatur S3 (Z. 497, 514, 523–526)",
+          "ist": "s.schemaBefunde = pruefeGegenSchema(p.schema, s.meldung, p.ui); … const entwurf = … JSON.stringify(stand.z.json …)"
+        },
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "Zeitstrahl: verworfene KI-Zeilen „Bewertung“ (Z. 527–530), Wiederherstellung (Z. 545–555), Sortierung (Z. 592–595)",
+          "ist": "sv.zeitstrahl = sortiert.map((x) => x.z)"
+        }
+      ],
+      "beobachtung": "Widerspruch: Die Schemabefunde, die die Reparatur (S3) als Prüfbericht erhält, beziehen sich mit indexbasierten Pfaden auf die nachbearbeitete Meldung; als Entwurf erhält die Reparatur-KI aber das unveränderte Roh-JSON der KI. Bei v2 ordnet die Nachbearbeitung den Zeitstrahl chronologisch, verwirft KI-Zeilen vom Typ „Bewertung“ und stellt Zeilen der Vormeldung wieder her. Bedingung: v2-Entwurf mit nicht chronologischem oder durch die Nachbearbeitung verändertem Zeitstrahl und einem Schemabefund in einer Zeitstrahlzeile. Auswirkung: Ein Pfad wie /sachverhalte/0/zeitstrahl/2/… zeigt im vorgelegten Entwurf auf eine andere Zeile; die Reparatur kann die falsche Zeile ändern oder ins Leere laufen. Maßgeblich: Zweck der Reparaturanweisung (Prüfbericht und Entwurf müssen übereinstimmen). Prüfweg: statisch, kein Lauf; Auswirkung nicht ausgeführt. Herkunft: Muster älter; wirksam für v2 seit Commit dcd03d5 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Bei v2 als Entwurf die nachbearbeitete Meldung ohne App-Felder vorlegen (APP_FELDER_V2, erstmals_gemeldet, entstehung außer KI-Anteilen) oder die Befunde gegen das Roh-JSON erzeugen. Abnahme: Test mit unsortiertem Zeitstrahl und Schemafehler in einer Zeile: Der Pfad im Prüfbericht zeigt im vorgelegten Entwurf auf genau diese Zeile.",
+        "neuer_text": null
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md",
+        "docs/SPEZIFIKATION.md, S3 (falls Vorlage des Entwurfs beschrieben)"
+      ],
+      "entscheidungsfrage": "(A) Reparatur erhält die nachbearbeitete Meldung ohne App-Felder. (B) Schemabefunde für die Reparatur gegen das Roh-JSON erzeugen.",
+      "sicherheit": "mittel",
+      "automatisierbar": "tests/pipeline/v2-pipeline.test.ts: Prüfbericht und Entwurf der Reparatur adressieren bei umsortiertem Zeitstrahl dieselbe Zeile.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-10",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/muster/meldung.ui.json",
+          "stelle": "Hinweise (Z. 286, 301, 335, 806)",
+          "ist": "Die belegten Kopplungen begründen D6 im Lagenradar. · Für welchen Raum gelten Beurteilung, Tendenz und Lagenradar?"
+        },
+        {
+          "datei": "profile/muster/kodierleitfaden.md",
+          "stelle": "Abschnitt 2 (Z. 16–20)",
+          "ist": "Achsen Raum, Betroffene Personen, Dynamik (Stufen 0–3)"
+        }
+      ],
+      "beobachtung": "Widerspruch: Die Darstellungsdatei der Vorlage übernimmt Hinweise des Beispielprofils, die auf das Lagenradar, die Achse D6 und den Bevölkerungsschutz verweisen; die Vorlage hat stattdessen das Modul „Lageprofil“ mit den Achsen Raum, Personen und Dynamik (profile/muster/CHANGELOG.md: „eigenes Fachmodul statt Lagenradar“). Bedingung: Erfassung mit der Vorlage oder einem davon abgeleiteten Profil. Auswirkung: Hilfetexte verweisen auf ein Radar und eine Achse, die es dort nicht gibt; wer die Vorlage übernimmt, übernimmt die Fehlverweise. Maßgeblich: Modul, Radar und Kodierleitfaden der Vorlage. Prüfweg: statisch (feldweiser Vergleich muster ↔ lead-beispiel: außer den Modulschlüsseln wortgleich; maske-texte.test.ts vergleicht nur formate/…/beispiel mit lead-beispiel); Ergebnis: bestätigt. Herkunft: Commits fda0614 vom 14.11.2026 (D6-Satz) und 8991a35 vom 21.11.2026 (Referenzraum, Erläuterung).",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Vier Hinweise der Vorlage profilneutral fassen. Abnahme: profile/muster/meldung.ui.json enthält weder „D6“ noch „Lagenradar“ noch „Bevölkerungsschutz“.",
+        "neuer_text": "Z. 286: letzten Satz „Die belegten Kopplungen begründen D6 im Lagenradar.“ streichen · Z. 301: „Für welchen Raum gelten Beurteilung, Tendenz und Lageprofil?“ · Z. 335: „Warum passt das Lageprofil nicht ohne Weiteres zur Beurteilung, und warum bleiben Achsen offen? Leer lassen, wenn es nichts einzuordnen gibt.“ · Z. 806: „Was bedeuten die Sachverhalte zusammen für [Aufgabenbereich der Organisation], was hat sich verändert, und welche Prüf- oder Abstimmungsfrage folgt daraus? Belege als [Qn].“"
+      },
+      "folgeaenderungen": [
+        "profile/muster/profil.json: Patchversion",
+        "profile/muster/CHANGELOG.md"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/profil: Die Darstellungsdatei eines Profils ohne Radar „lagenradar“ nennt in Hinweisen keine Achsenkürzel D1–D8 und kein „Lagenradar“.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-11",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "docs/PROFILFORMAT.md",
+          "stelle": "`radare` (Z. 127)",
+          "ist": "Ein Radar ist ein Objekt mit ganzzahligen Achsen (`integer` oder `null`)."
+        },
+        {
+          "datei": "docs/PROFILFORMAT.md",
+          "stelle": "Rollen, `sv_bezug` (Z. 145)",
+          "ist": "Kennungen der Sachverhalte, aus denen der Sachverhalt hervorgeht (Liste von Texten; Verdichtung, Teilung; seit Fassung 1.23)"
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.schema.json",
+          "stelle": "$defs bezug; $defs modul_lead_bevoelkerungsschutz_achse",
+          "ist": "bezug: {kennung, meldung_id, art}; Achse: {stufe, status, offen_grund, begruendung, quellen}"
+        }
+      ],
+      "beobachtung": "Widerspruch: Der Haupttext des Profilformats beschreibt Radarachsen als ganzzahlige Werte und den Bezug als Liste von Texten; in den mitgelieferten v2-Profilen sind Achsen Objekte mit stufe, status, offen_grund, begruendung und quellen und Bezugseinträge Objekte {kennung, meldung_id, art}. Nur der Änderungsverlauf (Fassung 1.30) erwähnt Achsen als Objekte. Bedingung: Profil nach LEAD-Meldung-v2. Auswirkung: Wer nach PROFILFORMAT ein Profil baut, bildet Bezug und Radar falsch ab. Maßgeblich: Schemata und Code (src/kern/kennung.ts bezugVon, Z. 108–117: Objekte seit 0.8.3). Prüfweg: statisch; Ergebnis: bestätigt. Herkunft: Texte aus 07b9f29 vom 17.10.2026 bzw. 2c3f8f1 vom 29.10.2026; unvollständig seit c81437e und fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Beide Stellen um die v2-Form ergänzen. Abnahme: PROFILFORMAT beschreibt für v2 Achsen und Bezug als Objekte mit ihren Feldern.",
+        "neuer_text": "Z. 127 anfügen: „Bei LEAD-Meldung-v2 ist jede Achse ein Objekt mit `stufe` (ganzzahlig oder `null`), `status`, `offen_grund`, `begruendung` und `quellen` (seit Fassung 1.30).“ · Z. 145: „… (Liste von Texten; bei LEAD-Meldung-v2 Liste von Objekten `{kennung, meldung_id, art}`; Verdichtung, Teilung, Zusammenführung; seit Fassung 1.23)“"
+      },
+      "folgeaenderungen": [
+        "docs/PROFILFORMAT.md: Fassung und Änderungsverlauf"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-12",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/AUSTAUSCH.md",
+          "stelle": "Abschnitt 9, Tabelle, Zeile KRITIS-LEAD (Z. 101)",
+          "ist": "Modulschemata in KRITIS-LEAD, eingebettet unter `formate/fremd/kritis-lead/` (Fassung 0.3)"
+        },
+        {
+          "datei": "docs/TESTZUORDNUNG.md",
+          "stelle": "Zeile zu tests/format/kritis-module.test.ts (Z. 1120)",
+          "ist": "Kopien der Module unverändert (Prüfsumme wie herkunft.json), Fassung 0.3, voller Commit und Quellpfad in KRITIS-LEAD"
+        },
+        {
+          "datei": "formate/fremd/kritis-lead/herkunft.json",
+          "stelle": "module[].fassung",
+          "ist": "\"fassung\": \"0.4\""
+        }
+      ],
+      "beobachtung": "Widerspruch: Austauschvertrag und Testzuordnung nennen für die eingebetteten Module von KRITIS-LEAD Fassung 0.3; eingebettet sind seit 02.12.2026 Fassung 0.4 (herkunft.json, Ordner 0.4/), und der zugeordnete Test prüft 0.4. Bedingung: Stand ab Commit c554e07. Auswirkung: Leser des Austauschvertrags und der Testzuordnung erhalten eine veraltete Fassung. Maßgeblich: herkunft.json und Test; docs/LEAD-MELDUNG-V2.md Z. 279 ist bereits nachgezogen. Prüfweg: statisch; Ergebnis: bestätigt. Herkunft: Commit c554e07 vom 02.12.2026 (Neupinnen ohne Nachzug).",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "„Fassung 0.3“ an beiden Stellen durch 0.4 ersetzen. Abnahme: Keine Ist-Angabe zu den eingebetteten KRITIS-Modulen nennt eine andere Fassung als herkunft.json.",
+        "neuer_text": "AUSTAUSCH Z. 101: „… eingebettet unter `formate/fremd/kritis-lead/` (Fassung 0.4, seit 02.12.2026; vorher 0.3)“ · TESTZUORDNUNG Z. 1120: „Kopien der Module unverändert (Prüfsumme wie herkunft.json), Fassung 0.4, voller Commit und Quellpfad in KRITIS-LEAD“"
+      },
+      "folgeaenderungen": [
+        "docs/AUSTAUSCH.md: Fassung 0.11 und Änderungsverlauf"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/format/kritis-module.test.ts: AUSTAUSCH.md Abschnitt 9 nennt die Fassung aus herkunft.json.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-13",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "docs/LEAD-MELDUNG-V2.md",
+          "stelle": "Abschnitt 5.2, zeitstrahl_zeile (Z. 138)",
+          "ist": "`erstmals_gemeldet` (setzt die App: die KI-Erfassung und seit App 0.9.14 die Ausgabe aus der Maske, jeweils den Meldezeitpunkt t0 für Zeilen ohne Angabe"
+        },
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "Z. 534, 550, 568",
+          "ist": "if (!kopie.erstmals_gemeldet) kopie.erstmals_gemeldet = vorT0; … z.erstmals_gemeldet = t0;"
+        }
+      ],
+      "beobachtung": "Widerspruch: Die Formatbeschreibung sagt, die KI-Erfassung setze t0 für Zeilen ohne Angabe; die Nachbearbeitung setzt t0 für alle neuen Zeilen und für übernommene Zeilen der Vormeldung ohne Angabe den Meldezeitpunkt der Vormeldung, wie Kodierleitfaden 8.3 Regel 8 (Z. 342: „ältere Zeilen ohne Angabe erhalten den Meldezeitpunkt der Vormeldung“) vorschreibt. Bedingung: KI-Fortschreibung mit einer Vormeldungszeile ohne erstmals_gemeldet. Auswirkung: Die Formatbeschreibung widerspricht Code und Kodierleitfaden in einer Angabe, die für Rückblicke zählt. Maßgeblich: Kodierleitfaden und Code. Prüfweg: statisch; Ergebnis: bestätigt. Herkunft: Satz aus Commit 3e31e22 vom 07.12.2026 (Nachtrag zu OB-2026-W49-03); Code aus dcd03d5 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Klammer präzisieren. Abnahme: Abschnitt 5.2 nennt für die KI-Erfassung t0 bei neuen Zeilen und den Meldezeitpunkt der Vormeldung bei übernommenen Zeilen ohne Angabe.",
+        "neuer_text": "`erstmals_gemeldet` (setzt die App: die KI-Erfassung für neue Zeilen t0, für übernommene Zeilen der Vormeldung ohne Angabe deren Meldezeitpunkt; seit App 0.9.14 die Ausgabe aus der Maske t0 für Zeilen ohne Angabe; ohne t0 bleibt das Feld leer; OB-2026-W49-03)"
+      },
+      "folgeaenderungen": [
+        "docs/LEAD-MELDUNG-V2.md: Änderungsverlauf"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-14",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.1, Vergabe (Z. 309)",
+          "ist": "sie setzt für neue Sachverhalte die Platzhalter `NEU-1`, `NEU-2` … und verwendet sie auch im Zeitstrahl und im Bezug."
+        },
+        {
+          "datei": "formate/lead-meldung-v2/kern.schema.json",
+          "stelle": "$defs zeitstrahl_zeile",
+          "ist": "Felder id, zeit, typ, text, quellen, erstmals_gemeldet, berichtigt; text „ohne Quellenverweis“; additionalProperties false"
+        }
+      ],
+      "beobachtung": "Widerspruch: Kodierleitfaden 8.1 (der KI mitgegeben) verlangt Platzhalter auch im Zeitstrahl; nach v2 hat eine Zeitstrahlzeile kein Kennungsfeld und gehört zum Sachverhalt, der Steuerungsblock (src/pipeline/kontext.ts Z. 367) und die Arbeitsanweisung Erfassung (Z. 112) nennen Bezug und übergreifende Lage. Bedingung: KI-Erfassung nach v2 (gleichlautend im Landesprofil Z. 309). Auswirkung: Eine nicht erfüllbare Vorgabe kann Platzhalter in Zeilentexte bringen; die übergreifende Lage fehlt in der Aufzählung. Maßgeblich: Schema und Arbeitsanweisung; der Satz ist ein Rest aus v1. Prüfweg: statisch (Schema per node); Ergebnis: bestätigt. Herkunft: Satz aus Commit 2c3f8f1 vom 29.10.2026; unrichtig seit fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Satz im Beispielprofil ändern, Landesprofil ableiten. Abnahme: Kodierleitfaden 8.1 nennt Platzhalter für Bezug und übergreifende Lage, nicht für den Zeitstrahl.",
+        "neuer_text": "sie setzt für neue Sachverhalte die Platzhalter `NEU-1`, `NEU-2` … und verwendet sie auch im Bezug und in der übergreifenden Lage (`uebergreifende_lage.sachverhalte`)."
+      },
+      "folgeaenderungen": [
+        "Kodierleitfaden: Fassung (Patch) und Änderungsprotokoll",
+        "Gültigkeitsstand Teil A",
+        "Profilversionen und Profil-CHANGELOGs",
+        "Lesefassung neu erzeugen (falls Kodierleitfaden darin)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-15",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 4, Beurteilung (Z. 152)",
+          "ist": "**Beurteilung** (`bewertung.beurteilung.stufe`, in der Darstellung beschriftet als „Bewertung“; …"
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].bewertung.beurteilung\"] (Z. 303–304)",
+          "ist": "\"label\": \"Beurteilung\""
+        }
+      ],
+      "beobachtung": "Widerspruch: Der Kodierleitfaden sagt, die Beurteilung sei in der Darstellung als „Bewertung“ beschriftet; Maske, lesbare Ausgabe (src/kern/v2darstellung.ts) und Übersichten (src/kern/ui.ts) nennen sie „Beurteilung“, „Bewertung“ ist nur die Überschrift der umgebenden Gruppe. Bedingung: Profile nach v2 (gleichlautend Landesprofil Z. 152). Auswirkung: Wer im Kodierleitfaden liest, sucht eine Beschriftung, die es am Feld nicht gibt. Maßgeblich: Darstellungsdatei; der Satz stammt aus der v1-Meldevorlage („in der Meldevorlage beschriftet als …“, zu KP-2026-W44-04) und wurde bei der Umstellung auf „Darstellung“ umgeschrieben. Prüfweg: statisch, git show fda0614^; Ergebnis: bestätigt. Herkunft: Commit fda0614 vom 14.11.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Klammer berichtigen. Abnahme: Kodierleitfaden Abschnitt 4 nennt keine Beschriftung, die die Darstellungsdatei nicht führt.",
+        "neuer_text": "**Beurteilung** (`bewertung.beurteilung.stufe` in der Gruppe „Bewertung“; `geringfügig` / `erheblich` / `kritisch`, Begründung in `bewertung.beurteilung.begruendung`)"
+      },
+      "folgeaenderungen": [
+        "Kodierleitfaden: Fassung (Patch) und Änderungsprotokoll",
+        "Gültigkeitsstand Teil A",
+        "Profilversionen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-16",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/kontext.ts",
+          "stelle": "steuerungsBlock, Recherche mit Vormeldung (Z. 535–537)",
+          "ist": "die Änderung nennt der Kennsatz „${s.kennsatzAenderung || \"Änderung zur Vormeldung:\"}“"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Kennsätze als Felder (Z. 124)",
+          "ist": "Die bisherigen Kennsätze sind Felder … `bewertung.aenderung_zur_vormeldung` … schreibst sie nicht zusätzlich als Satz in einen Text."
+        }
+      ],
+      "beobachtung": "Widerspruch: Bei Fortschreibung mit Recherche schreibt der Steuerungsblock auch bei v2 vor, die Änderung nenne der Kennsatz „Änderung zur Vormeldung:“; nach v2 ist das ein Feld, und die Arbeitsanweisung verbietet den Satz im Text. Die Zuordnungsliste Kennsatz → Feld (kontext.ts Z. 146) erscheint nur bei Anweisungen mit v1-Feldern, also nicht im Beispielprofil. Bedingung: v2-Profil, eigene Vormeldung, „Recherche durchführen“. Auswirkung: Die KI kann die Änderung als Satz in eine Erläuterung schreiben statt in das Feld; der Redaktionscheck liest bei v2 nur das Feld. Maßgeblich: Arbeitsanweisung und Format (LEAD-MELDUNG-V2.md, Grundsatz 1). Prüfweg: statisch; Ergebnis: bestätigt, Auswirkung nicht ausgeführt. Herkunft: Commit 4166181 vom 22.10.2026; bei der Umstellung in dcd03d5 vom 14.11.2026 nicht angepasst.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Bei v2 das Feld nennen. Abnahme: steuerungsBlock enthält bei v2 und Vormeldung „bewertung.aenderung_zur_vormeldung“ und nicht „nennt der Kennsatz“.",
+        "neuer_text": "(bei v2) „… oder berichtigst sie begründet; die Änderung steht in `bewertung.aenderung_zur_vormeldung`.“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": "tests/pipeline/kontext.test.ts: Steuerungsblock bei v2-Profil mit Vormeldung nennt das Feld statt des Kennsatzes.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-17",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.10.2 (Z. 217)",
+          "ist": "Bei jeder Änderung an Teil A vermerkt der Profilverlauf je Arbeitsanweisung, ob sie geprüft wurde, welche Fassung zugrunde lag"
+        },
+        {
+          "datei": "profile/lead-beispiel/CHANGELOG.md",
+          "stelle": "2.10.0 (Z. 17), 2.9.0 (Z. 26)",
+          "ist": "Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie verweisen auf Kodierleitfaden und Teil A …)"
+        },
+        {
+          "datei": "profile/lead-thueringen/CHANGELOG.md",
+          "stelle": "2.10.0, 2.9.0 (Z. 12, 19)",
+          "ist": "Geteilte SOP-Sammelmappe 3.29.0: A.5, A.10.3 und Gültigkeitsstand in Teil A."
+        }
+      ],
+      "beobachtung": "Widerspruch: A.10.2 verlangt im Profilverlauf je Arbeitsanweisung Prüfung, zugrunde gelegte Fassung und Anpassungsbedarf; die Einträge des Beispielprofils zu den inhaltlichen Teil-A-Änderungen (Sammelmappe 3.28.0 und 3.29.0) nennen keine Fassungen, das Landesprofil (teilt Teil A, eigene Arbeitsanweisungen) hat keinen Prüfvermerk. Gegenbeispiel mit Fassung: 2.1.0 (Z. 70: „Erfassung 2.1.0“). Bedingung: Änderung an Teil A. Auswirkung: Prüfnachweis ohne Fassungsbezug, für das Landesprofil fehlend. Maßgeblich: Teil A, A.10.2. Prüfweg: statisch (grep „Arbeitsanweisungen geprüft“); kein Test erzwingt das; Ergebnis: bestätigt. Herkunft: Commits 0baa784 und 28dc78b vom 02.12.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Vermerke 2.9.0 und 2.10.0 beider Profile um Fassungen ergänzen (Landesprofil: Vermerk neu). Abnahme: Jeder Profilverlaufseintrag zu einer Teil-A-Änderung nennt je Arbeitsanweisung die Fassung.",
+        "neuer_text": "„Arbeitsanweisungen geprüft (Erfassung <Fassung>, Verdichtung <Fassung>, Kurzfassung <Fassung>): kein Anpassungsbedarf (…)“ – Fassungen aus den Dateiköpfen zum jeweiligen Stand einsetzen"
+      },
+      "folgeaenderungen": [
+        "profile/lead-thueringen/CHANGELOG.md"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": "tests/profil: Profil-CHANGELOG-Einträge, die eine geänderte Fassung von Teil A nennen, enthalten je Arbeitsanweisung eine Fassungsangabe.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-18",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "evaluation/README.md",
+          "stelle": "Tests (Z. 37)",
+          "ist": "`tests/evaluation/` prüft nur, dass Fälle, Ergebnisse, das Befundregister und die Prüfsteine ihren Schemata entsprechen."
+        },
+        {
+          "datei": "tests/evaluation/gegenpruefung.test.ts",
+          "stelle": "Z. 182–474",
+          "ist": "Anfragen je Anbieter, Kostenbremse, Kennzahlen und Deutung der KI-Gegenprüfung an konstruierten Fällen"
+        }
+      ],
+      "beobachtung": "Widerspruch: Das README der Evaluation beschränkt tests/evaluation/ auf Schemaprüfungen; seit 02.12.2026 prüft gegenpruefung.test.ts Werkzeug und Auswertung der KI-Gegenprüfung (ohne KI-Aufruf), wie docs/TESTS.md Z. 65 und evaluation/gegenpruefung/README.md beschreiben. Bedingung: Stand ab Commit 05de7b4. Auswirkung: Drei Beschreibungen desselben Testordners widersprechen sich; der Umfang wird unterschätzt. Maßgeblich: Tests. Prüfweg: statisch; Ergebnis: bestätigt. Herkunft: Satz aus 2878b96 vom 24.10.2026; unrichtig spätestens seit 05de7b4 vom 02.12.2026.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Satz an den Umfang anpassen. Abnahme: evaluation/README.md nennt die Gegenprüfung unter tests/evaluation/.",
+        "neuer_text": "`tests/evaluation/` prüft ohne KI-Aufruf Fälle, Pläne, Ergebnisse, das Befundregister und die Prüfsteine gegen ihre Schemata, die Musterfassung Ilka und seit 02.12.2026 Werkzeug und Auswertung der KI-Gegenprüfung (`gegenpruefung.test.ts`, siehe [gegenpruefung/README.md](gegenpruefung/README.md))."
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Dokumentation)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    },
+    {
+      "id": "GK-2026-W51-19",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "README.md",
+          "stelle": "Profile (Z. 95)",
+          "ist": "17 ergänzende Themen- und Querschnittsbausteine (C01–C17)"
+        },
+        {
+          "datei": "README.md",
+          "stelle": "Werkzeuge (Z. 111, 117)",
+          "ist": "Mindestwerten für src/kern, src/pipeline, src/anbieter · nur Profil-, Kern- und Evaluationstests"
+        },
+        {
+          "datei": "README.md",
+          "stelle": "Prüfung und Veröffentlichung (Z. 126)",
+          "ist": "Browsertests nur, wenn die Änderung mehr als reine Inhalte (Dokumentation, SOP, Bewertungsfälle) betrifft"
+        }
+      ],
+      "beobachtung": "Widerspruch: Vier Ist-Angaben des README sind überholt: Es gibt 18 Bausteine C01–C18 (profile/lead-beispiel/sop/teil-c/); die Abdeckung schließt src/forschung ein (vite.config.ts Z. 110); test:inhalt umfasst auch tests/format (package.json Z. 20); Bewertungsfälle lösen seit 0.7.2 die Browsertests aus (scripts/pruefumfang.mjs, IN_DER_APP; docs/TESTS.md Z. 33 ist nachgezogen). Bedingung: aktueller Stand. Auswirkung: Leser erhalten falsche Angaben zu Umfang und Prüfung. Maßgeblich: Dateien und Konfiguration. Prüfweg: statisch; Ergebnis: bestätigt. Herkunft: überwiegend vor dem Bezugscommit (C18: f4a09b2 vom 04.11.2026; Bewertungsfälle in der App seit 0.7.2); nur kursorisch geprüft.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Vier Angaben nachziehen. Abnahme: Die genannten README-Zeilen stimmen mit sop/teil-c, vite.config.ts, package.json und scripts/pruefumfang.mjs überein.",
+        "neuer_text": "Z. 95: „18 ergänzende Themen- und Querschnittsbausteine (C01–C18)“ · Z. 111: „… Mindestwerten für src/kern, src/pipeline, src/forschung, src/anbieter“ · Z. 117: „# nur Profil-, Kern-, Evaluations- und Formattests (schnell, …)“ · Z. 126: „… Browsertests nur, wenn die Änderung mehr als reine Inhalte (Dokumentation, SOP) betrifft; Bewertungsfälle und ihr Material bettet die App ein …“"
+      },
+      "folgeaenderungen": [
+        "CHANGELOG.md (Dokumentation)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": "tests/dokumente: Zahl der Bausteine im README gleich der Zahl der Dateien unter profile/lead-beispiel/sop/teil-c/.",
+      "pruefung": {
+        "status": "offen",
+        "anmerkung": ""
+      }
+    }
+  ],
+  "unauffaellig": [
+    "npm test grün (2119 bestanden, 1 übersprungen).",
+    "Darstellungsdateien aller Profile: alle Feldpfade existieren im Schema; pflicht entspricht required; Rollen, nur_wenn, reihenfolge und titel_feld auflösbar.",
+    "Zusammenstellungen und erzeugte Schemata in formate/lead-meldung-v2 aktuell (Test); Herkunft und Prüfsummen der eingebetteten Fremdschemata (Thessa, KSNV, KRITIS-LEAD) stimmen (Tests).",
+    "Hinweiscodes in docs/ haben eine Entsprechung im Code; npm-Skripte, Workflows und Dateiverweise in den geprüften Dokumenten lösen auf.",
+    "Kennzahlen in docs/FORSCHUNGSPROGRAMM.md stimmen mit Ergebnisberichten und Plänen überein; Summen in docs/UEBERFUEHRUNG.md gehen auf.",
+    "Regeländerungen Kodierleitfaden 2.2.0–2.5.0 (D3–D8, Tendenz, Warnung) ohne Widerspruch in Teil A, Arbeitsanweisungen, Hilfetexten und meldung-v2.js; Landesprofil weicht nur landesbezogen ab.",
+    "Alle seit 94a5dac neuen Testdateien haben eine Zeile in docs/TESTZUORDNUNG.md.",
+    "Weitere Beobachtung: Änderungsverlauf von docs/AUSTAUSCH.md ist nicht nach Fassungen geordnet (0.10 vor 0.7, 0.4 am Ende).",
+    "Weitere Beobachtung: Steuerungsblock S1 (kontext.ts Z. 241) und Regel R2 in s1.ts zur Verdichtung mit heutigem Stichtag wirken uneinheitlich; Text älter als der Bezugscommit, nicht vertieft.",
+    "Weitere Beobachtung: Fortschreibung im Steuerungsblock nennt nur „teilung“; die Zusammenführung von Sachverhalten der Vormeldung (Kodierleitfaden 8.2) regelt er nicht – Lücke, kein Widerspruch."
+  ]
+}
