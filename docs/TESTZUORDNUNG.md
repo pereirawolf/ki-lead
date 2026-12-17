@@ -1593,3 +1593,21 @@ Soll unabhängig vom Code: Befunddatei `ki-lead-befund_offen_2026-W49.json` mit 
 | NATIV.md nennt den Bereich der Einstellungen (Ausnahme entfällt) | Nachzug der Dokumentation › DK-2026-W49-06 … | `tests/dokumente/doku-nachzug.test.ts` |
 
 Die übrigen Doku-Befunde (OB-2026-W49-02, -05 bis -11) ändern nur Dokumente; `automatisierbar` ist dort entweder nicht gesetzt oder als Wächter allgemein (etwa Speicherschlüssel in DATENSCHUTZ.md) nicht Teil der Freigabe.
+
+## SOP-Fassungen als Tags (Entscheidung des Herausgebers vom 17.12.2026)
+
+Soll unabhängig vom Code: Entscheidung des Herausgebers vom 17.12.2026 (nur Tags, keine ZIP-Dateien im Repository und keine Releases; bisherige Fassungen rückwirkend; ohne neue Fassung keine Sicherung).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Oberste Fassung eines SOP-Verlaufs, auch zweistellig; „Unveröffentlicht“ zählt nicht | SOP-Fassungen: Verlauf lesen › oberste Fassung … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Tagname `sop/<profil>/<fassung>` und Nachricht mit Fassung, Datum und Commit | SOP-Fassungen: Verlauf lesen › Tagname und Nachricht | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Je Fassung ein Tag auf ihrem ersten Stand; Stände ohne Verlauf zählen nicht | SOP-Fassungen: Planung › je Fassung ein Tag … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Ohne neue Fassung kein Tag; bestehende Tags bleiben, Abweichung als Hinweis | SOP-Fassungen: Planung › ohne neue Fassung … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Hinweise zu Änderung ohne neue Fassung, Rückkehr zu einer Fassung und Fassungen ohne eigenen Stand | SOP-Fassungen: Planung › Hinweise … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Lauf in einem Repository: Probelauf legt nichts an, Anlegen rückwirkend mit Datum des Commits, zweiter Lauf ohne neue Fassung legt nichts an | SOP-Fassungen: Lauf in einem Repository › legt fehlende Tags an … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Workflow startet nach Änderungen an SOP-Ordnern auf main oder von Hand, Probelauf voreingestellt | Workflow „SOP-Fassungen sichern“ › startet … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Nur Tags: Schreibrecht nur im Job „tags“, keine Releases, keine Stückliste, kein Zenodo | Workflow „SOP-Fassungen sichern“ › legt nur Tags an … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Artefakt nur aus einem bestehenden Tag und nach Prüfung der Angabe | Workflow „SOP-Fassungen sichern“ › stellt eine gesicherte Fassung … | `tests/ci/sop-fassungen.test.ts` (neu) |
+
+Mitgeführt mit geändertem Soll: `tests/ci/actions.test.ts` (TP-2026-W44-36: fünf Workflow-Dateien, 22 Einbindungen).
