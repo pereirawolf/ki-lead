@@ -70,7 +70,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Zeitfenster:** Eine amtliche Aufforderung zu „unverzüglichem“ Handeln wird im Maßnahmen- und Empfehlungstext wiedergegeben, nicht als Datum im Kennsatz (A.4, Fristgrundlage). Liegen Hinweise vor, dass Leitstellen, Alarmierung oder Warnmittel konkret verwundbar oder angegriffen sind, gilt A.7.3; Gegenstand der Weitergabe ist die bevölkerungsschutzrelevante Folge, nicht die Wiederverteilung einer Warnung, die den zuständigen Stellen vorliegt.
 
-**Offenlassen:** D2 ohne belastbare Personenzahl; D4 ohne belegte externe Unterstützung; D5 ohne Prognose für den gewählten Zielzustand.
+**Offenlassen:** D2 ohne belastbare Personenzahl; D4 ohne Beleg zu eingesetzter externer Hilfe oder zu ihrer Herkunft (Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe, A.2 D4); D5 ohne Prognose für den gewählten Zielzustand.
 
 ### 4. Darstellung
 

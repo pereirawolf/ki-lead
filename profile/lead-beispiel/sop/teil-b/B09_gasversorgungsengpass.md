@@ -51,7 +51,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Beurteilung/Tendenz:** Eine Frühwarnstufe begründet für sich keine erhebliche Lage; maßgeblich sind belegte oder konkret prognostizierte Folgen für die Bevölkerung. Preisentlastung, Speicheranstieg und Verbesserung der Versorgung sind verschiedene Befunde. Stabilität ist keine Entwarnung, aber ein möglicher tatsächlicher Zustand.
 
-**Offenlassen:** D2 ohne direkt betroffenen Personenkreis; D4 ohne Mobilisierung; D5 ohne konkrete Engpass- oder Wiederherstellungsperspektive.
+**Offenlassen:** D2 ohne direkt betroffenen Personenkreis; D4 ohne Beleg zu eingesetzter externer Hilfe oder zu ihrer Herkunft (Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe, A.2 D4); D5 ohne konkrete Engpass- oder Wiederherstellungsperspektive.
 
 ### 4. Darstellung
 
