@@ -119,7 +119,7 @@ Die Meldung folgt `LEAD-Meldung-v2` (Gültigkeitsstand). Was strukturiert erfass
 | `Abweichende Bewertung:` | `bewertung.abweichende_bewertungen` (Stelle, Stufe, Grund, Ursache, klärende Information, Belege) | eine andere Stelle bewertet denselben Sachverhalt erkennbar anders (A.7.2) | Land X „kritisch“, Grund „landesweiter Bezugsraum“, Ursache „Bezugsraum“ |
 | `Abschluss im Lagebild:` | `bewertung.abschluss` (Ende, offen bleibende Punkte, Nachsorge) | letzte Nennung eines Sachverhalts (A.8.2) | Ende 05.10.2026; offen „Trinkwasserfreigabe in zwei Ortsteilen“; Nachsorge „Gesundheitsamt Y“ |
 
-Redaktionscheck und Management Summary werten die Fristen je Eintrag aus (Zeitpunkt, Kalendertag oder unbekannt, Bedingung).
+Redaktionscheck und Management Summary werten die Fristen je Eintrag aus. Für `bis` sind Kalendertag oder Zeitpunkt maßgeblich. Eine Bedingung ergänzt die Zeitangabe.
 
 **Fristgrundlage.** Eine qualitative Dringlichkeitsangabe wie „unverzüglich“ begründet für sich kein Kalenderdatum und keine Uhrzeit; ohne belegten Termin steht sie in der Empfehlung mit Bedingung oder Prüfanlass, und eine Frist wird nicht künstlich angelegt. Eine eigene Prüf- oder Wiedervorlagefrist der meldenden Stelle wird als deren Vorschlag mit eigener Grundlage gekennzeichnet und nicht der Warnquelle zugeschrieben. Liegt eine Anforderung oder Frist einer anderen Stelle vor (etwa eines Betreibers), übernimmt die Frist sie oder begründet in `grundlage`, warum sie später liegt. Akuter Handlungsbedarf wartet nicht auf die nächste Lagebild-Ausgabe (A.1 Nr. 1, A.7.3).
 
@@ -130,7 +130,7 @@ Fakten und Hypothesen getrennt · Aussage und Beleg passen zusammen · jeder Ver
 Zusätzlich drei Prüffragen:
 
 1. **Kernaussage:** Erkennt ein Empfänger aus der Kernaussage, warum er sich jetzt damit befassen sollte, ohne die Ereignisbeschreibung lesen zu müssen?
-2. **Zeitfenster:** Liegt ein zeitgebundener Prüf-, Abstimmungs- oder Vorbereitungsbedarf vor? Wenn ja: Bis wann wird welche Information benötigt, und worauf stützt sich dieses Zeitfenster? Ergebnis als Frist (`handlungsbedarf.fristen`, beschriftet „Handlungsrelevant bis“, A.4). Liegt der Zeitpunkt vor der nächsten Lagebild-Ausgabe, gilt A.7.3. D5 bleibt Zeit bis Zielzustand und wird nicht als Dringlichkeitsskala genutzt.
+2. **Zeitfenster:** Liegt ein zeitgebundener Prüf-, Abstimmungs- oder Vorbereitungsbedarf vor? Wenn ja: Bis wann wird welche Information benötigt, und worauf stützt sich dieses Zeitfenster? Nur bei belegtem Kalendertag oder Zeitpunkt eine Frist in `handlungsbedarf.fristen` anlegen. Andernfalls die Dringlichkeit nach A.4 „Fristgrundlage“ mit Bedingung oder Prüfanlass in der Empfehlung festhalten. Liegt der Zeitpunkt vor der nächsten Lagebild-Ausgabe, gilt A.7.3. D5 bleibt Zeit bis Zielzustand und wird nicht als Dringlichkeitsskala genutzt.
 3. **Wirkungskette:** Ist bei einer bewertungsrelevanten Folgekette die entscheidende Verbindung benannt – einschließlich des Puffers, der die Folgewirkung derzeit aufhält, und wann er voraussichtlich erschöpft ist (Kodierleitfaden D6)?
 
 Danach die Querschnittsprüfungen nach A.9 (Bedarfsdeckung, besondere Bedarfe, Warnlage, Lagefeststellung und Hilfe, Falschinformation) als kurze Relevanzprüfung.
