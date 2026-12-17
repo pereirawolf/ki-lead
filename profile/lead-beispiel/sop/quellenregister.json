@@ -2462,6 +2462,22 @@
         "sop/teil-c/C18_besondere-belange-schutzbedarfe.md"
       ],
       "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBK-CB-ENTWARNUNG",
+      "url": "https://www.bbk.bund.de/SharedDocs/Pressemitteilungen/DE/2025/11/pm-25-cell-broadcast-entwarnung.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "BBK: Cell Broadcast: Entwarnung jetzt möglich – Warnsystem wird kontinuierlich ausgebaut",
+      "dokumentstand": "Pressemitteilung vom 25.11.2025",
+      "zweck_und_pruefgrenze": "C11/R3: technische Möglichkeit einer Entwarnung über Cell Broadcast (in Warnstufe 3); kein Nachweis eines Versands oder Empfangs im Einzelfall.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 17.12.2026 ohne Prüfsumme; Datum und Abschnitt „Abweichende Warnstufe bei Entwarnung“ abgeglichen (EG-2026-W51-25)",
+      "offene_nachpruefung": "Bei Produktänderung aktuellen Funktionsstand prüfen; für das Ereignis die konkrete Warnung oder Entwarnung mit Stand belegen.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
     }
   ],
   "offene_schwerpunkte": [
