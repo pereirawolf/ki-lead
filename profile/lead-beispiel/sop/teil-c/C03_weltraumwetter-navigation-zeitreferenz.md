@@ -12,10 +12,11 @@ art_zuordnung: ["Sonstiges", "KRITIS-Ausfall", "Stromausfall / Blackout"]
 art_hinweis: "„Sonstiges“ bei Frühwarnung; „KRITIS-Ausfall“ oder „Stromausfall / Blackout“ nur bei entsprechendem Wirkungseintritt"
 anschluss: "B17, B08, B12; C11 bei Funk-, TK- oder Warnbezug; C13 bei Navigationsbezug im Verkehr; B14 oder B15 nur nach entsprechendem Befund zur Ursache"
 zweck: "Trennung von Vorwarnsignal und tatsächlicher Funktionsstörung bei Weltraumwetter."
-version: "1.1.2"
+version: "1.1.3"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "20.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
+quellen_geprueft_am: "17.12.2026 – neuer BKG-Einstieg (amtliche Weiterleitung laut externem Gutachten; eigener Abruf nicht möglich) und WESIS; keine aktuelle Fachwarnung geprüft (EG-2026-W51-27)"
 naechste_pruefung_faellig: "31.03.2027"
 bisherige_kennung: "N15"
 bisherige_ids: ["baustein-n15"]

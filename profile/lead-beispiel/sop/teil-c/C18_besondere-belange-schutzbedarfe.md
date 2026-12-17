@@ -12,11 +12,13 @@ art_zuordnung: []
 art_hinweis: "stets die Ereignisart des Anlasses (A.1 Nr. 7); C18 fügt weder Ereignisart noch Sachverhalt hinzu und wird nie allein geführt"
 anschluss: "C09 für die medizinisch-pflegerische Versorgung; C16 für Evakuierung, Schutzunterbringung und Betreuung; C11 für Warnkanäle; B10, C14, C15 bei eigener Versorgungsfrage; B13 bei Aufnahmezusammenhang"
 zweck: "Durchgehende Prüfung, ob die Lagebewältigung den unterschiedlichen Voraussetzungen der Menschen gerecht wird: besondere Belange, eigene Möglichkeiten, Eignung der Maßnahmen, Nebenfolgen und Handlungsbedarf."
-version: "1.0.0"
+version: "1.1.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
+quellen_geprueft_am: "17.12.2026 – UN-BRK Art. 11 (abgestimmte Übersetzung) und Hitzeschutzplan für Gesundheit des BMG, Abschnitt C.4, gezielt abgeglichen (EG-2026-W51-24)"
 naechste_pruefung_faellig: "31.03.2027"
+pruefausloeser: "Neufassung oder Fortschreibung des Hitzeschutzplans für Gesundheit; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 ```
 
 ### 1. Anwendungsbereich und Befassungsanlässe

@@ -12,11 +12,12 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie", "KRITIS-Ausfall"]
 art_hinweis: "„Gesundheitliche Lage / Epidemie“ mit ausdrücklich benanntem Tiergesundheits- bzw. Zoonosebezug, auch ohne Humanerkrankung; „KRITIS-Ausfall“ nur bei belegtem eigenständigem Funktionsausfall"
 anschluss: "B11; C07 bei humaner Infektionslage, C09/C10 bei medizinischen Folgen, C13 Transport, C14 Lebensmittelversorgung, C15 bei Sanitär- oder Entsorgungsfolgen"
 zweck: "Getrennte Erfassung von veterinärfachlicher Lage, humaner Exposition, Kapazitätsbindung und Versorgungsfolgen."
-version: "1.2.0"
+version: "1.3.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "20.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 naechste_pruefung_faellig: "31.03.2027"
+pruefausloeser: "Änderung der Durchführungsverordnung (EU) 2018/1882 oder der Verordnung (EU) 2016/429; Rückblick nach A.8.3"
 bisherige_kennung: "N10"
 bisherige_ids: ["baustein-n10"]
 ```

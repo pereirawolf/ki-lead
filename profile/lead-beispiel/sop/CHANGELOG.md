@@ -10,13 +10,65 @@ Dieser Verlauf führt ausschließlich SOP-Änderungen. Änderungen an Kodierleit
 
 | Datei oder Ordner | Fassung | Status |
 |---|---|---|
-| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.29.0 vom 02.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
-| `quellenregister.json` | Stand 20.11.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
-| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.29.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
+| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.30.0 vom 17.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
+| `quellenregister.json` | Stand 17.12.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
+| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.30.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
 | `archiv/SOP-LEAD_Sammelmappe_v2.0.1.md` | 2.0.1 vom 19.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v2.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe_v2.0.md`; SHA-256 `f2ebf614ea54cf977173d0026f2ee2e501467b53646fac2c25b5a089289a9b93`) |
 | `archiv/SOP-LEAD_Sammelmappe_v1.0.1.md` | 1.0.1 vom 17.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v1.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe.md`; SHA-256 `6c4d27a42845758661ae285837585373f8122e5481e4017b61d929dddb4b0626`) |
 
 **Kennungen in älteren Einträgen:** Einträge bis Fassung 2.0.1 nennen die damaligen Nummern („SOP 08“, „N05“); die Zuordnung zu B01–B17 und C01–C17 steht in der Konkordanz der README. Historische Angaben in Meldungen und Review-Dokumenten werden nicht umgeschrieben.
+
+## [3.30.0] – 17.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51.json` (Konsolidierung dreier externer KI-Gutachten zum Prüfauftrag vom 17.12.2026, Commit `749b610`; jeder Vorschlag am Repository und, soweit extern, an der Quelle nachgeprüft), vom Herausgeber am 17.12.2026 freigegeben: 23 Befunde angenommen, 8 angepasst, EG-2026-W51-30 und -33 abgelehnt. Zweite Stelle: berichtigte Rechtsvoraussetzungen, Klarstellungen in Teil A und neue fachliche Inhalte; Kodierleitfaden, Darstellungsdatei, Arbeitsanweisungen und Schema unverändert.
+
+### Geändert – Rechtsgrundlagen
+
+- **B07, Abschnitt 2 (Einordnung nach Störfallrecht):** Mitteilungspflichtige Ereignisse nach § 19 Abs. 1 und Anhang VI Teil 1 vollständig, einschließlich der Mindestdauer von mehr als zwei Stunden (Ziffer I Nr. 2 Buchst. e, f) und der Gründe nach Ziffer II und III; ergänzende Mitteilung unverzüglich, spätestens innerhalb einer Woche (EG-2026-W51-01). Erledigungsnachweis: Tabelle „Einordnung nach Störfallrecht“.
+- **B09, Abschnitt 2 (Rechtlicher Prüfpfad):** Lastverteilung der BNetzA nur im Aufgabenbezug nach § 4 Abs. 3 EnSiG, im Übrigen § 4 Abs. 5; Anwendbarkeit der GasSV nach § 7 Abs. 2 einschließlich des Falls nach § 2a EnSiG (EG-2026-W51-02).
+- **C17, Abschnitt 2 (Rechtszustände) und R6:** Feststellung des Spannungsfalls, besondere Zustimmung und Anwendung aufgrund eines Bündnisbeschlusses getrennt; Art. 115a Abs. 2 bis 4 und Art. 35 Abs. 3 GG vollständig (EG-2026-W51-04).
+- **B11, Abschnitt 2 (Tabelle):** Epidemische Lage nach § 5 Abs. 1 IfSG mit drohender oder stattfindender Ausbreitung (Satz 6 Nr. 2), Aufhebung und Frist von drei Monaten nach der jeweils letzten Feststellung (EG-2026-W51-05).
+- **B15, Abschnitt 2 (Meldestufen):** § 32 BSIG mit Unverzüglichkeitsgebot, Monatsfrist ab der Meldung nach Nr. 2 und Zusatzangaben bei tatsächlicher oder möglicher Auswirkung auf eine kritische Anlage (EG-2026-W51-06); Information nach § 36 Abs. 2 BSIG nach dem tatsächlichen Absender eingeordnet (EG-2026-W51-09).
+- **B11 und C07:** erkennbare Zugehörigkeit zu einer Erkrankungshäufung nach § 11 Abs. 1 Nr. 1 Buchst. e IfSG statt „Ausbruchsgeschehen“; Übermittlung über die Landesbehörde an das RKI (EG-2026-W51-08).
+- **C10, Abschnitt 2 und R6:** Maßnahmen nach § 52b Abs. 3d AMG auch bei drohendem Lieferengpass; Veröffentlichungen nach Abs. 3c vollständig (EG-2026-W51-10).
+
+### Geändert – Teil A und Kodierhinweise
+
+- **A.3, Zeitbezug einer Zahl:** Eine Prognose, die t0 einschließt, belegt für sich weder Eintritt noch Fortbestand einer Wirkung; für die Restdauer gilt Kodierleitfaden D5 (EG-2026-W51-07).
+- **A.1 Nr. 2, Verweistabelle:** Zeilen B01, B03, B06, B07, B09 und B14 um die Bausteine ergänzt, die diese SOPs im Text bereits nennen (EG-2026-W51-11); Zeile B01 zusätzlich C18 (EG-2026-W51-31).
+- **A.3, Weitergabebeschränkungen:** Verwendungsgrenze für eingestufte Inhalte und personenbezogene Daten als gemeinsame Regel; B14 bleibt die Fundstelle für Sicherheitslagen (EG-2026-W51-12).
+- **A.4 und A.5 Nr. 2:** Eine Frist wird nur mit belegtem Kalendertag oder Zeitpunkt angelegt, sonst Empfehlung mit Bedingung oder Prüfanlass (EG-2026-W51-13).
+- **A.8.3:** Rückblick vergleicht den belegten Eingang der Information mit `erstmals_gemeldet`; Datenstand und Veröffentlichung getrennt (EG-2026-W51-14).
+- **A.2 und B08:** Hinweise zum Offenlassen von D5 setzen den Prüfpunkt „Erreichter Zielzustand“ voraus; B08 nennt die Prognose für die gewählte Versorgungsfunktion (EG-2026-W51-15).
+- **B03/R5, B09 und B15 (Offenlassen):** D4 nach Herkunftsort; Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe (EG-2026-W51-16).
+- **B06 und B13:** D2 an die Achsenregel gebunden, nicht an eine offene Versorgungslücke (EG-2026-W51-17).
+- **B12, Abschnitt 1, und C14 (`anschluss`):** Ursachenverweise nur bei belegtem oder fachbehördlich benanntem Zusammenhang (EG-2026-W51-18).
+
+### Geändert – fachliche Inhalte
+
+- **C16:** Prüfpunkte zu D1, D3, D6, D7/D8 und Beurteilung, Abschnitt 4 ausformuliert, R1 und R3 nach Soll und Vollzug getrennt; Status bleibt Inhaltsgerüst (EG-2026-W51-19).
+- **B12:** Vorfallsmeldung nach § 18 KRITIS-Dachgesetz (in Kraft seit 17.03.2026) als Verfahrensstand; Fachgrundlagen-Block (EG-2026-W51-20).
+- **B02/R2:** Sturmflutklassen der Ostsee (BSH) und Hinweis auf gleichlautende Klassen an Nord- und Ostsee (EG-2026-W51-21).
+- **C18, Abschnitt 5:** Fachgrundlagen UN-Behindertenrechtskonvention Art. 11 und Hitzeschutzplan für Gesundheit des BMG, Abschnitt C.4; Sendai-Rahmenwerk bleibt Kandidat (EG-2026-W51-24).
+- **C11/R3:** Warnung, Aktualisierung und Entwarnung je Kanal; Entwarnung über Cell Broadcast als Fachgrundlage (EG-2026-W51-25).
+- **C08:** Typologietabelle der Seuchenkategorien A bis E nach Durchführungsverordnung (EU) 2018/1882 (EG-2026-W51-29).
+- **B01/R7:** vertiefend C18 (EG-2026-W51-31). **B08/R6:** Leitfrage nach vorliegenden Markt-, Last- und Frequenzdaten (EG-2026-W51-32).
+
+### Geändert – Quellen und Prüftermine
+
+- **B09, Abschnitt 5:** Prüfvermerk der Saisonprüfung vom 17.12.2026 (EU-Kommissionsvorschlag COM(2026) 1150, Gasreserve-Entwurf, Frühwarnstufe, Notfallplan in der Fassung 2023); offene Punkte (1) und (2) fortgeschrieben; nächste Prüfung 30.09.2027 mit Prüfauslösern Gasreserve-Gesetz und EU-Verordnung (EG-2026-W51-03; erledigt FW-2026-W49-02).
+- **B10:** UBA-Empfehlung mit Titel und Stand; Fundstellen §§ 63, 67 TrinkwV und WasSiG (EG-2026-W51-22).
+- **C01:** PDF-Download der AVV ANoPl-Bund wieder abrufbar; offener Punkt gestrichen. KP-2026-W43-17 bleibt bis 31.12.2026 zurückgestellt (EG-2026-W51-23).
+- **C03/R1:** BKG-Einstieg auf die Zieladresse der amtlichen Weiterleitung umgestellt (S040 historisch, `ersetzt_durch`); WESIS-Eintrag fortgeschrieben (EG-2026-W51-27).
+- **C17 und C13:** Fundstellen KZV, WasSiG und VerkSiG (EG-2026-W51-28).
+- **Quellenregister:** S003 bereinigt (EG-2026-W51-26); neue Einträge KRITISDACHG-4, KRITISDACHG-18, BSH-OSTSEE, TRINKWV-63, TRINKWV-67, WASSIG, UNBRK, BMG-HITZESCHUTZPLAN, BBK-CB-ENTWARNUNG, BKG-WELTRAUMWETTER, KZV, VERKSIG, EU2018-1882; Nachprüfungen vom 17.12.2026 im Feld `prueftiefe`; Stand 17.12.2026.
+- **Teil A, Gültigkeitsstand:** Sammelmappe 3.30.0. Köpfe der geänderten SOPs und Bausteine (`version`, `stand`, `quellen_geprueft_am` nur für die nachgeprüften Stellen), Tabelle „Dateien in diesem Ordner“ und `README.md` nachgezogen, Lesefassung neu erzeugt.
+- **A.10.2, geprüft:** Die Arbeitsanweisungen verweisen auf A.3, A.4, A.8.3 und den Kodierleitfaden und wiederholen die geänderten Regeln nicht; kein Anpassungsbedarf. Kodierleitfaden und Darstellungsdatei unverändert.
+
+### Nicht übernommen
+
+- NOAA-Weltraumwetterskalen als Typologietabelle in C03 (EG-2026-W51-30): NOAA ist eine nationale Stelle der USA; A.1 Nr. 8 lässt sie nicht als Fachgrundlage zu.
+- Adresse der BNetzA-Gaslage ohne „www“ als Ausweichweg (EG-2026-W51-33): dieselbe Quelle, kein Ausweichweg.
 
 ## [3.29.0] – 02.12.2026
 

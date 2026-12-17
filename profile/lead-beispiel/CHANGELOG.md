@@ -8,6 +8,13 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.11.0 – 17.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51.json` (Konsolidierung dreier externer KI-Gutachten zur SOP-Sammelmappe, Commit `749b610`), vom Herausgeber am 17.12.2026 freigegeben: 31 Befunde umgesetzt, EG-2026-W51-30 und -33 abgelehnt. Zweite Stelle: berichtigte Rechtsvoraussetzungen und neue fachliche Inhalte in der Sammelmappe; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
+
+- **SOP-LEAD-Sammelmappe 3.30.0:** Rechtsvoraussetzungen in B07, B09, B11, B15, C07, C10 und C17 berichtigt; Teil A (A.1 Nr. 2, A.2, A.3, A.4, A.5, A.8.3) klargestellt; C16, B12, B02, C18, C11 und C08 erweitert; Saisonprüfung B09 mit Prüfvermerk; Quellenregister fortgeschrieben. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie verweisen auf Teil A und den Kodierleitfaden und wiederholen die geänderten Regeln nicht). Kodierleitfaden, Darstellungsdatei, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.10.0 – 02.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_ki-gegenpruefung_2026-W49.json` (Auswertung der KI-Gegenprüfung menschlicher Radar-Kodierungen, Commit `fe03ec9`), vom Herausgeber am 02.12.2026 freigegeben: alle drei Befunde, GP-2026-W49-01 Variante A. Zweite Stelle: geänderte Kodierregel und SOP-Regeln; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.

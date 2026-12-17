@@ -9,13 +9,13 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Gasversorgungsengpass (angespannte Versorgung, Stufen des Notfallplans Gas, regionale Einschränkungen, Anlagenstörungen)"
 art_vorschlag: ["Gasversorgungsengpass"]
 zweck: "Reproduzierbare Beobachtung der Gasversorgungslage von Frühwarnsignalen bis zu Versorgungseinschränkungen und ihrer Folgen für Wärme, Strom und Industrie."
-version: "2.2.1"
+version: "2.3.0"
 status: "Beispielfassung"
-stand: "30.10.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "21.10.2026 – Teilprüfung: nationale Normen und BNetzA-Lagebewertung direkt eingesehen; EU-Rahmen, Planfassung und Landesumsetzung offen (Abschnitt 5)"
-naechste_pruefung_faellig: "31.12.2026"
-pruefausloeser: "vor jeder Heizperiode (Rechtsrahmen und amtliche Stufe prüfen); Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
+quellen_geprueft_am: "17.12.2026 – Saisonprüfung (Prüfvermerk in Abschnitt 5, EG-2026-W51-03): BNetzA-Lagebewertung vom 16.12.2026, §§ 4 EnSiG und 7 GasSV am Normtext, Kommissionsvorschlag COM(2026) 1150 und Gasreserve-Entwurf über amtliche Dokumentenserver, Planfassung über das Quellenregister; Landesumsetzung offen. Vorher: 21.10.2026 – Teilprüfung: nationale Normen und BNetzA-Lagebewertung direkt eingesehen"
+naechste_pruefung_faellig: "30.09.2027"
+pruefausloeser: "vor jeder Heizperiode (Rechtsrahmen und amtliche Stufe prüfen); Verkündung des Gesetzes zur Einführung einer Gasreserve zur Krisenvorsorge; Erlass der EU-Verordnung zur Energieversorgungssicherheit im Strom- und Gassektor (COM(2026) 1150); Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 bisherige_kennung: "09"
 bisherige_ids: ["sop-09"]
 ```
