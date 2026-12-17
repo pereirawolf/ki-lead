@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Wintersturm / Schnee / Eis (Starkschneefall, Eisregen, Glatteis, Eislast, extreme Kälte)"
 art_vorschlag: ["Wintersturm / Schnee / Eis"]
 zweck: "Reproduzierbare Erfassung winterlicher Extremwetter- und Kältelagen mit Folgen für Verkehr, Energie- und Wärmeversorgung sowie Erreichbarkeit."
-version: "2.3.1"
+version: "2.4.0"
 status: "Beispielfassung"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "01.10.2027"
@@ -50,7 +50,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Beurteilung/Tendenz:** Ende des Schneefalls oder der Kälte belegt keine wiederhergestellte Erreichbarkeit oder Wärmeversorgung; ggf. Übergang zu B02 bei Tauwetter.
 
-**Offenlassen:** D2 ohne belegte direkte Versorgungslücke; D5 ohne Wiederherstellungsangabe.
+**Offenlassen:** D2 ohne tragfähigen Personenbeleg nach A.2 D2 (bei Räumungen wegen Schnee- oder Eislast den Vollzug nach A.3 prüfen); D5 ohne Wiederherstellungsangabe.
 
 ### 4. Darstellung
 

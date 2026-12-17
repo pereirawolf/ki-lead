@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Stromausfall / Blackout (großflächiger oder langandauernder Netzausfall)"
 art_vorschlag: ["Stromausfall / Blackout"]
 zweck: "Reproduzierbare Erfassung großflächiger oder langandauernder Stromausfälle, ihrer Ersatzversorgung und ihrer zeitverzögerten Kaskadeneffekte."
-version: "2.2.1"
+version: "2.3.0"
 status: "Beispielfassung"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "22.10.2026 – Art. 18 VO (EU) 2017/1485 und § 13 EnWG am Normtext gelesen; Rechercheeinstiege 26.09.2026 teilweise, Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -49,7 +49,7 @@ Die Systemzustände dieser Tabelle sind keine Ereignisarten, Radarstufen oder SO
 | R3 | Welche kritischen Dienste sind bereits eingeschränkt? | Lagemeldungen (A.3); Wasserversorger, TK-Anbieter, Kliniken | R/I; D6 | Folgen setzen zeitverzögert ein (Notstrom-, Wasser-, Akkureserven). |
 | R4 | Trägt die bewertungsentscheidende Ersatzversorgung die benötigte Funktion, und wie lange? | Betreibermeldungen (A.3); Kliniken, Wasserversorger; [BBK Stromausfall](https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Stromausfall/stromausfall_node.html) (Hintergrund) | R/M; D5/D6 | Unter realer Last? Angeschlossen und in Betrieb? Wer betreibt und wartet sie? Wie lange reicht verfügbarer Kraftstoff, und kann rechtzeitig nachversorgt werden (C12)? Vorhanden, betriebsbereit, eingesetzt und wirksam getrennt halten; Nennlaufzeit ist keine gesicherte Reichweite; keine pauschalen 24-/72-Stunden-Annahmen. |
 | R5 | Welche Mobilisierung und Warnung bestehen? | [Warnportal des Bundes](https://warnung.bund.de/) und herausgebende Behörde; anlassbezogen; GMLZ, THW | M; D4 | Herkunft der eingesetzten Aggregate/Kräfte für D4 maßgeblich; Bedarfsdeckung nach A.9.1. |
-| R6 | Welche Netz- und Systemeinordnung ist hilfreich? | [SMARD](https://www.smard.de/); ENTSO-E-Transparenzplattform; BNetzA | L/R | Markt- und Frequenzdaten ersetzen keine Störungs- und Wiederaufbaumeldung und keine Feststellung des Systemzustands durch den Übertragungsnetzbetreiber. |
+| R6 | Welche Markt-, Last- und Frequenzdaten liegen zur Einordnung des Ausfalls vor, und mit welchem Stand? | [SMARD](https://www.smard.de/); ENTSO-E-Transparenzplattform; BNetzA | L/R | Markt- und Frequenzdaten ersetzen keine Störungs- und Wiederaufbaumeldung und keine Feststellung des Systemzustands durch den Übertragungsnetzbetreiber. |
 | R7 | Wie ist der Stand von Netzwiederaufbau und Wiederzuschaltung, welche Anlaufstellen für die Bevölkerung sind betriebsfähig? | Betreibermeldungen (A.3); Lagemeldungen (A.3) | L/M; D5 | Teilwiederversorgung ≠ Folgenbeseitigung; Anlaufstellen nur bei belegtem Betrieb nennen. |
 
 ### 3. Auswertung: Prüfpunkte
@@ -63,7 +63,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Beurteilung/Tendenz:** Dauer und Folgekette tragen die Beurteilung, nicht die Ausfallleistung: ein kurzer flächiger Ausfall ohne Folgen kann geringfügig, ein lokaler mehrtägiger erheblich sein. Teilwiederversorgung bei erschöpften Reserven ist nur begrenzte Entspannung.
 
-**Offenlassen:** D2 ohne Personengrundlage; D5 ohne Betreiberprognose; fehlende Statusmeldungen nicht als Ende des Ausfalls lesen.
+**Offenlassen:** D2 ohne Personengrundlage; D5 bei noch nicht erreichtem Ziel ohne tragfähige Prognose zur gewählten Versorgungsfunktion (A.2 D5); fehlende Statusmeldungen nicht als Ende des Ausfalls lesen.
 
 ### 4. Darstellung
 

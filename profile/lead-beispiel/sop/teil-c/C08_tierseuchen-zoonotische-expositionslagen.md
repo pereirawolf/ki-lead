@@ -12,11 +12,12 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie", "KRITIS-Ausfall"]
 art_hinweis: "„Gesundheitliche Lage / Epidemie“ mit ausdrücklich benanntem Tiergesundheits- bzw. Zoonosebezug, auch ohne Humanerkrankung; „KRITIS-Ausfall“ nur bei belegtem eigenständigem Funktionsausfall"
 anschluss: "B11; C07 bei humaner Infektionslage, C09/C10 bei medizinischen Folgen, C13 Transport, C14 Lebensmittelversorgung, C15 bei Sanitär- oder Entsorgungsfolgen"
 zweck: "Getrennte Erfassung von veterinärfachlicher Lage, humaner Exposition, Kapazitätsbindung und Versorgungsfolgen."
-version: "1.2.0"
+version: "1.3.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "20.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 naechste_pruefung_faellig: "31.03.2027"
+pruefausloeser: "Änderung der Durchführungsverordnung (EU) 2018/1882 oder der Verordnung (EU) 2016/429; Rückblick nach A.8.3"
 bisherige_kennung: "N10"
 bisherige_ids: ["baustein-n10"]
 ```
@@ -32,6 +33,18 @@ bisherige_ids: ["baustein-n10"]
 ### 2. Erfassung: Prüffragen
 
 **Veterinär- und Datenprofil:** Erreger soweit bestätigt, Tierart bzw. Population (Wildtier, gehaltenes Tier), Raum, Befundstatus und Datenstand benennen. Verdachtsfund, positiver Einzelbefund, betroffener Bestand, amtlich festgestellter Ausbruch und angeordnete Bestandsmaßnahme getrennt erfassen. Infizierte, verendete, untersuchte und von Maßnahmen betroffene Tiere sind verschiedene Größen und werden nicht mit der Zahl der Ausbrüche oder Betriebe addiert; kumulierte und aktive Fälle sowie historische und aktuelle Meldungen unterscheiden. Vor dem Vergleich verschiedener Meldesysteme oder Karten Raum, Stichtag und Ausbruchsdefinition prüfen; Nachmeldungen oder Systemdifferenzen sind nicht automatisch Ausbreitung oder Widerspruch. Eine fehlende Meldung ist kein Nachweis der Seuchenfreiheit.
+
+**Seuchenkategorien nach EU-Tiergesundheitsrecht.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die Durchführungsverordnung (EU) 2018/1882 ordnet jede gelistete Seuche je Tierart einer oder mehreren Kategorien nach Art. 9 Abs. 1 der Verordnung (EU) 2016/429 zu (z. B. Maul- und Klauenseuche A+D+E). Die Kategorie aus der geltenden Fassung oder der Angabe der Veterinärbehörde übernehmen, nicht aus dem Seuchennamen ableiten. Im Meldungstext mit Fachgrundlage schreiben, z. B. „Seuche der Kategorie A (Durchführungsverordnung (EU) 2018/1882)“.
+
+| Stufe bzw. Kategorie (Fachgrundlage) | Fallgruppe | Abgrenzung für die Befassung |
+|---|---|---|
+| A | Gelistete Seuche, die normalerweise nicht in der Union auftritt und bei Nachweis unmittelbare Tilgungsmaßnahmen erfordert | Bestandsmaßnahmen und Sperrzonen gehen hier am ehesten mit Personal-, Logistik- und Beseitigungsbedarf einher (R3, R4); die Kategorie belegt weder diesen Bedarf noch ein Humanrisiko. |
+| B | Gelistete Seuche, die in allen Mitgliedstaaten mit dem Ziel der Tilgung bekämpft werden muss | Wie A nur bei belegtem Unterstützungs- oder Versorgungsbezug. |
+| C | Gelistete Seuche, die für einige Mitgliedstaaten von Belang ist; Maßnahmen gegen die Ausbreitung in seuchenfreie Gebiete oder Gebiete mit Tilgungsprogramm | Status des betroffenen Gebiets mit Stelle und Stand nennen; kein Schluss auf das Bundesgebiet. |
+| D | Maßnahmen gegen die Ausbreitung beim Eingang in die Union oder bei Verbringungen zwischen Mitgliedstaaten | Verbringungsbeschränkungen sind keine Versorgungslücke (Absatz „Maßnahmenraum und Versorgung“, C14). |
+| E | Überwachung innerhalb der Union | Überwachungs- und Meldestatus; für sich kein Befassungsanlass. |
+
+Die Kategorien dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen; sie sagen nichts über das zoonotische Potenzial.
 
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
@@ -71,5 +84,9 @@ Nach B11. „Lage & Ereignis“: veterinärer Befund nach Population, Raum, Stat
 ### 5. Ansprechstellen und Pflege
 
 **Ansprechstellen:** Veterinärbehörden der Länder und örtlich zuständige Stellen für Feststellung, Maßnahmen und Tierkörperbeseitigung · FLI für Fachbewertung und Tierseucheninformation · Gesundheitsbehörden und RKI für humane Fragen · zuständige Arbeitsschutz- und betriebsärztliche Stellen für Aufgaben mit Expositionsbezug · Betreiber von Diagnostik, Transport, Beseitigung, Lebensmittelverarbeitung und Versorgung zur eigenen Leistung (B). Fachquelle, hoheitliche Anordnung und Betreiberstatus nach A.3 trennen; keine Gesamtzuständigkeit einer Bundesfachstelle unterstellen.
+
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- Verordnung (EU) 2016/429 (Tiergesundheitsrecht), Art. 9, und [Durchführungsverordnung (EU) 2018/1882](https://eur-lex.europa.eu/eli/reg_impl/2018/1882) (Kategorien gelisteter Seuchen, in der jeweils geltenden Fassung) – tragen die Tabelle der Seuchenkategorien. Sperrzonen und Bekämpfungsmaßnahmen im Einzelnen (Delegierte Verordnung (EU) 2020/687, Tiergesundheitsgesetz) vor Verwendung am Normtext prüfen (A.6).
 
 **Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden. Pflegefunktion, Meldewege, die Schnittstelle zwischen Veterinär-, Gesundheits- und Arbeitsschutzbehörden und Prüfanlässe organisationsspezifisch festlegen. Übungsfälle zu nicht zoonotischer Seuche mit Kapazitätsbedarf, beruflicher Exposition ohne Erkrankung, bestätigtem Humanfall und längerem Beseitigungs- oder Versorgungsnachlauf.

@@ -9,11 +9,11 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "KRITIS-Ausfall (sektorübergreifend oder in Sektoren ohne eigene SOP)"
 art_vorschlag: ["KRITIS-Ausfall"]
 zweck: "Reproduzierbare Erfassung von Ausfällen kritischer Versorgungsfunktionen in Sektoren ohne eigene SOP (z. B. Telekommunikation, Verkehr, Finanzwesen, Ernährung, Abwasser) und sektorübergreifender Kaskaden; Dach für die Bausteine C11 und C12 bis C15."
-version: "2.1.0"
+version: "2.2.0"
 status: "Beispielfassung"
-stand: "21.10.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
+quellen_geprueft_am: "17.12.2026 – KRITISDachG §§ 4, 18 am Normtext gelesen (EG-2026-W51-20); Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
 pruefausloeser: "Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema; Änderung des KRITIS-Rechtsrahmens"
 bisherige_kennung: "12"
@@ -22,13 +22,15 @@ bisherige_ids: ["sop-12"]
 
 ### 1. Anwendungsbereich und Befassungsanlässe
 
-**Umfasst / grenzt ab von:** Ausfall oder wesentliche Einschränkung kritischer Dienstleistungen einschließlich mehrerer Sektoren. Für Strom, Gas und Trinkwasser gelten vorrangig B08–B10, für medizinisch-pflegerische Versorgung und Arzneimittel B11 mit C09/C10; B12 kommt hinzu, wenn eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht, nicht allein wegen des KRITIS-Bezugs (A.1 Nr. 2, Funktionsdach). Ursachen zusätzlich über B15/B16. Kritische Dienstleistungen werden funktional geprüft, auch wenn der formale regulatorische Status eines Betreibers ungeklärt ist; der Rechtsstatus wird nicht selbst festgestellt, und eine gesetzliche Betreiberregistrierung ist kein Aufnahmekriterium. Vertiefung über Bausteine: Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit C11 · Kraftstoff und Wärme C12 · Verkehr und kritische Logistik C13 · Lebensmittel C14 · Abwasser, Sanitärhygiene und Entsorgung C15; Zahlungsverkehr bis zur Ausarbeitung eines Bausteins in dieser SOP. Beispiel dafür: großflächiger Ausfall von Mobilfunk und Notruf; bundesweite Störung des Zahlungsverkehrs. Beispiel dagegen: kurze Störung eines Dienstes mit Ausweichmöglichkeit.
+**Umfasst / grenzt ab von:** Ausfall oder wesentliche Einschränkung kritischer Dienstleistungen einschließlich mehrerer Sektoren. Für Strom, Gas und Trinkwasser gelten vorrangig B08–B10, für medizinisch-pflegerische Versorgung und Arzneimittel B11 mit C09/C10; B12 kommt hinzu, wenn eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht, nicht allein wegen des KRITIS-Bezugs (A.1 Nr. 2, Funktionsdach). Ursache nur bei belegtem oder fachbehördlich benanntem Zusammenhang über die passende SOP prüfen. Für B15 und B16 die jeweilige Abgrenzung in Abschnitt 1 beachten. Kritische Dienstleistungen werden funktional geprüft, auch wenn der formale regulatorische Status eines Betreibers ungeklärt ist; der Rechtsstatus wird nicht selbst festgestellt, und eine gesetzliche Betreiberregistrierung ist kein Aufnahmekriterium. Vertiefung über Bausteine: Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit C11 · Kraftstoff und Wärme C12 · Verkehr und kritische Logistik C13 · Lebensmittel C14 · Abwasser, Sanitärhygiene und Entsorgung C15; Zahlungsverkehr bis zur Ausarbeitung eines Bausteins in dieser SOP. Beispiel dafür: großflächiger Ausfall von Mobilfunk und Notruf; bundesweite Störung des Zahlungsverkehrs. Beispiel dagegen: kurze Störung eines Dienstes mit Ausweichmöglichkeit.
 
 **Befassungsanlässe:** Lagemeldung eines Landes · Betreiber- oder Aufsichtsmitteilung · Ausfall von Notrufnummern · Monitoring: Störungsmeldungen der Betreiber und VOST-Auswertung.
 
 ### 2. Erfassung: Prüffragen
 
 **Funktionsprofil (vor der Detailrecherche):** Dienstleistung · benötigte Qualität bzw. Menge · betroffener Raum · Ausfallbeginn · tatsächlicher Leistungsgrad · zeitliche Tragfähigkeit von Ausweichlösungen · Wiederanlauf.
+
+**Vorfallsmeldung nach dem KRITIS-Dachgesetz als Verfahrensstand.** Betreiber kritischer Anlagen melden Vorfälle über die gemeinsame Meldestelle von BBK und BSI (§ 18 Abs. 1 KRITISDachG): Erstmeldung unverzüglich, spätestens 24 Stunden nach Kenntnis, bei andauerndem Vorfall aktualisiert; ausführlicher Bericht spätestens einen Monat nach Kenntnis. Die Meldung nennt unter anderem Zahl und Anteil der Betroffenen, bisherige und voraussichtliche Dauer und das betroffene Gebiet (Abs. 2); das sind Betreiberangaben (B). Pflichtmeldungen sind in der Regel nicht öffentlich; wird eine Meldung bekannt, wird sie als Verfahrensstand mit Quelle und Datum dokumentiert (wie B15, Absatz „Meldestufen“). Informiert das BBK die Öffentlichkeit oder verpflichtet es den Betreiber dazu (Abs. 9), ist die behördliche Information Kategorie A. Meldepflicht, Registrierung und Sektorzuordnung (§ 4) bestimmen weder Aufnahme noch Radarwert (A.6 Fachgrundlagen); andere gesetzliche Meldepflichten, etwa nach § 32 BSIG, bestehen daneben.
 
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
@@ -66,4 +68,9 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Ansprechstellen:** Betroffene Betreiber und Sektoraufsicht · BSI (IT-Bezug) · BBK (sektorübergreifende Grundlagen) · Lagezentren der Länder
 
-**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Rechtsrahmen (KRITIS-Dachgesetz, BSI-Gesetz in der Fassung der NIS-2-Umsetzung) fallbezogen nur als amtlich geprüfter Kontext verwenden; Pflichten und Schwellen daraus sind keine Radar- oder Aufnahmekriterien.
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- KRITIS-Dachgesetz (KRITISDachG, in Kraft seit 17.03.2026): [§ 4 Geltungsbereich, Sektoren](https://www.gesetze-im-internet.de/kritisdachg/__4.html), [§ 18 Meldewesen für Vorfälle](https://www.gesetze-im-internet.de/kritisdachg/__18.html) – tragen den Absatz „Vorfallsmeldung“ und R1. Erheblichkeit und Schwellen (§ 5 und die dazu erlassene Rechtsverordnung) sind vor Verwendung am Normtext zu prüfen.
+- BSI-Gesetz in der Fassung der NIS-2-Umsetzung: Meldepflichten bei IT-Sicherheitsvorfällen wie in B15.
+
+**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Pflichten und Schwellen des KRITIS-Rechts sind keine Radar- oder Aufnahmekriterien; weitere Vorschriften fallbezogen nur als amtlich geprüfter Kontext verwenden.

@@ -12,11 +12,12 @@ art_zuordnung: ["KRITIS-Ausfall", "Cyberangriff / IT-Sicherheitsvorfall"]
 art_hinweis: "„KRITIS-Ausfall“ bei belegtem Ausfall oder wesentlicher Einschränkung einer kritischen Dienstleistung; „Cyberangriff / IT-Sicherheitsvorfall“ bei belegtem Vorfall oder als Prüfhilfe zu B15 bei begründeter Vorsorgebefassung"
 anschluss: "B12, B15; C18 für die Nutzbarkeit von Warnung und Information bei besonderen Belangen"
 zweck: "Getrennte Erfassung von Netzzugang, Notrufvermittlung, Leitstelle, BOS-Funk, Warnung und Informationsversorgung."
-version: "1.2.3"
+version: "1.3.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "21.10.2026 – BBK „So werden Sie gewarnt“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)"
+quellen_geprueft_am: "17.12.2026 – BBK-Pressemitteilung zur Entwarnung über Cell Broadcast gezielt abgeglichen (EG-2026-W51-25); 21.10.2026 – BBK „So werden Sie gewarnt“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)"
+pruefausloeser: "Änderung der amtlichen Produktinformation zur Warnung oder Entwarnung über Cell Broadcast"
 naechste_pruefung_faellig: "31.03.2027"
 bisherige_kennung: "N02"
 bisherige_ids: ["baustein-n02"]
@@ -40,7 +41,7 @@ bisherige_ids: ["baustein-n02"]
 |---|---|---|---|---|
 | R1 | Welche Funktion ist seit wann in welchem Raum eingeschränkt: 110/112, Telefonie, Daten, Leitstelle, BOS-Funk oder Warnkanal? | Betreibermeldungen (A.3); Leitstellen; Lagemeldungen (A.3) | L; D1 | Teilstörung ≠ Totalausfall; Funktion einzeln benennen. |
 | R2 | Welche Trägernetze und gemeinsamen Abhängigkeiten sind betroffen? | Betreibermeldungen (A.3); BNetzA (Telekommunikation) | R/I; D6 | Gemeinsame Abhängigkeiten (Strom, Transportnetz, IT-Dienstleister) belegen. |
-| R3 | Sind Auslösung, Übertragung und tatsächliche Erreichbarkeit einer Warnung zu unterscheiden? | [BBK: So werden Sie gewarnt](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html); herausgebende Behörde | R/M | Ausgelöst ≠ übertragen ≠ wahrgenommen (A.9.3). |
+| R3 | Welche Warnung, Aktualisierung oder Entwarnung ist je Kanal für welches Gebiet und wann belegt? Was ist über Übertragung und Wahrnehmung bekannt? | [BBK: So werden Sie gewarnt](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html); herausgebende Behörde | R/M | Warnung und Entwarnung getrennt prüfen (A.9.3). Die technische Möglichkeit der Entwarnung über Cell Broadcast belegt keinen Versand im Einzelfall. |
 | R4 | Welche amtlich kommunizierten Alternativen sind tatsächlich erreichbar und wie belastbar? | Lagemeldungen (A.3); zuständige Gefahrenabwehrbehörde | M | Ersatzkontakte nur mit bestätigter Erreichbarkeit und Zuständigkeit wiedergeben; keine ungeprüften Notrufalternativen veröffentlichen. |
 | R5 | Welche Folgen bestehen für Rettung, häusliche Versorgung, Warnung und Lageübermittlung? | Lagemeldungen (A.3) | R; D6/D7 | Anrufversuche sind keine Zahl individuell betroffener Personen; aus fehlenden Anrufen folgt keine Schadensfreiheit. |
 | R6 | Welche Entstörprognose und welche Reserven sind belegt? | Betreibermeldungen (A.3) | M/R; D5 | Akku- und Notstromreserven mit Reichweite nur nach Betreiberangabe. |
@@ -60,5 +61,9 @@ Nach B12, unter B15 nach dessen Darstellung; je Funktion (öffentliche Schutzinf
 ### 5. Ansprechstellen und Pflege
 
 **Ansprechstellen (funktional):** Betroffene Telekommunikationsanbieter und Netzbetreiber zur eigenen Leistung (B) · BNetzA (Telekommunikation, Aufsicht) · Leitstellen und Träger des Rettungsdienstes bzw. der Polizei zu Notrufannahme und Leitstellenbetrieb (A) · für den BOS-Digitalfunk zuständige Stellen des Landes und BDBOS · Warnzentralen der Länder, BBK (MoWaS) und herausgebende Behörde zu Warnauslösung und -übertragung · zuständige Behörde zu amtlichen Informationsangeboten. Zuständigkeiten landes- und fallbezogen prüfen; keine Kontaktdaten in der Beispielfassung.
+
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- BBK: [Cell Broadcast: Entwarnung jetzt möglich – Warnsystem wird kontinuierlich ausgebaut](https://www.bbk.bund.de/SharedDocs/Pressemitteilungen/DE/2025/11/pm-25-cell-broadcast-entwarnung.html), Pressemitteilung vom 25.11.2025, Abschnitt „Abweichende Warnstufe bei Entwarnung“ – trägt R3: Die Mitteilung belegt die Einführung der Funktion; Versand und Erreichbarkeit im betroffenen Gebiet sind fallbezogen nachzuweisen.
 
 **Offene Punkte:** Zuständige Ansprechstellen für BOS-Funk und Leitstellen organisationsspezifisch festlegen. Ebenso festlegen, welche amtlichen Informationsangebote im Referenzraum für Schutzinformation und Hilfszugang erforderlich sind, welche Ersatzkanäle bestehen und über welche etablierten Melde- und Abstimmungswege der Funktionsstatus zu erfahren ist, ohne der Koordinierungsstelle Betriebs- oder Aufsichtsaufgaben zuzuschreiben.

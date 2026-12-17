@@ -12,9 +12,9 @@ art_zuordnung: ["Migrationslage", "Sonstiges"]
 art_hinweis: "vorrangig die Ereignisart des Anlasses, ohne Beschränkung auf die hier genannten Werte (A.1 Nr. 7); „Migrationslage“ nur bei Flucht- bzw. Aufnahmezusammenhang; „Sonstiges“ nur, falls kein passender Ursachenwert besteht"
 anschluss: "Ursachen-SOP des Anlasses; B13 bei Flucht- oder Aufnahmezusammenhang; C09 für klinische und pflegerische Verlegung und Versorgung; B10, C14, C15 bei eigener Wasser-, Ernährungs- oder Sanitärlücke; C13 bei kritischer Transportfunktion; C18 bei besonderen Belangen der Betroffenen"
 zweck: "Einheitliche Erfassung von Schutzbedarf, Transport, nutzbarer Unterkunft, Pflege und Versorgung unabhängig vom Anlass."
-version: "1.2.2"
+version: "1.3.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "21.10.2026 – BBK „Mobile Betreuungsmodule 5.000“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -36,24 +36,30 @@ bisherige_ids: ["baustein-n03"]
 
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
-| R1 | Wie viele Personen sollen sich schützen, selbstständig ausweichen oder unterstützt transportiert werden, jeweils mit Stand und Überschneidung? | Lagemeldungen (A.3) | L/R; D2 | Betroffene, registrierte, transportierte und untergebrachte Personen nicht addieren (A.3 Zählregeln). |
+| R1 | Wie viele Personen sollen sich schützen, selbstständig ausweichen oder unterstützt transportiert werden? Wie viele sind zu t0 nachweislich evakuiert, verlegt oder untergebracht, jeweils mit Stand und Überschneidung? | Lagemeldungen (A.3) | L/R; D2 | Soll und Vollzug trennen. Überschneidungen nach A.3 prüfen. Den Schutzbedarf allein nicht als Vollzug zählen. |
 | R2 | Welche Hilfe ist für Menschen in Einrichtungen und zu Hause nötig und tatsächlich verfügbar? | Lagemeldungen (A.3); Einrichtungsträger (B) | R/M | Selbstrettungsfähigkeit, Transport, Aufnahmeort und Betreuung (A.9.2). |
-| R3 | Sind Unterkünfte betrieben, erreichbar und für den Bedarf geeignet; welche Aufnahmefähigkeit bleibt frei? | Lagemeldungen (A.3); [BBK: Betreuungsmodule](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Betreuung-Zivilschutz/Mobile-Betreuungsmodule-5000/mobile-betreuungsmodule-5000_node.html) (Hintergrund) | R/M; D4 | Geplante, betriebene und belegte Plätze trennen. |
+| R3 | Sind Unterkünfte betrieben, erreichbar und für den Bedarf geeignet; welche geeigneten Plätze sind noch frei und woher kommt die bereits eingesetzte externe Betreuungshilfe? | Lagemeldungen (A.3); [BBK: Betreuungsmodule](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Betreuung-Zivilschutz/Mobile-Betreuungsmodule-5000/mobile-betreuungsmodule-5000_node.html) (Hintergrund) | R/M; D4 | Geplante, betriebene und belegte Plätze trennen. |
 | R4 | Sind Wasser, Sanitärversorgung, Ernährung, medizinisch-pflegerische Leistungen und soziale Betreuung gesichert? | Lagemeldungen (A.3) | R; D6 | Bedarfsdeckung nach A.9.1. |
 | R5 | Welche offiziellen Informationen erreichen die Betroffenen, welche Barrieren bleiben? | Herausgebende Behörde; Lagemeldungen (A.3) | R/M | Warnlage nach A.9.3. |
 | R6 | Welche Rückkehrkriterien, mittelfristigen Unterbringungs- und Nachsorgebedarfe bestehen? | Zuständige Gefahrenabwehrbehörde | M; D5 | Aufhebung der Evakuierung ≠ Rückkehrfähigkeit aller Betroffenen. |
 
 ### 3. Auswertung: Prüfpunkte
 
+- **D1:** Raum, in dem die Schutzmaßnahme tatsächlich vollzogen oder Unterkunft verloren ist; Warn-, Planungs- und Räumungsgebiet ohne belegten Vollzug nicht übernehmen (Kodierleitfaden D1). Aufnahmeorte außerhalb dieses Raums werden im Text genannt (A.3, Zuordnung zum Raum).
 - **D2:** unmittelbar Betroffene nach Kodierleitfaden D2 und A.3 Zählregeln: tatsächlich Evakuierte, Verlegte oder Untergebrachte und Menschen mit belegtem Unterkunftsverlust, jeweils mit Stand und Überschneidung; bei Schutz in Gebäuden nur bei belegter Beeinträchtigung von Gesundheit oder Grundversorgung. Nicht gezählt werden die Bevölkerung des Räumungs- oder Warngebiets und vorsorglich benannte Zielgruppen.
+- **D3:** Bewertete Funktion nennen: Anordnung der Schutzmaßnahme, Betrieb von Unterkunft und Betreuung oder überörtliche Aufnahme- und Transportkoordination; die anordnende Stelle trägt nicht automatisch Unterbringung und Betreuung (Kodierleitfaden D3).
 - **D4:** Herkunft tatsächlich eingesetzter Transport- und Betreuungskräfte.
 - **D5:** Zielzustand benennen (Rückkehr, gesicherte Zwischenunterbringung, Ende der Betreuung).
+- **D6:** Belegte Kopplung an Wasser, Sanitärversorgung, Verpflegung, medizinisch-pflegerische Leistung oder Transport der Unterkunft (R4); eine eingerichtete Unterkunft ist für sich keine Kopplung.
+- **D7/D8:** Entscheidungsrelevante Lücken zu Zahl, Verbleib und Bedarf der Betroffenen nach Kodierleitfaden. Vollzogene Räumung und Rückkehr sind Wechsel des Lagezustands; fortgeschriebene oder bereinigte Registrierzahlen allein sind keine Dynamik.
+
+**Beurteilung/Tendenz:** Nach Bedarfsdeckung (A.9.1) und Tragfähigkeit von Unterkunft, Betreuung und Personal über die erwartete Dauer; die Zahl der Evakuierten allein legt die Beurteilung (A.4) nicht fest. Die Aufhebung einer Anordnung ist erst mit belegter Rückkehrfähigkeit Entspannung.
 
 **Offenlassen:** D2 ohne tragfähigen Beleg – gezählte Personen, bestätigte Mindestzahl oder Schätzbandbreite innerhalb einer Stufe nach A.2 (die Bevölkerung des Räumungsgebiets ist keine Zahl der Evakuierten); D5 ohne benannten Zielzustand und tragfähige Prognose – ein Rückkehrkriterium oder ein Plan ist keine Prognose.
 
 ### 4. Darstellung
 
-Nach der Dach-SOP; Schutzmaßnahme, betroffene Gruppen, Unterkunft und Rückkehr getrennt darstellen.
+Nach der Dach-SOP. „Lage & Ereignis“: Schutzmaßnahme mit anordnender Stelle, Gebiet, Beginn und Vollzugsstand; Personengruppen mit Stand und Überschneidung. „Risiken & Auswirkungen“: ungedeckter Transport-, Unterkunfts- oder Betreuungsbedarf und Tragfähigkeit über die erwartete Dauer. „Maßnahmen & Handlungsempfehlungen“: betriebene Unterkünfte und eingesetzte Kräfte mit Status, zuständig adressierter Klärungsbedarf. „Abhängigkeiten & Interdependenzen“: Versorgung der Unterkünfte und Bindung gemeinsamer Ressourcen (A.7.4). Die Kernaussage beantwortet: Wer ist tatsächlich untergebracht oder noch zu schützen, was trägt wie lange, und welche Abstimmung ist erforderlich? Neubewertung bei geändertem Räumungsgebiet, erschöpfter Aufnahme- oder Betreuungskapazität, verlängerter Dauer oder Rückkehrfreigabe. Fristen nach A.4, akuter Schutzbedarf nach A.7.3. Abschluss erst mit geklärter Rückkehr oder gesicherter Anschlussunterbringung (A.8.2). Keine Personenlisten; Standorte von Unterkünften mit besonderem Schutzbedarf nicht nennen (C18).
 
 ### 5. Ansprechstellen und Pflege
 

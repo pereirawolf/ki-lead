@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Migrationslage (Aufnahme-, Unterbringungs- und Versorgungslage Schutzsuchender)"
 art_vorschlag: ["Migrationslage"]
 zweck: "Reproduzierbare Beobachtung von Schutz-, Unterbringungs- und Versorgungsbedarfen im Zusammenhang mit Fluchtbewegungen, soweit der Bevölkerungsschutz berührt ist; Maßstab ist die Bedarfsdeckung."
-version: "2.0.2"
+version: "2.1.0"
 status: "Beispielfassung"
-stand: "21.10.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -40,7 +40,7 @@ bisherige_ids: ["sop-13"]
 
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
-- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Ohne belegte Versorgungslücke offen.
+- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Aus Belegung oder freier Kapazität allein folgt kein D2-Wert. Unterkunft und gesundheitliche Folgen nach A.3 und A.2 D2 gesondert prüfen.
 - **D3:** Aufnahme und Unterbringung überwiegend Länder/Kommunen, Registrierung und Verteilung teils Bund – je Aspekt begründen.
 - **D4:** Kernachse: tatsächlich mobilisierte überörtliche Unterstützung nach Herkunftsraum; ob sie ausreicht, nach A.9.1.
 

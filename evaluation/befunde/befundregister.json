@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-07",
+  "stand": "2026-12-17",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -5874,7 +5874,7 @@
       "agent": "fristenwaechter",
       "befunddatei": "ki-lead-befund_fristen_2026-W49.json",
       "commit": "404d1a84fa9ec02eb93a76e1569314946f386304",
-      "entschieden_am": "2026-12-01",
+      "entschieden_am": "2026-12-17",
       "dringlichkeit": "niedrig",
       "fundstellen": [
         {
@@ -5887,9 +5887,9 @@
         }
       ],
       "kurz": "B09 bis zum Fälligkeitstermin 31.12.2026 sachlich prüfen: EU-Rahmen, Fassung Notfallplan Gas, Gasreserve-Entwurf und amtliche Stufe; Ergebnis als Prüfvermerk.",
-      "status": "zurueckgestellt",
-      "grund": "Gasreserve-Entwurf noch im Bundesratsverfahren; sachliche Prüfung von B09 als eigener Quellenlauf in KW 51, vor dem Fälligkeitstermin 31.12.2026 (Entscheidung des Herausgebers vom 01.12.2026). Vorgeschlagener Fristentest abgelehnt: hinge vom Tagesdatum ab.",
-      "wieder_vorlegen_ab": "2026-12-14"
+      "status": "umgesetzt",
+      "grund": "Saisonprüfung am 17.12.2026 mit EG-2026-W51-03 erledigt (Prüfvermerk in B09, Abschnitt 5; nächste Prüfung 30.09.2027). Zuvor zurückgestellt (Entscheidung vom 01.12.2026).",
+      "pr": 208
     },
     {
       "id": "KL-2026-W46-02",
@@ -6479,6 +6479,771 @@
       "kurz": "Gemeindeverbände suchbar und bei Auswahl in ihre Gemeinden aufgelöst (ohne doppelte), Name in die Beschreibung, Hinweis bei Verbandsschlüssel; erweitert die Entscheidung vom 21.11.2026.",
       "status": "umgesetzt",
       "pr": 205
+    },
+    {
+      "id": "EG-2026-W51-01",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Absatz „Einordnung nach Störfallrecht“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile „Störfall“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile „Meldepflichtiges Ereignis“"
+        }
+      ],
+      "kurz": "B07: Mitteilungskriterien nach § 19 und Anhang VI Teil 1 der 12. BImSchV vollständig (Mindestdauer, Ziffern II und III, ergänzende Mitteilung unverzüglich).",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-02",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 2, „Rechtlicher Prüfpfad“"
+        }
+      ],
+      "kurz": "B09: Lastverteilung der BNetzA nur im Aufgabenbezug nach § 4 Abs. 3 EnSiG; Anwendbarkeit der GasSV nach § 7 Abs. 2 einschließlich Fall des § 2a EnSiG.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-03",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Offene Punkte“ (1)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Terminvermerk 30.10.2026“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Offene Punkte“ (2)"
+        }
+      ],
+      "kurz": "B09: Saisonprüfung als Prüfvermerk (EU-Vorschlag COM(2026) 1150, Gasreserve-Entwurf, Frühwarnstufe, Notfallplan 2023); nächste Prüfung 30.09.2027.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-04",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Absatz „Rechtszustände“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Katastrophennotstand"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Spannungsfall"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Bündnisfall"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Verteidigungsfall"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, C17/R6"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen, Grundgesetz"
+        }
+      ],
+      "kurz": "C17: Feststellung des Spannungsfalls, besondere Zustimmung und Bündnisbeschluss getrennt nachweisen; Art. 115a Abs. 2–4 und Art. 35 Abs. 3 GG vollständig.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-05",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "stelle": "Abschnitt 2, Tabelle „Amtliche Einstufungen“, Zeile epidemische Lage"
+        }
+      ],
+      "kurz": "B11: Epidemische Lage nach § 5 Abs. 1 IfSG mit drohender Ausbreitung, Aufhebung und Dreimonatsfrist richtig wiedergeben.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-06",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, Absatz „Meldestufen nach dem BSI-Gesetz“"
+        }
+      ],
+      "kurz": "B15: Meldestufen nach § 32 BSIG mit Unverzüglichkeit, Monatsfrist ab Meldung nach Nr. 2 und Bedingung für Zusatzangaben.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-07",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.3, Absatz „Zeitbezug einer Zahl“"
+        }
+      ],
+      "kurz": "A.3: Eine Prognose, die t0 einschließt, belegt keinen Ist-Wert; Restdauer nach Kodierleitfaden D5.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-08",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Erkrankungshäufung"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 1, „Umfasst / grenzt ab von“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 2, C07/R4"
+        }
+      ],
+      "kurz": "B11/C07: Erkrankungshäufung nach § 11 Abs. 1 Nr. 1 Buchst. e IfSG statt „Ausbruchsgeschehen“; Übermittlung über die Landesbehörde an das RKI.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-09",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, Satz zu § 36 Abs. 2 BSIG"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, B15/R1"
+        }
+      ],
+      "kurz": "B15: Information nach § 36 Abs. 2 BSIG nach dem tatsächlichen Absender einordnen (BSI A, Einrichtung B).",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-10",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile § 52b Abs. 3c"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile § 52b Abs. 3d"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, C10/R6"
+        }
+      ],
+      "kurz": "C10: Maßnahmen nach § 52b Abs. 3d AMG auch bei drohendem Lieferengpass; Veröffentlichungen nach Abs. 3c vollständig.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-11",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B01"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B06"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B14"
+        }
+      ],
+      "kurz": "A.1 Nr. 2: Verweistabelle um die in B01, B03, B06, B07, B09 und B14 genannten Bausteine ergänzen.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-12",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.3, Absatz „Weitergabebeschränkungen“"
+        }
+      ],
+      "kurz": "A.3: Verwendungsgrenze für eingestufte und personenbezogene Inhalte als gemeinsame Regel.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-13",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.4, Satz zur Auswertung der Fristen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.5 Nr. 2 „Zeitfenster“"
+        }
+      ],
+      "kurz": "A.4/A.5: Frist nur bei belegtem Kalendertag oder Zeitpunkt, sonst Empfehlung mit Bedingung oder Prüfanlass.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-14",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.8.3, Absatz nach den drei Fragen"
+        }
+      ],
+      "kurz": "A.8.3: Rückblick vergleicht den belegten Eingang mit erstmals_gemeldet; Datenstand und Veröffentlichung getrennt.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-15",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.2, Einleitungsabsatz"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "stelle": "Abschnitt 3, Offenlassen"
+        }
+      ],
+      "kurz": "A.2/B08: Offenlassen von D5 setzt den Prüfpunkt „Erreichter Zielzustand“ voraus; B08 Prognose zur gewählten Versorgungsfunktion.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-16",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B03_waldbrand.md",
+          "stelle": "Abschnitt 2, B03/R5"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, Offenlassen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 3, Offenlassen"
+        }
+      ],
+      "kurz": "B03/R5, B09, B15: D4 nach Herkunftsort; Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-17",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B06_wintersturm-schnee-eis.md",
+          "stelle": "Abschnitt 3, Offenlassen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B13_migrationslage.md",
+          "stelle": "Abschnitt 3, D2"
+        }
+      ],
+      "kurz": "B06/B13: D2 an die Achsenregel binden, nicht an eine offene Versorgungslücke.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-18",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 1, „Umfasst / grenzt ab von“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C14_lebensmittelversorgung.md",
+          "stelle": "Kopf, anschluss"
+        }
+      ],
+      "kurz": "B12/C14: Ursachenverweise nur bei belegtem oder fachbehördlich benanntem Zusammenhang (A.1 Nr. 2).",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-19",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D2"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D4"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D5"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 4"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 2, C16/R1"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 2, C16/R3"
+        }
+      ],
+      "kurz": "C16: Prüfpunkte D1, D3, D6, D7/D8 und Beurteilung, Abschnitt 4 ausformuliert; R1/R3 nach Soll und Vollzug getrennt.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-20",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 2, nach „Funktionsprofil“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "B12: Vorfallsmeldung nach § 18 KRITIS-Dachgesetz als Verfahrensstand; Fachgrundlagen-Block.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-21",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "stelle": "Abschnitt 2, B02/R2, Quelle"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "stelle": "Abschnitt 2, B02/R2, Stolperstelle"
+        }
+      ],
+      "kurz": "B02/R2: Sturmflutklassen der Ostsee und Hinweis auf gleichlautende Klassen an Nord- und Ostsee.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-22",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "B10/R6, Linktext"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen UBA"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen TrinkwV"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen WasSiG"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "B10: UBA-Empfehlung mit Titel und Stand; Fundstellen §§ 63, 67 TrinkwV und WasSiG.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-23",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen ANoPl-Bund"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "C01: PDF-Download der AVV ANoPl-Bund wieder abrufbar; offener Punkt gestrichen.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-24",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C18_besondere-belange-schutzbedarfe.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "C18: Fachgrundlagen UN-BRK Art. 11 und Hitzeschutzplan für Gesundheit, Abschnitt C.4; Sendai bleibt Kandidat.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-25",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Abschnitt 2, C11/R3"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Abschnitt 5, nach den Ansprechstellen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Kopf, quellen_geprueft_am"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "quellenregister.json, S045"
+        }
+      ],
+      "kurz": "C11/R3: Warnung, Aktualisierung und Entwarnung je Kanal; Entwarnung über Cell Broadcast als Fachgrundlage.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-26",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S003].zweck_und_pruefgrenze"
+        }
+      ],
+      "kurz": "Quellenregister S003: zweck_und_pruefgrenze an den wieder erreichbaren Stand angleichen.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-27",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 2, C03/R1"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S040]"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=BKG-WESIS].prueftiefe"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=BKG-WESIS].offene_nachpruefung"
+        }
+      ],
+      "kurz": "C03/R1: BKG-Einstieg auf die Zieladresse der amtlichen Weiterleitung; S040 historisch, WESIS-Eintrag fortgeschrieben.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-28",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, „Zivile Aufgabenfelder der Gesamtverteidigung“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen RRGV/KZV"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Sicherstellungsgesetze"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C13_verkehr-transport-logistik.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "C17/C13: Fundstellen der KZV, des WasSiG und des VerkSiG nachtragen.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-29",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "stelle": "Abschnitt 2, nach „Veterinär- und Datenprofil“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "stelle": "Abschnitt 5, vor Offene Punkte"
+        }
+      ],
+      "kurz": "C08: Typologietabelle der Seuchenkategorien A bis E nach Durchführungsverordnung (EU) 2018/1882.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-30",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 2, nach „Warn- und Messprofil“"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 5, Offene Punkte"
+        }
+      ],
+      "kurz": "C03: Typologietabelle der NOAA-Weltraumwetterskalen G, S, R.",
+      "status": "abgelehnt",
+      "grund": "Abgelehnt (Entscheidung des Herausgebers vom 17.12.2026): NOAA ist eine nationale Stelle der USA; A.1 Nr. 8 lässt sie nicht als Fachgrundlage zu."
+    },
+    {
+      "id": "EG-2026-W51-31",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B01_unwetter-sturm.md",
+          "stelle": "Abschnitt 2, B01/R7"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Zeile B01"
+        }
+      ],
+      "kurz": "B01/R7 und Verweistabelle: Anschluss an C18 bei besonderen Belangen.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-32",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "stelle": "Abschnitt 2, B08/R6"
+        }
+      ],
+      "kurz": "B08/R6: Leitfrage nach vorliegenden Markt-, Last- und Frequenzdaten mit Stand.",
+      "status": "umgesetzt",
+      "pr": 208
+    },
+    {
+      "id": "EG-2026-W51-33",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-17",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S059]"
+        }
+      ],
+      "kurz": "Quellenregister S059: Adresse ohne „www“ als Ausweichweg.",
+      "status": "abgelehnt",
+      "grund": "Abgelehnt (Entscheidung des Herausgebers vom 17.12.2026): dieselbe Quelle ohne „www“ ist kein Ausweichweg; vorübergehender HTTP 404 ist kein Linkdefekt."
     }
   ]
 }

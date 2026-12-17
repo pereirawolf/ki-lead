@@ -4,6 +4,12 @@ Profil-ID `lead.beispiel.thueringen`, Inhalte unter CC BY 4.0. Die jüngsten Än
 
 **Versionierung:** wie beim Beispielprofil der Koordinierungsstelle (Semantic Versioning). **Abgeleitete Dateien:** Schema, Darstellungsdatei, Kontakte, Arbeitsanweisungen und Kodierleitfaden entstehen mit `npm run profil:land` aus dem Beispielprofil (`scripts/landesprofil.mjs`); ein Test prüft, dass sie aktuell sind. Ändert sich eine dieser Dateien im Beispielprofil, wird das Landesprofil neu abgeleitet und hier mit einer neuen Version vermerkt. **SOP-Sammelmappe:** geteilt mit dem Beispielprofil; Änderungen stehen in dessen `sop/CHANGELOG.md`.
 
+## 2.11.0 – 17.12.2026
+
+Grundlage: wie Beispielprofil 2.11.0 (Konsolidierung externer Gutachten zur SOP-Sammelmappe, EG-2026-W51). Zweite Stelle wie dort.
+
+- **Geteilte SOP-Sammelmappe 3.30.0:** Rechtsvoraussetzungen berichtigt, Teil A klargestellt, Bausteine erweitert, Quellenregister fortgeschrieben. Abgeleitete Dateien unverändert.
+
 ## 2.10.0 – 02.12.2026
 
 Grundlage: wie Beispielprofil 2.10.0 (KI-Gegenprüfung menschlicher Radar-Kodierungen, GP-2026-W49-01 bis -03). Zweite Stelle wie dort.

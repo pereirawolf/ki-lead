@@ -12,11 +12,13 @@ art_zuordnung: []
 art_hinweis: "stets die Ereignisart des Anlasses (A.1 Nr. 7); C18 fügt weder Ereignisart noch Sachverhalt hinzu und wird nie allein geführt"
 anschluss: "C09 für die medizinisch-pflegerische Versorgung; C16 für Evakuierung, Schutzunterbringung und Betreuung; C11 für Warnkanäle; B10, C14, C15 bei eigener Versorgungsfrage; B13 bei Aufnahmezusammenhang"
 zweck: "Durchgehende Prüfung, ob die Lagebewältigung den unterschiedlichen Voraussetzungen der Menschen gerecht wird: besondere Belange, eigene Möglichkeiten, Eignung der Maßnahmen, Nebenfolgen und Handlungsbedarf."
-version: "1.0.0"
+version: "1.1.0"
 status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "04.11.2026"
+stand: "17.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
+quellen_geprueft_am: "17.12.2026 – UN-BRK Art. 11 (abgestimmte Übersetzung) und Hitzeschutzplan für Gesundheit des BMG, Abschnitt C.4, gezielt abgeglichen (EG-2026-W51-24)"
 naechste_pruefung_faellig: "31.03.2027"
+pruefausloeser: "Neufassung oder Fortschreibung des Hitzeschutzplans für Gesundheit; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 ```
 
 ### 1. Anwendungsbereich und Befassungsanlässe
@@ -92,4 +94,9 @@ Nach der Dach-SOP. Je berührter Gruppe: Belang, tragende Unterstützung mit Rei
 
 **Ansprechstellen (funktional):** Heim- und Pflegeaufsicht, Einrichtungsträger (B) · Gesundheitsamt · Sozial- und Ordnungsbehörde der Kommune · Schul- und Jugendbehörde · Aufnahme- und Vollzugsbehörden · Beauftragte für Menschen mit Behinderungen und Selbstvertretungen. Zuständigkeiten landes- und fallbezogen prüfen.
 
-**Offene Punkte:** Fachgrundlagen des Bundes und internationale Grundlagen vor Aufnahme nach A.6 prüfen (Kandidaten: UN-Behindertenrechtskonvention Art. 11, Sendai-Rahmenwerk der Vereinten Nationen, Hitzeschutzplan für Deutschland des BMG, einschlägige BBK-Veröffentlichungen); Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle; Prüfauslöser spätestens mit fachlicher Freigabe (A.10.2).
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- Übereinkommen der Vereinten Nationen über die Rechte von Menschen mit Behinderungen (UN-Behindertenrechtskonvention), Art. 11 (Gefahrensituationen und humanitäre Notlagen), zwischen Deutschland, Liechtenstein, Österreich und der Schweiz abgestimmte Übersetzung ([PDF, BMBFSFJ](https://www.bmbfsfj.bund.de/resource/blob/130320/44e4b593cb43126bd6b32753a1e4ec0e/vn-uebereinkommen-rechte-menschen-mit-behinderungen-data.pdf)): Schutz und Sicherheit von Menschen mit Behinderungen in Gefahrensituationen – trägt G02, R1 und R3.
+- Hitzeschutzplan für Gesundheit des BMG (Stand 27.07.2023), Abschnitt C.4 „Schutz vulnerabler Gruppen“ ([PDF](https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/H/Hitzeschutzplan/BMG_Hitzeschutzplan.pdf)) – trägt R6 und R7 bei Hitze (G03, G05, G08).
+
+**Offene Punkte:** Weitere Kandidaten vor Aufnahme nach A.6 prüfen: Sendai-Rahmenwerk für Katastrophenvorsorge 2015–2030 (Fundstelle zu Menschen mit Behinderungen im Dokument belegen), einschlägige BBK-Veröffentlichungen; Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle.
