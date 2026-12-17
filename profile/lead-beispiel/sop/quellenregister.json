@@ -2426,7 +2426,8 @@
       "prueftiefe": "Übersichtsseite laut externem Gutachten (Claude Fable 5.2) am 17.12.2026 abgerufen; einzelne Vorschriften nicht gelesen",
       "offene_nachpruefung": "Einzelne Vorschriften vor Verwendung am Normtext lesen.",
       "fundstellen": [
-        "sop/teil-b/B10_trinkwasserversorgung.md"
+        "sop/teil-b/B10_trinkwasserversorgung.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
       ],
       "belegt_aktuelles_ereignis": false
     },
@@ -2491,6 +2492,39 @@
       "offene_nachpruefung": "Direktabruf bestätigen; konkrete Fachwarnung mit Ausgabezeit gesondert belegen.",
       "fundstellen": [
         "sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "KZV",
+      "url": "https://www.bmi.bund.de/DE/themen/bevoelkerungsschutz/zivil-und-katastrophenschutz/konzeption-zivile-verteidigung/konzeption-zivile-verteidigung-node.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "BMI: Konzeption Zivile Verteidigung (KZV)",
+      "dokumentstand": "KZV vom 24.08.2016 (Download auf der Seite)",
+      "zweck_und_pruefgrenze": "Fundstelle der KZV für C17; Aufgabengliederung vor Verwendung mit den RRGV abgleichen.",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Webabruf am 17.12.2026 ohne Prüfsumme (gespeicherte Kopie ohne Abrufzeit); Download-Angabe und Datum abgeglichen, Dokument selbst nicht gelesen (EG-2026-W51-28)",
+      "offene_nachpruefung": "Inhaltlichen Abgleich mit den RRGV vor Verwendung.",
+      "fundstellen": [
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKSIG",
+      "url": "https://www.gesetze-im-internet.de/verksig/",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "Verkehrssicherstellungsgesetz (VerkSiG), Übersicht",
+      "dokumentstand": "Inhaltsübersicht; Stand nicht im Abruf ausgewiesen",
+      "zweck_und_pruefgrenze": "Einstieg zum Maßnahmenrahmen der zivilen Verteidigung (Verkehr); keine Befugnisse oder Aktivierungsvoraussetzungen daraus ableiten.",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Übersichtsseite am 17.12.2026 abgerufen; Überschriften §§ 1, 2 abgeglichen (EG-2026-W51-28)",
+      "offene_nachpruefung": "Einzelne Vorschriften vor Verwendung am Normtext lesen.",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
       ],
       "belegt_aktuelles_ereignis": false
     }
