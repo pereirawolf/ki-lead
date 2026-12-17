@@ -2194,13 +2194,13 @@
     {
       "id": "AMG-52B",
       "url": "https://www.gesetze-im-internet.de/amg_1976/__52b.html",
-      "pruefdatum": "2026-10-22",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
       "titel": "AMG § 52b Bereitstellung von Arzneimitteln",
       "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
       "zweck_und_pruefgrenze": "Fachgrundlage für Beirat (Abs. 3b), Listen und Veröffentlichung (Abs. 3c), Maßnahmen (Abs. 3d), Frühwarnsystem (Abs. 3g); keine feste Meldefrist im Text.",
       "status": "gezielter_inhaltsabgleich",
-      "prueftiefe": "Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug erneut gelesen und Abs. 3c und 3d abgeglichen (EG-2026-W51-10); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt. Vorher: Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
       "offene_nachpruefung": "Fassungsstand prüfen; Rechtsverordnung zum Frühwarnsystem (Abs. 3g) nachhalten.",
       "belegt_aktuelles_ereignis": false,
       "fundstellen": [
