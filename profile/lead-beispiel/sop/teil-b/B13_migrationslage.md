@@ -40,7 +40,7 @@ bisherige_ids: ["sop-13"]
 
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
-- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Ohne belegte Versorgungslücke offen.
+- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Aus Belegung oder freier Kapazität allein folgt kein D2-Wert. Unterkunft und gesundheitliche Folgen nach A.3 und A.2 D2 gesondert prüfen.
 - **D3:** Aufnahme und Unterbringung überwiegend Länder/Kommunen, Registrierung und Verteilung teils Bund – je Aspekt begründen.
 - **D4:** Kernachse: tatsächlich mobilisierte überörtliche Unterstützung nach Herkunftsraum; ob sie ausreicht, nach A.9.1.
 

@@ -50,7 +50,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Beurteilung/Tendenz:** Ende des Schneefalls oder der Kälte belegt keine wiederhergestellte Erreichbarkeit oder Wärmeversorgung; ggf. Übergang zu B02 bei Tauwetter.
 
-**Offenlassen:** D2 ohne belegte direkte Versorgungslücke; D5 ohne Wiederherstellungsangabe.
+**Offenlassen:** D2 ohne tragfähigen Personenbeleg nach A.2 D2 (bei Räumungen wegen Schnee- oder Eislast den Vollzug nach A.3 prüfen); D5 ohne Wiederherstellungsangabe.
 
 ### 4. Darstellung
 
