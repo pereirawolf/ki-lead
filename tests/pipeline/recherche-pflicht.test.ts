@@ -392,6 +392,7 @@ describe("KP-2026-W44-15 bis -19: amtliche Einstiege, Primärquelle, Orientierun
       ["B02/R1", "https://hochwasserzentralen.de/"],
       ["B02/R2", "https://wasserstand.bsh.de/"],
       ["B02/R2", "https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Nordsee/nordsee.html"],
+      ["B02/R2", "https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Ostsee/ostsee.html"],
     ]);
     const b01 = amtlicheEinstiege(p!, ["b01"]);
     expect(b01.map((x) => x.url)).toContain("https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht.html");
