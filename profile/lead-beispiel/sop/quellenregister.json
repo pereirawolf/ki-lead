@@ -99,7 +99,7 @@
       "titel": "Hochwasser :: Aktuelle Situation und Warnungen :: LHP",
       "pruefdatum": "2026-11-20",
       "im_basisbestand": true,
-      "zweck_und_pruefgrenze": "Gemeinsamer Zugang zu Länder-Hochwasserinformationen; beim Abruf ausdrücklich nicht verfügbar.",
+      "zweck_und_pruefgrenze": "Gemeinsamer Zugang zu Länder-Hochwasserinformationen; beim Abruf am 20.11.2026 wieder erreichbar, Lagetabelle beim Abruf ohne Zeilen.",
       "status": "einstieg_geprueft_liveinhalt_offen",
       "prueftiefe": "Webabruf ohne Prüfsumme; Startseite ohne Verfügbarkeitshinweis, Lagetabelle beim Abruf ohne Zeilen",
       "offene_nachpruefung": "Lage je Pegel mit Zeitstempel und Klassifizierung des Landes abrufen (Portal oder LHP-PublicAPI); bei Portalausfall Landeshochwasserzentralen direkt nutzen.",
