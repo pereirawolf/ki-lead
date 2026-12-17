@@ -2178,13 +2178,13 @@
     {
       "id": "BSIG-36",
       "url": "https://www.gesetze-im-internet.de/bsig_2025/__36.html",
-      "pruefdatum": "2026-10-22",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
       "titel": "BSIG (2025) § 36 Rückmeldungen des Bundesamtes gegenüber meldenden Einrichtungen",
       "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
       "zweck_und_pruefgrenze": "Fachgrundlage für die Information der Öffentlichkeit durch das BSI oder die Einrichtung (Abs. 2) als Quellenkategorie A.",
       "status": "gezielter_inhaltsabgleich",
-      "prueftiefe": "Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug erneut gelesen und Abs. 2 abgeglichen (EG-2026-W51-09); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt. Vorher: Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
       "offene_nachpruefung": "Fassungsstand prüfen.",
       "belegt_aktuelles_ereignis": false,
       "fundstellen": [
