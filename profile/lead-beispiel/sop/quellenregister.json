@@ -1578,14 +1578,14 @@
       "sha256": "dc60ea281b45ee75841c935364c3694302ca072df908468d52bcf8d71eef7c86",
       "bytes": 1434478,
       "titel": "Bundesnetzagentur  - \nAktuelle Lage Gasversorgung",
-      "pruefdatum": "2026-10-21",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
-      "zweck_und_pruefgrenze": "Aktuelle BNetzA-Lagebewertung vom 21.10.2026 direkt eingesehen; Krisenstufe bleibt zeitgebunden.",
+      "zweck_und_pruefgrenze": "Aktuelle BNetzA-Lagebewertung, zuletzt am 17.12.2026 eingesehen (Stand 16.12.2026); Krisenstufe bleibt zeitgebunden.",
       "status": "gezielter_inhaltsabgleich",
       "prueftiefe": "Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten",
       "offene_nachpruefung": "Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.",
       "belegt_aktuelles_ereignis": true,
-      "dokumentstand": "Lagebewertung 21.10.2026; Krisenstufe nur zu diesem Prüfstand"
+      "dokumentstand": "Lagebewertung 16.12.2026 (Frühwarnstufe seit 01.07.2025); Krisenstufe nur zu diesem Prüfstand"
     },
     {
       "id": "S060",
@@ -1894,7 +1894,7 @@
       "sha256": "73bd6b25997e78c9e453afcd111b89ecf92def6f4a6d306fa28df197821b3a49",
       "pruefdatum": "2026-10-21",
       "im_basisbestand": false,
-      "zweck_und_pruefgrenze": "Amtlich bereitgestelltes PDF trägt die Fassung 2023; Kapitel 1–3, insbesondere Krisenstufen/Aktivierung, gezielt gelesen. Bereitstellungsdatum nicht als Inhaltsfassung verwenden.",
+      "zweck_und_pruefgrenze": "Amtlich bereitgestelltes PDF trägt die Fassung 2023; Kapitel 1–3, insbesondere Krisenstufen/Aktivierung, gezielt gelesen. Bereitstellungsdatum nicht als Inhaltsfassung verwenden. Saisonprüfung 17.12.2026 (EG-2026-W51-03): keine neuere Fassung ersichtlich; Download-Seite trägt das Datum 22.05.2025.",
       "status": "gezielter_inhaltsabgleich",
       "prueftiefe": "Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten",
       "offene_nachpruefung": "Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.",
