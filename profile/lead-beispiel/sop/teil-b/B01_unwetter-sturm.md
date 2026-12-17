@@ -40,7 +40,7 @@ bisherige_ids: ["sop-01"]
 | R4 | Welche Warnungen und Schutzmaßnahmen gelten? | [Warnportal des Bundes](https://warnung.bund.de/) und herausgebende Behörde; anlassbezogen | M | Teilentwarnung ist keine Gesamtentwarnung; Warnlage nach A.9.3. |
 | R5 | Welche Hilfe ist tatsächlich angefordert oder eingesetzt? | Lagemeldungen (A.3) | M; D4 | Bereitschaft, Anforderung und Einsatz trennen. |
 | R6 | Was ist über Folgewetter und Wiederherstellung bekannt? | [DWD-Warnlagebericht](https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht.html) und Warnungen des [DWD](https://www.dwd.de/); Betreibermeldungen (A.3) | R/M; D5/D8 | Aufräum- und Reparaturdauer beim Betreiber belegen, nicht aus Wetterende ableiten. |
-| R7 | Sind Freiluftveranstaltungen, Campingplätze oder andere exponierte Gruppen im Warngebiet? | Lagemeldungen (A.3); zuständige Ordnungsbehörde; anlassbezogen | R/M | Warnvorlauf, Erreichbarkeit und tatsächliche Schutzmöglichkeit erfassen (A.9.2); Absage ist Vorsorge, keine Betroffenheit. |
+| R7 | Sind Freiluftveranstaltungen, Campingplätze oder andere exponierte Gruppen im Warngebiet? | Lagemeldungen (A.3); zuständige Ordnungsbehörde; anlassbezogen | R/M | Warnvorlauf, Erreichbarkeit und tatsächliche Schutzmöglichkeit erfassen (A.9.2, vertiefend C18); Absage ist Vorsorge, keine Betroffenheit. |
 
 ### 3. Auswertung: Prüfpunkte
 

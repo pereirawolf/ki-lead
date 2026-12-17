@@ -27,7 +27,7 @@
 
    | Ursache-SOP | häufig zu prüfende Folge-SOP bzw. Bausteine (Teil C) |
    |---|---|
-   | B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung |
+   | B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung; C18 bei besonderen Belangen (A.9.2) |
    | B02 Hochwasser / Überschwemmung | B10, B08, B07, C15, C16; C02 bei Hangrutschung, Unterspülung oder Bauwerksschaden |
    | B03 Waldbrand | B08, B12 (C12, C13), C16; C09 bei eigener medizinischer Versorgungsfolge |
    | B04 Erdbeben | C02, B07, B12 |
