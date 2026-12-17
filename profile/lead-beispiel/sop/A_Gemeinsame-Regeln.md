@@ -27,19 +27,19 @@
 
    | Ursache-SOP | häufig zu prüfende Folge-SOP bzw. Bausteine (Teil C) |
    |---|---|
-   | B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden |
+   | B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung |
    | B02 Hochwasser / Überschwemmung | B10, B08, B07, C15, C16; C02 bei Hangrutschung, Unterspülung oder Bauwerksschaden |
-   | B03 Waldbrand | B08, B12 (C13), C16; C09 bei eigener medizinischer Versorgungsfolge |
+   | B03 Waldbrand | B08, B12 (C12, C13), C16; C09 bei eigener medizinischer Versorgungsfolge |
    | B04 Erdbeben | C02, B07, B12 |
    | B05 Extremhitze / Dürre | B10, B11 (C09), B03, B12 (C13); C12 bei Kraftstoffengpass nach Niedrigwasser; C14 bei Lücke der Lebensmittelversorgung; C18 bei besonderen Belangen (A.9.2) |
-   | B06 Wintersturm / Schnee / Eis | B08, B12 (C12, C13), C16; C02 bei Schnee- oder Eislast; B09 bei Gasursache des Wärmeausfalls; B02 bei Tauwetter; C18 bei besonderen Belangen (A.9.2) |
-   | B07 Industrieunfall / Chemieunfall | B10, B11, C05, C16; C02 bei Bauwerksversagen; radiologische Lagen C01 |
+   | B06 Wintersturm / Schnee / Eis | B08, B12 (C12, C13), C16; C02 bei Schnee- oder Eislast; C09 bei eigener medizinischer Versorgungsfolge; B09 bei Gasursache des Wärmeausfalls; B02 bei Tauwetter; C18 bei besonderen Belangen (A.9.2) |
+   | B07 Industrieunfall / Chemieunfall | B10, B11, C05, C16; C09 bei eigener medizinischer Versorgungsfolge; C14 und C15 bei belegtem Lebensmittel- oder Entsorgungsbezug; C02 bei Bauwerksversagen; radiologische Lagen C01 |
    | B08 Stromausfall / Blackout | B10, B12 (C11, C12, C14, C15), B11 (C09); C18 bei besonderen Belangen (A.9.2) |
-   | B09 Gasversorgungsengpass | B08, B12; C12 für die Wärmefunktion |
+   | B09 Gasversorgungsengpass | B08, B12; C12 für die Wärmefunktion; C09 und C16 nach Wirkung |
    | B10 Trinkwasserversorgung | C15, B11 (C09) bei Kliniken, Pflege oder Dialyse, C16; C18 bei besonderen Belangen (A.9.2) |
    | B11 Gesundheitliche Lage / Epidemie | C09, C07, C10, C08 |
    | B13 Migrationslage | C16 für Unterbringung und Betreuung; B11 (C07, C09) bei eigener Gesundheitsfrage |
-   | B14 Sicherheitslage | C05, C06, C16; C17 bei konkretem zivilen Wirkungsbezug; B16 nach eingetretener Tat |
+   | B14 Sicherheitslage | C05, C06, C16; C09 und C13 nach Wirkung; C17 bei konkretem zivilen Wirkungsbezug; B16 nach eingetretener Tat |
    | B15 Cyberangriff | die Sektor-SOP der ausgefallenen Dienstleistung (B08–B11; B12 nach dem Funktionsdach oben), C11 |
    | B16 Sabotage / Anschlag | die Sektor-SOP der Folge (B08–B11; B12 nach dem Funktionsdach oben), C05, C16; C17 bei konkretem zivilen Wirkungsbezug |
 
