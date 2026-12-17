@@ -2334,6 +2334,38 @@
       "fundstellen": [
         "sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md"
       ]
+    },
+    {
+      "id": "KRITISDACHG-18",
+      "url": "https://www.gesetze-im-internet.de/kritisdachg/__18.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "KRITISDachG § 18 Meldewesen für Vorfälle",
+      "dokumentstand": "Konsolidierte Fassung; Gesetz vom 11.03.2026 (BGBl. 2026 I Nr. 66), in Kraft seit 17.03.2026",
+      "zweck_und_pruefgrenze": "Fachgrundlage für die Vorfallsmeldung als Verfahrensstand (24 Stunden, ein Monat, Inhalte nach Abs. 2, Information nach Abs. 9); kein Radar- oder Aufnahmekriterium.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug gelesen (EG-2026-W51-20); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt; Inkrafttreten über Bundesregierung und BGBl.-Fundstelle (Suchtreffer)",
+      "offene_nachpruefung": "Erheblichkeit und Schwellen (§ 5 und Rechtsverordnung) vor Verwendung lesen.",
+      "fundstellen": [
+        "sop/teil-b/B12_kritis-ausfall.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "KRITISDACHG-4",
+      "url": "https://www.gesetze-im-internet.de/kritisdachg/__4.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "KRITISDachG § 4 Geltungsbereich; Sektoren; Verordnungsermächtigung",
+      "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
+      "zweck_und_pruefgrenze": "Sektoren des KRITIS-Dachgesetzes; Sektorzuordnung ist kein Aufnahme- oder Radarkriterium.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug gelesen (EG-2026-W51-20); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt; Überschrift und Abs. 1 abgeglichen",
+      "offene_nachpruefung": "Rechtsverordnung nach Abs. 3 vor Verwendung prüfen.",
+      "fundstellen": [
+        "sop/teil-b/B12_kritis-ausfall.md"
+      ],
+      "belegt_aktuelles_ereignis": false
     }
   ],
   "offene_schwerpunkte": [

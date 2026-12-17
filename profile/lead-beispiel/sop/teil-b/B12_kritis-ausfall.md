@@ -30,6 +30,8 @@ bisherige_ids: ["sop-12"]
 
 **Funktionsprofil (vor der Detailrecherche):** Dienstleistung · benötigte Qualität bzw. Menge · betroffener Raum · Ausfallbeginn · tatsächlicher Leistungsgrad · zeitliche Tragfähigkeit von Ausweichlösungen · Wiederanlauf.
 
+**Vorfallsmeldung nach dem KRITIS-Dachgesetz als Verfahrensstand.** Betreiber kritischer Anlagen melden Vorfälle über die gemeinsame Meldestelle von BBK und BSI (§ 18 Abs. 1 KRITISDachG): Erstmeldung unverzüglich, spätestens 24 Stunden nach Kenntnis, bei andauerndem Vorfall aktualisiert; ausführlicher Bericht spätestens einen Monat nach Kenntnis. Die Meldung nennt unter anderem Zahl und Anteil der Betroffenen, bisherige und voraussichtliche Dauer und das betroffene Gebiet (Abs. 2); das sind Betreiberangaben (B). Pflichtmeldungen sind in der Regel nicht öffentlich; wird eine Meldung bekannt, wird sie als Verfahrensstand mit Quelle und Datum dokumentiert (wie B15, Absatz „Meldestufen“). Informiert das BBK die Öffentlichkeit oder verpflichtet es den Betreiber dazu (Abs. 9), ist die behördliche Information Kategorie A. Meldepflicht, Registrierung und Sektorzuordnung (§ 4) bestimmen weder Aufnahme noch Radarwert (A.6 Fachgrundlagen); andere gesetzliche Meldepflichten, etwa nach § 32 BSIG, bestehen daneben.
+
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
 | R1 | Welche konkrete Dienstleistung fällt seit wann wo aus? | Betreibermeldungen (A.3); zuständige Aufsicht (z. B. BNetzA für Telekommunikation) | L; D1 | Sektorzugehörigkeit ist kein Funktionsausfall; Betreiberangaben zu Reichweite oft unvollständig. |
@@ -66,4 +68,9 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Ansprechstellen:** Betroffene Betreiber und Sektoraufsicht · BSI (IT-Bezug) · BBK (sektorübergreifende Grundlagen) · Lagezentren der Länder
 
-**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Rechtsrahmen (KRITIS-Dachgesetz, BSI-Gesetz in der Fassung der NIS-2-Umsetzung) fallbezogen nur als amtlich geprüfter Kontext verwenden; Pflichten und Schwellen daraus sind keine Radar- oder Aufnahmekriterien.
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- KRITIS-Dachgesetz (KRITISDachG, in Kraft seit 17.03.2026): [§ 4 Geltungsbereich, Sektoren](https://www.gesetze-im-internet.de/kritisdachg/__4.html), [§ 18 Meldewesen für Vorfälle](https://www.gesetze-im-internet.de/kritisdachg/__18.html) – tragen den Absatz „Vorfallsmeldung“ und R1. Erheblichkeit und Schwellen (§ 5 und die dazu erlassene Rechtsverordnung) sind vor Verwendung am Normtext zu prüfen.
+- BSI-Gesetz in der Fassung der NIS-2-Umsetzung: Meldepflichten bei IT-Sicherheitsvorfällen wie in B15.
+
+**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Pflichten und Schwellen des KRITIS-Rechts sind keine Radar- oder Aufnahmekriterien; weitere Vorschriften fallbezogen nur als amtlich geprüfter Kontext verwenden.
