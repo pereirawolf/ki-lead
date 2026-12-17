@@ -514,7 +514,8 @@
         "status": "erreichbar",
         "eignung": "passt",
         "hinweis": "Das Dokument enthält Vollzugsempfehlungen für Gesundheitsämter zu Abweichungen der Trinkwasserbeschaffenheit, darunter Maßnahmenpläne, mikrobiologische und chemische Parameter, Abkochgebot und Verbraucherinformation. Das entspricht dem Titel in der Fundstelle (2026)."
-      }
+      },
+      "titel": "UBA: Empfehlungen zum Umgang mit Abweichungen nach Trinkwasserverordnung – Vollzug der §§ 62 bis 68 TrinkwV (Stand 11.02.2026)"
     },
     {
       "id": "S020",
@@ -2379,6 +2380,54 @@
       "offene_nachpruefung": "Aktuelle Wasserstandsvorhersage und Warnung mit Ausgabezeit gesondert belegen.",
       "fundstellen": [
         "sop/teil-b/B02_hochwasser-ueberschwemmung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TRINKWV-63",
+      "url": "https://www.gesetze-im-internet.de/trinkwv_2023/__63.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "TrinkwV § 63 Anordnungen von Maßnahmen des Gesundheitsamts oder der zuständigen Behörde zur Gefahrenabwehr bei Wasserversorgungsanlagen",
+      "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
+      "zweck_und_pruefgrenze": "Fachgrundlage für anordnende Stelle und Maßnahmen bei Gefahren (B10/R1, R5); keine Grenz- oder Höchstwerte.",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Überschrift am 17.12.2026 über ein Webabrufwerkzeug abgeglichen (EG-2026-W51-22); Absätze nicht im Einzelnen gelesen",
+      "offene_nachpruefung": "Absätze vor Verwendung am Normtext lesen.",
+      "fundstellen": [
+        "sop/teil-b/B10_trinkwasserversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TRINKWV-67",
+      "url": "https://www.gesetze-im-internet.de/trinkwv_2023/__67.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "TrinkwV § 67 Information der betroffenen Verbraucher",
+      "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
+      "zweck_und_pruefgrenze": "Fachgrundlage für die Information der Verbraucher (B10/R5).",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Überschrift über ein Webabrufwerkzeug abgeglichen (EG-2026-W51-22); Absätze nicht im Einzelnen gelesen",
+      "offene_nachpruefung": "Absätze vor Verwendung am Normtext lesen.",
+      "fundstellen": [
+        "sop/teil-b/B10_trinkwasserversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "WASSIG",
+      "url": "https://www.gesetze-im-internet.de/wassig/",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "Wassersicherstellungsgesetz (WasSiG), Übersicht",
+      "dokumentstand": "Inhaltsübersicht; Stand nicht im Abruf ausgewiesen",
+      "zweck_und_pruefgrenze": "Einstieg zum Maßnahmenrahmen der zivilen Verteidigung (Trinkwasser); daraus werden keine Befugnisse oder Aktivierungsvoraussetzungen abgeleitet.",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Übersichtsseite laut externem Gutachten (Claude Fable 5.2) am 17.12.2026 abgerufen; einzelne Vorschriften nicht gelesen",
+      "offene_nachpruefung": "Einzelne Vorschriften vor Verwendung am Normtext lesen.",
+      "fundstellen": [
+        "sop/teil-b/B10_trinkwasserversorgung.md"
       ],
       "belegt_aktuelles_ereignis": false
     }
