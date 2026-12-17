@@ -2034,13 +2034,13 @@
     {
       "id": "BIMSCHV12-19",
       "url": "https://www.gesetze-im-internet.de/bimschv_12_2000/__19.html",
-      "pruefdatum": "2026-10-22",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
       "titel": "12. BImSchV § 19 Meldeverfahren",
       "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
       "zweck_und_pruefgrenze": "Fachgrundlage für Betreibermitteilung (B) und behördliche Bewertung (A); Fristen unverzüglich / eine Woche.",
       "status": "gezielter_inhaltsabgleich",
-      "prueftiefe": "Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug erneut gelesen und die zitierten Absätze abgeglichen (EG-2026-W51-01); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt. Vorher: Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
       "offene_nachpruefung": "Fassungsstand prüfen.",
       "belegt_aktuelles_ereignis": false,
       "fundstellen": [
@@ -2050,13 +2050,13 @@
     {
       "id": "BIMSCHV12-ANH6",
       "url": "https://www.gesetze-im-internet.de/bimschv_12_2000/anhang_vi.html",
-      "pruefdatum": "2026-10-22",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
       "titel": "12. BImSchV Anhang VI Meldekriterien und Inhalt der Mitteilung",
       "dokumentstand": "Konsolidierte Fassung; Stand nicht im Abruf ausgewiesen",
       "zweck_und_pruefgrenze": "Fachgrundlage für die Meldekriterien (Personenstunden, Versorgungsunterbrechung, Sachschäden) und die Struktur der Betreibermitteilung; keine Radargrenzen.",
       "status": "gezielter_inhaltsabgleich",
-      "prueftiefe": "Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
+      "prueftiefe": "Normtext am 17.12.2026 über ein Webabrufwerkzeug erneut gelesen und die zitierten Absätze abgeglichen (EG-2026-W51-01); keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt. Vorher: Normtext am 22.10.2026 über ein Webabrufwerkzeug gelesen und die zitierten Absätze inhaltlich abgeglichen; keine Prüfsumme der geladenen Bytes, kein Abgleich mit dem Bundesgesetzblatt",
       "offene_nachpruefung": "Schwellenwerte bei Änderung der Verordnung erneut lesen.",
       "belegt_aktuelles_ereignis": false,
       "fundstellen": [
