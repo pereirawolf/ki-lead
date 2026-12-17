@@ -1,0 +1,2400 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "externes-gutachten",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-17T22:00:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+  "pruefumfang": "Konsolidierung dreier externer Gutachten zu profile/lead-beispiel/sop (GLM 5.3: 6 Vorschläge, Claude Fable 5.2: 15, GPT-6: 19) nach dem Prüfauftrag vom 17.12.2026. Jeder Vorschlag am Repository (Alt-Texte, Fundstellen, Befundregister) und, soweit extern, an der Quelle nachgeprüft; Dubletten zusammengeführt. Abweichend vom Format enthält jeder Befund das Feld `ersetzungen` (Datei, Alt- und Neutext) und `empfehlung`.",
+  "nicht_geprueft": [
+    "BKG-Themenseite Weltraumwetter: eigener Abruf nicht möglich (robots.txt nicht lesbar); Weiterleitung nur durch GPT-6 belegt (EG-2026-W51-27)",
+    "EUR-Lex (DVO (EU) 2018/1882) nicht abgerufen (EG-2026-W51-29)",
+    "Überschrift § 67 TrinkwV nicht selbst abgerufen (EG-2026-W51-22)",
+    "GG Art. 35, 80a, 115a nicht erneut abgerufen; gegen den bekannten Normtext geprüft (EG-2026-W51-04)",
+    "Tests (npm test) erst bei der Umsetzung"
+  ],
+  "befunde": [
+    {
+      "id": "EG-2026-W51-01",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-01"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Absatz „Einordnung nach Störfallrecht“",
+          "ist": "**Einordnung nach Störfallrecht.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die Einordnung der zuständigen Behörde mit Quelle und Stand übernehmen; sonst die …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile „Störfall“",
+          "ist": "| Störfall (§ 2 Nr. 7) | Ereignis in einem Betriebsbereich, das zu einer ernsten Gefahr (§ 2 Nr. 8: Lebensgefahr oder schwerwiegende Gesundheitsbeeinträchtigung, Gesundheitsbeeinträchtigung …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile „Meldepflichtiges Ereignis“",
+          "ist": "| Meldepflichtiges Ereignis (§ 2 Nr. 6, Anhang VI Teil 1 Ziffer I) | Störung des bestimmungsgemäßen Betriebs mit gefährlichen Stoffen, die ein Meldekriterium erfüllt: …"
+        }
+      ],
+      "beobachtung": "B07 nennt bei Evakuierung/Einschließung und Versorgungsunterbrechung nur die Personenstunden, nicht die Mindestdauer von mehr als zwei Stunden, und lässt die Mitteilungsgründe nach Ziffer II und III aus; die ergänzende Mitteilung ist ohne Unverzüglichkeitsgebot wiedergegeben.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/bimschv_12_2000/anhang_vi.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "12. BImSchV, Anhang VI Teil 1",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Nr. 2 Buchst. e und f: Dauer mehr als 2 Stunden und 500 bzw. 1 000 Personenstunden; Ziffern II und III als weitere Gründe"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/bimschv_12_2000/__19.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "12. BImSchV, § 19",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Abs. 1 bezieht sich auf Anhang VI Teil 1 insgesamt, Abs. 3 nur auf Ziffer I; Abs. 2 unverzüglich, spätestens eine Woche"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Mitteilungskriterien vollständig wiedergeben (Mindestdauer, Ziffern II und III), ergänzende Mitteilung mit Unverzüglichkeitsgebot.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "alt": "**Einordnung nach Störfallrecht.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die Einordnung der zuständigen Behörde mit Quelle und Stand übernehmen; sonst die Zuordnung als offen kennzeichnen, nicht selbst festlegen. Die Begriffe stammen aus § 2 der Störfall-Verordnung (12. BImSchV); Betreibermitteilungen nach § 19 (Erstmitteilung unverzüglich, ergänzende Mitteilung spätestens innerhalb einer Woche) sind Betreiberangaben (B), die behördliche Bewertung nach § 19 Abs. 3 ist Kategorie A.",
+          "neu": "**Einordnung nach Störfallrecht.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die Einordnung der zuständigen Behörde mit Quelle und Stand übernehmen; sonst die Zuordnung als offen kennzeichnen, nicht selbst festlegen. Die Begriffe stammen aus § 2 der Störfall-Verordnung (12. BImSchV); Betreibermitteilungen nach § 19 (Erstmitteilung unverzüglich, ergänzende Mitteilung unverzüglich, spätestens innerhalb einer Woche nach Eintritt, bei neuen Erkenntnissen unverzüglich ergänzen oder berichtigen) sind Betreiberangaben (B), die behördliche Bewertung nach § 19 Abs. 3 ist Kategorie A.",
+          "herkunft": "GPT-6 V-01"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "alt": "| Störfall (§ 2 Nr. 7) | Ereignis in einem Betriebsbereich, das zu einer ernsten Gefahr (§ 2 Nr. 8: Lebensgefahr oder schwerwiegende Gesundheitsbeeinträchtigung, Gesundheitsbeeinträchtigung einer großen Zahl von Menschen, Umweltschädigung mit Gemeinwohlbezug) oder zu Sachschäden nach Anhang VI führt | Nur bei behördlicher Feststellung so bezeichnen. Die Rechtskategorie belegt weder Außenwirkung im Referenzraum noch Betroffene; sie trägt D1 bis D3 nicht. |",
+          "neu": "| Störfall (§ 2 Nr. 7) | Ereignis in einem Betriebsbereich, das zu einer ernsten Gefahr (§ 2 Nr. 8: Lebensgefahr oder schwerwiegende Gesundheitsbeeinträchtigung, Gesundheitsbeeinträchtigung einer großen Zahl von Menschen, Umweltschädigung mit Gemeinwohlbezug) oder zu Sachschäden nach Anhang VI Teil 1 Ziffer I Nr. 4 führt | Nur bei behördlicher Feststellung so bezeichnen. Die Rechtskategorie belegt weder Außenwirkung im Referenzraum noch Betroffene; sie trägt D1 bis D3 nicht. |",
+          "herkunft": "GPT-6 V-01"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "alt": "| Meldepflichtiges Ereignis (§ 2 Nr. 6, Anhang VI Teil 1 Ziffer I) | Störung des bestimmungsgemäßen Betriebs mit gefährlichen Stoffen, die ein Meldekriterium erfüllt: beteiligte Stoffmenge (Nr. 1), Personen- und Gebäudeschäden (Nr. 2; darunter Evakuierung oder Einschließung ab 500 Personenstunden, Unterbrechung von Trinkwasser, Strom, Gas oder Telefon ab 1 000 Personenstunden), Umweltschäden (Nr. 3), Sachschäden (Nr. 4), grenzüberschreitende Schäden (Nr. 5) | Die Meldekriterien sind Schwellen des Fachrechts, keine Radargrenzen; eine Meldung nach § 19 ist ein Befassungsanlass, keine Relevanzentscheidung (A.1 Nr. 3). Anhang VI Teil 2 nennt die Angaben der Betreibermitteilung; sie strukturieren R1, R4 und R5. |",
+          "neu": "| Mitteilungspflichtiges Ereignis (§ 2 Nr. 6, § 19 Abs. 1, Anhang VI Teil 1) | Ziffer I erfasst Stoffmengen oder Folgen nach Nr. 1–5. Bei Nr. 2 Buchst. e und f muss die Dauer jeweils mehr als zwei Stunden betragen, zusätzlich mindestens 500 Personenstunden bei Evakuierung oder Einschließung bzw. 1 000 bei Unterbrechung der Trinkwasser-, Strom-, Gas- oder Telefonversorgung. Weitere Gründe sind besondere technische Bedeutung für Störfallverhinderung und Folgenbegrenzung (II) oder Freisetzung bzw. unerwünschte Reaktion von Stoffen nach Anhang I mit Schäden oder nicht offensichtlich auszuschließenden Gefahren für Allgemeinheit oder Nachbarschaft (III). | Mitteilungsgrund nach Quelle festhalten. Die behördliche Prüfung nach § 19 Abs. 3 bezieht sich auf Ziffer I. Teil 2 strukturiert R1, R4 und R5. Keine Ableitung von Radarwerten oder Relevanz aus Meldeschwellen (A.1 Nr. 3). |",
+          "herkunft": "GPT-6 V-01"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: Einträge zur 12. BImSchV (Prüftiefe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-02",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-02"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 2, „Rechtlicher Prüfpfad“",
+          "ist": "**Rechtlicher Prüfpfad.** Drei Ebenen getrennt belegen: (1) Netz- und marktbezogene Maßnahmen der Netzbetreiber nach §§ 16, 16a EnWG, einschließlich erforderlicher Anpassungen zur Systemsicherheit; (2) amtliche …"
+        }
+      ],
+      "beobachtung": "Die Klammer „für leitungsgebundene Energie die BNetzA“ ist zu weit: § 4 Abs. 3 EnSiG begrenzt die Lastverteilung der BNetzA auf drei Aufgabenbereiche. Die Anwendbarkeit der GasSV setzt nach § 7 Abs. 2 Feststellung und Anwendbarkeitsbestimmung voraus; im Fall des § 2a EnSiG tritt die Mitteilung nach § 3 Abs. 6 an die Stelle der Feststellung.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/ensig_1975/__4.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "EnSiG, § 4",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Abs. 3: BNetzA als Lastverteiler nur in drei Fällen; Abs. 5: im Übrigen nach Landesrecht zuständige Stellen"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/gassv/__7.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "GasSV, § 7",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Abs. 2: Feststellung und Anwendbarkeitsbestimmung per Verordnung, mit Ausnahmen; bei § 2a EnSiG Mitteilung statt Feststellung"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Aufgabenbezug der BNetzA nach § 4 Abs. 3 EnSiG und Voraussetzungen nach § 7 Abs. 2 GasSV präzisieren.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "alt": "**Rechtlicher Prüfpfad.** Drei Ebenen getrennt belegen: (1) Netz- und marktbezogene Maßnahmen der Netzbetreiber nach §§ 16, 16a EnWG, einschließlich erforderlicher Anpassungen zur Systemsicherheit; (2) amtliche Krisenstufe nach dem Notfallplan Gas; (3) tatsächlich anwendbare hoheitliche Lastverteilung nach EnSiG/GasSV. Aus einer örtlichen Abschaltung folgt weder eine nationale Notfallstufe noch eine Verfügung der BNetzA. Bei hoheitlichen Maßnahmen ausrufende bzw. verfügende Stelle, Rechtsgrundlage, veröffentlichte Feststellung/Anwendbarkeit, Beginn, räumlichen und sachlichen Geltungsbereich sowie Befristung oder Aufhebung prüfen (§ 3 EnSiG; § 7 GasSV). § 4 EnSiG bestimmt die ausführenden Stellen (für leitungsgebundene Energie die BNetzA, im Übrigen die nach Landesrecht zuständigen Stellen); den konkreten Aufgabenbereich aus der jeweiligen Verordnung oder Verfügung belegen. Frühwarn- und Alarmstufe werden vom zuständigen Bundesministerium festgestellt und öffentlich bekannt gegeben; hoheitliche Lastverteilung setzt zusätzlich die Feststellung und Anwendbarkeitsbestimmung durch Rechtsverordnung voraus – eine Pressemitteilung ersetzt sie nicht. Aus der SOP entsteht keine eigene Zuteilungsbefugnis.",
+          "neu": "**Rechtlicher Prüfpfad.** Drei Ebenen getrennt belegen: (1) Netz- und marktbezogene Maßnahmen der Netzbetreiber nach §§ 16, 16a EnWG, einschließlich erforderlicher Anpassungen zur Systemsicherheit; (2) amtliche Krisenstufe nach dem Notfallplan Gas; (3) tatsächlich anwendbare hoheitliche Lastverteilung nach EnSiG/GasSV. Aus einer örtlichen Abschaltung folgt weder eine nationale Notfallstufe noch eine Verfügung der BNetzA. Bei hoheitlichen Maßnahmen ausrufende bzw. verfügende Stelle, Rechtsgrundlage, veröffentlichte Feststellung/Anwendbarkeit, Beginn, räumlichen und sachlichen Geltungsbereich sowie Befristung oder Aufhebung prüfen (§ 3 EnSiG; § 7 GasSV). Für die Lastverteilung der BNetzA den Aufgabenbezug nach § 4 Abs. 3 EnSiG belegen (Versorgung im überregionalen öffentlichen Interesse, Ausgleich zwischen Ländern oder Einsatz überregional bedeutsamer Speicher und Anlagen). Im Übrigen § 4 Abs. 5 und abweichende Regelungen prüfen. Frühwarn- und Alarmstufe werden vom zuständigen Bundesministerium festgestellt und öffentlich bekannt gegeben. Für die Anwendung der GasSV sind nach § 7 Abs. 2 GasSV, soweit dort keine Ausnahme gilt, Feststellung und Anwendbarkeitsbestimmung durch Rechtsverordnung zu belegen. Im Fall des § 2a EnSiG tritt die veröffentlichte Mitteilung nach § 3 Abs. 6 Satz 1 Nr. 2 EnSiG an die Stelle der Feststellung. Die Anwendbarkeitsbestimmung und die weiteren Voraussetzungen bleiben gesondert zu prüfen. Aus der SOP entsteht keine eigene Zuteilungsbefugnis.",
+          "herkunft": "GPT-6 V-02, angepasst"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: EnSiG- und GasSV-Einträge (Prüftiefe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Am Normtext bestätigt. Angepasst: § 7 Abs. 2 GasSV regelt die Anwendbarkeit der Verordnung insgesamt (mit Ausnahmen), nicht nur Verfügungen nach § 1."
+      }
+    },
+    {
+      "id": "EG-2026-W51-03",
+      "kategorie": "frist",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "Claude Fable 5.2 V-01"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Offene Punkte“ (1)",
+          "ist": "(1) EU-Rahmen: Verordnung (EU) 2017/1938 in der aktuellen konsolidierten Fassung, insbesondere Art. 2, 6 und 11; die Speicherregeln wurden 2025 geändert, die Kommission hat nach …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Terminvermerk 30.10.2026“",
+          "ist": "**Terminvermerk 30.10.2026:** Der Prüftermin 31.10.2026 ist auf Entscheidung des Herausgebers der Beispielfassung auf den 31.12.2026 verschoben, **ohne sachliche Prüfung** der offenen Punkte (1) bis (3) …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, „Offene Punkte“ (2)",
+          "ist": "(2) Notfallplan: Die BMWE-Seite (Stand 01.07.2025) verweist auf eine Publikation vom 22.05.2025, das im Review abgerufene Dokument trägt die Fassung 2023; welche Planfassung gilt, ist …"
+        }
+      ],
+      "beobachtung": "Der Prüftermin von B09 (31.12.2026) steht bevor; FW-2026-W49-02 sieht die sachliche Prüfung in KW 51 vor. Seit 02.12.2026 liegt der Kommissionsvorschlag COM(2026) 1150 vor, der die Verordnung (EU) 2017/1938 aufheben soll; der Gasreserve-Entwurf ist im Bundestag (1. Lesung 09.12.2026); die Frühwarnstufe gilt unverändert.",
+      "belege": [
+        {
+          "url": "https://data.consilium.europa.eu/doc/document/ST-16792-2026-INIT/en/pdf",
+          "herausgeber": "Rat der EU",
+          "titel": "ST 16792/26, COM(2026) 1150 final",
+          "fassung_oder_stand": "02.12.2026",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Vorschlag zur Energieversorgungssicherheit Strom und Gas; hebt Verordnungen (EU) 2017/1938 und 2019/941 auf"
+        },
+        {
+          "url": "https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html",
+          "herausgeber": "Bundesnetzagentur",
+          "titel": "Aktuelle Lage der Gasversorgung",
+          "fassung_oder_stand": "Lagebewertung 16.12.2026",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Frühwarnstufe seit 01.07.2025"
+        },
+        {
+          "url": "https://dserver.bundestag.de/btd/21/095/2109575.pdf",
+          "herausgeber": "Deutscher Bundestag",
+          "titel": "Drucksache 21/9575, Entwurf eines Gesetzes zur Einführung einer Gasreserve zur Krisenvorsorge",
+          "fassung_oder_stand": "04.12.2026",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Gesetzentwurf der Bundesregierung"
+        },
+        {
+          "url": "https://dserver.bundestag.de/brd/2026/0652-26.pdf",
+          "herausgeber": "Bundesrat",
+          "titel": "Drucksache 652/26",
+          "fassung_oder_stand": "12.11.2026",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Gesetzentwurf der Bundesregierung, Fristablauf 24.12.2026"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Offenen Punkt (1) und (2) fortschreiben und Prüfvermerk mit Ergebnis der Saisonprüfung anfügen; neuen Prüftermin setzen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "alt": "(1) EU-Rahmen: Verordnung (EU) 2017/1938 in der aktuellen konsolidierten Fassung, insbesondere Art. 2, 6 und 11; die Speicherregeln wurden 2025 geändert, die Kommission hat nach ihrem Fitness-Check vom 05.01.2026 eine Überarbeitung angekündigt – deren Stand ist nicht geprüft.",
+          "neu": "(1) EU-Rahmen: Verordnung (EU) 2017/1938 in der aktuellen konsolidierten Fassung, insbesondere Art. 2, 6 und 11; die Speicherregeln wurden 2025 geändert. Die Kommission hat am 02.12.2026 eine neue Verordnung zur Energieversorgungssicherheit im Strom- und Gassektor vorgeschlagen (COM(2026) 1150 final, 2026/0374 (COD)), die die Verordnungen (EU) 2017/1938 und (EU) 2019/941 aufheben soll; bis zu ihrem Erlass gilt die Verordnung (EU) 2017/1938 fort, danach sind Artikelzuordnung und Stufenbegriffe neu zu prüfen.",
+          "herkunft": "Claude Fable 5.2 V-01"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "alt": "**Terminvermerk 30.10.2026:** Der Prüftermin 31.10.2026 ist auf Entscheidung des Herausgebers der Beispielfassung auf den 31.12.2026 verschoben, **ohne sachliche Prüfung** der offenen Punkte (1) bis (3) (OB-2026-W44-01). `quellen_geprueft_am` bleibt beim Stand 21.10.2026; die offenen Punkte gelten fort. Einzelnachweise im Quellenregister (`sop/quellenregister.json`).",
+          "neu": "**Terminvermerk 30.10.2026:** Der Prüftermin 31.10.2026 ist auf Entscheidung des Herausgebers der Beispielfassung auf den 31.12.2026 verschoben, **ohne sachliche Prüfung** der offenen Punkte (1) bis (3) (OB-2026-W44-01). `quellen_geprueft_am` bleibt beim Stand 21.10.2026; die offenen Punkte gelten fort. Einzelnachweise im Quellenregister (`sop/quellenregister.json`).\n\n**Prüfvermerk 17.12.2026 (FW-2026-W49-02, EG-2026-W51-03):** Sachliche Prüfung vor dem Termin 31.12.2026. Amtliche Stufe: Laut BNetzA-Lagebewertung vom 16.12.2026 gilt unverändert die Frühwarnstufe (seit 01.07.2025); die geltende Stufe wird weiter stets aktuell geprüft (R1). EU-Rahmen: Kommissionsvorschlag vom 02.12.2026 (offener Punkt 1); bis zum Erlass gilt die Verordnung (EU) 2017/1938. Bundesrecht: Der Entwurf eines Gesetzes zur Einführung einer Gasreserve zur Krisenvorsorge (BR-Drs. 652/26, BT-Drs. 21/9575) ist im Gesetzgebungsverfahren und kein geltendes Recht; nach der Verkündung den rechtlichen Prüfpfad in Abschnitt 2 um den Einsatz der Gasreserve ergänzen und R2 auf die dann geltenden Speicherregeln prüfen. Notfallplan: Das amtlich bereitgestellte Dokument trägt die Fassung 2023 (Quellenregister GASPLAN); eine neuere Fassung ist nicht ersichtlich (offener Punkt 2). Offener Punkt (3) unverändert. Ergebnis: Prüffragen und Prüfpunkte brauchen derzeit keine Änderung; der rechtliche Prüfpfad ist mit EG-2026-W51-02 präzisiert.",
+          "herkunft": "Claude Fable 5.2 V-01, angepasst"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "alt": "(2) Notfallplan: Die BMWE-Seite (Stand 01.07.2025) verweist auf eine Publikation vom 22.05.2025, das im Review abgerufene Dokument trägt die Fassung 2023; welche Planfassung gilt, ist zu klären.",
+          "neu": "(2) Notfallplan: Das amtlich bereitgestellte Dokument trägt die Fassung 2023 (Prüfvermerk 17.12.2026); die Download-Seite vom 22.05.2025 nennt keine neuere Fassung. Bei jeder Saisonprüfung erneut abgleichen.",
+          "herkunft": "Konsolidierung"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B09: naechste_pruefung_faellig (Entscheidung), quellen_geprueft_am mit Prüfumfang 17.12.2026, version/stand",
+        "quellenregister.json: neue Einträge COM(2026) 1150 und Drucksachen, S059 und GASPLAN fortschreiben",
+        "Befundregister: FW-2026-W49-02 als umgesetzt mit Verweis auf EG-2026-W51-03",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": "Neuer Prüftermin für B09 (Empfehlung 30.09.2027, vor der Heizperiode; Prüfauslöser Verkündung des Gasreserve-Gesetzes und Erlass der EU-Verordnung)? – beantwortet: 30.09.2027.",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Bestätigt (Kommissionsvorschlag, Drucksachen, BNetzA-Lagebewertung). Angepasst: Angabe zu §§ 35k, 35l EnWG im Entwurf gestrichen (nicht nachgeprüft); offener Punkt (2) mit Registerstand GASPLAN beantwortet. Entscheidung 17.12.2026: naechste_pruefung_faellig 30.09.2027; Prüfauslöser Verkündung des Gasreserve-Gesetzes und Erlass der EU-Verordnung zur Energieversorgungssicherheit."
+      }
+    },
+    {
+      "id": "EG-2026-W51-04",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-03"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Absatz „Rechtszustände“",
+          "ist": "**Rechtszustände.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Ein Rechtszustand der Wehrverfassung (Art. 80a, 115a GG) wird nur wiedergegeben, wenn er förmlich …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Katastrophennotstand",
+          "ist": "| Katastrophennotstand (Art. 35 Abs. 2 Satz 2, Abs. 3 GG) | Land fordert bei Naturkatastrophe oder besonders schwerem Unglücksfall Kräfte anderer Länder, des Bundes …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Spannungsfall",
+          "ist": "| Spannungsfall (Art. 80a Abs. 1 GG) | Bundestag stellt mit Zweidrittelmehrheit der abgegebenen Stimmen fest; alternativ besondere Zustimmung des Bundestages zur Anwendung einzelner Vorschriften …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Bündnisfall",
+          "ist": "| Bündnisfall (Art. 80a Abs. 3 GG) | Beschluss eines internationalen Organs im Rahmen eines Bündnisvertrages mit Zustimmung der Bundesregierung; Aufhebung auf Verlangen des Bundestages …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Verteidigungsfall",
+          "ist": "| Verteidigungsfall (Art. 115a GG) | Bundestag mit Zustimmung des Bundesrates auf Antrag der Bundesregierung, Zweidrittelmehrheit der abgegebenen Stimmen und Mehrheit der Mitglieder; bei Verhinderung …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, C17/R6",
+          "ist": "| R6 | Welche Beobachtungs- und Abstimmungsfenster bestehen, auch vor förmlicher Feststellung von Rechtszuständen; welcher Rechtszustand ist festgestellt, und welche Maßnahme ist daran gebunden? | …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen, Grundgesetz",
+          "ist": "- Grundgesetz: [Art. 35 (Rechts- und Amtshilfe, Katastrophenhilfe)](https://www.gesetze-im-internet.de/gg/art_35.html), [Art. 80a (Spannungsfall, Bündnisfall)](https://www.gesetze-im-internet.de/gg/art_80a.html), [Art. 115a (Verteidigungsfall)](https://www.gesetze-im-internet.de/gg/art_115a.html) – tragen die Tabelle der Rechtszustände und R6."
+        }
+      ],
+      "beobachtung": "Die Tabelle führt die besondere Zustimmung als Alternative innerhalb des Spannungsfalls und unterstellt beim Bündnisfall gleiche Rechtsfolgen; Art. 115a Abs. 2 und 3 GG sowie die Weisung nach Art. 35 Abs. 3 GG sind verkürzt.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/gg/art_80a.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "GG Art. 80a",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Feststellung des Spannungsfalls und besondere Zustimmung getrennt; Abs. 3 Anwendung aufgrund Bündnisbeschluss"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/gg/art_115a.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "GG Art. 115a",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Abs. 2 Gemeinsamer Ausschuss nur bei unabweisbarem sofortigem Handlungsbedarf; Abs. 3 Verkündung, ersatzweise in anderer Weise"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/gg/art_35.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "GG Art. 35",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "Abs. 3: Weisung, anderen Ländern Polizeikräfte zur Verfügung zu stellen"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Feststellung, besondere Zustimmung und Bündnisbeschluss getrennt nachweisen; Art. 115a Abs. 2 bis 4 und Art. 35 Abs. 3 GG vollständig wiedergeben.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "**Rechtszustände.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Ein Rechtszustand der Wehrverfassung (Art. 80a, 115a GG) wird nur wiedergegeben, wenn er förmlich festgestellt und verkündet ist oder nach Art. 115a Abs. 4 GG als festgestellt gilt; die Feststellung nennt das zuständige Organ, die Fundstelle und das Datum. Anforderung und Einsatz nach Art. 35 GG sind keine Feststellung dieser Art, sondern Maßnahmen mit Stelle und Stand. Vor einer Feststellung bleibt der Kontext Beobachtung (R6). Im Meldungstext immer mit Fundstelle schreiben, z. B. „Spannungsfall (Art. 80a Abs. 1 GG) laut Feststellung des Bundestages vom …“; C01 regelt die Folgen für die Notfallpläne des Strahlenschutzes (ANoPl-Bund, Rn. 7).",
+          "neu": "**Rechtszustände.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Feststellung, besondere Zustimmung und Bündnisbeschluss jeweils mit amtlicher Fundstelle, Organ, Datum und Reichweite wiedergeben. Für den Verteidigungsfall die besonderen Nachweise nach Art. 115a Abs. 3 und 4 GG beachten. Anforderung und Einsatz nach Art. 35 GG sind keine Feststellung dieser Art, sondern Maßnahmen mit Stelle und Stand. Ohne Nachweis bleibt der jeweilige Rechtszustand offen (R6). Im Meldungstext immer mit Fundstelle schreiben, z. B. „Spannungsfall (Art. 80a Abs. 1 GG) laut Feststellung des Bundestages vom …“; C01 regelt die Folgen für die Notfallpläne des Strahlenschutzes (ANoPl-Bund, Rn. 7).",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "| Katastrophennotstand (Art. 35 Abs. 2 Satz 2, Abs. 3 GG) | Land fordert bei Naturkatastrophe oder besonders schwerem Unglücksfall Kräfte anderer Länder, des Bundes und der Streitkräfte an; bei Gefährdung mehrerer Länder kann die Bundesregierung Weisungen erteilen und Kräfte einsetzen | Kein Verteidigungsbezug; Anforderung und Einsatz als Maßnahme (M) mit Stelle und Stand (D4); keine Vermischung mit den Rechtszuständen der Wehrverfassung. |",
+          "neu": "| Katastrophennotstand (Art. 35 Abs. 2 Satz 2, Abs. 3 GG) | Land fordert bei Naturkatastrophe oder besonders schwerem Unglücksfall Kräfte anderer Länder, des Bundes und der Streitkräfte an; bei Gefährdung mehrerer Länder kann die Bundesregierung im erforderlichen Umfang die Bereitstellung von Polizeikräften für andere Länder anweisen und die in Abs. 3 genannten Einheiten zur Unterstützung der Polizeikräfte einsetzen | Kein Verteidigungsbezug; Anforderung und Einsatz als Maßnahme (M) mit Stelle und Stand (D4); keine Vermischung mit den Rechtszuständen der Wehrverfassung. |",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "| Spannungsfall (Art. 80a Abs. 1 GG) | Bundestag stellt mit Zweidrittelmehrheit der abgegebenen Stimmen fest; alternativ besondere Zustimmung des Bundestages zur Anwendung einzelner Vorschriften | Daran gebundene Sicherstellungs- und Vorsorgevorschriften dürfen erst mit der Feststellung oder der besonderen Zustimmung (Abs. 1) angewandt werden; welche Maßnahme tatsächlich angeordnet ist, nach dem Prüfpfad unten je Instrument belegen. Die Feststellung belegt keine zivile Wirkung im Referenzraum: D1 und D2 ohne belegte Wirkung offen, D3 nur strukturell oder als Vorsorge nach A.2. |",
+          "neu": "| Spannungsfall und davon getrennte besondere Zustimmung (Art. 80a Abs. 1 GG) | Der Bundestag stellt den Spannungsfall mit zwei Dritteln der abgegebenen Stimmen fest. Davon getrennt kann er der Anwendung bestimmter Vorschriften besonders zustimmen. Für diese Zustimmung gilt die Zweidrittelmehrheit in den Fällen des Art. 12a Abs. 5 Satz 1 und Abs. 6 Satz 2 GG. | Eine besondere Zustimmung belegt keinen Spannungsfall. Jeweils die erfasste Vorschrift, die konkrete Maßnahme und die zivile Wirkung gesondert belegen. Aufhebungsverlangen nach Abs. 2 beachten. |",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "| Bündnisfall (Art. 80a Abs. 3 GG) | Beschluss eines internationalen Organs im Rahmen eines Bündnisvertrages mit Zustimmung der Bundesregierung; Aufhebung auf Verlangen des Bundestages mit Mehrheit seiner Mitglieder | Gleiche Rechtsfolgen für die gebundenen Vorschriften wie beim Spannungsfall; Beschlusslage und Zustimmung mit Datum nennen. |",
+          "neu": "| Anwendung aufgrund eines Bündnisbeschlusses (Art. 80a Abs. 3 GG) | Beschluss eines internationalen Organs im Rahmen eines Bündnisvertrags mit Zustimmung der Bundesregierung | Nur die vom Beschluss gedeckte Anwendung prüfen. Keine Feststellung des Spannungsfalls ableiten. Verlangt der Bundestag mit der Mehrheit seiner Mitglieder die Aufhebung, sind die Maßnahmen aufzuheben. |",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "| Verteidigungsfall (Art. 115a GG) | Bundestag mit Zustimmung des Bundesrates auf Antrag der Bundesregierung, Zweidrittelmehrheit der abgegebenen Stimmen und Mehrheit der Mitglieder; bei Verhinderung Gemeinsamer Ausschuss (Abs. 2); wird das Bundesgebiet mit Waffengewalt angegriffen und können die zuständigen Bundesorgane die Feststellung nicht sofort treffen, gilt sie als getroffen und als zum Zeitpunkt des Angriffsbeginns verkündet (Abs. 4); Verkündung durch den Bundespräsidenten (Abs. 3) | Die Aufgaben des Zivilschutzes (ZSKG) und die an den Verteidigungsfall gebundenen Vorschriften der Sicherstellungsgesetze werden anwendbar; welche Maßnahme tatsächlich angeordnet ist, nach dem Prüfpfad unten je Instrument belegen. Die ANoPl-Bund-Pläne gelten nicht unmittelbar (C01). Zivile Folgen weiterhin je Funktion belegen; der Rechtszustand bestimmt keinen Radarwert. |",
+          "neu": "| Verteidigungsfall (Art. 115a GG) | Bundestag mit Zustimmung des Bundesrates auf Antrag der Bundesregierung, Zweidrittelmehrheit der abgegebenen Stimmen und Mehrheit der Mitglieder; der Gemeinsame Ausschuss entscheidet nach Abs. 2 nur bei unabweisbarem sofortigem Handlungsbedarf. Zusätzlich müssen unüberwindliche Hindernisse den rechtzeitigen Zusammentritt des Bundestages verhindern oder der Bundestag muss beschlussunfähig sein. Erforderlich sind zwei Drittel der abgegebenen Stimmen, mindestens die Mehrheit der Ausschussmitglieder. Wird das Bundesgebiet mit Waffengewalt angegriffen und können die zuständigen Bundesorgane die Feststellung nicht sofort treffen, gilt sie als getroffen und als zum Zeitpunkt des Angriffsbeginns verkündet (Abs. 4); reguläre Verkündung durch den Bundespräsidenten im Bundesgesetzblatt, bei Zeitnot anderweitig mit späterer Nachholung (Abs. 3). Bei Abs. 4 den bekannt gegebenen Zeitpunkt gesondert belegen | Die Aufgaben des Zivilschutzes (ZSKG) und die an den Verteidigungsfall gebundenen Vorschriften der Sicherstellungsgesetze werden anwendbar; welche Maßnahme tatsächlich angeordnet ist, nach dem Prüfpfad unten je Instrument belegen. Die ANoPl-Bund-Pläne gelten nicht unmittelbar (C01). Zivile Folgen weiterhin je Funktion belegen; der Rechtszustand bestimmt keinen Radarwert. |",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "| R6 | Welche Beobachtungs- und Abstimmungsfenster bestehen, auch vor förmlicher Feststellung von Rechtszuständen; welcher Rechtszustand ist festgestellt, und welche Maßnahme ist daran gebunden? | Zuständige Behörden; Bundesgesetzblatt für Feststellungen nach Art. 80a, 115a GG | M | Kennsatz `Handlungsrelevant bis:` nur mit Grundlage; Rechtszustand nach der Tabelle oben mit Organ und Datum, sonst offen; keine Rechtsfolge aus einer Lagebezeichnung ableiten. |",
+          "neu": "| R6 | Welche Beobachtungs- und Abstimmungsfenster bestehen, auch vor förmlicher Feststellung von Rechtszuständen; welche Feststellung, Zustimmung oder Beschlusslage ist belegt und welche Maßnahme ist daran gebunden? | Zuständige Behörden; amtlicher Beschluss- oder Zustimmungsnachweis zu Art. 80a GG, Verkündung oder Bekanntgabe nach Art. 115a Abs. 3 und 4 GG | M | Kennsatz `Handlungsrelevant bis:` nur mit Grundlage; Rechtszustand nach der Tabelle oben mit Organ und Datum, sonst offen; keine Rechtsfolge aus einer Lagebezeichnung ableiten. |",
+          "herkunft": "GPT-6 V-03"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "- Grundgesetz: [Art. 35 (Rechts- und Amtshilfe, Katastrophenhilfe)](https://www.gesetze-im-internet.de/gg/art_35.html), [Art. 80a (Spannungsfall, Bündnisfall)](https://www.gesetze-im-internet.de/gg/art_80a.html), [Art. 115a (Verteidigungsfall)](https://www.gesetze-im-internet.de/gg/art_115a.html) – tragen die Tabelle der Rechtszustände und R6.",
+          "neu": "- Grundgesetz: [Art. 35 (Rechts- und Amtshilfe, Katastrophenhilfe)](https://www.gesetze-im-internet.de/gg/art_35.html), [Art. 80a (Spannungsfall, besondere Zustimmung, Bündnisbeschluss)](https://www.gesetze-im-internet.de/gg/art_80a.html), [Art. 115a (Verteidigungsfall)](https://www.gesetze-im-internet.de/gg/art_115a.html) – tragen die Tabelle der Rechtszustände und R6.",
+          "herkunft": "GPT-6 V-03"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: GG-35, GG-80A (Titel), GG-115A"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Inhalt entspricht dem Grundgesetz (Wortlaut geprüft gegen den bekannten Normtext; Direktabruf nicht wiederholt). Angepasst: Tabellenkopf „Rechtszustand (Grundgesetz)“ und Schlusssatz bleiben, weil A.10.1 C17 ausdrücklich als Muster für Feststellungsstufen nennt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-05",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-04",
+        "Claude Fable 5.2 V-03"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "stelle": "Abschnitt 2, Tabelle „Amtliche Einstufungen“, Zeile epidemische Lage",
+          "ist": "| Epidemische Lage von nationaler Tragweite (§ 5 Abs. 1 IfSG) | Deutscher Bundestag stellt fest, wenn eine ernsthafte Gefahr für die öffentliche Gesundheit in …"
+        }
+      ],
+      "beobachtung": "Die Zeile setzt für Nr. 2 eine laufende Ausbreitung voraus (das Gesetz lässt eine drohende genügen), kehrt die Dreimonatsfrist um („nicht nach drei Monaten“ statt „spätestens drei Monate nach“) und gibt die Kann-Regelung als Pflicht wieder.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/ifsg/__5.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "IfSG, § 5 Abs. 1",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Satz 6 Nr. 2: dynamische Ausbreitung droht oder findet statt; Satz 3 Fortbestehen spätestens drei Monate nach Feststellung"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Voraussetzungen, Aufhebung und Frist nach § 5 Abs. 1 IfSG vollständig wiedergeben (Fassung GPT-6, schließt den Vorschlag von Claude Fable 5.2 ein).",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "alt": "| Epidemische Lage von nationaler Tragweite (§ 5 Abs. 1 IfSG) | Deutscher Bundestag stellt fest, wenn eine ernsthafte Gefahr für die öffentliche Gesundheit in der gesamten Bundesrepublik besteht, weil die WHO eine gesundheitliche Notlage von internationaler Tragweite ausgerufen hat und die Einschleppung droht (Satz 6 Nr. 1) oder sich eine bedrohliche übertragbare Krankheit dynamisch über mehrere Länder ausbreitet (Nr. 2); Bekanntmachung im Bundesgesetzblatt; gilt als aufgehoben, wenn der Bundestag nicht nach drei Monaten das Fortbestehen feststellt (Satz 3) | Feststellung ist Rechtsstatus mit Rechtsfolgen (Verordnungsermächtigungen § 5 Abs. 2); sie belegt weder Fälle noch Versorgungslage im Referenzraum. Ohne Feststellung bleiben Maßnahmen nach § 28 ff. IfSG möglich (R5). |",
+          "neu": "| Epidemische Lage von nationaler Tragweite (§ 5 Abs. 1 IfSG) | Der Deutsche Bundestag kann die Lage bei ernsthafter Gefahr für die öffentliche Gesundheit in ganz Deutschland feststellen. Erforderlich ist nach Satz 6 eine internationale WHO-Notlage mit drohender Einschleppung einer bedrohlichen übertragbaren Krankheit oder die drohende oder bereits eingetretene dynamische Ausbreitung einer solchen Krankheit über mehrere Länder in Deutschland. Bei Wegfall der Voraussetzungen hebt er die Feststellung auf. Stellt der Bundestag das Fortbestehen nicht spätestens drei Monate nach der jeweils letzten Feststellung fest, gilt die Feststellung als aufgehoben. Feststellung und Aufhebung werden im Bundesgesetzblatt bekannt gemacht. | Feststellung ist Rechtsstatus mit Rechtsfolgen (Verordnungsermächtigungen § 5 Abs. 2); sie belegt weder Fälle noch Versorgungslage im Referenzraum. Ohne Feststellung bleiben Maßnahmen nach § 28 ff. IfSG möglich (R5). |",
+          "herkunft": "GPT-6 V-04"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: IFSG-5 (Prüftiefe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt; beide Gutachten decken denselben Fehler auf."
+      }
+    },
+    {
+      "id": "EG-2026-W51-06",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-05"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, Absatz „Meldestufen nach dem BSI-Gesetz“",
+          "ist": "**Meldestufen nach dem BSI-Gesetz als Verfahrensstand.** Besonders wichtige und wichtige Einrichtungen melden erhebliche Sicherheitsvorfälle an die gemeinsame Meldestelle von BSI und BBK in Stufen (§ …"
+        }
+      ],
+      "beobachtung": "Die Meldestufen nennen 24 und 72 Stunden ohne das Unverzüglichkeitsgebot; der Bezugspunkt der Monatsfrist (Meldung nach Nr. 2) ist offen, und die Zusatzangaben nach Abs. 3 sind nicht an Auswirkungen auf die kritische Anlage gebunden.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/bsig_2025/__32.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "BSIG, § 32",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Nr. 4: Abschlussmeldung spätestens einen Monat nach der Meldung nach Nr. 2; Abs. 3 bei tatsächlicher oder möglicher Auswirkung"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Meldestufen nach § 32 BSIG genau wiedergeben.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "alt": "**Meldestufen nach dem BSI-Gesetz als Verfahrensstand.** Besonders wichtige und wichtige Einrichtungen melden erhebliche Sicherheitsvorfälle an die gemeinsame Meldestelle von BSI und BBK in Stufen (§ 32 Abs. 1 BSIG): frühe Erstmeldung spätestens 24 Stunden nach Kenntnis (Nr. 1: Verdacht auf rechtswidrige Handlung, mögliche grenzüberschreitende Auswirkung) · Meldung spätestens 72 Stunden nach Kenntnis (Nr. 2: Bestätigung oder Aktualisierung, erste Bewertung von Schweregrad und Auswirkungen) · Zwischenmeldung auf Ersuchen des BSI (Nr. 3) · Abschlussmeldung spätestens einen Monat nach der Meldung, bei andauerndem Vorfall Fortschrittsmeldung (Nr. 4, Abs. 2); Betreiber kritischer Anlagen ergänzen Angaben zu Anlage und kritischer Dienstleistung (Abs. 3).",
+          "neu": "**Meldestufen nach dem BSI-Gesetz als Verfahrensstand.** Besonders wichtige und wichtige Einrichtungen melden erhebliche Sicherheitsvorfälle an die gemeinsame Meldestelle von BSI und BBK (§ 32 BSIG). Ab Kenntnis des erheblichen Sicherheitsvorfalls erfolgen unverzüglich die frühe Erstmeldung (spätestens innerhalb von 24 Stunden, Abs. 1 Satz 1 Nr. 1, Verdacht auf rechtswidrige oder böswillige Handlungen oder mögliche grenzüberschreitende Auswirkungen) und die Meldung mit erster Bewertung (spätestens innerhalb von 72 Stunden, Nr. 2). Zwischenmeldung auf Ersuchen des BSI (Nr. 3). Spätestens einen Monat nach Übermittlung der Meldung nach Nr. 2 folgt die Abschlussmeldung oder bei andauerndem Vorfall eine Fortschrittsmeldung, dann die Abschlussmeldung nach abschließender Bearbeitung (Nr. 4, Abs. 2). Bei tatsächlichen oder möglichen Auswirkungen auf eine betriebene kritische Anlage kommen Angaben zu Anlage, kritischer Dienstleistung und Auswirkungen auf diese Leistung hinzu (Abs. 3).",
+          "herkunft": "GPT-6 V-05"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: BSIG-32 (Prüftiefe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-07",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "hoch",
+      "herkunft": [
+        "GPT-6 V-06"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.3, Absatz „Zeitbezug einer Zahl“",
+          "ist": "**Zeitbezug einer Zahl.** Eine Zahl gilt zu t0 nur, wenn ihr Stand zu t0 belegt oder ihre Fortgeltung begründet ist, etwa durch eine Prognose, die …"
+        }
+      ],
+      "beobachtung": "A.3 nennt eine Prognose, die t0 einschließt, als Begründung für die Fortgeltung einer Zahl. Damit kann eine prognostizierte Personenzahl ohne Wirkungsnachweis in die Ist-Kodierung gelangen; das widerspricht Grundregel 7 (Ist-Kodierung, Ausnahme nur D5).",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Prognose als Fortgeltungsgrund streichen; klarstellen, dass eine für t0 gültige Prognose keinen Ist-Wert belegt.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "**Zeitbezug einer Zahl.** Eine Zahl gilt zu t0 nur, wenn ihr Stand zu t0 belegt oder ihre Fortgeltung begründet ist, etwa durch eine Prognose, die t0 einschließt, oder einen Zustand, der sich erkennbar nicht kurzfristig ändert. Sonst wird der letzte belegte Stand mit Stelle, Datum und Uhrzeit genannt, und die davon abhängigen Radarachsen bleiben offen. Meldezeitpunkt einer Meldung und Datenstand ihrer Einzelangaben werden getrennt festgehalten. Eine fehlende neue Meldung beweist keine unveränderte Lage; Prognosen über t0 hinaus bleiben als solche gekennzeichnet. *Beispiel:* Ein Wasserversorger meldet am Vortag um 18:00 Uhr 1.600 Einwohner ohne Leitungswasser und erwartet die Wiederversorgung „im Laufe der Nacht“; zu t0 um 10:00 Uhr liegt keine neue Angabe vor. Gemeldet wird „letzter belegter Stand (Vortag, 18:00 Uhr): 1.600 Einwohner ohne Leitungswasser; Wiederversorgung angekündigt, nicht bestätigt“, nicht „1.600 Einwohner ohne Leitungswasser“ als Ist-Wert zu t0. Eine Vollsperrung, die die zuständige Stelle bis Monatsende angeordnet hat, gilt dagegen zu t0 fort, solange nichts auf eine vorzeitige Aufhebung hindeutet.",
+          "neu": "**Zeitbezug einer Zahl.** Eine Zahl gilt zu t0 nur, wenn ihr Stand zu t0 belegt oder ihre Fortgeltung begründet ist, etwa durch einen belegten Zustand, der sich erkennbar nicht kurzfristig ändert. Eine Prognose, die t0 einschließt, belegt für sich weder Eintritt noch Fortbestand einer Wirkung; für die Restdauer gilt Kodierleitfaden, Abschnitt 3, D5. Sonst wird der letzte belegte Stand mit Stelle, Datum und Uhrzeit genannt, und die davon abhängigen Radarachsen bleiben offen. Meldezeitpunkt einer Meldung und Datenstand ihrer Einzelangaben werden getrennt festgehalten. Eine fehlende neue Meldung beweist keine unveränderte Lage; Prognosen über t0 hinaus bleiben als solche gekennzeichnet. *Beispiel:* Ein Wasserversorger meldet am Vortag um 18:00 Uhr 1.600 Einwohner ohne Leitungswasser und erwartet die Wiederversorgung „im Laufe der Nacht“; zu t0 um 10:00 Uhr liegt keine neue Angabe vor. Gemeldet wird „letzter belegter Stand (Vortag, 18:00 Uhr): 1.600 Einwohner ohne Leitungswasser; Wiederversorgung angekündigt, nicht bestätigt“, nicht „1.600 Einwohner ohne Leitungswasser“ als Ist-Wert zu t0. Eine Vollsperrung, die die zuständige Stelle bis Monatsende angeordnet hat, gilt dagegen zu t0 fort, solange nichts auf eine vorzeitige Aufhebung hindeutet.",
+          "herkunft": "GPT-6 V-06, angepasst"
+        }
+      ],
+      "folgeaenderungen": [
+        "Arbeitsanweisungen Erfassung, Verdichtung, Kurzfassung nach A.10.2 prüfen und Ergebnis im Profilverlauf vermerken",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Sachlich zutreffend. Angepasst: kleinerer Eingriff; das Beispiel „Zustand, der sich erkennbar nicht kurzfristig ändert“ und das Wasserbeispiel bleiben."
+      }
+    },
+    {
+      "id": "EG-2026-W51-08",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-08",
+        "Claude Fable 5.2 V-11"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile Erkrankungshäufung",
+          "ist": "| Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e IfSG) | Gesundheitsamt vervollständigt die Meldedaten, vermerkt die erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 1, „Umfasst / grenzt ab von“",
+          "ist": "**Umfasst / grenzt ab von:** Zwei getrennte Kurzprofile: **Auslandsprofil** (Ausbruch im Ausland mit konkretem Eintragungs-, Expositions-, Versorgungs- oder Hilfebindungspfad für Deutschland) und **lokales Profil** (räumlich-zeitlich …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 2, C07/R4",
+          "ist": "| R4 | Welche fachbehördliche Ausbruchs- und Expositionsbewertung liegt vor? | Gesundheitsamt; RKI | L/R | Wahrscheinlicher Übertragungsweg ist keine gesicherte Quelle. Zuordnung zu einem …"
+        }
+      ],
+      "beobachtung": "C07 nennt ein „Ausbruchsgeschehen nach § 11 IfSG“; § 11 kennt nur die erkennbare Zugehörigkeit zu einer Erkrankungshäufung als Übermittlungsmerkmal. B11 verkürzt den Übermittlungsweg (Gesundheitsamt → Landesbehörde → RKI).",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/ifsg/__11.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "IfSG, § 11",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Übermittlung an die Landesbehörde, die an das RKI weiterleitet; Buchst. e Erkrankungshäufung; Begriff Ausbruch kommt nicht vor"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Begriff und Übermittlungsweg nach § 11 IfSG in B11 und C07 einheitlich wiedergeben (Fassung GPT-6, schließt Claude Fable 5.2 V-11 ein).",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B11_gesundheitliche-lage-epidemie.md",
+          "alt": "| Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e IfSG) | Gesundheitsamt vervollständigt die Meldedaten, vermerkt die erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e) und übermittelt an Landesbehörde und RKI; Falldefinitionen erstellt und fortgeschrieben vom RKI (§ 11 Abs. 2) | Zuordnung von Fällen trifft das Gesundheitsamt (C07/R3); Verdacht, Erkrankung, Tod und Labornachweis sind getrennte Meldekategorien (R1). |",
+          "neu": "| Erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e IfSG) | Gesundheitsamt vervollständigt die Meldedaten, vermerkt die erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e) und übermittelt an die zuständige Landesbehörde, die die Daten an das RKI weiterleitet. Das RKI erstellt die Falldefinitionen und schreibt sie fort (§ 11 Abs. 2) | Fallzuordnung (C07/R3) und fachliche Ausbruchsbewertung (C07/R4) getrennt belegen; Verdacht, Erkrankung, Tod und Labornachweis sind getrennte Meldekategorien (R1). |",
+          "herkunft": "GPT-6 V-08"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "alt": "**Umfasst / grenzt ab von:** Zwei getrennte Kurzprofile: **Auslandsprofil** (Ausbruch im Ausland mit konkretem Eintragungs-, Expositions-, Versorgungs- oder Hilfebindungspfad für Deutschland) und **lokales Profil** (räumlich-zeitlich zusammenhängendes Geschehen in Deutschland). Hohe Ansteckungsfähigkeit und schwere Krankheitsfolgen werden nicht gleichgesetzt. Keine eigene Therapie- oder Infektionsschutzanordnung. Amtliche Einstufungen (lokales Ausbruchsgeschehen nach § 11 IfSG, RKI-Risikobewertung, epidemische Lage von nationaler Tragweite nach § 5 IfSG, Notlagen nach den IGV und nach Art. 23 VO (EU) 2022/2371) werden nach der Tabelle in B11, Abschnitt 2, mit feststellender Stelle und Datum wiedergegeben; C07 führt keine eigene Tabelle.",
+          "neu": "**Umfasst / grenzt ab von:** Zwei getrennte Kurzprofile: **Auslandsprofil** (Ausbruch im Ausland mit konkretem Eintragungs-, Expositions-, Versorgungs- oder Hilfebindungspfad für Deutschland) und **lokales Profil** (räumlich-zeitlich zusammenhängendes Geschehen in Deutschland). Hohe Ansteckungsfähigkeit und schwere Krankheitsfolgen werden nicht gleichgesetzt. Keine eigene Therapie- oder Infektionsschutzanordnung. Die erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e IfSG) und amtliche Einschätzungen oder Feststellungen (RKI-Risikobewertung, epidemische Lage von nationaler Tragweite nach § 5 IfSG, Notlagen nach den IGV und nach Art. 23 VO (EU) 2022/2371) werden nach der Tabelle in B11, Abschnitt 2, mit feststellender Stelle und Datum wiedergegeben; C07 führt keine eigene Tabelle.",
+          "herkunft": "GPT-6 V-08"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "alt": "| R4 | Welche fachbehördliche Ausbruchs- und Expositionsbewertung liegt vor? | Gesundheitsamt; RKI | L/R | Wahrscheinlicher Übertragungsweg ist keine gesicherte Quelle. Zuordnung zu einem Ausbruchsgeschehen nach § 11 IfSG trifft das Gesundheitsamt (B11, Abschnitt 2, Tabelle). |",
+          "neu": "| R4 | Welche fachbehördliche Ausbruchs- und Expositionsbewertung liegt vor? | Gesundheitsamt; RKI | L/R | Wahrscheinlicher Übertragungsweg ist keine gesicherte Quelle. Die übermittelte Fallzuordnung nach B11, Abschnitt 2, belegt für sich weder einen Übertragungsweg noch die fachliche Abgrenzung des Ausbruchs. |",
+          "herkunft": "GPT-6 V-08"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B11 und C07",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt; beide Gutachten decken denselben Begriffsfehler auf."
+      }
+    },
+    {
+      "id": "EG-2026-W51-09",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-07"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, Satz zu § 36 Abs. 2 BSIG",
+          "ist": "Das BSI kann die Öffentlichkeit informieren oder die Einrichtung dazu verpflichten (§ 36 Abs. 2 BSIG); eine solche Information ist Kategorie A."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 2, B15/R1",
+          "ist": "| R1 | Was ist zu Vorfall, betroffenen Diensten und Bestätigungsgrad bekannt, und welche Meldestufe nach § 32 BSIG ist, soweit bekannt, erreicht? | Betreibermeldungen …"
+        }
+      ],
+      "beobachtung": "B15 ordnet sowohl die Information durch das BSI als auch die vom BSI angeordnete Veröffentlichung der Einrichtung der Kategorie A zu. Veröffentlicht die Einrichtung selbst, bleibt sie Betreiberquelle (B).",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/bsig_2025/__36.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "BSIG, § 36 Abs. 2",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "BSI kann selbst informieren oder die Einrichtung dazu verpflichten"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Quellenkategorie nach dem tatsächlichen Absender bestimmen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "alt": "Das BSI kann die Öffentlichkeit informieren oder die Einrichtung dazu verpflichten (§ 36 Abs. 2 BSIG); eine solche Information ist Kategorie A.",
+          "neu": "Das BSI kann selbst amtlich informieren (A) oder die Einrichtung zur Information verpflichten (§ 36 Abs. 2 BSIG). Bei einer Veröffentlichung der Einrichtung entscheidet deren Rolle für die konkrete Aussage nach dem Kodierleitfaden, Abschnitt 5. Eigene Angaben zum Betrieb bleiben auch bei angeordneter Veröffentlichung Betreiberangaben (B).",
+          "herkunft": "GPT-6 V-07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "alt": "| R1 | Was ist zu Vorfall, betroffenen Diensten und Bestätigungsgrad bekannt, und welche Meldestufe nach § 32 BSIG ist, soweit bekannt, erreicht? | Betreibermeldungen (A.3); Hinweis- oder Statusseite der betroffenen Behörde bzw. des Betreibers (selbst einsehen); Information des BSI nach § 36 Abs. 2 BSIG | L/M; D1 | Störung, Angriff und vorsorgliche Abschaltung unterscheiden; IT-/OT-Ausfall, Vertraulichkeit, Integrität und Verfügbarkeit nach ihren Versorgungsfolgen unterscheiden. Eine Schutzabschaltung ist eine Maßnahme mit Stelle, Zeitpunkt, Umfang und Bedingung für die Wiederfreischaltung (A.4). Ein Medienbericht über eine Abschaltung bleibt M; erst die eingesehene Hinweisseite ist der Eigenbeleg (A.3). |",
+          "neu": "| R1 | Was ist zu Vorfall, betroffenen Diensten und Bestätigungsgrad bekannt, und welche Meldestufe nach § 32 BSIG ist, soweit bekannt, erreicht? | Betreibermeldungen (A.3); Hinweis- oder Statusseite der betroffenen Behörde bzw. des Betreibers (selbst einsehen); öffentliche Information des BSI oder der Einrichtung nach § 36 Abs. 2 BSIG | L/M; D1 | Störung, Angriff und vorsorgliche Abschaltung unterscheiden; IT-/OT-Ausfall, Vertraulichkeit, Integrität und Verfügbarkeit nach ihren Versorgungsfolgen unterscheiden. Eine Schutzabschaltung ist eine Maßnahme mit Stelle, Zeitpunkt, Umfang und Bedingung für die Wiederfreischaltung (A.4). Ein Medienbericht über eine Abschaltung bleibt M; erst die eingesehene Hinweisseite ist der Eigenbeleg (A.3). |",
+          "herkunft": "GPT-6 V-07"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt; entspricht den Quellenkategorien des Kodierleitfadens."
+      }
+    },
+    {
+      "id": "EG-2026-W51-10",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-09"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile § 52b Abs. 3c",
+          "ist": "| Gemeldeter Lieferengpass (§ 52b Abs. 3c AMG) | Pharmazeutischer Unternehmer meldet; BfArM veröffentlicht gemeldete Lieferengpässe sowie eine Liste versorgungsrelevanter und versorgungskritischer Wirkstoffe (nach Anhörung …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, Tabelle, Zeile § 52b Abs. 3d",
+          "ist": "| Versorgungsrelevanter Lieferengpass mit Maßnahme der Bundesoberbehörde (§ 52b Abs. 3d AMG) | BfArM bzw. PEI kann nach Anhörung des Beirats Maßnahmen anordnen, auch Kontingentierung; …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, C10/R6",
+          "ist": "| R6 | Welche behördlichen Maßnahmen und Wiederherstellungsprognosen bestehen? | BfArM bzw. PEI (Maßnahmen nach § 52b Abs. 3d AMG); zuständige Behörden (Gestattungen nach § …"
+        }
+      ],
+      "beobachtung": "§ 52b Abs. 3d AMG erlaubt Maßnahmen schon bei drohendem Lieferengpass; C10 bildet nur den bestehenden ab. Abs. 3c unterscheidet drei Veröffentlichungen.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/amg_1976/__52b.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "AMG, § 52b",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Abs. 3d: drohender oder bestehender versorgungsrelevanter Lieferengpass; Abs. 3c: Wirkstoffliste, gemeldete Engpässe, aktuelle Engpassliste"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Drohenden und bestehenden Engpass trennen; Veröffentlichungen nach Abs. 3c vollständig nennen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "alt": "| Gemeldeter Lieferengpass (§ 52b Abs. 3c AMG) | Pharmazeutischer Unternehmer meldet; BfArM veröffentlicht gemeldete Lieferengpässe sowie eine Liste versorgungsrelevanter und versorgungskritischer Wirkstoffe (nach Anhörung des Beirats nach Abs. 3b) | Meldung und Listeneintrag sind Betreiber- bzw. Registerangaben zum Produkt, kein Nachweis örtlicher Nichtverfügbarkeit oder ungedeckter Versorgung (R1, R2). Die Zahl der Einträge ist kein Schweregrad. |",
+          "neu": "| Gemeldeter Lieferengpass (§ 52b Abs. 3c AMG) | Das BfArM veröffentlicht die nach Beiratsanhörung erstellte Wirkstoffliste, die ihm gemeldeten Lieferengpässe und die aktuelle Engpassliste für Arzneimittel mit versorgungsrelevanten und versorgungskritischen Wirkstoffen. Bei Zuständigkeit des PEI erfolgt die Bekanntmachung im Einvernehmen mit diesem. | Meldung und Listeneintrag sind Betreiber- bzw. Registerangaben zum Produkt, kein Nachweis örtlicher Nichtverfügbarkeit oder ungedeckter Versorgung (R1, R2). Die Zahl der Einträge ist kein Schweregrad. |",
+          "herkunft": "GPT-6 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "alt": "| Versorgungsrelevanter Lieferengpass mit Maßnahme der Bundesoberbehörde (§ 52b Abs. 3d AMG) | BfArM bzw. PEI kann nach Anhörung des Beirats Maßnahmen anordnen, auch Kontingentierung; bei versorgungskritischen Wirkstoffen zusätzlich Lagerhaltung | Angeordnete Maßnahme mit Fundstelle, Produkt, Geltung und Stand als Maßnahme (M) führen (R6); eine Anordnung belegt keine Versorgungslücke im Referenzraum. |",
+          "neu": "| Drohender oder bestehender versorgungsrelevanter Lieferengpass mit Maßnahme der Bundesoberbehörde (§ 52b Abs. 3d AMG) | BfArM bzw. PEI kann nach Anhörung des Beirats Maßnahmen anordnen, auch Kontingentierung; bei versorgungskritischen Wirkstoffen zusätzlich Lagerhaltung | Angeordnete Maßnahme mit Fundstelle, Produkt, Geltung und Stand als Maßnahme (M) führen (R6); eine Anordnung belegt keine Versorgungslücke im Referenzraum. |",
+          "herkunft": "GPT-6 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "alt": "| R6 | Welche behördlichen Maßnahmen und Wiederherstellungsprognosen bestehen? | BfArM bzw. PEI (Maßnahmen nach § 52b Abs. 3d AMG); zuständige Behörden (Gestattungen nach § 79 Abs. 5 AMG) | M; D5 | Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung. |",
+          "neu": "| R6 | Welche Maßnahmen betreffen einen drohenden, welche einen bestehenden Engpass und welche Wiederherstellung ist fachlich prognostiziert? | BfArM bzw. PEI (Maßnahmen nach § 52b Abs. 3d AMG); zuständige Behörden (Gestattungen nach § 79 Abs. 5 AMG) | M; D5 | Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung. |",
+          "herkunft": "GPT-6 V-09"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen",
+        "quellenregister.json: AMG-52B (Prüftiefe)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Am Normtext bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-11",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-02",
+        "GLM 5.3 V-06"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B01",
+          "ist": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden |"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B03",
+          "ist": "| B03 Waldbrand | B08, B12 (C13), C16; C09 bei eigener medizinischer Versorgungsfolge |"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B06",
+          "ist": "| B06 Wintersturm / Schnee / Eis | B08, B12 (C12, C13), C16; C02 bei Schnee- oder Eislast; B09 bei Gasursache des Wärmeausfalls; B02 bei …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B07",
+          "ist": "| B07 Industrieunfall / Chemieunfall | B10, B11, C05, C16; C02 bei Bauwerksversagen; radiologische Lagen C01 |"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B09",
+          "ist": "| B09 Gasversorgungsengpass | B08, B12; C12 für die Wärmefunktion |"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Verweistabelle, Zeile B14",
+          "ist": "| B14 Sicherheitslage | C05, C06, C16; C17 bei konkretem zivilen Wirkungsbezug; B16 nach eingetretener Tat |"
+        }
+      ],
+      "beobachtung": "Nach A.1 Nr. 2 richtet sich die Zuordnung von Folge-SOPs und Bausteinen nach der Tabelle. Sechs Dach-SOPs nennen im Text Bausteine, die in ihrer Tabellenzeile fehlen: B01→C16, B03→C12, B06→C09, B07→C09/C14/C15, B09→C09/C16, B14→C09/C13.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Tabellenzeilen um die im Text der SOPs genannten bedingten Anschlüsse ergänzen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden |",
+          "neu": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B03 Waldbrand | B08, B12 (C13), C16; C09 bei eigener medizinischer Versorgungsfolge |",
+          "neu": "| B03 Waldbrand | B08, B12 (C12, C13), C16; C09 bei eigener medizinischer Versorgungsfolge |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B06 Wintersturm / Schnee / Eis | B08, B12 (C12, C13), C16; C02 bei Schnee- oder Eislast; B09 bei Gasursache des Wärmeausfalls; B02 bei Tauwetter; C18 bei besonderen Belangen (A.9.2) |",
+          "neu": "| B06 Wintersturm / Schnee / Eis | B08, B12 (C12, C13), C16; C02 bei Schnee- oder Eislast; C09 bei eigener medizinischer Versorgungsfolge; B09 bei Gasursache des Wärmeausfalls; B02 bei Tauwetter; C18 bei besonderen Belangen (A.9.2) |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B07 Industrieunfall / Chemieunfall | B10, B11, C05, C16; C02 bei Bauwerksversagen; radiologische Lagen C01 |",
+          "neu": "| B07 Industrieunfall / Chemieunfall | B10, B11, C05, C16; C09 bei eigener medizinischer Versorgungsfolge; C14 und C15 bei belegtem Lebensmittel- oder Entsorgungsbezug; C02 bei Bauwerksversagen; radiologische Lagen C01 |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B09 Gasversorgungsengpass | B08, B12; C12 für die Wärmefunktion |",
+          "neu": "| B09 Gasversorgungsengpass | B08, B12; C12 für die Wärmefunktion; C09 und C16 nach Wirkung |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B14 Sicherheitslage | C05, C06, C16; C17 bei konkretem zivilen Wirkungsbezug; B16 nach eingetretener Tat |",
+          "neu": "| B14 Sicherheitslage | C05, C06, C16; C09 und C13 nach Wirkung; C17 bei konkretem zivilen Wirkungsbezug; B16 nach eingetretener Tat |",
+          "herkunft": "Claude Fable 5.2 V-02"
+        }
+      ],
+      "folgeaenderungen": [
+        "Profilverlauf: Prüfvermerk zu den Arbeitsanweisungen (A.10.2)",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Alle sechs Textstellen im Repository bestätigt. Fable-Fassung umfasst den GLM-Vorschlag (nur B01)."
+      }
+    },
+    {
+      "id": "EG-2026-W51-12",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-08"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.3, Absatz „Weitergabebeschränkungen“",
+          "ist": "In einer öffentlich zugänglichen oder nicht besonders freigegebenen KI-LEAD-Instanz bleiben nichtöffentliche Inhalte (TLP:RED, TLP:AMBER+STRICT, TLP:AMBER, TLP:GREEN) ausgeschlossen."
+        }
+      ],
+      "beobachtung": "Die Verwendungsgrenze für eingestufte und personenbezogene Inhalte steht nur in B14, gilt aber für jede SOP; Teil A liegt jeder KI-Anfrage bei, B14 nur bei Sicherheitslagen.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Verwendungsgrenze als gemeinsame Regel in A.3 aufnehmen; B14 bleibt unverändert.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "In einer öffentlich zugänglichen oder nicht besonders freigegebenen KI-LEAD-Instanz bleiben nichtöffentliche Inhalte (TLP:RED, TLP:AMBER+STRICT, TLP:AMBER, TLP:GREEN) ausgeschlossen.",
+          "neu": "In einer öffentlich zugänglichen oder nicht besonders freigegebenen KI-LEAD-Instanz bleiben nichtöffentliche Inhalte (TLP:RED, TLP:AMBER+STRICT, TLP:AMBER, TLP:GREEN) ausgeschlossen. Eingestufte Inhalte (Verschlusssachen) und personenbezogene Daten werden in einer solchen Instanz ebenfalls nicht verarbeitet; das bloße Entfernen eines Einstufungsvermerks ist keine Freigabe, und Angaben zu Personen werden nur aggregiert übernommen. Das gilt für alle SOPs und Bausteine; B14, Abschnitt 5, beschreibt die Grenze für Sicherheitslagen.",
+          "herkunft": "Claude Fable 5.2 V-08"
+        }
+      ],
+      "folgeaenderungen": [
+        "optional C17, Offene Punkte: Verweis „wie in B14“ auf „A.3 und B14“",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Entspricht dem einheitlichen Hinweisband der App-Familie (keine personenbezogenen, keine eingestuften Daten)."
+      }
+    },
+    {
+      "id": "EG-2026-W51-13",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-13"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.4, Satz zur Auswertung der Fristen",
+          "ist": "Redaktionscheck und Management Summary werten die Fristen je Eintrag aus (Zeitpunkt, Kalendertag oder unbekannt, Bedingung)."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.5 Nr. 2 „Zeitfenster“",
+          "ist": "2. **Zeitfenster:** Liegt ein zeitgebundener Prüf-, Abstimmungs- oder Vorbereitungsbedarf vor? Wenn ja: Bis wann wird welche Information benötigt, und worauf stützt sich dieses Zeitfenster? Ergebnis …"
+        }
+      ],
+      "beobachtung": "A.4 nennt „unbekannt“ als Variante einer Frist, und A.5 verlangt bei Zeitbedarf stets eine Frist; das Schema erlaubt für `bis` nur Kalendertag oder Zeitpunkt, und die Fristgrundlage in A.4 schließt künstliche Fristen aus.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Frist nur bei belegtem Kalendertag oder Zeitpunkt; sonst Empfehlung mit Bedingung oder Prüfanlass.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "Redaktionscheck und Management Summary werten die Fristen je Eintrag aus (Zeitpunkt, Kalendertag oder unbekannt, Bedingung).",
+          "neu": "Redaktionscheck und Management Summary werten die Fristen je Eintrag aus. Für `bis` sind Kalendertag oder Zeitpunkt maßgeblich. Eine Bedingung ergänzt die Zeitangabe.",
+          "herkunft": "GPT-6 V-13"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "2. **Zeitfenster:** Liegt ein zeitgebundener Prüf-, Abstimmungs- oder Vorbereitungsbedarf vor? Wenn ja: Bis wann wird welche Information benötigt, und worauf stützt sich dieses Zeitfenster? Ergebnis als Frist (`handlungsbedarf.fristen`, beschriftet „Handlungsrelevant bis“, A.4). Liegt der Zeitpunkt vor der nächsten Lagebild-Ausgabe, gilt A.7.3. D5 bleibt Zeit bis Zielzustand und wird nicht als Dringlichkeitsskala genutzt.",
+          "neu": "2. **Zeitfenster:** Liegt ein zeitgebundener Prüf-, Abstimmungs- oder Vorbereitungsbedarf vor? Wenn ja: Bis wann wird welche Information benötigt, und worauf stützt sich dieses Zeitfenster? Nur bei belegtem Kalendertag oder Zeitpunkt eine Frist in `handlungsbedarf.fristen` anlegen. Andernfalls die Dringlichkeit nach A.4 „Fristgrundlage“ mit Bedingung oder Prüfanlass in der Empfehlung festhalten. Liegt der Zeitpunkt vor der nächsten Lagebild-Ausgabe, gilt A.7.3. D5 bleibt Zeit bis Zielzustand und wird nicht als Dringlichkeitsskala genutzt.",
+          "herkunft": "GPT-6 V-13"
+        }
+      ],
+      "folgeaenderungen": [
+        "Arbeitsanweisungen nach A.10.2 prüfen",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Gegen meldung.schema.json ($defs.frist, $defs.zeitangabe) bestätigt; „Termin unbekannt“ ist in der App nur Anzeigeersatz."
+      }
+    },
+    {
+      "id": "EG-2026-W51-14",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-17"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.8.3, Absatz nach den drei Fragen",
+          "ist": "Frage 1 stützt sich auf den Zeitstrahl: Ereigniszeit der Zeile und `erstmals_gemeldet` (angezeigt als „aufgenommen“, seit wann sie im Lagebild steht), ergänzt um Quelle und …"
+        }
+      ],
+      "beobachtung": "A.8.3 setzt den Datenstand einer Quelle mit dem Zeitpunkt gleich, ab dem die Information vorlag; eine Auswertung mit Datenstand 08 Uhr kann erst mittags eingehen.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Für den Rückblick den belegten Eingang von Datenstand und Erstmeldung unterscheiden.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "Frage 1 stützt sich auf den Zeitstrahl: Ereigniszeit der Zeile und `erstmals_gemeldet` (angezeigt als „aufgenommen“, seit wann sie im Lagebild steht), ergänzt um Quelle und Datenstand im Quellenverzeichnis (seit wann die Information vorlag). Die Antworten gehen in Abschnitt 5 der betroffenen SOP („Offene Punkte“). Der Rückblick hält zusätzlich fest: konkrete Änderung, fachlich verantwortliche Funktion und Prüftermin. Aus Übungen oder realen Lagen abgeleitete Änderungen werden erst nach Prüfung in die freigegebene SOP übernommen und im Änderungsverlauf der SOP-Mappe mit Erledigungsnachweis dokumentiert (A.10.2).",
+          "neu": "Frage 1 vergleicht den frühesten belegten Eingang oder die erste dokumentierte Kenntnis der Information mit `erstmals_gemeldet` der Zeitstrahlzeile (angezeigt als „aufgenommen“, seit wann sie im Lagebild steht; Kodierleitfaden, Abschnitt 8.3). Ereigniszeit, Datenstand und Veröffentlichung der Quelle werden getrennt angegeben; der Datenstand zeigt nicht, seit wann die Information vorlag. Ist der Eingang nur auf einen Tag eingrenzbar oder unbekannt, wird diese Grenze genannt und keine genaue Bearbeitungsdauer abgeleitet. Die Antworten gehen in Abschnitt 5 der betroffenen SOP („Offene Punkte“). Der Rückblick hält zusätzlich fest: konkrete Änderung, fachlich verantwortliche Funktion und Prüftermin. Aus Übungen oder realen Lagen abgeleitete Änderungen werden erst nach Prüfung in die freigegebene SOP übernommen und im Änderungsverlauf der SOP-Mappe mit Erledigungsnachweis dokumentiert (A.10.2).",
+          "herkunft": "GPT-6 V-17, angepasst"
+        }
+      ],
+      "folgeaenderungen": [
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Sachlich zutreffend. Angepasst: Erläuterung zu „aufgenommen“ bleibt erhalten."
+      }
+    },
+    {
+      "id": "EG-2026-W51-15",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-12"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.2, Einleitungsabsatz",
+          "ist": "Die Kodierregeln des Lagenradars sind für alle SOPs und Bausteine verbindlich. Sie stehen nur im **Kodierleitfaden LEAD** in der im Gültigkeitsstand genannten Fassung (A.10.2: ein …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "stelle": "Abschnitt 3, Offenlassen",
+          "ist": "D5 ohne Betreiberprognose"
+        }
+      ],
+      "beobachtung": "22 Offenlassen-Hinweise zu D5 grenzen nicht vom bereits erreichten Zielzustand ab (Kodierleitfaden D5: erreicht = 0). B08 verengt den Prognosegeber auf den Betreiber.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Ein Verweis in A.2 auf den Prüfpunkt „Erreichter Zielzustand“; B08 lokal berichtigen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "Die Kodierregeln des Lagenradars sind für alle SOPs und Bausteine verbindlich. Sie stehen nur im **Kodierleitfaden LEAD** in der im Gültigkeitsstand genannten Fassung (A.10.2: ein Ort, Verweise sonst): Grundregeln und Prüfreihenfolge je Achse (Abschnitt 1), Stufentexte (Abschnitt 2), Achsenregeln D1–D8 einschließlich D2-Nullregel und Wirkungskette (Abschnitt 3), Beurteilung und Tendenz (Abschnitt 4), Leerwerte (Abschnitt 6) und Abgrenzungsbeispiele (Abschnitt 7). Die Rangfolge bei Widersprüchen steht im Kopf des Kodierleitfadens. Die in einer SOP hervorgehobenen Achsen sind Stolperstellen, keine Beschränkung des Radars. Verweise in SOPs und Bausteinen auf A.2 (etwa „nach Teil A.2 prüfen“, „A.2 D7“ oder „A.2 „Keine unbelegte Präzision““) meinen die entsprechende Regel des Kodierleitfadens.",
+          "neu": "Die Kodierregeln des Lagenradars sind für alle SOPs und Bausteine verbindlich. Sie stehen nur im **Kodierleitfaden LEAD** in der im Gültigkeitsstand genannten Fassung (A.10.2: ein Ort, Verweise sonst): Grundregeln und Prüfreihenfolge je Achse (Abschnitt 1), Stufentexte (Abschnitt 2), Achsenregeln D1–D8 einschließlich D2-Nullregel und Wirkungskette (Abschnitt 3), Beurteilung und Tendenz (Abschnitt 4), Leerwerte (Abschnitt 6) und Abgrenzungsbeispiele (Abschnitt 7). Die Rangfolge bei Widersprüchen steht im Kopf des Kodierleitfadens. Die in einer SOP hervorgehobenen Achsen sind Stolperstellen, keine Beschränkung des Radars. Verweise in SOPs und Bausteinen auf A.2 (etwa „nach Teil A.2 prüfen“, „A.2 D7“ oder „A.2 „Keine unbelegte Präzision““) meinen die entsprechende Regel des Kodierleitfadens. Bei Hinweisen zum Offenlassen von D5 wegen fehlender Prognose zuerst den Prüfpunkt „Erreichter Zielzustand“ im Kodierleitfaden, Abschnitt 3, D5, heranziehen.",
+          "herkunft": "GPT-6 V-12"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "alt": "D5 ohne Betreiberprognose",
+          "neu": "D5 bei noch nicht erreichtem Ziel ohne tragfähige Prognose zur gewählten Versorgungsfunktion (A.2 D5)",
+          "herkunft": "GPT-6 V-12"
+        }
+      ],
+      "folgeaenderungen": [
+        "Arbeitsanweisungen nach A.10.2 prüfen",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Gegen Kodierleitfaden D5 bestätigt; ein Verweis statt 22 Einzeländerungen."
+      }
+    },
+    {
+      "id": "EG-2026-W51-16",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-10"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B03_waldbrand.md",
+          "stelle": "Abschnitt 2, B03/R5",
+          "ist": "| R5 | Welche Kräfte sind überörtlich/international eingesetzt, welche Luftunterstützung ist tatsächlich verfügbar? | Lagemeldungen (A.3); GMLZ, Bundeswehr/Bundespolizei (Luft), EU-Katastrophenschutzverfahren (rescEU) | M; D4 | …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, Offenlassen",
+          "ist": "D4 ohne Mobilisierung"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "stelle": "Abschnitt 3, Offenlassen",
+          "ist": "D4 ohne belegte externe Unterstützung"
+        }
+      ],
+      "beobachtung": "B03/R5 knüpft „international“ an ausländische Luftfahrzeuge statt an den Herkunftsort; B09 und B15 lassen offen, dass bei belegter Eigenbewältigung D4 = 0 gilt.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Hinweise an die D4-Regel des Kodierleitfadens (Herkunftsort, Stufe 0 nur mit Beleg) anbinden.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B03_waldbrand.md",
+          "alt": "| R5 | Welche Kräfte sind überörtlich/international eingesetzt, welche Luftunterstützung ist tatsächlich verfügbar? | Lagemeldungen (A.3); GMLZ, Bundeswehr/Bundespolizei (Luft), EU-Katastrophenschutzverfahren (rescEU) | M; D4 | Ausländische Luftfahrzeuge im Einsatz = international; nur tatsächlich eingesetzte Kräfte zählen; angefragt ≠ verfügbar ≠ eingesetzt. |",
+          "neu": "| R5 | Welche Kräfte sind überörtlich/international eingesetzt, welche Luftunterstützung ist tatsächlich verfügbar? | Lagemeldungen (A.3); GMLZ, Bundeswehr/Bundespolizei (Luft), EU-Katastrophenschutzverfahren (rescEU) | M; D4 | Grenzüberschreitend herangeführte Luftfahrzeuge = international (Kodierleitfaden D4, Herkunftsort); die Kennzeichnung allein genügt nicht; nur tatsächlich eingesetzte Kräfte zählen; angefragt ≠ verfügbar ≠ eingesetzt. |",
+          "herkunft": "GPT-6 V-10, angepasst"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "alt": "D4 ohne Mobilisierung",
+          "neu": "D4 ohne Beleg zu eingesetzter externer Hilfe oder zu ihrer Herkunft (Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe, A.2 D4)",
+          "herkunft": "GPT-6 V-10, angepasst"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B15_cyberangriff-it-sicherheitsvorfall.md",
+          "alt": "D4 ohne belegte externe Unterstützung",
+          "neu": "D4 ohne Beleg zu eingesetzter externer Hilfe oder zu ihrer Herkunft (Stufe 0 nur bei belegter Bewältigung ohne externe Hilfe, A.2 D4)",
+          "herkunft": "GPT-6 V-10, angepasst"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B03, B09, B15",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Gegen Kodierleitfaden D4 bestätigt. Angepasst: Der Prüfpunkt in B03, Abschnitt 3 („D4 steigt oft vor D2“) bleibt als Stolperstelle erhalten; Offenlassen-Text nennt die Bedingung für Stufe 0."
+      }
+    },
+    {
+      "id": "EG-2026-W51-17",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-11"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B06_wintersturm-schnee-eis.md",
+          "stelle": "Abschnitt 3, Offenlassen",
+          "ist": "D2 ohne belegte direkte Versorgungslücke"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B13_migrationslage.md",
+          "stelle": "Abschnitt 3, D2",
+          "ist": "- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für …"
+        }
+      ],
+      "beobachtung": "B06 und B13 binden D2 an eine Versorgungslücke; nach Kodierleitfaden D2 genügt eine belegte unmittelbare Beeinträchtigung (z. B. vollzogene Räumung wegen Schneelast).",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "D2-Hinweise an die Achsenregel anbinden.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B06_wintersturm-schnee-eis.md",
+          "alt": "D2 ohne belegte direkte Versorgungslücke",
+          "neu": "D2 ohne tragfähigen Personenbeleg nach A.2 D2 (bei Räumungen wegen Schnee- oder Eislast den Vollzug nach A.3 prüfen)",
+          "herkunft": "GPT-6 V-11"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B13_migrationslage.md",
+          "alt": "- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Ohne belegte Versorgungslücke offen.",
+          "neu": "- **D2:** D2 erfasst Personen mit belegter unmittelbarer Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung (z. B. Personen ohne gesicherte Unterbringung). Schutzstatus und Herkunft begründen für sich weder Betroffenheit noch deren Ausschluss. Aus Belegung oder freier Kapazität allein folgt kein D2-Wert. Unterkunft und gesundheitliche Folgen nach A.3 und A.2 D2 gesondert prüfen.",
+          "herkunft": "GPT-6 V-11"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B06, B13",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Gegen Kodierleitfaden D2 und A.3 bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-18",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-14"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 1, „Umfasst / grenzt ab von“",
+          "ist": "**Umfasst / grenzt ab von:** Ausfall oder wesentliche Einschränkung kritischer Dienstleistungen einschließlich mehrerer Sektoren. Für Strom, Gas und Trinkwasser gelten vorrangig B08–B10, für medizinisch-pflegerische Versorgung …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C14_lebensmittelversorgung.md",
+          "stelle": "Kopf, anschluss",
+          "ist": "anschluss: \"B12; B08 bei Strom-, Kühl- oder Kassenausfall; B10 bei Wasserbezug; C13 Logistik, C16 Gemeinschaftsverpflegung, C09/C10 medizinisch bedingte Kost; C08 bei Tierseuchen, B11/C07 bei lebensmittelbedingten …"
+        }
+      ],
+      "beobachtung": "B12 verweist für Ursachen ohne Einschränkung auf B15/B16; der Kopf von C14 nennt B08 schon bei Kassenausfall. A.1 Nr. 2 verlangt für Ursachenverweise einen belegten oder fachbehördlich benannten Zusammenhang.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Ursachenverweise an die Bedingung aus A.1 Nr. 2 binden.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "alt": "**Umfasst / grenzt ab von:** Ausfall oder wesentliche Einschränkung kritischer Dienstleistungen einschließlich mehrerer Sektoren. Für Strom, Gas und Trinkwasser gelten vorrangig B08–B10, für medizinisch-pflegerische Versorgung und Arzneimittel B11 mit C09/C10; B12 kommt hinzu, wenn eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht, nicht allein wegen des KRITIS-Bezugs (A.1 Nr. 2, Funktionsdach). Ursachen zusätzlich über B15/B16. Kritische Dienstleistungen werden funktional geprüft, auch wenn der formale regulatorische Status eines Betreibers ungeklärt ist; der Rechtsstatus wird nicht selbst festgestellt, und eine gesetzliche Betreiberregistrierung ist kein Aufnahmekriterium. Vertiefung über Bausteine: Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit C11 · Kraftstoff und Wärme C12 · Verkehr und kritische Logistik C13 · Lebensmittel C14 · Abwasser, Sanitärhygiene und Entsorgung C15; Zahlungsverkehr bis zur Ausarbeitung eines Bausteins in dieser SOP. Beispiel dafür: großflächiger Ausfall von Mobilfunk und Notruf; bundesweite Störung des Zahlungsverkehrs. Beispiel dagegen: kurze Störung eines Dienstes mit Ausweichmöglichkeit.",
+          "neu": "**Umfasst / grenzt ab von:** Ausfall oder wesentliche Einschränkung kritischer Dienstleistungen einschließlich mehrerer Sektoren. Für Strom, Gas und Trinkwasser gelten vorrangig B08–B10, für medizinisch-pflegerische Versorgung und Arzneimittel B11 mit C09/C10; B12 kommt hinzu, wenn eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht, nicht allein wegen des KRITIS-Bezugs (A.1 Nr. 2, Funktionsdach). Ursache nur bei belegtem oder fachbehördlich benanntem Zusammenhang über die passende SOP prüfen. Für B15 und B16 die jeweilige Abgrenzung in Abschnitt 1 beachten. Kritische Dienstleistungen werden funktional geprüft, auch wenn der formale regulatorische Status eines Betreibers ungeklärt ist; der Rechtsstatus wird nicht selbst festgestellt, und eine gesetzliche Betreiberregistrierung ist kein Aufnahmekriterium. Vertiefung über Bausteine: Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit C11 · Kraftstoff und Wärme C12 · Verkehr und kritische Logistik C13 · Lebensmittel C14 · Abwasser, Sanitärhygiene und Entsorgung C15; Zahlungsverkehr bis zur Ausarbeitung eines Bausteins in dieser SOP. Beispiel dafür: großflächiger Ausfall von Mobilfunk und Notruf; bundesweite Störung des Zahlungsverkehrs. Beispiel dagegen: kurze Störung eines Dienstes mit Ausweichmöglichkeit.",
+          "herkunft": "GPT-6 V-14"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C14_lebensmittelversorgung.md",
+          "alt": "anschluss: \"B12; B08 bei Strom-, Kühl- oder Kassenausfall; B10 bei Wasserbezug; C13 Logistik, C16 Gemeinschaftsverpflegung, C09/C10 medizinisch bedingte Kost; C08 bei Tierseuchen, B11/C07 bei lebensmittelbedingten Erkrankungen; C17 nach konkretem Bezug\"",
+          "neu": "anschluss: \"B12; B08 bei belegtem oder fachbehördlich benanntem Zusammenhang mit einem Stromausfall, auch bei Kühl- oder Kassenausfall; B10 bei Wasserbezug; C13 Logistik, C16 Gemeinschaftsverpflegung, C09/C10 medizinisch bedingte Kost; C08 bei Tierseuchen, B11/C07 bei lebensmittelbedingten Erkrankungen; C17 nach konkretem Bezug\"",
+          "herkunft": "GPT-6 V-14"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B12, C14",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Gegen A.1 Nr. 2 („Bedeutung eines Verweises“) bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-19",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-09",
+        "GPT-6 V-16"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D2",
+          "ist": "- **D2:** unmittelbar Betroffene nach Kodierleitfaden D2 und A.3 Zählregeln:"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D4",
+          "ist": "- **D4:** Herkunft tatsächlich eingesetzter Transport- und Betreuungskräfte."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 3, D5",
+          "ist": "- **D5:** Zielzustand benennen (Rückkehr, gesicherte Zwischenunterbringung, Ende der Betreuung)."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 4",
+          "ist": "Nach der Dach-SOP; Schutzmaßnahme, betroffene Gruppen, Unterkunft und Rückkehr getrennt darstellen."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 2, C16/R1",
+          "ist": "| R1 | Wie viele Personen sollen sich schützen, selbstständig ausweichen oder unterstützt transportiert werden, jeweils mit Stand und Überschneidung? | Lagemeldungen (A.3) | L/R; …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitt 2, C16/R3",
+          "ist": "| R3 | Sind Unterkünfte betrieben, erreichbar und für den Bedarf geeignet; welche Aufnahmefähigkeit bleibt frei? | Lagemeldungen (A.3); [BBK: Betreuungsmodule](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Betreuung-Zivilschutz/Mobile-Betreuungsmodule-5000/mobile-betreuungsmodule-5000_node.html) (Hintergrund) | R/M; D4 …"
+        }
+      ],
+      "beobachtung": "C16 ist der am häufigsten angeschlossene Baustein, nennt aber nur Prüfpunkte zu D2, D4 und D5 und hat einen Satz Darstellung. R1 fragt nach dem Soll, nicht nach dem Vollzug; R3 verweist auf D4, fragt aber nur nach Plätzen.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Prüfpunkte D1, D3, D6, D7/D8 und Beurteilung ergänzen, Abschnitt 4 ausformulieren, R1 und R3 nach Soll und Vollzug trennen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "- **D2:** unmittelbar Betroffene nach Kodierleitfaden D2 und A.3 Zählregeln:",
+          "neu": "- **D1:** Raum, in dem die Schutzmaßnahme tatsächlich vollzogen oder Unterkunft verloren ist; Warn-, Planungs- und Räumungsgebiet ohne belegten Vollzug nicht übernehmen (Kodierleitfaden D1). Aufnahmeorte außerhalb dieses Raums werden im Text genannt (A.3, Zuordnung zum Raum).\n- **D2:** unmittelbar Betroffene nach Kodierleitfaden D2 und A.3 Zählregeln:",
+          "herkunft": "Claude Fable 5.2 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "- **D4:** Herkunft tatsächlich eingesetzter Transport- und Betreuungskräfte.",
+          "neu": "- **D3:** Bewertete Funktion nennen: Anordnung der Schutzmaßnahme, Betrieb von Unterkunft und Betreuung oder überörtliche Aufnahme- und Transportkoordination; die anordnende Stelle trägt nicht automatisch Unterbringung und Betreuung (Kodierleitfaden D3).\n- **D4:** Herkunft tatsächlich eingesetzter Transport- und Betreuungskräfte.",
+          "herkunft": "Claude Fable 5.2 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "- **D5:** Zielzustand benennen (Rückkehr, gesicherte Zwischenunterbringung, Ende der Betreuung).",
+          "neu": "- **D5:** Zielzustand benennen (Rückkehr, gesicherte Zwischenunterbringung, Ende der Betreuung).\n- **D6:** Belegte Kopplung an Wasser, Sanitärversorgung, Verpflegung, medizinisch-pflegerische Leistung oder Transport der Unterkunft (R4); eine eingerichtete Unterkunft ist für sich keine Kopplung.\n- **D7/D8:** Entscheidungsrelevante Lücken zu Zahl, Verbleib und Bedarf der Betroffenen nach Kodierleitfaden. Vollzogene Räumung und Rückkehr sind Wechsel des Lagezustands; fortgeschriebene oder bereinigte Registrierzahlen allein sind keine Dynamik.\n\n**Beurteilung/Tendenz:** Nach Bedarfsdeckung (A.9.1) und Tragfähigkeit von Unterkunft, Betreuung und Personal über die erwartete Dauer; die Zahl der Evakuierten allein legt die Beurteilung (A.4) nicht fest. Die Aufhebung einer Anordnung ist erst mit belegter Rückkehrfähigkeit Entspannung.",
+          "herkunft": "Claude Fable 5.2 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "Nach der Dach-SOP; Schutzmaßnahme, betroffene Gruppen, Unterkunft und Rückkehr getrennt darstellen.",
+          "neu": "Nach der Dach-SOP. „Lage & Ereignis“: Schutzmaßnahme mit anordnender Stelle, Gebiet, Beginn und Vollzugsstand; Personengruppen mit Stand und Überschneidung. „Risiken & Auswirkungen“: ungedeckter Transport-, Unterkunfts- oder Betreuungsbedarf und Tragfähigkeit über die erwartete Dauer. „Maßnahmen & Handlungsempfehlungen“: betriebene Unterkünfte und eingesetzte Kräfte mit Status, zuständig adressierter Klärungsbedarf. „Abhängigkeiten & Interdependenzen“: Versorgung der Unterkünfte und Bindung gemeinsamer Ressourcen (A.7.4). Die Kernaussage beantwortet: Wer ist tatsächlich untergebracht oder noch zu schützen, was trägt wie lange, und welche Abstimmung ist erforderlich? Neubewertung bei geändertem Räumungsgebiet, erschöpfter Aufnahme- oder Betreuungskapazität, verlängerter Dauer oder Rückkehrfreigabe. Fristen nach A.4, akuter Schutzbedarf nach A.7.3. Abschluss erst mit geklärter Rückkehr oder gesicherter Anschlussunterbringung (A.8.2). Keine Personenlisten; Standorte von Unterkünften mit besonderem Schutzbedarf nicht nennen (C18).",
+          "herkunft": "Claude Fable 5.2 V-09"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "| R1 | Wie viele Personen sollen sich schützen, selbstständig ausweichen oder unterstützt transportiert werden, jeweils mit Stand und Überschneidung? | Lagemeldungen (A.3) | L/R; D2 | Betroffene, registrierte, transportierte und untergebrachte Personen nicht addieren (A.3 Zählregeln). |",
+          "neu": "| R1 | Wie viele Personen sollen sich schützen, selbstständig ausweichen oder unterstützt transportiert werden? Wie viele sind zu t0 nachweislich evakuiert, verlegt oder untergebracht, jeweils mit Stand und Überschneidung? | Lagemeldungen (A.3) | L/R; D2 | Soll und Vollzug trennen. Überschneidungen nach A.3 prüfen. Den Schutzbedarf allein nicht als Vollzug zählen. |",
+          "herkunft": "GPT-6 V-16"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "alt": "| R3 | Sind Unterkünfte betrieben, erreichbar und für den Bedarf geeignet; welche Aufnahmefähigkeit bleibt frei? | Lagemeldungen (A.3); [BBK: Betreuungsmodule](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Betreuung-Zivilschutz/Mobile-Betreuungsmodule-5000/mobile-betreuungsmodule-5000_node.html) (Hintergrund) | R/M; D4 | Geplante, betriebene und belegte Plätze trennen. |",
+          "neu": "| R3 | Sind Unterkünfte betrieben, erreichbar und für den Bedarf geeignet; welche geeigneten Plätze sind noch frei und woher kommt die bereits eingesetzte externe Betreuungshilfe? | Lagemeldungen (A.3); [BBK: Betreuungsmodule](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Betreuung-Zivilschutz/Mobile-Betreuungsmodule-5000/mobile-betreuungsmodule-5000_node.html) (Hintergrund) | R/M; D4 | Geplante, betriebene und belegte Plätze trennen. |",
+          "herkunft": "GPT-6 V-16"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf C16 (Status bleibt Inhaltsgerüst)",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Beide Vorschläge ergänzen sich ohne Überschneidung. Wortlaut von Modellen nach vorhandenen Mustern (C05, C06, C09) formuliert; fachliches Gegenlesen bleibt nötig."
+      }
+    },
+    {
+      "id": "EG-2026-W51-20",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-04"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 2, nach „Funktionsprofil“",
+          "ist": "**Funktionsprofil (vor der Detailrecherche):** Dienstleistung · benötigte Qualität bzw. Menge · betroffener Raum · Ausfallbeginn · tatsächlicher Leistungsgrad · zeitliche Tragfähigkeit von Ausweichlösungen · Wiederanlauf."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Rechtsrahmen (KRITIS-Dachgesetz, BSI-Gesetz in der Fassung der NIS-2-Umsetzung) fallbezogen nur als amtlich geprüfter Kontext verwenden; Pflichten und Schwellen …"
+        }
+      ],
+      "beobachtung": "Das KRITIS-Dachgesetz gilt seit 17.03.2026 und regelt in § 18 ein gestuftes Meldewesen (24 Stunden, ein Monat) über die gemeinsame Meldestelle von BBK und BSI; B12 führt es nur als offenen Kontext. Ohne Einordnung droht dieselbe Stolperstelle, die B15 für das BSIG ausräumt.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/kritisdachg/__18.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "KRITISDachG, § 18",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Erstmeldung spätestens 24 Stunden, Bericht spätestens einen Monat nach Kenntnis; andere Meldepflichten unberührt"
+        },
+        {
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/kritis-dachgesetz-2383682",
+          "herausgeber": "Bundesregierung",
+          "titel": "Stärkerer Schutz kritischer Infrastrukturen",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "suchtreffer",
+          "auszug": "KRITIS-Dachgesetz am 17.03.2026 in Kraft getreten (BGBl. 2026 I Nr. 66)"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Vorfallsmeldung nach § 18 KRITISDachG als Verfahrensstand einordnen und Fachgrundlagen-Block anlegen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "alt": "**Funktionsprofil (vor der Detailrecherche):** Dienstleistung · benötigte Qualität bzw. Menge · betroffener Raum · Ausfallbeginn · tatsächlicher Leistungsgrad · zeitliche Tragfähigkeit von Ausweichlösungen · Wiederanlauf.",
+          "neu": "**Funktionsprofil (vor der Detailrecherche):** Dienstleistung · benötigte Qualität bzw. Menge · betroffener Raum · Ausfallbeginn · tatsächlicher Leistungsgrad · zeitliche Tragfähigkeit von Ausweichlösungen · Wiederanlauf.\n\n**Vorfallsmeldung nach dem KRITIS-Dachgesetz als Verfahrensstand.** Betreiber kritischer Anlagen melden Vorfälle über die gemeinsame Meldestelle von BBK und BSI (§ 18 Abs. 1 KRITISDachG): Erstmeldung unverzüglich, spätestens 24 Stunden nach Kenntnis, bei andauerndem Vorfall aktualisiert; ausführlicher Bericht spätestens einen Monat nach Kenntnis. Die Meldung nennt unter anderem Zahl und Anteil der Betroffenen, bisherige und voraussichtliche Dauer und das betroffene Gebiet (Abs. 2); das sind Betreiberangaben (B). Pflichtmeldungen sind in der Regel nicht öffentlich; wird eine Meldung bekannt, wird sie als Verfahrensstand mit Quelle und Datum dokumentiert (wie B15, Absatz „Meldestufen“). Informiert das BBK die Öffentlichkeit oder verpflichtet es den Betreiber dazu (Abs. 9), ist die behördliche Information Kategorie A. Meldepflicht, Registrierung und Sektorzuordnung (§ 4) bestimmen weder Aufnahme noch Radarwert (A.6 Fachgrundlagen); andere gesetzliche Meldepflichten, etwa nach § 32 BSIG, bestehen daneben.",
+          "herkunft": "Claude Fable 5.2 V-04"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B12_kritis-ausfall.md",
+          "alt": "**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Rechtsrahmen (KRITIS-Dachgesetz, BSI-Gesetz in der Fassung der NIS-2-Umsetzung) fallbezogen nur als amtlich geprüfter Kontext verwenden; Pflichten und Schwellen daraus sind keine Radar- oder Aufnahmekriterien.",
+          "neu": "**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):\n\n- KRITIS-Dachgesetz (KRITISDachG, in Kraft seit 17.03.2026): [§ 4 Geltungsbereich, Sektoren](https://www.gesetze-im-internet.de/kritisdachg/__4.html), [§ 18 Meldewesen für Vorfälle](https://www.gesetze-im-internet.de/kritisdachg/__18.html) – tragen den Absatz „Vorfallsmeldung“ und R1. Erheblichkeit und Schwellen (§ 5 und die dazu erlassene Rechtsverordnung) sind vor Verwendung am Normtext zu prüfen.\n- BSI-Gesetz in der Fassung der NIS-2-Umsetzung: Meldepflichten bei IT-Sicherheitsvorfällen wie in B15.\n\n**Offene Punkte:** Baustein Zahlungsverkehr bei Bedarf ausarbeiten. Pflichten und Schwellen des KRITIS-Rechts sind keine Radar- oder Aufnahmekriterien; weitere Vorschriften fallbezogen nur als amtlich geprüfter Kontext verwenden.",
+          "herkunft": "Claude Fable 5.2 V-04"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: KRITISDachG § 4 und § 18",
+        "YAML-Kopf B12: quellen_geprueft_am",
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Inkrafttreten und § 18 bestätigt. Nennt nur bereits in B12 genannte Stellen (BBK, BSI)."
+      }
+    },
+    {
+      "id": "EG-2026-W51-21",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-06"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "stelle": "Abschnitt 2, B02/R2, Quelle",
+          "ist": "und [BSH: Wasserstandsvorhersage Nordsee und Sturmflutwarndienst](https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Nordsee/nordsee.html); bei Sturmflut laufend"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "stelle": "Abschnitt 2, B02/R2, Stolperstelle",
+          "ist": "Ostsee: zeitlichen Wasserstands-/Windstauverlauf und fachlich erwartetes Maximum übernehmen, keinen Tidezeitpunkt voraussetzen."
+        }
+      ],
+      "beobachtung": "B02/R2 nennt nur die Sturmflutklassen der Nordsee. An der Ostsee bedeutet „schwere Sturmflut“ 1,50 m über NMW, an der Nordsee 2,50 m über MHW.",
+      "belege": [
+        {
+          "url": "https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Ostsee/ostsee.html",
+          "herausgeber": "Bundesamt für Seeschifffahrt und Hydrographie",
+          "titel": "Wasserstand und Gezeiten – Ostsee",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "leichte ab 1,00 m, mittlere ab 1,25 m, schwere ab 1,50 m, sehr schwere ab 2,00 m über NMW"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Ostseeklassen und Hinweis auf gleichlautende Klassen ergänzen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "alt": "und [BSH: Wasserstandsvorhersage Nordsee und Sturmflutwarndienst](https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Nordsee/nordsee.html); bei Sturmflut laufend",
+          "neu": "und [BSH: Wasserstandsvorhersage Nordsee und Sturmflutwarndienst](https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Nordsee/nordsee.html) sowie [BSH: Wasserstand Ostsee](https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Ostsee/ostsee.html); bei Sturmflut laufend",
+          "herkunft": "Claude Fable 5.2 V-06"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B02_hochwasser-ueberschwemmung.md",
+          "alt": "Ostsee: zeitlichen Wasserstands-/Windstauverlauf und fachlich erwartetes Maximum übernehmen, keinen Tidezeitpunkt voraussetzen.",
+          "neu": "Ostsee: zeitlichen Wasserstands-/Windstauverlauf und fachlich erwartetes Maximum übernehmen, keinen Tidezeitpunkt voraussetzen; das BSH stuft dort nach Abweichung vom Normalmittelwasser (leichte Sturmflut ab 1,00 m, mittlere ab 1,25 m, schwere ab 1,50 m, sehr schwere ab 2,00 m über NMW). Gleichlautende Klassen bedeuten an Nord- und Ostsee Verschiedenes: die Klasse stets mit Küste, Bezugswasserstand und herausgebender Stelle nennen (A.10.1).",
+          "herkunft": "Claude Fable 5.2 V-06"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: BSH Ostsee",
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Werte beim BSH bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-22",
+      "kategorie": "fachgrundlage",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "Claude Fable 5.2 V-07"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "B10/R6, Linktext",
+          "ist": "[UBA-Empfehlungen zu Maßnahmen bei Abweichungen der Trinkwasserbeschaffenheit (2026)]("
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen UBA",
+          "ist": "- UBA: Empfehlungen zu Maßnahmen bei Abweichungen der Trinkwasserbeschaffenheit (Vollzugsempfehlung für Gesundheitsämter zu den §§ 62–68 TrinkwV, Fassung 2026; Link in R6, Quellenregister S019)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen TrinkwV",
+          "ist": "- Trinkwasserverordnung (TrinkwV): Maßnahmen bei Nichteinhaltung und Information der Verbraucher; Fundstelle vor Verwendung am Normtext prüfen (A.6)."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen WasSiG",
+          "ist": "- Wassersicherstellungsgesetz (WasSiG): Maßnahmenrahmen der zivilen Verteidigung (C17); in dieser Fassung ohne Fundstelle, vor Verwendung am Normtext prüfen (A.6)."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "**Offene Punkte:** Abgrenzung zwischen B10 und Baustein C15 an einem Übungsfall prüfen. Fundstellen für TrinkwV und WasSiG mit Registereintrag aufnehmen (A.6)."
+        }
+      ],
+      "beobachtung": "B10 zitiert die UBA-Empfehlung mit umschriebenem Titel; TrinkwV und WasSiG stehen ohne Fundstelle, obwohl der offene Punkt sie verlangt.",
+      "belege": [
+        {
+          "url": "https://www.gesetze-im-internet.de/trinkwv_2023/__63.html",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "TrinkwV, § 63",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Anordnungen von Maßnahmen des Gesundheitsamts oder der zuständigen Behörde zur Gefahrenabwehr bei Wasserversorgungsanlagen"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Titel und Stand der UBA-Empfehlung; Fundstellen TrinkwV §§ 63, 67 und WasSiG nachtragen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "alt": "[UBA-Empfehlungen zu Maßnahmen bei Abweichungen der Trinkwasserbeschaffenheit (2026)](",
+          "neu": "[UBA: Empfehlungen zum Umgang mit Abweichungen nach Trinkwasserverordnung – Vollzug der §§ 62 bis 68 TrinkwV (Stand 11.02.2026)](",
+          "herkunft": "Claude Fable 5.2 V-07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "alt": "- UBA: Empfehlungen zu Maßnahmen bei Abweichungen der Trinkwasserbeschaffenheit (Vollzugsempfehlung für Gesundheitsämter zu den §§ 62–68 TrinkwV, Fassung 2026; Link in R6, Quellenregister S019)",
+          "neu": "- UBA: Empfehlungen zum Umgang mit Abweichungen nach Trinkwasserverordnung – Vollzug der §§ 62 bis 68 TrinkwV (Stand 11.02.2026, redaktionell geändert 04/2026; Link in R6, Quellenregister S019)",
+          "herkunft": "Claude Fable 5.2 V-07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "alt": "- Trinkwasserverordnung (TrinkwV): Maßnahmen bei Nichteinhaltung und Information der Verbraucher; Fundstelle vor Verwendung am Normtext prüfen (A.6).",
+          "neu": "- Trinkwasserverordnung (TrinkwV): [§ 63 Anordnungen von Maßnahmen des Gesundheitsamts oder der zuständigen Behörde zur Gefahrenabwehr bei Wasserversorgungsanlagen](https://www.gesetze-im-internet.de/trinkwv_2023/__63.html), [§ 67 Information der betroffenen Verbraucher](https://www.gesetze-im-internet.de/trinkwv_2023/__67.html) – tragen R1 und R5 (anordnende Stelle, amtlicher Wortlaut, Information, Freigabe). Grenz- und Höchstwerte werden nicht in die SOP übernommen; weitere Vorschriften vor Verwendung am Normtext prüfen (A.6).",
+          "herkunft": "Claude Fable 5.2 V-07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "alt": "- Wassersicherstellungsgesetz (WasSiG): Maßnahmenrahmen der zivilen Verteidigung (C17); in dieser Fassung ohne Fundstelle, vor Verwendung am Normtext prüfen (A.6).",
+          "neu": "- [Wassersicherstellungsgesetz (WasSiG)](https://www.gesetze-im-internet.de/wassig/): Maßnahmenrahmen der zivilen Verteidigung (C17); verlinkt ist die Übersicht, einzelne Vorschriften vor Verwendung am Normtext prüfen (A.6); daraus werden keine Befugnisse oder Aktivierungsvoraussetzungen behauptet.",
+          "herkunft": "Claude Fable 5.2 V-07"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B10_trinkwasserversorgung.md",
+          "alt": "**Offene Punkte:** Abgrenzung zwischen B10 und Baustein C15 an einem Übungsfall prüfen. Fundstellen für TrinkwV und WasSiG mit Registereintrag aufnehmen (A.6).",
+          "neu": "**Offene Punkte:** Abgrenzung zwischen B10 und Baustein C15 an einem Übungsfall prüfen.",
+          "herkunft": "Claude Fable 5.2 V-07"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: S019, TrinkwV § 63, § 67, WasSiG",
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "UBA-Titel (auch von GLM 5.3 so gelesen) und § 63 bestätigt; Überschrift § 67 nicht selbst abgerufen."
+      }
+    },
+    {
+      "id": "EG-2026-W51-23",
+      "kategorie": "quelle",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GLM 5.3 V-02",
+        "Claude Fable 5.2 V-05"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen ANoPl-Bund",
+          "ist": "der verlinkte PDF-Download war am 21./22.10.2026 nicht abrufbar (Quellenregister S031) und ist vor Verwendung zu prüfen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "Funktionskontakte und Länderpläne mit der übernehmenden Stelle konkretisieren. Abrufbaren amtlichen Download der AVV ANoPl-Bund beim BMUKN bestätigen und im Quellenregister nachweisen (A.6). An Kontrastfällen erproben:"
+        }
+      ],
+      "beobachtung": "C01 vermerkt den PDF-Download der AVV ANoPl-Bund als nicht abrufbar und führt die Bestätigung als offenen Punkt. Der Download ist wieder abrufbar.",
+      "belege": [
+        {
+          "url": "https://www.bundesumweltministerium.de/fileadmin/Daten_BMU/Download_PDF/Gesetze/avv_anopi_bund_bf.pdf",
+          "herausgeber": "BMUKN",
+          "titel": "AVV ANoPl-Bund",
+          "fassung_oder_stand": "10.11.2023",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Titelblatt: Allgemeine Verwaltungsvorschrift für einen Allgemeinen Notfallplan des Bundes nach § 98 StrlSchG"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Vermerk fortschreiben und offenen Punkt streichen (Fassung Claude Fable 5.2).",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "alt": "der verlinkte PDF-Download war am 21./22.10.2026 nicht abrufbar (Quellenregister S031) und ist vor Verwendung zu prüfen",
+          "neu": "der verlinkte PDF-Download war am 21./22.10.2026 nicht abrufbar und am 17.12.2026 wieder abrufbar (Quellenregister S031; Tabelle 3.4 und Rn. 7 abgeglichen, übrige Fundstellen vor Verwendung prüfen)",
+          "herkunft": "Claude Fable 5.2 V-05"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C01_radiologische-nukleare-lage.md",
+          "alt": "Funktionskontakte und Länderpläne mit der übernehmenden Stelle konkretisieren. Abrufbaren amtlichen Download der AVV ANoPl-Bund beim BMUKN bestätigen und im Quellenregister nachweisen (A.6). An Kontrastfällen erproben:",
+          "neu": "Funktionskontakte und Länderpläne mit der übernehmenden Stelle konkretisieren. An Kontrastfällen erproben:",
+          "herkunft": "Claude Fable 5.2 V-05"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: S031",
+        "Befundregister: KP-2026-W43-17 bleibt zurückgestellt bis 31.12.2026 (Zuordnung zu den Prüffragen weiter offen)",
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Abruf am 17.12.2026 selbst bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-24",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GLM 5.3 V-03"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C18_besondere-belange-schutzbedarfe.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "**Offene Punkte:** Fachgrundlagen des Bundes und internationale Grundlagen vor Aufnahme nach A.6 prüfen (Kandidaten: UN-Behindertenrechtskonvention Art. 11, Sendai-Rahmenwerk der Vereinten Nationen, Hitzeschutzplan für Deutschland des …"
+        }
+      ],
+      "beobachtung": "C18 hat als einziger Baustein keine Fachgrundlagen und nennt selbst Kandidaten. UN-BRK Art. 11 und der BMG-Hitzeschutzplan sind offen zugänglich und passen; für das Sendai-Rahmenwerk fehlt die Fundstelle im Dokument. GLM nennt Art. 11 mit falschem Titel und das Ministerium mit falschem Kürzel.",
+      "belege": [
+        {
+          "url": "https://www.bmbfsfj.bund.de/resource/blob/130320/44e4b593cb43126bd6b32753a1e4ec0e/vn-uebereinkommen-rechte-menschen-mit-behinderungen-data.pdf",
+          "herausgeber": "BMBFSFJ",
+          "titel": "Übereinkommen über die Rechte von Menschen mit Behinderungen (abgestimmte Übersetzung)",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Art. 11 Gefahrensituationen und humanitäre Notlagen"
+        },
+        {
+          "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/H/Hitzeschutzplan/BMG_Hitzeschutzplan.pdf",
+          "herausgeber": "BMG",
+          "titel": "Hitzeschutzplan für Gesundheit",
+          "fassung_oder_stand": "27.07.2023",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "C.4 Schutz vulnerabler Gruppen"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Fachgrundlagen-Block mit UN-BRK Art. 11 und BMG-Hitzeschutzplan; Sendai und BBK bleiben Kandidaten.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C18_besondere-belange-schutzbedarfe.md",
+          "alt": "**Offene Punkte:** Fachgrundlagen des Bundes und internationale Grundlagen vor Aufnahme nach A.6 prüfen (Kandidaten: UN-Behindertenrechtskonvention Art. 11, Sendai-Rahmenwerk der Vereinten Nationen, Hitzeschutzplan für Deutschland des BMG, einschlägige BBK-Veröffentlichungen); Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle; Prüfauslöser spätestens mit fachlicher Freigabe (A.10.2).",
+          "neu": "**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):\n\n- Übereinkommen der Vereinten Nationen über die Rechte von Menschen mit Behinderungen (UN-Behindertenrechtskonvention), Art. 11 (Gefahrensituationen und humanitäre Notlagen), zwischen Deutschland, Liechtenstein, Österreich und der Schweiz abgestimmte Übersetzung ([PDF, BMBFSFJ](https://www.bmbfsfj.bund.de/resource/blob/130320/44e4b593cb43126bd6b32753a1e4ec0e/vn-uebereinkommen-rechte-menschen-mit-behinderungen-data.pdf)): Schutz und Sicherheit von Menschen mit Behinderungen in Gefahrensituationen – trägt G02, R1 und R3.\n- Hitzeschutzplan für Gesundheit des BMG (Stand 27.07.2023), Abschnitt C.4 „Schutz vulnerabler Gruppen“ ([PDF](https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/H/Hitzeschutzplan/BMG_Hitzeschutzplan.pdf)) – trägt R6 und R7 bei Hitze (G03, G05, G08).\n\n**Offene Punkte:** Weitere Kandidaten vor Aufnahme nach A.6 prüfen: Sendai-Rahmenwerk für Katastrophenvorsorge 2015–2030 (Fundstelle zu Menschen mit Behinderungen im Dokument belegen), einschlägige BBK-Veröffentlichungen; Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle.",
+          "herkunft": "GLM 5.3 V-03, angepasst"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: zwei neue Einträge",
+        "YAML-Kopf C18: quellen_geprueft_am, pruefausloeser (A.10.2), version/stand",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Angepasst: Titel Art. 11 „Gefahrensituationen und humanitäre Notlagen“, Kürzel BMBFSFJ, Zuordnung zu G02 statt M8; Sendai zurück in die offenen Punkte, weil die Fundstelle im Dokument nicht belegt ist."
+      }
+    },
+    {
+      "id": "EG-2026-W51-25",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GPT-6 V-15"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Abschnitt 2, C11/R3",
+          "ist": "| R3 | Sind Auslösung, Übertragung und tatsächliche Erreichbarkeit einer Warnung zu unterscheiden? | [BBK: So werden Sie gewarnt](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html); herausgebende Behörde | R/M | Ausgelöst …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Abschnitt 5, nach den Ansprechstellen",
+          "ist": "**Ansprechstellen (funktional):** Betroffene Telekommunikationsanbieter und Netzbetreiber zur eigenen Leistung (B) · BNetzA (Telekommunikation, Aufsicht) · Leitstellen und Träger des Rettungsdienstes bzw. der Polizei zu Notrufannahme …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Kopf, quellen_geprueft_am",
+          "ist": "quellen_geprueft_am: \"21.10.2026 – BBK „So werden Sie gewarnt“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "quellenregister.json, S045",
+          "ist": "{ \"id\": \"S045\", \"url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\", \"fundstellen\": [ \"sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md\" ], \"abrufzeit_utc\": \"2026-10-21T20:16:13+00:00\", \"http_status\": 200, \"end_url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\", \"content_type\": \"text/html;charset=utf-8\", \"sha256\": \"98e44060d3ef97b905a3c98aa16c406825f70d7617570899593b355d850040bf\", \"bytes\": 144344, \"titel\": \"So werden Sie …"
+        }
+      ],
+      "beobachtung": "C11/R3 fragt, ob Auslösung, Übertragung und Erreichbarkeit zu unterscheiden sind; A.9.3 hat das entschieden. Seit 25.11.2025 ist Entwarnung über Cell Broadcast möglich; R3 erfasst Entwarnungen nicht.",
+      "belege": [
+        {
+          "url": "https://www.bbk.bund.de/SharedDocs/Pressemitteilungen/DE/2025/11/pm-25-cell-broadcast-entwarnung.html",
+          "herausgeber": "BBK",
+          "titel": "Cell Broadcast: Entwarnung jetzt möglich",
+          "fassung_oder_stand": "25.11.2025",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Entwarnung über Cell Broadcast ab 25.11.2025, in Warnstufe 3"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "R3 als belegbare Frage nach Warnung, Aktualisierung und Entwarnung je Kanal; Fachgrundlagen-Block nach Muster A.6.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "alt": "| R3 | Sind Auslösung, Übertragung und tatsächliche Erreichbarkeit einer Warnung zu unterscheiden? | [BBK: So werden Sie gewarnt](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html); herausgebende Behörde | R/M | Ausgelöst ≠ übertragen ≠ wahrgenommen (A.9.3). |",
+          "neu": "| R3 | Welche Warnung, Aktualisierung oder Entwarnung ist je Kanal für welches Gebiet und wann belegt? Was ist über Übertragung und Wahrnehmung bekannt? | [BBK: So werden Sie gewarnt](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html); herausgebende Behörde | R/M | Warnung und Entwarnung getrennt prüfen (A.9.3). Die technische Möglichkeit der Entwarnung über Cell Broadcast belegt keinen Versand im Einzelfall. |",
+          "herkunft": "GPT-6 V-15"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "alt": "**Ansprechstellen (funktional):** Betroffene Telekommunikationsanbieter und Netzbetreiber zur eigenen Leistung (B) · BNetzA (Telekommunikation, Aufsicht) · Leitstellen und Träger des Rettungsdienstes bzw. der Polizei zu Notrufannahme und Leitstellenbetrieb (A) · für den BOS-Digitalfunk zuständige Stellen des Landes und BDBOS · Warnzentralen der Länder, BBK (MoWaS) und herausgebende Behörde zu Warnauslösung und -übertragung · zuständige Behörde zu amtlichen Informationsangeboten. Zuständigkeiten landes- und fallbezogen prüfen; keine Kontaktdaten in der Beispielfassung.",
+          "neu": "**Ansprechstellen (funktional):** Betroffene Telekommunikationsanbieter und Netzbetreiber zur eigenen Leistung (B) · BNetzA (Telekommunikation, Aufsicht) · Leitstellen und Träger des Rettungsdienstes bzw. der Polizei zu Notrufannahme und Leitstellenbetrieb (A) · für den BOS-Digitalfunk zuständige Stellen des Landes und BDBOS · Warnzentralen der Länder, BBK (MoWaS) und herausgebende Behörde zu Warnauslösung und -übertragung · zuständige Behörde zu amtlichen Informationsangeboten. Zuständigkeiten landes- und fallbezogen prüfen; keine Kontaktdaten in der Beispielfassung.\n\n**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):\n\n- BBK: [Cell Broadcast: Entwarnung jetzt möglich – Warnsystem wird kontinuierlich ausgebaut](https://www.bbk.bund.de/SharedDocs/Pressemitteilungen/DE/2025/11/pm-25-cell-broadcast-entwarnung.html), Pressemitteilung vom 25.11.2025, Abschnitt „Abweichende Warnstufe bei Entwarnung“ – trägt R3: Die Mitteilung belegt die Einführung der Funktion; Versand und Erreichbarkeit im betroffenen Gebiet sind fallbezogen nachzuweisen.",
+          "herkunft": "GPT-6 V-15, angepasst"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "alt": "quellen_geprueft_am: \"21.10.2026 – BBK „So werden Sie gewarnt“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)\"",
+          "neu": "quellen_geprueft_am: \"21.10.2026 – BBK „So werden Sie gewarnt“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)\"\npruefausloeser: \"Änderung der amtlichen Produktinformation zur Warnung oder Entwarnung über Cell Broadcast\"",
+          "herkunft": "GPT-6 V-15"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "    {\n      \"id\": \"S045\",\n      \"url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\",\n      \"fundstellen\": [\n        \"sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md\"\n      ],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:13+00:00\",\n      \"http_status\": 200,\n      \"end_url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\",\n      \"content_type\": \"text/html;charset=utf-8\",\n      \"sha256\": \"98e44060d3ef97b905a3c98aa16c406825f70d7617570899593b355d850040bf\",\n      \"bytes\": 144344,\n      \"titel\": \"So werden Sie gewarnt  -  BBK\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": true,\n      \"zweck_und_pruefgrenze\": \"Warnmix; mehrere Kanäle begründen keine vollständige Wahrnehmung der Bevölkerung.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten\",\n      \"offene_nachpruefung\": \"Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.\",\n      \"belegt_aktuelles_ereignis\": false,\n      \"zweitpruefung\": {\n        \"status\": \"erreichbar\",\n        \"eignung\": \"teilweise\",\n        \"hinweis\": \"Erklärt den Warnmittelmix (Sirenen, Rundfunk, Apps, Cell Broadcast usw.) und die Reichweite. Die Unterscheidung zwischen Auslösung, Übertragung und tatsächlicher Erreichbarkeit wird nicht ausdrücklich getroffen, zur Auslösung steht wenig. Ergänzend könnte die Seite 'Organisation der Warnung' dienen; sie erschien im Suchtreffer, wurde aber nicht abgerufen.\"\n      }\n    }",
+          "neu": "    {\n      \"id\": \"S045\",\n      \"url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\",\n      \"fundstellen\": [\n        \"sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md\"\n      ],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:13+00:00\",\n      \"http_status\": 200,\n      \"end_url\": \"https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html\",\n      \"content_type\": \"text/html;charset=utf-8\",\n      \"sha256\": \"98e44060d3ef97b905a3c98aa16c406825f70d7617570899593b355d850040bf\",\n      \"bytes\": 144344,\n      \"titel\": \"So werden Sie gewarnt  -  BBK\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": true,\n      \"zweck_und_pruefgrenze\": \"Warnmix; mehrere Kanäle begründen keine vollständige Wahrnehmung der Bevölkerung.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten\",\n      \"offene_nachpruefung\": \"Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.\",\n      \"belegt_aktuelles_ereignis\": false,\n      \"zweitpruefung\": {\n        \"status\": \"erreichbar\",\n        \"eignung\": \"teilweise\",\n        \"hinweis\": \"Erklärt den Warnmittelmix (Sirenen, Rundfunk, Apps, Cell Broadcast usw.) und die Reichweite. Die Unterscheidung zwischen Auslösung, Übertragung und tatsächlicher Erreichbarkeit wird nicht ausdrücklich getroffen, zur Auslösung steht wenig. Ergänzend könnte die Seite 'Organisation der Warnung' dienen; sie erschien im Suchtreffer, wurde aber nicht abgerufen.\"\n      }\n    },\n    {\n      \"id\": \"BBK-CB-ENTWARNUNG\",\n      \"url\": \"https://www.bbk.bund.de/SharedDocs/Pressemitteilungen/DE/2025/11/pm-25-cell-broadcast-entwarnung.html\",\n      \"fundstellen\": [\n        \"sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md\"\n      ],\n      \"pruefdatum\": \"2026-12-17\",\n      \"im_basisbestand\": false,\n      \"titel\": \"Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (2025): Cell Broadcast: Entwarnung jetzt möglich – Warnsystem wird kontinuierlich ausgebaut. Pressemitteilung vom 25.11.2025, Abschnitt „Abweichende Warnstufe bei Entwarnung“\",\n      \"dokumentstand\": \"Pressemitteilung vom 25.11.2025\",\n      \"zweck_und_pruefgrenze\": \"C11/R3, technische Möglichkeit einer Entwarnung über Cell Broadcast. Kein Nachweis eines Versands oder Empfangs im Einzelfall.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Direktabruf am 17.12.2026, HTTP 200. Einführung und Abschnitt „Abweichende Warnstufe bei Entwarnung“ geprüft. Die datierte Mitteilung und die gesonderte BBK-Funktionsseite widersprechen einer negativen Angabe in den allgemeinen FAQ.\",\n      \"offene_nachpruefung\": \"Bei Produktänderung und vor Anwendung den aktuellen Funktionsstand prüfen. Für das Ereignis eine konkrete Meldung mit Stand belegen.\",\n      \"belegt_aktuelles_ereignis\": false\n    }",
+          "herkunft": "GPT-6 V-15"
+        }
+      ],
+      "folgeaenderungen": [
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "angepasst",
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Pressemitteilung bestätigt. Angepasst: Fachgrundlage im üblichen Block „Fachgrundlagen“ statt eigenem Absatz."
+      }
+    },
+    {
+      "id": "EG-2026-W51-26",
+      "kategorie": "quelle",
+      "art": "formal",
+      "dringlichkeit": "mittel",
+      "herkunft": [
+        "GLM 5.3 V-01"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S003].zweck_und_pruefgrenze",
+          "ist": "\"zweck_und_pruefgrenze\": \"Gemeinsamer Zugang zu Länder-Hochwasserinformationen; beim Abruf ausdrücklich nicht verfügbar.\","
+        }
+      ],
+      "beobachtung": "S003 wurde am 20.11.2026 (QW-2026-W47-06) als wieder erreichbar fortgeschrieben; das Feld zweck_und_pruefgrenze sagt weiter „beim Abruf ausdrücklich nicht verfügbar“.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "register_aktualisieren",
+        "beschreibung": "Feld an den übrigen Eintrag angleichen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "\"zweck_und_pruefgrenze\": \"Gemeinsamer Zugang zu Länder-Hochwasserinformationen; beim Abruf ausdrücklich nicht verfügbar.\",",
+          "neu": "\"zweck_und_pruefgrenze\": \"Gemeinsamer Zugang zu Länder-Hochwasserinformationen; beim erneuten Abruf am 20.11.2026 wieder erreichbar, Lagetabelle beim Abruf ohne Zeilen.\",",
+          "herkunft": "GLM 5.3 V-01"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: stand"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Widerspruch im Register bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-27",
+      "kategorie": "quelle",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "GPT-6 V-18",
+        "GLM 5.3 V-05",
+        "GLM 5.3 V-04"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 2, C03/R1",
+          "ist": "| R1 | Welche Fachwarnung gilt für welchen Zeitraum und welche technische Wirkung? | [BKG: Weltraumwetter](https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html); Beobachtungsdaten: [BKG WESIS](https://wesis.bkg.bund.de/) (Solarfluss, K-Index; keine Warnung); zuständige Fachdienste …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren. Rechercheeinstieg BKG prüfen: Der Link in R1 ist nach einem Hinweis vom 21.10.2026 möglicherweise veraltet; vor Erstverwendung …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S040]",
+          "ist": "{ \"id\": \"S040\", \"url\": \"https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html\", \"fundstellen\": [ \"sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md\" ], \"abrufzeit_utc\": \"2026-10-21T20:16:11+00:00\", \"fehler\": \"HTTP Error 503: Service Unavailable\", \"pruefdatum\": \"2026-10-21\", \"im_basisbestand\": true, \"zweck_und_pruefgrenze\": \"BKG-Weltraumwetter; im Abruf …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=BKG-WESIS].prueftiefe",
+          "ist": "\"prueftiefe\": \"Suchtreffer derselben amtlichen Domain; kein Direktabruf\""
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=BKG-WESIS].offene_nachpruefung",
+          "ist": "\"offene_nachpruefung\": \"Direktabruf; Messwert oder Ereignis mit Zeitstempel (UTC) und Messort abrufen; Warnung bei zuständigem Fachdienst gesondert belegen.\""
+        }
+      ],
+      "beobachtung": "Der BKG-Pfad in C03/R1 leitet laut GPT-6 per zweifachem HTTP 301 auf bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter; GLM 5.3 fand dieselbe Adresse im Suchindex. WESIS ist laut beiden Gutachten direkt abrufbar.",
+      "belege": [
+        {
+          "url": "https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter",
+          "herausgeber": "BKG",
+          "titel": "Weltraumwetter",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "nicht_abrufbar",
+          "auszug": "Eigener Abruf scheiterte (robots.txt nicht lesbar); Weiterleitung nur durch externes Gutachten belegt"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Link in R1 auf die Zieladresse der amtlichen Weiterleitung umstellen, S040 als historisch führen, WESIS-Eintrag fortschreiben, offenen Punkt erledigen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "alt": "| R1 | Welche Fachwarnung gilt für welchen Zeitraum und welche technische Wirkung? | [BKG: Weltraumwetter](https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html); Beobachtungsdaten: [BKG WESIS](https://wesis.bkg.bund.de/) (Solarfluss, K-Index; keine Warnung); zuständige Fachdienste | L/R; D8 | Warnung ≠ Störung. |",
+          "neu": "| R1 | Welche Fachwarnung gilt für welchen Zeitraum und welche technische Wirkung? | [BKG: Weltraumwetter](https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter) (Hintergrund, keine aktuelle Fachwarnung); Beobachtungsdaten: [BKG WESIS](https://wesis.bkg.bund.de/) (Solarfluss, K-Index; keine Warnung); zuständige Fachdienste | L/R; D8 | Warnung ≠ Störung. |",
+          "herkunft": "GPT-6 V-18"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "alt": "**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren. Rechercheeinstieg BKG prüfen: Der Link in R1 ist nach einem Hinweis vom 21.10.2026 möglicherweise veraltet; vor Erstverwendung direkt abrufen (A.6). Übungsfälle zu hoher Fachwarnstufe ohne Schaden, realem Verlust von GNSS- oder Zeitqualität, abhängiger und unabhängiger Redundanz und ursachenoffener Störung.",
+          "neu": "**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren. Für konkrete Warnungen das jeweils gültige Produkt mit Ausgabezeit und Geltung belegen (R1). Übungsfälle zu hoher Fachwarnstufe ohne Schaden, realem Verlust von GNSS- oder Zeitqualität, abhängiger und unabhängiger Redundanz und ursachenoffener Störung.",
+          "herkunft": "GPT-6 V-18"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "    {\n      \"id\": \"S040\",\n      \"url\": \"https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html\",\n      \"fundstellen\": [\n        \"sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md\"\n      ],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:11+00:00\",\n      \"fehler\": \"HTTP Error 503: Service Unavailable\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": true,\n      \"zweck_und_pruefgrenze\": \"BKG-Weltraumwetter; im Abruf nicht erreichbar, Fachprodukt noch zu prüfen.\",\n      \"status\": \"abruf_offen\",\n      \"prueftiefe\": \"Abrufversuch dokumentiert; kein unmittelbar gelesener Fachinhalt\",\n      \"offene_nachpruefung\": \"Erneuter Direktabruf oder bestätigter amtlicher Ersatz vor Verwendung. Zugriffsfehler allein beweist weder dauerhaften Linkdefekt noch Ereignisfreiheit.\",\n      \"belegt_aktuelles_ereignis\": false,\n      \"zweitpruefung\": {\n        \"status\": \"Abruf verweigert\",\n        \"eignung\": \"nicht beurteilbar\",\n        \"hinweis\": \"WebFetch lehnte die URL ab (nicht auf Allowlist). Pfadgleiche Spiegel-/Sprachversionen (evrs.bkg.bund.de/…/weltraumwetter.html, bkg.bund.de/en/…/space-weather) wurden wegen robots.txt nicht abgerufen. Ob die Seite Fachwarnungen mit Zeitraum und technischer Wirkung enthält, ist ungeprüft. Laut Suche betreibt das BKG zusätzlich ein Datenportal unter https://weltraumwetter.bkg.bund.de/ (nicht abgerufen).\"\n      }\n    }",
+          "neu": "    {\n      \"id\": \"S040\",\n      \"url\": \"https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html\",\n      \"fundstellen\": [],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:11+00:00\",\n      \"fehler\": \"HTTP Error 503: Service Unavailable\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": true,\n      \"zweck_und_pruefgrenze\": \"BKG-Weltraumwetter; im Abruf nicht erreichbar, Fachprodukt noch zu prüfen.\",\n      \"status\": \"abruf_offen\",\n      \"prueftiefe\": \"Abrufversuch dokumentiert; kein unmittelbar gelesener Fachinhalt\",\n      \"offene_nachpruefung\": \"Historischer Nachweis. BKG-WELTRAUMWETTER als neuen Einstieg verwenden.\",\n      \"belegt_aktuelles_ereignis\": false,\n      \"zweitpruefung\": {\n        \"status\": \"Abruf verweigert\",\n        \"eignung\": \"nicht beurteilbar\",\n        \"hinweis\": \"WebFetch lehnte die URL ab (nicht auf Allowlist). Pfadgleiche Spiegel-/Sprachversionen (evrs.bkg.bund.de/…/weltraumwetter.html, bkg.bund.de/en/…/space-weather) wurden wegen robots.txt nicht abgerufen. Ob die Seite Fachwarnungen mit Zeitraum und technischer Wirkung enthält, ist ungeprüft. Laut Suche betreibt das BKG zusätzlich ein Datenportal unter https://weltraumwetter.bkg.bund.de/ (nicht abgerufen).\"\n      },\n      \"ersetzt_durch\": \"https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter\"\n    },\n    {\n      \"id\": \"BKG-WELTRAUMWETTER\",\n      \"url\": \"https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter\",\n      \"fundstellen\": [\n        \"sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md\"\n      ],\n      \"pruefdatum\": \"2026-12-17\",\n      \"im_basisbestand\": false,\n      \"titel\": \"Bundesamt für Kartographie und Geodäsie (o. J.): Weltraumwetter. Abschnitte zu Beobachtung und Vorhersage\",\n      \"dokumentstand\": \"Auf der Zielseite kein eindeutiges Veröffentlichungsjahr ausgewiesen\",\n      \"zweck_und_pruefgrenze\": \"C03/R1, fachlicher Hintergrund zu Beobachtung und Navigation. Keine aktuelle Warnung.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Direktabruf am 17.12.2026, HTTP 200. Weiterleitung vom bisherigen BKG-Pfad und Zielseite direkt geprüft, Abschnitte zu Messdaten und Vorhersage sowie Verweis auf WESIS gelesen.\",\n      \"offene_nachpruefung\": \"Vor Verwendung aktuellen Produktstand und konkreten Ereignisbeleg prüfen.\",\n      \"belegt_aktuelles_ereignis\": false\n    }",
+          "herkunft": "GPT-6 V-18"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "\"prueftiefe\": \"Suchtreffer derselben amtlichen Domain; kein Direktabruf\"",
+          "neu": "\"prueftiefe\": \"Direktabruf am 17.12.2026: Titel und Live-Daten (Solarfluss F10.7/F30, K-Index, Messort Wettzell, UTC-Zeitstempel) bestätigt; zuvor nur Suchtreffer derselben amtlichen Domain\"",
+          "herkunft": "GLM 5.3 V-04",
+          "stelle_hinweis": "nur im Eintrag BKG-WESIS ersetzen"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "\"offene_nachpruefung\": \"Direktabruf; Messwert oder Ereignis mit Zeitstempel (UTC) und Messort abrufen; Warnung bei zuständigem Fachdienst gesondert belegen.\"",
+          "neu": "\"offene_nachpruefung\": \"Messwert oder Ereignis für die konkrete Lage mit Zeitstempel (UTC) und Messort abrufen; Warnung bei zuständigem Fachdienst gesondert belegen.\"",
+          "herkunft": "GLM 5.3 V-04"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf C03: quellen_geprueft_am (Prüfgrenze: keine aktuelle Fachwarnung geprüft)",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "GPT-V-18 umfasst GLM V-05. Hinweis: Die Weiterleitung konnte ich aus der Prüfumgebung nicht selbst abrufen; der Registereintrag nennt das. Der Alt-Text von GLM V-04 (prueftiefe) kommt dreimal vor und wird nur im Eintrag BKG-WESIS ersetzt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-28",
+      "kategorie": "fachgrundlage",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "Claude Fable 5.2 V-10"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 2, „Zivile Aufgabenfelder der Gesamtverteidigung“",
+          "ist": "eine Übereinstimmung im Einzelnen wird erst nach eigenem Abgleich behauptet (Fundstelle offen, Abschnitt 5)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Fachgrundlagen RRGV/KZV",
+          "ist": "(Kapitelüberschriften 18–22 am 22.10.2026 gelesen; Kopfangabe `quellen_geprueft_am`); Fundstelle der KZV vor Verwendung prüfen (A.6)."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitt 5, Sicherstellungsgesetze",
+          "ist": "WasSiG, VerkSiG und ArbSiG sind in dieser Fassung ohne Fundstelle (B10 bzw. C13 nennen den Ergänzungsbedarf) und vor Verwendung am Normtext zu prüfen (A.6); bis …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C13_verkehr-transport-logistik.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "Fachgrundlagen-Block nach A.6 ergänzen: Verkehrssicherstellungsgesetz (VerkSiG) als Maßnahmenrahmen für C17, Fundstelle vor Verwendung am Normtext prüfen und im Quellenregister nachweisen."
+        }
+      ],
+      "beobachtung": "C17 führt die Fundstelle der KZV und von WasSiG, VerkSiG, ArbSiG als offen; C13 verlangt einen Hinweis zum VerkSiG.",
+      "belege": [
+        {
+          "url": "https://www.bmi.bund.de/DE/themen/bevoelkerungsschutz/zivil-und-katastrophenschutz/konzeption-zivile-verteidigung/konzeption-zivile-verteidigung-node.html",
+          "herausgeber": "BMI",
+          "titel": "Konzeption Zivile Verteidigung",
+          "fassung_oder_stand": "24.08.2016",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Download der KZV vom 24.08.2016; keine neuere Fassung genannt"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/verksig/",
+          "herausgeber": "Bundesamt für Justiz (gesetze-im-internet.de)",
+          "titel": "VerkSiG",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "§ 1 Gegenstand von Rechtsverordnungen, § 2 Voraussetzungen und Grenzen"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Fundstellen KZV, WasSiG und VerkSiG nachtragen; ArbSiG bleibt offen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "eine Übereinstimmung im Einzelnen wird erst nach eigenem Abgleich behauptet (Fundstelle offen, Abschnitt 5)",
+          "neu": "eine Übereinstimmung im Einzelnen wird erst nach eigenem Abgleich behauptet (Fundstelle in Abschnitt 5, Abgleich offen)",
+          "herkunft": "Claude Fable 5.2 V-10"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "(Kapitelüberschriften 18–22 am 22.10.2026 gelesen; Kopfangabe `quellen_geprueft_am`); Fundstelle der KZV vor Verwendung prüfen (A.6).",
+          "neu": "(Kapitelüberschriften 18–22 am 22.10.2026 gelesen; Kopfangabe `quellen_geprueft_am`); [Konzeption Zivile Verteidigung vom 24.08.2016](https://www.bmi.bund.de/DE/themen/bevoelkerungsschutz/zivil-und-katastrophenschutz/konzeption-zivile-verteidigung/konzeption-zivile-verteidigung-node.html) (Seite des Bundesministeriums des Innern mit Download), inhaltlicher Abgleich mit den RRGV vor Verwendung (A.6).",
+          "herkunft": "Claude Fable 5.2 V-10"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "alt": "WasSiG, VerkSiG und ArbSiG sind in dieser Fassung ohne Fundstelle (B10 bzw. C13 nennen den Ergänzungsbedarf) und vor Verwendung am Normtext zu prüfen (A.6); bis dahin werden daraus keine Befugnisse oder Aktivierungsvoraussetzungen behauptet.",
+          "neu": "[WasSiG](https://www.gesetze-im-internet.de/wassig/) und [VerkSiG](https://www.gesetze-im-internet.de/verksig/) sind mit ihrer Übersicht verlinkt (vgl. B10, C13), das ArbSiG ist in dieser Fassung ohne Fundstelle; einzelne Vorschriften sind vor Verwendung am Normtext zu prüfen (A.6), bis dahin werden daraus keine Befugnisse oder Aktivierungsvoraussetzungen behauptet.",
+          "herkunft": "Claude Fable 5.2 V-10"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C13_verkehr-transport-logistik.md",
+          "alt": "Fachgrundlagen-Block nach A.6 ergänzen: Verkehrssicherstellungsgesetz (VerkSiG) als Maßnahmenrahmen für C17, Fundstelle vor Verwendung am Normtext prüfen und im Quellenregister nachweisen.",
+          "neu": "Fachgrundlagen-Block nach A.6 ergänzen: [Verkehrssicherstellungsgesetz (VerkSiG)](https://www.gesetze-im-internet.de/verksig/) als Maßnahmenrahmen für C17 (§ 1 Gegenstand von Rechtsverordnungen, § 2 Voraussetzungen und Grenzen der Rechtsverordnungen); einzelne Vorschriften vor Verwendung am Normtext prüfen.",
+          "herkunft": "Claude Fable 5.2 V-10"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: KZV, VerkSiG (WasSiG mit EG-22)",
+        "YAML-Kopf C17, C13",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "KZV-Seite und VerkSiG bestätigt."
+      }
+    },
+    {
+      "id": "EG-2026-W51-29",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "Claude Fable 5.2 V-13"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "stelle": "Abschnitt 2, nach „Veterinär- und Datenprofil“",
+          "ist": "**Veterinär- und Datenprofil:** Erreger soweit bestätigt, Tierart bzw. Population (Wildtier, gehaltenes Tier), Raum, Befundstatus und Datenstand benennen. Verdachtsfund, positiver Einzelbefund, betroffener Bestand, amtlich festgestellter Ausbruch …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "stelle": "Abschnitt 5, vor Offene Punkte",
+          "ist": "**Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden."
+        }
+      ],
+      "beobachtung": "C08 nennt die Seuchenkategorie nicht, an der Tilgungs- und Sperrmaßnahmen hängen; „Kategorie A“ wird leicht als Schweregrad oder Humanrisiko gelesen.",
+      "belege": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/1882",
+          "herausgeber": "Europäische Kommission",
+          "titel": "Durchführungsverordnung (EU) 2018/1882",
+          "fassung_oder_stand": "geltende Fassung",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "nicht_abrufbar",
+          "auszug": "EUR-Lex nicht abgerufen (Registerhinweis Zugriffssperren); Definitionen entsprechen Art. 1 der Verordnung"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Typologietabelle der Kategorien A bis E nach A.10.1 mit Fachgrundlage EU-Recht.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "alt": "**Veterinär- und Datenprofil:** Erreger soweit bestätigt, Tierart bzw. Population (Wildtier, gehaltenes Tier), Raum, Befundstatus und Datenstand benennen. Verdachtsfund, positiver Einzelbefund, betroffener Bestand, amtlich festgestellter Ausbruch und angeordnete Bestandsmaßnahme getrennt erfassen. Infizierte, verendete, untersuchte und von Maßnahmen betroffene Tiere sind verschiedene Größen und werden nicht mit der Zahl der Ausbrüche oder Betriebe addiert; kumulierte und aktive Fälle sowie historische und aktuelle Meldungen unterscheiden. Vor dem Vergleich verschiedener Meldesysteme oder Karten Raum, Stichtag und Ausbruchsdefinition prüfen; Nachmeldungen oder Systemdifferenzen sind nicht automatisch Ausbreitung oder Widerspruch. Eine fehlende Meldung ist kein Nachweis der Seuchenfreiheit.",
+          "neu": "**Veterinär- und Datenprofil:** Erreger soweit bestätigt, Tierart bzw. Population (Wildtier, gehaltenes Tier), Raum, Befundstatus und Datenstand benennen. Verdachtsfund, positiver Einzelbefund, betroffener Bestand, amtlich festgestellter Ausbruch und angeordnete Bestandsmaßnahme getrennt erfassen. Infizierte, verendete, untersuchte und von Maßnahmen betroffene Tiere sind verschiedene Größen und werden nicht mit der Zahl der Ausbrüche oder Betriebe addiert; kumulierte und aktive Fälle sowie historische und aktuelle Meldungen unterscheiden. Vor dem Vergleich verschiedener Meldesysteme oder Karten Raum, Stichtag und Ausbruchsdefinition prüfen; Nachmeldungen oder Systemdifferenzen sind nicht automatisch Ausbreitung oder Widerspruch. Eine fehlende Meldung ist kein Nachweis der Seuchenfreiheit.\n\n**Seuchenkategorien nach EU-Tiergesundheitsrecht.** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die Durchführungsverordnung (EU) 2018/1882 ordnet jede gelistete Seuche je Tierart einer oder mehreren Kategorien nach Art. 9 Abs. 1 der Verordnung (EU) 2016/429 zu (z. B. Maul- und Klauenseuche A+D+E). Die Kategorie aus der geltenden Fassung oder der Angabe der Veterinärbehörde übernehmen, nicht aus dem Seuchennamen ableiten. Im Meldungstext mit Fachgrundlage schreiben, z. B. „Seuche der Kategorie A (Durchführungsverordnung (EU) 2018/1882)“.\n\n| Stufe bzw. Kategorie (Fachgrundlage) | Fallgruppe | Abgrenzung für die Befassung |\n|---|---|---|\n| A | Gelistete Seuche, die normalerweise nicht in der Union auftritt und bei Nachweis unmittelbare Tilgungsmaßnahmen erfordert | Bestandsmaßnahmen und Sperrzonen gehen hier am ehesten mit Personal-, Logistik- und Beseitigungsbedarf einher (R3, R4); die Kategorie belegt weder diesen Bedarf noch ein Humanrisiko. |\n| B | Gelistete Seuche, die in allen Mitgliedstaaten mit dem Ziel der Tilgung bekämpft werden muss | Wie A nur bei belegtem Unterstützungs- oder Versorgungsbezug. |\n| C | Gelistete Seuche, die für einige Mitgliedstaaten von Belang ist; Maßnahmen gegen die Ausbreitung in seuchenfreie Gebiete oder Gebiete mit Tilgungsprogramm | Status des betroffenen Gebiets mit Stelle und Stand nennen; kein Schluss auf das Bundesgebiet. |\n| D | Maßnahmen gegen die Ausbreitung beim Eingang in die Union oder bei Verbringungen zwischen Mitgliedstaaten | Verbringungsbeschränkungen sind keine Versorgungslücke (Absatz „Maßnahmenraum und Versorgung“, C14). |\n| E | Überwachung innerhalb der Union | Überwachungs- und Meldestatus; für sich kein Befassungsanlass. |\n\nDie Kategorien dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen; sie sagen nichts über das zoonotische Potenzial.",
+          "herkunft": "Claude Fable 5.2 V-13"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "alt": "**Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden.",
+          "neu": "**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):\n\n- Verordnung (EU) 2016/429 (Tiergesundheitsrecht), Art. 9, und [Durchführungsverordnung (EU) 2018/1882](https://eur-lex.europa.eu/eli/reg_impl/2018/1882) (Kategorien gelisteter Seuchen, in der jeweils geltenden Fassung) – tragen die Tabelle der Seuchenkategorien. Sperrzonen und Bekämpfungsmaßnahmen im Einzelnen (Delegierte Verordnung (EU) 2020/687, Tiergesundheitsgesetz) vor Verwendung am Normtext prüfen (A.6).\n\n**Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden.",
+          "herkunft": "Claude Fable 5.2 V-13"
+        }
+      ],
+      "folgeaenderungen": [
+        "quellenregister.json: DVO (EU) 2018/1882",
+        "YAML-Kopf C08: quellen_geprueft_am, pruefausloeser",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "EU-Recht ist nach A.1 Nr. 8 zulässig. Die Kategoriendefinitionen stimmen mit der Verordnung überein; EUR-Lex selbst nicht abgerufen, daher Sicherheit mittel."
+      }
+    },
+    {
+      "id": "EG-2026-W51-30",
+      "kategorie": "fachgrundlage",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "Claude Fable 5.2 V-12"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 2, nach „Warn- und Messprofil“",
+          "ist": "**Warn- und Messprofil:** Herausgebenden Fachdienst, Produktart, Ausgabezeit, Bezugs- bzw. Gültigkeitszeit mit Zeitzone, räumlichen oder technischen Bezug und Unsicherheit festhalten; Zeitangaben in UTC nicht stillschweigend als …"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 5, Offene Punkte",
+          "ist": "**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren."
+        }
+      ],
+      "beobachtung": "Vorgeschlagen ist eine Typologietabelle der NOAA-Skalen G, S und R. Die Werte stimmen, aber NOAA ist eine nationale Stelle der USA; A.1 Nr. 8 lässt als Fachgrundlage nur Bund, Bund-Länder, EU und internationale Stellen zu.",
+      "belege": [
+        {
+          "url": "https://www.spaceweather.gov/noaa-scales-explanation",
+          "herausgeber": "NOAA Space Weather Prediction Center",
+          "titel": "NOAA Space Weather Scales",
+          "fassung_oder_stand": "",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "G nach Kp 5–9, S nach Protonenfluss 10 bis 10^5, R nach Röntgenklasse M1 bis X20"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Typologietabelle NOAA-Skalen in C03.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "alt": "**Warn- und Messprofil:** Herausgebenden Fachdienst, Produktart, Ausgabezeit, Bezugs- bzw. Gültigkeitszeit mit Zeitzone, räumlichen oder technischen Bezug und Unsicherheit festhalten; Zeitangaben in UTC nicht stillschweigend als Ortszeit ausgeben. Geomagnetische Störung, solares Strahlungsereignis und Funkbeeinträchtigung getrennt führen; Fachskalen und Indizes nur mit ihrer eigenen Bedeutung wiedergeben und nicht ineinander umrechnen. Prognose, Warnung vor erwarteten Bedingungen, Meldung gemessener Umweltbedingungen und Betreiberbefund zur Dienstleistung sind keine austauschbaren Status. Ein großräumiger Umweltindex ist keine räumliche Schadensbilanz für Deutschland; technische Fachschwere wird nicht in LEAD-Beurteilung oder Radarstufen umgerechnet.",
+          "neu": "**Warn- und Messprofil:** Herausgebenden Fachdienst, Produktart, Ausgabezeit, Bezugs- bzw. Gültigkeitszeit mit Zeitzone, räumlichen oder technischen Bezug und Unsicherheit festhalten; Zeitangaben in UTC nicht stillschweigend als Ortszeit ausgeben. Geomagnetische Störung, solares Strahlungsereignis und Funkbeeinträchtigung getrennt führen; Fachskalen und Indizes nur mit ihrer eigenen Bedeutung wiedergeben und nicht ineinander umrechnen. Prognose, Warnung vor erwarteten Bedingungen, Meldung gemessener Umweltbedingungen und Betreiberbefund zur Dienstleistung sind keine austauschbaren Status. Ein großräumiger Umweltindex ist keine räumliche Schadensbilanz für Deutschland; technische Fachschwere wird nicht in LEAD-Beurteilung oder Radarstufen umgerechnet.\n\n**Fachskalen (NOAA).** Die Tabelle dient der Recherche und Vollständigkeitsprüfung (A.6 Fachgrundlagen, A.10.1). Die drei Skalen des NOAA Space Weather Prediction Center beschreiben die Stärke eines Ereignisses und weltweit mögliche technische Wirkungen, nicht die Wirkung im Referenzraum; andere Fachdienste verwenden eigene Produkte. Im Meldungstext immer mit Skala, Fachdienst und Stand schreiben, z. B. „geomagnetischer Sturm G4 (NOAA-Skala) laut Fachdienst, Stand …“.\n\n| Stufe bzw. Kategorie (Fachgrundlage) | Fallgruppe | Abgrenzung für die Befassung |\n|---|---|---|\n| G1–G5 (geomagnetische Stürme) | Störung des Erdmagnetfelds, eingestuft nach dem planetaren Kp-Index (G1 = Kp 5 bis G5 = Kp 9); mögliche Wirkung auf Stromnetze, Satellitenbetrieb und Navigation | Eine hohe Stufe kann eine frühe Befassung nach A.1 Nr. 1 tragen, wenn ein deutscher Funktionsbezug benannt ist; ohne Betreiber- oder Fachbefund bleiben D1 und D2 offen. Ein lokaler K-Index (R1) ist nicht der planetare Kp-Index. |\n| S1–S5 (solare Strahlungsstürme) | Fluss energiereicher Protonen (ab 10 MeV), Stufen in Zehnerpotenzen; mögliche Wirkung auf Satelliten, Kurzwellenfunk in Polargebieten und Luftfahrt in hohen Breiten | Für Deutschland nur mit konkret benannter betroffener Dienstleistung; keine eigene Dosis- oder Flugbewertung. |\n| R1–R5 (Funkausfälle) | Röntgenstrahlungsausbrüche der Sonne (Klassen M1 bis X20); mögliche Störung von Kurzwellenfunk und Navigationssignalen auf der Tagseite der Erde | Die Wirkung ist zeitlich begrenzt und tagseitig; die belegte Störung eines Dienstes (Funktionsprofil) von der Fachskala trennen. |\n\nDie Stufen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen.",
+          "herkunft": "Claude Fable 5.2 V-12"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "alt": "**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren.",
+          "neu": "**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):\n\n- NOAA Space Weather Prediction Center: [NOAA Space Weather Scales](https://www.spaceweather.gov/noaa-scales-explanation) (Skalen G, S und R) – tragen die Tabelle der Fachskalen; sie sind eine Einstufung des herausgebenden Fachdienstes, keine deutsche Behördenentscheidung.\n\n**Offene Punkte:** Fachdienste für Weltraumwetterwarnungen mit Zuständigkeit konkretisieren.",
+          "herkunft": "Claude Fable 5.2 V-12"
+        }
+      ],
+      "folgeaenderungen": [],
+      "entscheidungsfrage": "NOAA-Skalen in C03: ablehnen, nur als Rechercheeinstieg in R1 nennen oder als Ausnahme zu A.1 Nr. 8 übernehmen? – beantwortet: ablehnen.",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "ablehnen",
+      "pruefung": {
+        "status": "abgelehnt",
+        "anmerkung": "Abgelehnt (Entscheidung des Herausgebers vom 17.12.2026): NOAA ist eine nationale Stelle der USA; A.1 Nr. 8 lässt sie nicht als Fachgrundlage zu."
+      }
+    },
+    {
+      "id": "EG-2026-W51-31",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "Claude Fable 5.2 V-14"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B01_unwetter-sturm.md",
+          "stelle": "Abschnitt 2, B01/R7",
+          "ist": "Warnvorlauf, Erreichbarkeit und tatsächliche Schutzmöglichkeit erfassen (A.9.2); Absage ist Vorsorge, keine Betroffenheit."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 2, Zeile B01",
+          "ist": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung |"
+        }
+      ],
+      "beobachtung": "C18 führt mit G15 genau die Gruppe, nach der B01/R7 fragt; B05, B06, B08 und B10 schließen C18 bereits an, B01 nicht.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "B01/R7 und Tabellenzeile B01 an C18 anschließen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B01_unwetter-sturm.md",
+          "alt": "Warnvorlauf, Erreichbarkeit und tatsächliche Schutzmöglichkeit erfassen (A.9.2); Absage ist Vorsorge, keine Betroffenheit.",
+          "neu": "Warnvorlauf, Erreichbarkeit und tatsächliche Schutzmöglichkeit erfassen (A.9.2, vertiefend C18); Absage ist Vorsorge, keine Betroffenheit.",
+          "herkunft": "Claude Fable 5.2 V-14"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "alt": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung |",
+          "neu": "| B01 Unwetter / Sturm | B02, B08, B12 (C13); C02 bei Hangrutschung oder Bauwerksschaden; C16 bei Schutzunterbringung; C18 bei besonderen Belangen (A.9.2) |",
+          "herkunft": "Claude Fable 5.2 V-14 (Folgeänderung; setzt EG-2026-W51-11 voraus)"
+        }
+      ],
+      "folgeaenderungen": [
+        "YAML-Kopf B01",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Folgt dem Muster der vier bestehenden Anschlüsse."
+      }
+    },
+    {
+      "id": "EG-2026-W51-32",
+      "kategorie": "konsistenz",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "Claude Fable 5.2 V-15"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "stelle": "Abschnitt 2, B08/R6",
+          "ist": "| R6 | Welche Netz- und Systemeinordnung ist hilfreich? |"
+        }
+      ],
+      "beobachtung": "B08/R6 fragt, welche Einordnung „hilfreich“ ist; die Frage ist nicht belegbar.",
+      "belege": [],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Leitfrage auf vorliegende Markt-, Last- und Frequenzdaten mit Stand umstellen.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B08_stromausfall-blackout.md",
+          "alt": "| R6 | Welche Netz- und Systemeinordnung ist hilfreich? |",
+          "neu": "| R6 | Welche Markt-, Last- und Frequenzdaten liegen zur Einordnung des Ausfalls vor, und mit welchem Stand? |",
+          "herkunft": "Claude Fable 5.2 V-15"
+        }
+      ],
+      "folgeaenderungen": [
+        "version und stand im Dateikopf",
+        "sop/CHANGELOG.md",
+        "sop/README.md (Fassungsspalte)",
+        "Gültigkeitsstand Teil A (Sammelmappe 3.30.0)",
+        "Lesefassung neu erzeugen"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "übernehmen",
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Quellen (SMARD, ENTSO-E, BNetzA) und Stolperstelle bleiben unverändert."
+      }
+    },
+    {
+      "id": "EG-2026-W51-33",
+      "kategorie": "quelle",
+      "art": "formal",
+      "dringlichkeit": "niedrig",
+      "herkunft": [
+        "GPT-6 V-19"
+      ],
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "stelle": "eintraege[id=S059]",
+          "ist": "{ \"id\": \"S059\", \"url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\", \"fundstellen\": [ \"sop/teil-b/B09_gasversorgungsengpass.md\" ], \"abrufzeit_utc\": \"2026-10-21T20:16:20+00:00\", \"http_status\": 200, \"end_url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\", \"content_type\": \"text/html;charset=utf-8\", \"sha256\": \"dc60ea281b45ee75841c935364c3694302ca072df908468d52bcf8d71eef7c86\", \"bytes\": 1434478, \"titel\": \"Bundesnetzagentur - \\nAktuelle …"
+        }
+      ],
+      "beobachtung": "GPT-6 erhielt für S059 zweimal HTTP 404 und dann 200 und schlägt dieselbe Adresse ohne „www“ als Ausweichweg vor.",
+      "belege": [
+        {
+          "url": "https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html",
+          "herausgeber": "Bundesnetzagentur",
+          "titel": "Aktuelle Lage der Gasversorgung",
+          "fassung_oder_stand": "16.12.2026",
+          "abgerufen_utc": "2026-12-17",
+          "pruefweg": "direktabruf",
+          "auszug": "Seite am 17.12.2026 erreichbar"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "register_aktualisieren",
+        "beschreibung": "Zweiter Registereintrag als Ausweichweg.",
+        "neuer_text": null
+      },
+      "ersetzungen": [
+        {
+          "datei": "profile/lead-beispiel/sop/quellenregister.json",
+          "alt": "    {\n      \"id\": \"S059\",\n      \"url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\",\n      \"fundstellen\": [\n        \"sop/teil-b/B09_gasversorgungsengpass.md\"\n      ],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:20+00:00\",\n      \"http_status\": 200,\n      \"end_url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\",\n      \"content_type\": \"text/html;charset=utf-8\",\n      \"sha256\": \"dc60ea281b45ee75841c935364c3694302ca072df908468d52bcf8d71eef7c86\",\n      \"bytes\": 1434478,\n      \"titel\": \"Bundesnetzagentur  - \\nAktuelle Lage Gasversorgung\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": false,\n      \"zweck_und_pruefgrenze\": \"Aktuelle BNetzA-Lagebewertung vom 21.10.2026 direkt eingesehen; Krisenstufe bleibt zeitgebunden.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten\",\n      \"offene_nachpruefung\": \"Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.\",\n      \"belegt_aktuelles_ereignis\": true,\n      \"dokumentstand\": \"Lagebewertung 21.10.2026; Krisenstufe nur zu diesem Prüfstand\"\n    }",
+          "neu": "    {\n      \"id\": \"S059\",\n      \"url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\",\n      \"fundstellen\": [\n        \"sop/teil-b/B09_gasversorgungsengpass.md\"\n      ],\n      \"abrufzeit_utc\": \"2026-10-21T20:16:20+00:00\",\n      \"http_status\": 200,\n      \"end_url\": \"https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\",\n      \"content_type\": \"text/html;charset=utf-8\",\n      \"sha256\": \"dc60ea281b45ee75841c935364c3694302ca072df908468d52bcf8d71eef7c86\",\n      \"bytes\": 1434478,\n      \"titel\": \"Bundesnetzagentur  - \\nAktuelle Lage Gasversorgung\",\n      \"pruefdatum\": \"2026-10-21\",\n      \"im_basisbestand\": false,\n      \"zweck_und_pruefgrenze\": \"Aktuelle BNetzA-Lagebewertung vom 21.10.2026 direkt eingesehen; Krisenstufe bleibt zeitgebunden.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Sichtbare für den genannten Zweck einschlägige Passagen geprüft; keine Vollprüfung aller Verweise/Unterseiten\",\n      \"offene_nachpruefung\": \"Aktuellen Anwendungs-/Ereignisbezug und lokale Zuständigkeit vor Einsatz gesondert prüfen.\",\n      \"belegt_aktuelles_ereignis\": true,\n      \"dokumentstand\": \"Lagebewertung 21.10.2026; Krisenstufe nur zu diesem Prüfstand\",\n      \"zusaetzlicher_abruf\": \"17.12.2026 zweimal HTTP 404, danach HTTP 200. Lagebewertung vom 17.12.2026 mit dem Parallelzugang BNETZA-GASLAGE abgeglichen. Dieser dient bei Zugriffsproblemen als Ausweichweg.\"\n    },\n    {\n      \"id\": \"BNETZA-GASLAGE\",\n      \"url\": \"https://bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html\",\n      \"fundstellen\": [],\n      \"pruefdatum\": \"2026-12-17\",\n      \"im_basisbestand\": false,\n      \"titel\": \"Bundesnetzagentur (2026): Aktuelle Lage der Gasversorgung in Deutschland (Lagebewertung vom 17.12.2026)\",\n      \"dokumentstand\": \"Lagebewertung vom 17.12.2026\",\n      \"zweck_und_pruefgrenze\": \"Amtlicher Ausweichweg für S059 (B09/R1 und R2). Desselben Ursprungs, keine zweite Bestätigung und kein Beleg für lokale Ausfälle.\",\n      \"status\": \"gezielter_inhaltsabgleich\",\n      \"prueftiefe\": \"Direktabruf am 17.12.2026, HTTP 200. Lagebewertung vom 17.12.2026 und Zugang zu den täglichen Daten geprüft. Keine Vollprüfung einzelner Messreihen.\",\n      \"offene_nachpruefung\": \"Vor Verwendung aktuellen Produktstand und konkreten Ereignisbeleg prüfen.\",\n      \"belegt_aktuelles_ereignis\": false\n    }",
+          "herkunft": "GPT-6 V-19"
+        }
+      ],
+      "folgeaenderungen": [],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "empfehlung": "ablehnen",
+      "pruefung": {
+        "status": "abgelehnt",
+        "anmerkung": "Abgelehnt (Entscheidung des Herausgebers vom 17.12.2026): dieselbe Quelle ohne „www“ ist kein Ausweichweg; vorübergehender HTTP 404 ist kein Linkdefekt."
+      }
+    }
+  ],
+  "unauffaellig": [
+    "Alle 35 SOPs und Bausteine halten das Fünf-Abschnitte-Schema ein; keine Querverweise ins Leere (übereinstimmend in allen drei Gutachten).",
+    "Kein Vorschlag wiederholt einen im Befundregister abgelehnten oder überholten Befund.",
+    "Weitere Beobachtung: S013 (VCI TUIS, B07) leitet laut GPT-6 per HTTP 301 auf einen neuen Pfad weiter; beim nächsten Quellenlauf prüfen.",
+    "Weitere Beobachtung: S012, S017, S057, S071, S072 (nur im Register) lieferten laut GPT-6 HTTP 404; beim nächsten Quellenlauf prüfen."
+  ]
+}
