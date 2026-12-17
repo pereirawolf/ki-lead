@@ -63,7 +63,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 **Beurteilung/Tendenz:** Dauer und Folgekette tragen die Beurteilung, nicht die Ausfallleistung: ein kurzer flächiger Ausfall ohne Folgen kann geringfügig, ein lokaler mehrtägiger erheblich sein. Teilwiederversorgung bei erschöpften Reserven ist nur begrenzte Entspannung.
 
-**Offenlassen:** D2 ohne Personengrundlage; D5 ohne Betreiberprognose; fehlende Statusmeldungen nicht als Ende des Ausfalls lesen.
+**Offenlassen:** D2 ohne Personengrundlage; D5 bei noch nicht erreichtem Ziel ohne tragfähige Prognose zur gewählten Versorgungsfunktion (A.2 D5); fehlende Statusmeldungen nicht als Ende des Ausfalls lesen.
 
 ### 4. Darstellung
 
