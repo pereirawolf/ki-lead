@@ -23,7 +23,7 @@ bisherige_ids: ["baustein-n11"]
 
 ### 1. Anwendungsbereich und Befassungsanlässe
 
-**Umfasst / grenzt ab von:** Zwei getrennte Kurzprofile: **Auslandsprofil** (Ausbruch im Ausland mit konkretem Eintragungs-, Expositions-, Versorgungs- oder Hilfebindungspfad für Deutschland) und **lokales Profil** (räumlich-zeitlich zusammenhängendes Geschehen in Deutschland). Hohe Ansteckungsfähigkeit und schwere Krankheitsfolgen werden nicht gleichgesetzt. Keine eigene Therapie- oder Infektionsschutzanordnung. Amtliche Einstufungen (lokales Ausbruchsgeschehen nach § 11 IfSG, RKI-Risikobewertung, epidemische Lage von nationaler Tragweite nach § 5 IfSG, Notlagen nach den IGV und nach Art. 23 VO (EU) 2022/2371) werden nach der Tabelle in B11, Abschnitt 2, mit feststellender Stelle und Datum wiedergegeben; C07 führt keine eigene Tabelle.
+**Umfasst / grenzt ab von:** Zwei getrennte Kurzprofile: **Auslandsprofil** (Ausbruch im Ausland mit konkretem Eintragungs-, Expositions-, Versorgungs- oder Hilfebindungspfad für Deutschland) und **lokales Profil** (räumlich-zeitlich zusammenhängendes Geschehen in Deutschland). Hohe Ansteckungsfähigkeit und schwere Krankheitsfolgen werden nicht gleichgesetzt. Keine eigene Therapie- oder Infektionsschutzanordnung. Die erkennbare Zugehörigkeit zu einer Erkrankungshäufung (§ 11 Abs. 1 Nr. 1 Buchst. e IfSG) und amtliche Einschätzungen oder Feststellungen (RKI-Risikobewertung, epidemische Lage von nationaler Tragweite nach § 5 IfSG, Notlagen nach den IGV und nach Art. 23 VO (EU) 2022/2371) werden nach der Tabelle in B11, Abschnitt 2, mit feststellender Stelle und Datum wiedergegeben; C07 führt keine eigene Tabelle.
 
 **Deutschlandbezug und Sachverhaltsschnitt (Auslandsprofil):** Den Bezug als belegte aktuelle Wirkung, belegten aktuellen Prüf- oder Vorsorgebedarf, historischen Bezug oder bedingtes Szenario kennzeichnen. Frühe Befassung nach A.1 Nr. 1 bleibt ohne eingetretene Exposition zulässig; die abstrakte Möglichkeit von Reiseverkehr reicht nicht. Ein Ausbruch bleibt ein Sachverhalt, auch wenn er weitere Staaten erreicht; ein neuer Staat begründet keinen zusätzlichen Sachverhalt. Getrennt geführt wird ein deutscher Bezugsgegenstand mit eigenem Prüfauftrag, eigenen Maßnahmen oder eigenen Fortschreibungsbedingungen (A.1 Nr. 6), etwa die Aufnahme evakuierter Patienten oder die Klärung von Kontaktpersonen mit möglichem Aufenthalt in Deutschland.
 
@@ -49,7 +49,7 @@ bisherige_ids: ["baustein-n11"]
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
 | R3 | Welche Fälle und Kontakte gehören zeitlich und räumlich zum selben Geschehen? | Gesundheitsamt; Landesgesundheitsbehörde | L; D2 | Fälle und Kontakte nicht addieren (A.3 Zählregeln). |
-| R4 | Welche fachbehördliche Ausbruchs- und Expositionsbewertung liegt vor? | Gesundheitsamt; RKI | L/R | Wahrscheinlicher Übertragungsweg ist keine gesicherte Quelle. Zuordnung zu einem Ausbruchsgeschehen nach § 11 IfSG trifft das Gesundheitsamt (B11, Abschnitt 2, Tabelle). |
+| R4 | Welche fachbehördliche Ausbruchs- und Expositionsbewertung liegt vor? | Gesundheitsamt; RKI | L/R | Wahrscheinlicher Übertragungsweg ist keine gesicherte Quelle. Die übermittelte Fallzuordnung nach B11, Abschnitt 2, belegt für sich weder einen Übertragungsweg noch die fachliche Abgrenzung des Ausbruchs. |
 
 #### Beide Profile (R5–R6)
 
