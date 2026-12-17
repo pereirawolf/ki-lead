@@ -2366,6 +2366,21 @@
         "sop/teil-b/B12_kritis-ausfall.md"
       ],
       "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BSH-OSTSEE",
+      "url": "https://www.bsh.de/DE/THEMEN/Wasserstand_und_Gezeiten/Ostsee/ostsee.html",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "BSH: Wasserstand und Gezeiten – Ostsee",
+      "zweck_und_pruefgrenze": "Sturmflutklassen der Ostsee nach Abweichung vom Normalmittelwasser (ab 1,00/1,25/1,50/2,00 m); kein aktueller Ereignisnachweis.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 17.12.2026 ohne Prüfsumme; Abschnitt zu den Sturmflutklassen gelesen (EG-2026-W51-21)",
+      "offene_nachpruefung": "Aktuelle Wasserstandsvorhersage und Warnung mit Ausgabezeit gesondert belegen.",
+      "fundstellen": [
+        "sop/teil-b/B02_hochwasser-ueberschwemmung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
     }
   ],
   "offene_schwerpunkte": [
