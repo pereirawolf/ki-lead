@@ -2527,6 +2527,22 @@
         "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
       ],
       "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2018-1882",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/1882",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "Durchführungsverordnung (EU) 2018/1882 (Kategorien gelisteter Seuchen)",
+      "dokumentstand": "Geltende Fassung; EUR-Lex nennt als Dokumentdatum der konsolidierten Fassung 01.02.2024",
+      "zweck_und_pruefgrenze": "Fachgrundlage der Typologietabelle Seuchenkategorien A bis E in C08; Kategorie je Seuche und Art aus der geltenden Fassung oder der Angabe der Veterinärbehörde übernehmen.",
+      "status": "zugriffssperre_oder_leere_antwort",
+      "prueftiefe": "Abruf am 17.12.2026 lieferte nur Navigationselemente ohne Verordnungstext; Kategoriendefinitionen nach externem Gutachten (Claude Fable 5.2, Suchtreffer EUR-Lex und Schulungsunterlage der Kommission) und Kenntnis der Bearbeitung (EG-2026-W51-29)",
+      "offene_nachpruefung": "Art. 1 und Anhang im Volltext abgleichen.",
+      "fundstellen": [
+        "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
     }
   ],
   "offene_schwerpunkte": [
