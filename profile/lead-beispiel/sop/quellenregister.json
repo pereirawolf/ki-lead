@@ -1057,9 +1057,7 @@
     {
       "id": "S040",
       "url": "https://www.bkg.bund.de/DE/Themen/Sicherheit-Weltraum/weltraumwetter/weltraumwetter.html",
-      "fundstellen": [
-        "sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md"
-      ],
+      "fundstellen": [],
       "abrufzeit_utc": "2026-10-21T20:16:11+00:00",
       "fehler": "HTTP Error 503: Service Unavailable",
       "pruefdatum": "2026-10-21",
@@ -1067,13 +1065,14 @@
       "zweck_und_pruefgrenze": "BKG-Weltraumwetter; im Abruf nicht erreichbar, Fachprodukt noch zu prüfen.",
       "status": "abruf_offen",
       "prueftiefe": "Abrufversuch dokumentiert; kein unmittelbar gelesener Fachinhalt",
-      "offene_nachpruefung": "Erneuter Direktabruf oder bestätigter amtlicher Ersatz vor Verwendung. Zugriffsfehler allein beweist weder dauerhaften Linkdefekt noch Ereignisfreiheit.",
+      "offene_nachpruefung": "Historischer Nachweis; Einstieg ersetzt durch BKG-WELTRAUMWETTER (amtliche Weiterleitung laut externem Gutachten vom 17.12.2026).",
       "belegt_aktuelles_ereignis": false,
       "zweitpruefung": {
         "status": "Abruf verweigert",
         "eignung": "nicht beurteilbar",
         "hinweis": "WebFetch lehnte die URL ab (nicht auf Allowlist). Pfadgleiche Spiegel-/Sprachversionen (evrs.bkg.bund.de/…/weltraumwetter.html, bkg.bund.de/en/…/space-weather) wurden wegen robots.txt nicht abgerufen. Ob die Seite Fachwarnungen mit Zeitraum und technischer Wirkung enthält, ist ungeprüft. Laut Suche betreibt das BKG zusätzlich ein Datenportal unter https://weltraumwetter.bkg.bund.de/ (nicht abgerufen)."
-      }
+      },
+      "ersetzt_durch": "https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter"
     },
     {
       "id": "BKG-WESIS",
@@ -1083,12 +1082,12 @@
       ],
       "abrufzeit_utc": "2026-11-20T21:00:00Z",
       "titel": "BKG space weather observation data access information (WESIS)",
-      "pruefdatum": "2026-11-20",
+      "pruefdatum": "2026-12-17",
       "im_basisbestand": false,
       "zweck_und_pruefgrenze": "Beobachtungs- und Kurzfristvorhersagedaten des BKG (Solarfluss F10.7/F30, K-Index Wettzell, Ereignisliste); keine Fachwarnung und kein Nachweis einer Funktionsstörung.",
       "status": "einstieg_geprueft_liveinhalt_offen",
-      "prueftiefe": "Suchtreffer derselben amtlichen Domain; kein Direktabruf",
-      "offene_nachpruefung": "Direktabruf; Messwert oder Ereignis mit Zeitstempel (UTC) und Messort abrufen; Warnung bei zuständigem Fachdienst gesondert belegen.",
+      "prueftiefe": "Direktabruf am 17.12.2026 laut zwei externen Gutachten (GLM 5.3, GPT-6): Live-Daten (Solarfluss F10.7/F30, K-Index Wettzell, UTC-Zeitstempel) bestätigt; zuvor nur Suchtreffer derselben amtlichen Domain",
+      "offene_nachpruefung": "Messwert oder Ereignis für die konkrete Lage mit Zeitstempel (UTC) und Messort abrufen; Warnung bei zuständigem Fachdienst gesondert belegen.",
       "belegt_aktuelles_ereignis": false
     },
     {
@@ -2476,6 +2475,22 @@
       "offene_nachpruefung": "Bei Produktänderung aktuellen Funktionsstand prüfen; für das Ereignis die konkrete Warnung oder Entwarnung mit Stand belegen.",
       "fundstellen": [
         "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BKG-WELTRAUMWETTER",
+      "url": "https://bkg.bund.de/themen/sicherheit-weltraum/weltraumwetter",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "BKG: Weltraumwetter",
+      "dokumentstand": "Kein Veröffentlichungsdatum ausgewiesen",
+      "zweck_und_pruefgrenze": "C03/R1: fachlicher Hintergrund zu Beobachtung und Satellitennavigation; keine aktuelle Fachwarnung.",
+      "status": "dokument_oder_einstieg_abgerufen",
+      "prueftiefe": "Laut externem Gutachten (GPT-6, 17.12.2026) Ziel zweier HTTP-301-Weiterleitungen vom bisherigen Pfad (S040), HTTP 200, Abschnitte zu Messdaten und Vorhersage und Verweis auf WESIS gelesen; eigener Abruf am 17.12.2026 nicht möglich (robots.txt nicht lesbar, kein Linkdefekt)",
+      "offene_nachpruefung": "Direktabruf bestätigen; konkrete Fachwarnung mit Ausgabezeit gesondert belegen.",
+      "fundstellen": [
+        "sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md"
       ],
       "belegt_aktuelles_ereignis": false
     }
