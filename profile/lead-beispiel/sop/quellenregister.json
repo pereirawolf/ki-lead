@@ -2430,6 +2430,38 @@
         "sop/teil-b/B10_trinkwasserversorgung.md"
       ],
       "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "UNBRK",
+      "url": "https://www.bmbfsfj.bund.de/resource/blob/130320/44e4b593cb43126bd6b32753a1e4ec0e/vn-uebereinkommen-rechte-menschen-mit-behinderungen-data.pdf",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "Übereinkommen über die Rechte von Menschen mit Behinderungen (zwischen Deutschland, Liechtenstein, Österreich und der Schweiz abgestimmte Übersetzung)",
+      "dokumentstand": "Übersetzung nach BGBl. 2008 II S. 1419; Bereitstellung durch das BMBFSFJ",
+      "zweck_und_pruefgrenze": "Fachgrundlage C18: Art. 11 (Gefahrensituationen und humanitäre Notlagen).",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 17.12.2026 ohne Prüfsumme; Titel und Überschrift von Art. 11 abgeglichen (EG-2026-W51-24)",
+      "offene_nachpruefung": "–",
+      "fundstellen": [
+        "sop/teil-c/C18_besondere-belange-schutzbedarfe.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BMG-HITZESCHUTZPLAN",
+      "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/H/Hitzeschutzplan/BMG_Hitzeschutzplan.pdf",
+      "pruefdatum": "2026-12-17",
+      "im_basisbestand": false,
+      "titel": "Hitzeschutzplan für Gesundheit des BMG",
+      "dokumentstand": "Stand 27.07.2023",
+      "zweck_und_pruefgrenze": "Fachgrundlage C18: Abschnitt C.4 „Schutz vulnerabler Gruppen“; kein Ereignisnachweis.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 17.12.2026 ohne Prüfsumme; Titel, Stand und Abschnitt C.4 abgeglichen (EG-2026-W51-24)",
+      "offene_nachpruefung": "Fortschreibung des Plans prüfen.",
+      "fundstellen": [
+        "sop/teil-c/C18_besondere-belange-schutzbedarfe.md"
+      ],
+      "belegt_aktuelles_ereignis": false
     }
   ],
   "offene_schwerpunkte": [
