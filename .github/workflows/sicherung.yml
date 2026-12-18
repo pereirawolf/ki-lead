@@ -1,0 +1,53 @@
+# Sichert das ganze Repository täglich auf einem Server des Herausgebers (Entscheidung des Herausgebers vom
+# 18.12.2026; scripts/sicherung.mjs): Git-Bundle aus einem Mirror-Klon mit allen Zweigen, Tags und
+# Pull-Request-Ständen, dazu Issues, Pull Requests, Kommentare, Reviews und Releases als JSON. Übertragung nur per
+# FTPS (explizites TLS) mit curl, ohne Actions Dritter. Rotation ohne Löschen: sieben Tagesdateien, die sich
+# überschreiben, und je Monat eine Datei mit dem letzten Stand des Monats.
+# Zugang nur über die Secrets FTP_HOST, FTP_USER, FTP_PASSWORD und FTP_DIR; GitHub blendet sie im öffentlichen Log
+# aus. Von Hand: Probelauf (Vorgabe) baut und prüft das Archiv und testet die Anmeldung, ohne zu übertragen.
+# Nur lesend: keine Tags, keine Releases, keine Stückliste, kein Zenodo.
+name: Repository sichern
+
+on:
+  schedule:
+    # täglich 02:43 Uhr MEZ (03:43 Uhr MESZ), abseits der vollen Stunde
+    - cron: "43 1 * * *"
+  workflow_dispatch:
+    inputs:
+      probelauf:
+        description: "Nur bauen, prüfen und die Anmeldung testen, nichts übertragen"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: sicherung
+  cancel-in-progress: false
+
+jobs:
+  sichern:
+    # nicht in Forks
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Sichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          PROBELAUF: ${{ inputs.probelauf && '--probelauf' || '' }}
+        run: node scripts/sicherung.mjs $PROBELAUF

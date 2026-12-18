@@ -1611,3 +1611,21 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 17.12.2026 (nur Tag
 | Artefakt nur aus einem bestehenden Tag und nach Prüfung der Angabe | Workflow „SOP-Fassungen sichern“ › stellt eine gesicherte Fassung … | `tests/ci/sop-fassungen.test.ts` (neu) |
 
 Mitgeführt mit geändertem Soll: `tests/ci/actions.test.ts` (TP-2026-W44-36: fünf Workflow-Dateien, 22 Einbindungen).
+
+## Sicherung des Repositorys (Entscheidung des Herausgebers vom 18.12.2026)
+
+Soll unabhängig vom Code: Entscheidung des Herausgebers vom 18.12.2026 (täglich; Git-Bundle mit allen Refs und Metadaten als JSON; nur FTPS; sieben Tagesdateien und je Monat eine Datei, nichts wird gelöscht; Zugang nur über Secrets).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Zielnamen nach Berliner Datum, Wochentag rollierend, Monat bleibend, auch über Jahreswechsel und Sommerzeit | Sicherung: Namen und Zugang › Zielnamen … | `tests/ci/sicherung.test.ts` (neu) |
+| Basisadresse nur mit `ftp://` und relativem Zielordner, ohne `..` | Sicherung: Namen und Zugang › Basisadresse … | `tests/ci/sicherung.test.ts` (neu) |
+| Zugangsdaten nur in der Konfigurationsdatei für curl, Sonderzeichen maskiert | Sicherung: Namen und Zugang › Zugangsdaten … | `tests/ci/sicherung.test.ts` (neu) |
+| TLS ist Pflicht; erst `.part`, dann löschen und umbenennen | Sicherung: Namen und Zugang › Übertragung … | `tests/ci/sicherung.test.ts` (neu) |
+| Archiv mit allen Zweigen und Tags, Prüfsummen und Stand; Wiederherstellung aus dem Bundle vollständig | Sicherung: Archiv und Wiederherstellung › enthält … | `tests/ci/sicherung.test.ts` (neu) |
+| Ohne Secrets bricht der reguläre Lauf ab; der Probelauf meldet sie | Sicherung: Archiv und Wiederherstellung › ohne Secrets … | `tests/ci/sicherung.test.ts` (neu) |
+| Workflow täglich und von Hand, Probelauf voreingestellt, nicht in Forks | Workflow „Repository sichern“ › läuft täglich … | `tests/ci/sicherung.test.ts` (neu) |
+| Nur lesend: keine Schreibrechte, keine Tags, keine Releases, keine Stückliste, kein Zenodo | Workflow „Repository sichern“ › liest nur … | `tests/ci/sicherung.test.ts` (neu) |
+| Zugang nur über Secrets, ohne Actions Dritter und ohne Ausgabe der Zugangsdaten | Workflow „Repository sichern“ › Zugang nur über Secrets … | `tests/ci/sicherung.test.ts` (neu) |
+
+Mitgeführt mit geändertem Soll: `tests/ci/actions.test.ts` (TP-2026-W44-36: sechs Workflow-Dateien, 24 Einbindungen).

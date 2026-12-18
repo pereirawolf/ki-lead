@@ -23,9 +23,9 @@ const einbindungen = dateien.flatMap((datei) =>
 );
 
 describe("GitHub Actions", () => {
-  it("TP-2026-W44-36: die Workflows binden Actions ein (Wächter gegen eine leere Prüfung; seit 0.6.17 mit „Betreiberbuild“, seit 10.11.2026 mit dem Job „browser“, seit 17.12.2026 mit „SOP-Fassungen sichern“)", () => {
-    expect(dateien).toEqual(["betreiberbuild.yml", "mistral-probe.yml", "pages.yml", "release.yml", "sop-fassungen.yml"]);
-    expect(einbindungen.length).toBe(22);
+  it("TP-2026-W44-36: die Workflows binden Actions ein (Wächter gegen eine leere Prüfung; seit 0.6.17 mit „Betreiberbuild“, seit 10.11.2026 mit dem Job „browser“, seit 17.12.2026 mit „SOP-Fassungen sichern“, seit 18.12.2026 mit „Repository sichern“)", () => {
+    expect(dateien).toEqual(["betreiberbuild.yml", "mistral-probe.yml", "pages.yml", "release.yml", "sicherung.yml", "sop-fassungen.yml"]);
+    expect(einbindungen.length).toBe(24);
   });
 
   it("TP-2026-W44-51: der Betreiberbuild startet nur von Hand, liest nur und veröffentlicht nichts", () => {
