@@ -223,6 +223,16 @@ function zugangAusUmgebung(env) {
   return { fehlend, basis: fehlend.length ? null : basisUrl(env.FTP_HOST, env.FTP_DIR) };
 }
 
+/**
+ * Baut, prüft und überträgt (oder im Probelauf: baut, prüft und testet nur die Anmeldung).
+ * @param {object} p
+ * @param {Record<string, string | undefined>} [p.env] Umgebung mit dem Zugang
+ * @param {boolean} [p.probelauf]
+ * @param {string} p.quelle Klonadresse oder Pfad
+ * @param {string} p.name Grundname der Dateien
+ * @param {string} [p.repository] owner/name für den Export der Metadaten; ohne Angabe kein Export
+ * @param {Date} [p.zeitpunkt]
+ */
 export async function lauf({ env = process.env, probelauf = false, quelle, name, repository, zeitpunkt = new Date() }) {
   const teile = [`## Sicherung ${probelauf ? "(Probelauf)" : ""}`.trim(), ""];
   const { fehlend, basis } = zugangAusUmgebung(env);
