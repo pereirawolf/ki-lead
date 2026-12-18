@@ -68,7 +68,7 @@ Die Browsertests laufen seit dem 10.11.2026 (Nachtrag zu 0.7.15) in einem eigene
 | `tests/pwa/` | PWA: Dateiliste und Version des Service Workers, Bedingungen der Anmeldung, Hinweise, Manifest und Symbole |
 | `tests/lizenzen/` | Drittkomponenten: Lizenzen der Laufzeitpakete nach `package-lock.json` gegen die Positivliste, Vollständigkeit von THIRD-PARTY-NOTICES.md, native Versionen, Lizenzdateien im Build, SBOM in der CI; Inhalte: Geltungsbereich in `LICENSE-CONTENT`, CC0-Widmung, Kurzsatz in den Dokumenten, Lizenzangaben der Profile; seit Issue #89 `REUSE.toml` und `LICENSES/` im Abgleich mit `LICENSE-CONTENT` und den Vorlagen der Capacitor-CLI (`reuse.test.ts`) |
 | `tests/browser/` | Hauptablauf, Sprungziele (seit 0.6.7), Abbruch, KI-Chip der Kopfleiste („KI ruht“/„KI aktiv“, bis 0.6.19 „KI offline“/„KI online“), Wiederherstellung, Speicherfehler, Barrierefreiheit, Einstellungen (Bereiche mit Tastatur und auf dem Smartphone) und Offline-Start der PWA im echten Browser |
-| `tests/ci/` | Prüfumfang der gestaffelten Prüfung (`scripts/pruefumfang.mjs`) mit Wächtern gegen veraltete Pfadlisten; Workflows (Actions per Commit-SHA, seit 0.6.17 „Betreiberbuild“ nur von Hand und ohne Veröffentlichung) |
+| `tests/ci/` | Prüfumfang der gestaffelten Prüfung (`scripts/pruefumfang.mjs`) mit Wächtern gegen veraltete Pfadlisten; Workflows (Actions per Commit-SHA, seit 0.6.17 „Betreiberbuild“ nur von Hand und ohne Veröffentlichung); seit 17.12.2026 Sicherung der SOP-Fassungen als Tags (`scripts/sop-fassungen.mjs`, Workflow „SOP-Fassungen sichern“ nur mit Tags, ohne Releases) |
 | `tests/support/` | gemeinsame Hilfen (keine Tests) |
 
 Wo welcher frühere Test steht, zeigt [TESTZUORDNUNG.md](TESTZUORDNUNG.md).

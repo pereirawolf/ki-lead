@@ -1,0 +1,88 @@
+# Sichert jede Fassung einer SOP-Sammelmappe als Git-Tag `sop/<profil>/<fassung>` (Entscheidung des Herausgebers vom
+# 17.12.2026; scripts/sop-fassungen.mjs). Läuft nach jeder Änderung an einem SOP-Ordner auf main und ergänzt nur
+# fehlende Tags; ohne neue Fassung entsteht keiner. Von Hand: Probelauf (Vorgabe) oder Anlegen, auch rückwirkend für
+# alle bisherigen Fassungen, oder eine gesicherte Fassung als Artefakt zum Herunterladen.
+# Nur Tags, keine Releases: Release-Anhänge, Stückliste und Zenodo werden dadurch nicht ausgelöst.
+name: SOP-Fassungen sichern
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "profile/*/sop/**"
+  workflow_dispatch:
+    inputs:
+      probelauf:
+        description: "Nur anzeigen, welche Tags angelegt würden"
+        type: boolean
+        default: true
+      zip:
+        description: "Stattdessen eine gesicherte Fassung als Artefakt bereitstellen, z. B. lead-beispiel/3.29.0"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sop-fassungen
+  cancel-in-progress: false
+
+jobs:
+  tags:
+    if: github.event_name == 'push' || inputs.zip == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Schreibrecht nur, um Tags zu übertragen
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Fehlende Tags anlegen
+        env:
+          PROBELAUF: ${{ inputs.probelauf && '--probelauf' || '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          node scripts/sop-fassungen.mjs $PROBELAUF > "$RUNNER_TEMP/neue-tags.txt"
+      - name: Tags übertragen
+        if: ${{ !inputs.probelauf }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/neue-tags.txt" ]; then echo "Keine neue Fassung."; exit 0; fi
+          sed 's#^#refs/tags/#' "$RUNNER_TEMP/neue-tags.txt" | xargs git push origin
+
+  zip:
+    if: github.event_name == 'workflow_dispatch' && inputs.zip != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Fassung auspacken
+        env:
+          ZIP: ${{ inputs.zip }}
+        run: |
+          if ! [[ "$ZIP" =~ ^[a-z0-9-]+/[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::Angabe als <profil>/<fassung>, etwa lead-beispiel/3.29.0."; exit 1
+          fi
+          tag="sop/$ZIP"
+          if ! git rev-parse -q --verify "refs/tags/$tag^{commit}" > /dev/null; then
+            echo "::error::Tag $tag gibt es nicht."; exit 1
+          fi
+          profil="${ZIP%%/*}"
+          fassung="${ZIP#*/}"
+          mkdir -p "$RUNNER_TEMP/sop"
+          git archive --format=tar "$tag:profile/$profil/sop" | tar -x -C "$RUNNER_TEMP/sop"
+          echo "NAME=sop-$profil-$fassung" >> "$GITHUB_ENV"
+          echo "## SOP-Fassung $ZIP als Artefakt sop-$profil-$fassung (Tag \`$tag\`, Commit \`$(git rev-parse --short "$tag^{commit}")\`)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ runner.temp }}/sop/
+          retention-days: 30
