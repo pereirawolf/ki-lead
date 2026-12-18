@@ -44,7 +44,7 @@ Jede Datei beginnt mit ihrem Anker; jede SOP und jeder Baustein hat dieselben f�
 
 ### Teil C – Themen- und Querschnittsbausteine (keine eigenen Ereignisarten)
 
-Jeder Baustein trägt seinen Status im Dateikopf: C01 und C12 liegen als ausgearbeitete Beispielfassung vor, die übrigen als Inhaltsgerüst. Inhaltsgerüste ergänzen die Dach-SOP als Prüfhinweise, bis sie fachlich konkretisiert und freigegeben sind; auch eine Beispielfassung ist vor Verwendung organisationsspezifisch zu konkretisieren und fachlich zu prüfen (Teil A, A.1 Nr. 7). Verweise zwischen SOPs und Bausteinen sind bedingte Prüfhinweise ohne automatische Mitwahl (A.1 Nr. 2). Die Leseblöcke dienen der Navigation; sie sind keine Zuständigkeiten und keine zweite Nummernebene.
+Jeder Baustein trägt seinen Status im Dateikopf, entweder als ausgearbeitete Beispielfassung oder als Inhaltsgerüst. Inhaltsgerüste ergänzen die Dach-SOP als Prüfhinweise, bis sie fachlich konkretisiert und freigegeben sind; auch eine Beispielfassung ist vor Verwendung organisationsspezifisch zu konkretisieren und fachlich zu prüfen (Teil A, A.1 Nr. 7). Verweise zwischen SOPs und Bausteinen sind bedingte Prüfhinweise ohne automatische Mitwahl (A.1 Nr. 2). Die Leseblöcke dienen der Navigation; sie sind keine Zuständigkeiten und keine zweite Nummernebene.
 
 **Leseblock: Besondere Ereignis- und Gefahrenlagen**
 
