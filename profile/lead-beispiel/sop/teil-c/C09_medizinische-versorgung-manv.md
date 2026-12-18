@@ -12,12 +12,13 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie", "KRITIS-Ausfall"]
 art_hinweis: "„KRITIS-Ausfall“ nur nach dem Funktionsdach B12 (A.1 Nr. 2): wenn neben der medizinisch-pflegerischen Versorgung eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht; der Versorgungsausfall selbst bleibt unter „Gesundheitliche Lage / Epidemie“"
 anschluss: "B11, C05; C07 bei Infektionsgeschehen; C10, C11, C12, C16, B15, C17 nach konkretem Bezug; C18 bei besonderen Belangen der Betroffenen"
 zweck: "Erfassung nutzbarer medizinischer und pflegerischer Leistung und des Ausfalls der Regelversorgung nach Versorgungsfunktion, unabhängig von der Ursache."
-version: "1.3.1"
-status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "04.11.2026"
+version: "1.4.0"
+status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
+stand: "18.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "21.10.2026 – BBK „MANV“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)"
+quellen_geprueft_am: "18.12.2026 – ZSKG §§ 13, 21, 23 am Normtext und Konzeption Zivile Verteidigung Abschnitt 6.8 (Download beim BBK) per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-11); keine Prüfung von Landesrecht, Kapazitätsnachweisen und des Kleeblatt-Verfahrens; 21.10.2026 – BBK „MANV“: gezielter Inhaltsabgleich (sichtbare, für den Zweck einschlägige Passagen; keine Vollprüfung der Unterseiten); übrige Ansprechstellen vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
+pruefausloeser: "Änderung von ZSKG §§ 13, 21 oder 23; Neufassung der Konzeption Zivile Verteidigung; Rückblick nach A.8.3; Änderung von A.3 (Zuordnung zum Raum), Kodierleitfaden, Darstellungsdatei oder Schema"
 bisherige_kennung: "N04"
 bisherige_ids: ["baustein-n04"]
 ```
@@ -37,7 +38,7 @@ bisherige_ids: ["baustein-n04"]
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
 | R1 | Welcher Bedarf ist nach Fachmeldung nicht mehr regelhaft abdeckbar? | Lagemeldungen (A.3); Gesundheitsbehörden; [BBK: MANV](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Sanitaetsdienst/MANV/manv_node.html) (Hintergrund) | L/R; D2 | Sichtungskategorien nur für tatsächlich gesichtete Patientinnen und Patienten verwenden, nicht für Vermisste. |
-| R2 | Welche Behandlung, Transport- oder Pflegeleistung ist tatsächlich verfügbar, personell betrieben und zugänglich? | Krankenhausträger und Leistungserbringer im Rettungsdienst (B); Träger des Rettungsdienstes (A); Kapazitätsnachweise der Länder; Intensivregister (B11/R6) | R/M; D6 | Nominale Betten und freie Meldekapazitäten sind nicht gleichbedeutend mit nutzbarer Leistung; ein freies Bett ohne Personal und fachliche Eignung ist keine Behandlungskapazität. |
+| R2 | Welche Behandlung, Transport- oder Pflegeleistung ist tatsächlich verfügbar, personell betrieben und zugänglich? | Krankenhausträger und Leistungserbringer im Rettungsdienst (B); Träger des Rettungsdienstes (A); Kapazitätsnachweise der Länder; Intensivregister (B11/R6) | R/M; D6 | Nominale Betten und freie Meldekapazitäten sind nicht gleichbedeutend mit nutzbarer Leistung; ein freies Bett ohne Personal und fachliche Eignung ist keine Behandlungskapazität. Durch vorgezogene Entlassung oder Verlegung frei gewordene Plätze entlasten erst, wenn die Anschlussversorgung (Pflege, häusliche Hilfe, Weiterbehandlung) gesichert ist. |
 | R3 | Welche Auswirkungen hat die Lage auf die übrige Versorgung? | Lagemeldungen (A.3) | R; D6 | Verdrängte Regelversorgung ausdrücklich prüfen. |
 | R4 | Welche Zuführung, Verlegung und Notbetriebsleistung sind bestätigt, was ist nur angeboten? | Lagemeldungen (A.3); Kleeblatt-Verfahren bzw. GMLZ nur bei belegt aktiviertem Vorgang | M; D4 | Angefragt ≠ angeboten ≠ zugesagt ≠ aufgenommen. Aufgenommene Patientinnen und Patienten belasten den Behandlungsort (Kapazitätsbezug), zählen als Betroffene aber nur im Ereignisraum (A.3, Zuordnung zum Raum). |
 | R5 | Welche länger anhaltenden Engpässe bei Personal, Material, Energie oder Transport bestehen? | Betreibermeldungen (A.3); Lagemeldungen (A.3) | R/I; D6 | Material nach C10, Energie nach B08 bzw. C12, IT-Ausfall nach B15. |
@@ -50,6 +51,18 @@ bisherige_ids: ["baustein-n04"]
 
 **Tragfähigkeit und Nachlauf:** Den zeitlich maßgeblichen Engpass benennen: Personal einschließlich Ablösung und Qualifikation, Arzneimittel und Verbrauchsmaterial, Labor, Sterilgutaufbereitung, Blutprodukte, medizinische Gase, Energie, Wasser, IT oder Transport. Nur belegte Abhängigkeiten ausführen; die Ursache über die passende SOP ergänzen. Ein Reservebetrieb kann Leistung zunächst sichern und bei fehlendem Nachschub oder Personal kippen: fachlich belegte Reichweite, Unsicherheit und kritischen Prüfzeitpunkt nennen, keine Standardautarkie unterstellen. Rückkehr einer technischen Anlage ist nicht die Wiederaufnahme der Versorgung; Nutzbarkeit, Personal, Nachversorgung und entstandene Rückstände getrennt prüfen. Bei Mehrfachlagen dieselben Spezialfähigkeiten und Reserven nicht mehrfach als frei ausweisen (A.7.4).
 
+**Prüfpfade nach Lage** (kombinierbar, keine Eskalationsstufen):
+
+| Lage | Schwerpunkt | Stolperstelle |
+|---|---|---|
+| Akuter Massenanfall von Verletzten | R1, R2, R4, R7 mit C05 | MANV-Stufe von der zuständigen Stelle übernehmen. Sichtungszahlen mit Stand; der Aufnahmeort ist Kapazitätsbezug, keine zweite Betroffenenzahl (A.3). |
+| Ausfall oder Räumung einer Klinik, Pflege- oder Dialyseeinrichtung | R2, R4, R6 mit C16 | Eine Verlegung entlastet erst mit zugesagter Aufnahme und gesicherter Anschlussversorgung. Rückkehr der Technik ≠ Wiederaufnahme der Versorgung. |
+| Regionale Abmeldung von Notaufnahmen oder Fachgebieten | R2, R3, R7 | Registerwert ≠ nutzbare Leistung; verdrängte Regelversorgung ausdrücklich prüfen. |
+| Überlasteter Rettungsdienst | R7, R2 | Hilfsfristen sind landesrechtlich verschieden und kein Radar-Kriterium (A.1 Nr. 8). |
+| Gefährdete häusliche Versorgung | Absatz „Bedarfsgruppen und Folgebedarf“, R5 mit C18 und C12 | Kein zentrales Register; eine fehlende Zahl ist kein Nullbefund. Puffer mit Reichweite. |
+| Länger anhaltender Personal- oder Materialengpass | R5, R3, R6 mit C10 | Ein Reservebetrieb kann kippen; Reichweite und Prüfzeitpunkt nur fachlich belegt. |
+| Überregionale Patientenverlegung | R4; B11/R7 | Ein Verfahren nur nennen, wenn es belegt aktiviert ist. Das Ziel der Verlegung ist nicht der Herkunftsraum der Hilfe (D4). |
+
 ### 3. Auswertung: Prüfpunkte
 
 - **D1:** Belegter Wirkungsraum der betroffenen Versorgungsleistung, nicht automatisch Standort oder reguläres Einzugsgebiet einer Klinik.
@@ -58,10 +71,11 @@ bisherige_ids: ["baustein-n04"]
 - **D4:** Herkunft tatsächlich eingesetzter ereignisbezogener externer Unterstützung; das Ziel einer Patientenverlegung belegt nicht den Herkunftsraum der Hilfe. Ausländische Patientinnen und Patienten sind für sich keine internationale Unterstützung.
 - **D5:** Fachlich prognostizierte Restdauer bis zum benannten Versorgungsziel; Notbetrieb, gesicherte Mindestversorgung und Regelbetrieb unterscheiden.
 - **D6:** Belegte funktionale Kopplungen und Folgeausfälle; Krankenhausbezeichnung oder formaler KRITIS-Status ersetzen den Nachweis nicht.
-- **D7/D8:** Nach Kodierleitfaden; wechselnde Registermeldungen oder geänderte Zählverfahren allein sind keine reale Versorgungsdynamik.
+- **D7:** Informationslage der befassten Stellen nach Kodierleitfaden, etwa widersprüchliche oder verzögerte Angaben zu Aufnahmefähigkeit, Verlegungsstand oder Wiederanlauf; eigene Recherchegrenzen begründen keine erhöhte Stufe (Kodierleitfaden D7).
+- **D8:** Beobachtete Wechsel der Versorgungslage im Bezugszeitraum (etwa Abmeldung und Wiederanmeldung, vollzogene Räumung); wechselnde Registermeldungen oder geänderte Zählverfahren allein sind keine reale Versorgungsdynamik (Kodierleitfaden D8).
 - **Zuordnung zum Raum (Ausnahme nach A.3):** Betroffene zählen im Ereignisraum. In diesem Baustein zählt der Behandlungs- oder Aufnahmeort zusätzlich als Kapazitätsbezug: Belegung und Belastung der aufnehmenden Versorgung werden dort geführt (Versorgungsbefund, D6). Dieselben Personen werden am Behandlungsort nicht erneut als Betroffene gezählt, auch nicht in D2.
 
-**Offenlassen:** D2 ohne bestätigte Zahl unmittelbar Betroffener; D5 ohne Fachprognose für das benannte Versorgungsziel. Ein fachlich belegter Versorgungsausfall kann beurteilt werden, auch wenn D2 nicht bezifferbar ist.
+**Offenlassen:** D2 ohne bestätigte Zahl oder bestätigte Mindestzahl unmittelbar Betroffener (Kodierleitfaden, Grundregel 6); D5 ohne Fachprognose für das benannte Versorgungsziel. Ein fachlich belegter Versorgungsausfall kann beurteilt werden, auch wenn D2 nicht bezifferbar ist.
 
 ### 4. Darstellung
 
@@ -71,4 +85,12 @@ Nach B11 und A.9.1. „Lage & Ereignis“: konkrete ausgefallene oder eingeschr�
 
 **Ansprechstellen:** Zuständige Gesundheits- und Katastrophenschutzbehörden; Träger des Rettungsdienstes und Leitstellen (A) · Krankenhaus-, Pflege-, Dialyse- und sonstige Leistungserbringer zu ihrer eigenen Leistung (B) · zuständige Länderstellen für Kapazitäts- und Verlegungskoordination; GMLZ bzw. Kleeblatt-Verfahren nur bei entsprechendem Vorgang. Die Krankenhausalarm- und -einsatzplanung (BBK) ist Fachhintergrund, kein aktueller Kapazitätsnachweis.
 
-**Offene Punkte:** Kapazitätsquellen der Länder organisationsspezifisch benennen, mit räumlicher Abdeckung, Leistungsdefinition und Datenstand. Die übernehmende Stelle legt fachlich verantwortliche Funktion, Meldeweg für den Versorgungspfad und Prüfanlässe bei wesentlichen Kapazitäts- oder Verfahrensänderungen fest. Übungsfälle zu akutem MANV, längerem Einrichtungs- oder Infrastrukturausfall und häuslicher Versorgung; Verknüpfung mit C05, C10, C16 und gegebenenfalls C17 prüfen. Keine operativen Kontaktdaten in die öffentliche Beispielfassung.
+**Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
+
+- ZSKG: Zivilschutz- und Katastrophenhilfegesetz (Bundesgesetz), [§ 21](https://www.gesetze-im-internet.de/zsg/__21.html) (Planung der gesundheitlichen Versorgung für den Verteidigungsfall durch die nach Landesrecht zuständigen Behörden; Einsatz- und Alarmpläne der Krankenhausträger auf Anordnung), [§ 13](https://www.gesetze-im-internet.de/zsg/__13.html) (ergänzende Ausstattung des Bundes unter anderem im Sanitätswesen) und [§ 23](https://www.gesetze-im-internet.de/zsg/__23.html) (Sanitätsmaterial des Bundes für die Länder). Trägt C09/R4 und C09/R5 für Unterstützung und Material des Bundes. Grenze: Zivilschutzrecht; Planung, Ausstattung und Vorrat belegen keine einsetzbare oder eingesetzte Leistung (A.9.1, D4).
+- KZV: [Konzeption Zivile Verteidigung](https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Zivilschutz/konzeption-zivile-verteidigung-kzv.pdf?__blob=publicationFile) (Konzeption der Bundesregierung, Stand 24.08.2016; Download beim BBK), Abschnitt 6.8 (Schutz der Gesundheit: Massenanfall von Verletzten, Sanitätsdienst, Krankenhausalarmplanung, Sanitätsmaterialbevorratung). Trägt den Hintergrund zu C09/R1 und C09/R2. Grenze: Planungsrahmen, kein Kapazitätsnachweis.
+- BBK: [Massenanfall von Verletzten](https://www.bbk.bund.de/DE/Themen/Gesundheitlicher-Bevoelkerungsschutz/Sanitaetsdienst/MANV/manv_node.html) (Fachseite des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe). Trägt den Begriff in C09/R1. Grenze: Überblick; regelt keine Stufen oder Zuständigkeiten.
+
+Rettungsdienst, MANV-Stufen, Alarmstufen und Krankenhausplanung im Frieden richten sich nach Landesrecht und werden nach A.1 Nr. 8 mit Land, Fundstelle und Stand wiedergegeben.
+
+**Offene Punkte:** Kapazitätsquellen der Länder organisationsspezifisch benennen, mit räumlicher Abdeckung, Leistungsdefinition und Datenstand. Die übernehmende Stelle legt fachlich verantwortliche Funktion, Meldeweg für den Versorgungspfad und Prüfanlässe bei wesentlichen Kapazitäts- oder Verfahrensänderungen fest. Eine Tabelle der Sichtungskategorien erst mit amtlicher Fundstelle des BBK aufnehmen; eine amtliche Beschreibung des Kleeblatt-Verfahrens von Bund und Ländern vor Aufnahme prüfen (A.6). Übungsfälle zu akutem MANV, längerem Einrichtungs- oder Infrastrukturausfall und häuslicher Versorgung; Verknüpfung mit C05, C10, C16 und gegebenenfalls C17 prüfen. Keine operativen Kontaktdaten in die öffentliche Beispielfassung.
