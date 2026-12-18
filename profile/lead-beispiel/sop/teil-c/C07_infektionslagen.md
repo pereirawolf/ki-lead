@@ -16,7 +16,7 @@ version: "1.5.0"
 status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
 stand: "18.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "18.12.2026 – IfSG §§ 12, 30 Abs. 1 und IGV-DG § 3 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-09); Verordnung (EU) 2022/2371 Art. 19 nur nach externem Gutachten, amtlicher Volltext nicht abgerufen; Einstufungen und ihre Fachgrundlagen siehe B11; Rechercheeinstiege (WHO, ECDC, RKI) fallbezogen prüfen (A.6)"
+quellen_geprueft_am: "18.12.2026 – IfSG §§ 12, 30 Abs. 1 und IGV-DG § 3 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-09); Verordnung (EU) 2022/2371 Art. 18 bis 20 im amtlichen Text auf EUR-Lex (Stammfassung) am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Einstufungen und ihre Fachgrundlagen siehe B11; Rechercheeinstiege (WHO, ECDC, RKI) fallbezogen prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
 pruefausloeser: "Änderung von §§ 12 oder 30 IfSG, des IGV-Durchführungsgesetzes, der Internationalen Gesundheitsvorschriften oder der Verordnung (EU) 2022/2371; Änderung der Tabelle „Amtliche Einstufungen“ in B11; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 bisherige_kennung: "N11"
@@ -106,4 +106,4 @@ Nach B11: Auslandsgeschehen, deutsche Vorsorge und tatsächlich eingetretene deu
 
 Die amtlichen Einstufungen und ihre Fachgrundlagen (§§ 5, 11 IfSG, IGV, Art. 23 VO (EU) 2022/2371) stehen nur in B11, Abschnitt 2 und 5.
 
-**Offene Punkte:** Kurzprofile mit RKI- und Landesquellen fallbezogen konkretisieren. Meldewege für internationale Mitteilungen zu Kontaktpersonen zwischen IGV-Anlaufstelle, RKI und Ländern organisationsspezifisch beschreiben. Art. 19 und 20 der Verordnung (EU) 2022/2371 im amtlichen Volltext abgleichen (A.6). Kalibrierfall Auslandsprofil: Ebola-Ausbruch (Bundibugyo-Virus) 2026, Beispielmeldung vom 21.10.2026 (A.10.3).
+**Offene Punkte:** Kurzprofile mit RKI- und Landesquellen fallbezogen konkretisieren. Meldewege für internationale Mitteilungen zu Kontaktpersonen zwischen IGV-Anlaufstelle, RKI und Ländern organisationsspezifisch beschreiben. Kalibrierfall Auslandsprofil: Ebola-Ausbruch (Bundibugyo-Virus) 2026, Beispielmeldung vom 21.10.2026 (A.10.3).

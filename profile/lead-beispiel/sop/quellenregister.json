@@ -2,7 +2,7 @@
   "format": "ki-lead-quellenpruefung/1",
   "stand": "2026-12-18",
   "basis_commit": "e980a5520f905243fbf183c48920eb1af3399b11",
-  "umfang": "Alle URLs der Pflegequellen von Teil A, B und C (ohne Lesefassung und Archiv) sowie ergänzend geprüfte amtliche Einstiege; keine vollständige Fach- oder Rechtsprüfung. Ergänzung 22.10.2026: Fachgrundlagen (Rechtsnormen) aus dem Arbeitspaket AP2; Prüfung über ein Webabrufwerkzeug ohne Prüfsumme (Feld prueftiefe). Ergänzung 26.10.2026: BSH- und DWD-Einstiege für B01, B02, B06 und C13 (S068, S073–S075; KP-2026-W44-24), Webabruf ohne Prüfsumme. Ergänzung 17.12.2026: Nachprüfung und neue Einträge aus der Konsolidierung externer Gutachten (EG-2026-W51), Webabruf ohne Prüfsumme; Angaben externer Gutachten als solche gekennzeichnet (Feld prueftiefe). Ergänzung 18.12.2026: Fachgrundlagen und Rechercheeinstiege aus der Konsolidierung der Gutachten zu den Inhaltsgerüsten (IG-2026-W51); Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme, nicht abrufbare Quellen als abruf_offen mit Angabe des externen Gutachtens (Feld prueftiefe).",
+  "umfang": "Alle URLs der Pflegequellen von Teil A, B und C (ohne Lesefassung und Archiv) sowie ergänzend geprüfte amtliche Einstiege; keine vollständige Fach- oder Rechtsprüfung. Ergänzung 22.10.2026: Fachgrundlagen (Rechtsnormen) aus dem Arbeitspaket AP2; Prüfung über ein Webabrufwerkzeug ohne Prüfsumme (Feld prueftiefe). Ergänzung 26.10.2026: BSH- und DWD-Einstiege für B01, B02, B06 und C13 (S068, S073–S075; KP-2026-W44-24), Webabruf ohne Prüfsumme. Ergänzung 17.12.2026: Nachprüfung und neue Einträge aus der Konsolidierung externer Gutachten (EG-2026-W51), Webabruf ohne Prüfsumme; Angaben externer Gutachten als solche gekennzeichnet (Feld prueftiefe). Ergänzung 18.12.2026: Fachgrundlagen und Rechercheeinstiege aus der Konsolidierung der Gutachten zu den Inhaltsgerüsten (IG-2026-W51); Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme, EU-Rechtsakte am amtlichen Text auf EUR-Lex und BBK-Leitfaden „Lokale Warnkonzepte“ gezielt abgeglichen, jeweils ohne Prüfsumme (Feld prueftiefe).",
   "bedeutung": "Technischer Abruf, Rechercheeignung, gezielter Inhaltsabgleich und aktueller Ereignisnachweis werden getrennt. Inhaltsabruf per Direkt-HTTP ergänzte Webabrufe mit häufigen Zugriffssperren. Keine Sperre wurde umgangen; nur öffentlich abrufbare Seiten. SHA-256 bezeichnet geladene Bytes, nicht eine amtliche Fassungsbeglaubigung.",
   "pruefungen": [
     {
@@ -2566,9 +2566,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Verordnung (EG) Nr. 178/2002 (Lebensmittelrecht)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-15)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 19 und 50; spätere Änderungen nicht geprüft abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-15)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C14: Art. 19 Rücknahme und Rückruf, Art. 50 Schnellwarnsystem.",
       "fundstellen": [
         "sop/teil-c/C14_lebensmittelversorgung.md"
@@ -2581,9 +2581,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Verordnung (EU) 2016/429 (Tiergesundheitsrecht)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-10)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 9 abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-10)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C08: Art. 9 Seuchenbekämpfungsvorschriften je Kategorie.",
       "fundstellen": [
         "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
@@ -2596,9 +2596,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Verordnung (EU) 2022/123 (Rolle der EMA bei Krisenvorsorge)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-12)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 2 Buchst. a, b und h abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-12)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C10: Art. 2 Begriffe; EU-Ebene neben der nationalen Stufe.",
       "fundstellen": [
         "sop/teil-c/C10_arzneimittel-medizinisches-material.md"
@@ -2611,9 +2611,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Verordnung (EU) 2022/2371 (schwerwiegende grenzüberschreitende Gesundheitsgefahren)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-09)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 18, 19 und 20 abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-09)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C07: Art. 19 Warnmeldungen, Art. 20 Risikobewertung; keine Bewertung für Deutschland.",
       "fundstellen": [
         "sop/teil-c/C07_infektionslagen.md"
@@ -2641,9 +2641,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Delegierte Verordnung (EU) 2020/687 (Seuchenprävention und -bekämpfung)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-10)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 21; Anhang V nicht geprüft abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-10)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C08: Art. 21 Sperrzone; Mindestradien im Anhang.",
       "fundstellen": [
         "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
@@ -2656,9 +2656,9 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "Durchführungsverordnung (EU) 2019/123 (Netzfunktionen des Flugverkehrsmanagements)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-05)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Amtlicher Text (HTML-Fassung des Amtsblatts, Stammfassung) auf EUR-Lex am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Art. 2 Nr. 13, Art. 19 und 20 abgeglichen; vorher nach externem Gutachten geführt (IG-2026-W51-05)",
+      "offene_nachpruefung": "Geltende konsolidierte Fassung vor Verwendung prüfen; Volltext mit Prüfsumme nachholen.",
       "zweck_und_pruefgrenze": "Fachgrundlage C04: Art. 2 Nr. 13, Art. 19, 20; Koordinierung auf Netzebene, keine Luftraumsperrung.",
       "fundstellen": [
         "sop/teil-c/C04_vulkanasche.md"
@@ -2671,10 +2671,10 @@
       "pruefdatum": "2026-12-18",
       "im_basisbestand": false,
       "titel": "BBK: Leitfaden „Lokale Warnkonzepte“ (2024)",
-      "status": "abruf_offen",
-      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-13)",
-      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
-      "zweck_und_pruefgrenze": "Grundlage der Warnstufentabelle in C11 (Kapitel 3.1, 3.3.4); Empfehlung, keine Rechtsnorm.",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 18.12.2026 aus einer gespeicherten Fassung, ohne Prüfsumme; Abschnitt 3.1.2 (S. 60–61, Warnmix je Stufe) und 3.3.4.1 (S. 84–89, Gefahrenbeschreibung und Sendepflicht je Warnstufe) gezielt abgeglichen (IG-2026-W51-13). Die Adresse leitet auf www.bbk.bund.de/isf-projekt/… weiter; dort am 18.12.2026 Wartungsseite.",
+      "offene_nachpruefung": "Weiterleitung nach Ende der Wartung prüfen; Dokument mit Prüfsumme nachholen.",
+      "zweck_und_pruefgrenze": "Grundlage der Warnstufentabelle in C11 (Abschnitte 3.1.2 und 3.3.4.1); Empfehlung, keine Rechtsnorm.",
       "fundstellen": [
         "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
       ],

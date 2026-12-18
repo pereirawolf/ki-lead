@@ -53,7 +53,7 @@ Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerues
 
 ### Quellenregister
 
-- 64 neue Einträge; Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme gelesen. Sieben Quellen (EU-Rechtsakte über EUR-Lex, BBK-Leitfaden „Lokale Warnkonzepte“) waren aus der Prüfumgebung nicht abrufbar und sind als `abruf_offen` mit Angabe des externen Gutachtens geführt. S039 durch die neue BBK-Adresse ersetzt; Fundstellen von WASSIG und VERKSIG nachgeführt.
+- 64 neue Einträge; Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme gelesen. Sechs EU-Rechtsakte am amtlichen Text auf EUR-Lex und der BBK-Leitfaden „Lokale Warnkonzepte“ gezielt abgeglichen, jeweils ohne Prüfsumme; daraus berichtigt: Überschrift von Art. 20 DVO (EU) 2019/123 (C04), Art. 9 VO (EU) 2016/429 und Anhang V DelVO (EU) 2020/687 (C08), Begriff „Engpass“ nach Art. 2 Buchst. h VO (EU) 2022/123 (C10), Gefahrenbeschreibung und Zehn-Minuten-Frist der Warnstufen (C11). S039 durch die neue BBK-Adresse ersetzt; Fundstellen von WASSIG und VERKSIG nachgeführt.
 
 ## [3.30.0] – 17.12.2026
 
