@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-17",
+  "stand": "2026-12-18",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -7244,6 +7244,404 @@
       "kurz": "Quellenregister S059: Adresse ohne „www“ als Ausweichweg.",
       "status": "abgelehnt",
       "grund": "Abgelehnt (Entscheidung des Herausgebers vom 17.12.2026): dieselbe Quelle ohne „www“ ist kein Ausweichweg; vorübergehender HTTP 404 ist kein Linkdefekt."
+    },
+    {
+      "id": "IG-2026-W51-01",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 7"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/README.md",
+          "stelle": "Statusabsatz"
+        }
+      ],
+      "kurz": "A.1 Nr. 7 und README zählen die Beispielfassungen nicht mehr auf, sondern verweisen auf den Status im Dateikopf.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-02",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C18_besondere-belange-schutzbedarfe.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C18: Prüfpfade, Prüfpunkte zu allen Achsen, ergänzte Fachgrundlagen (UN-BRK Art. 9, Resilienzstrategie, § 4 BGG), Klarstellung zur belegten Vorsorge; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-03",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C02: Fachgrundlagen GeolDG und BBergG, Prüfpfade, getrennte Achsenzeilen, neue BBK-Adresse; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-04",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C03: Fachgrundlage EinhZeitG § 6, Prüfpfade, getrennte Achsenzeilen, Galileo-Systemmeldungen als Einstieg; Status bleibt Inhaltsgerüst.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-05",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C04_vulkanasche.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C04: Tabelle der Farbcodes und Produkte nach ICAO Doc 9766 mit VAAC-Übergabe, Fachgrundlagen, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-06",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C05_grossunfall-unfallfolgen.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C05: R7 psychosoziale Notfallversorgung, Fachgrundlage ZSKG § 16, Prüfpfade, getrennte Achsenzeilen; Status bleibt Inhaltsgerüst.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-07",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C06_kampfmittelfund.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C06: Fachgrundlage Art. 30 GG mit Landesrechtsverweis, Prüfpfade, getrennte Achsenzeilen, Stolperstelle Verkehrsregelung; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-08",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+          "stelle": "Abschnitte 2 und 5, Kopf"
+        }
+      ],
+      "kurz": "C16: R7 zur Schutzmaßnahme, Tabelle der Schutzmaßnahmen, Fachgrundlagen ZSKG und KZV, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-09",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C07: Fachgrundlagen IfSG §§ 12, 30, IGV-DG § 3, Prüfpfade, D3 mit belegter Vorsorge; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-10",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C08: Tabelle um Sperrzone und FLI-Einschätzung ergänzt, Fachgrundlagen TierGesG, TierNebG und EU-Recht, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-11",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C09_medizinische-versorgung-manv.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C09: Fachgrundlagen ZSKG und KZV 6.8, Prüfpfade, Entlastung erst mit Anschlussversorgung, Mindestzahl bei D2; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-12",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 2, Tabelle; Abschnitt 5, Kopf"
+        }
+      ],
+      "kurz": "C10: § 79 Abs. 5 AMG mit zwei Anlässen, § 52b Abs. 3e AMG, Medizinprodukte nach VO (EU) 2024/1860, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-13",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+          "stelle": "Abschnitte 2 bis 5, Kopf"
+        }
+      ],
+      "kurz": "C11: Fachgrundlagen TKG, NotrufV, BDBOSG, ZSKG und BBK, Warnstufentabelle, Prüfpfade, alle Achsen, Darstellung; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-14",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C13_verkehr-transport-logistik.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C13: Sicherung von Verkehrsleistungen (VerkLG, VerkSiG) mit Tabelle, Prüfpfade, Pufferreichweite kein D5-Wert; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-15",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C14_lebensmittelversorgung.md",
+          "stelle": "Abschnitte 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C14: Tabelle amtlicher Feststellungen und Meldungen, Fundstellen ESVG, LFGB, VO (EG) Nr. 178/2002, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-16",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md",
+          "stelle": "Abschnitte 1, 2, 3 und 5, Kopf"
+        }
+      ],
+      "kurz": "C15: Fachgrundlagen WHG, IfSG, KrWG, TierNebG, WasSiG, Abgrenzung der Tierkörper, Prüfpfade; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-17",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md",
+          "stelle": "Abschnitte 2 bis 5, Kopf"
+        }
+      ],
+      "kurz": "C17: Aufgaben nach RRGV Nr. 18 Abs. 1, Fundstellen der Sicherstellungsgesetze, D3 nach § 2 ZSKG, Prüfpfade, Achsen, Darstellung; Status Beispielfassung.",
+      "status": "umgesetzt",
+      "pr": 210
+    },
+    {
+      "id": "IG-2026-W51-18",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md",
+          "stelle": "Abschnitt 2"
+        }
+      ],
+      "kurz": "C03: Typologietabelle der Skalenstufen des BKG-Weltraumwetter-Lageberichts (angelehnt an NOAA-Skalen).",
+      "status": "abgelehnt",
+      "grund": "Linie EG-2026-W51-30 (A.1 Nr. 8); nur plausibel belegt, keine amtliche Produktbeschreibung."
+    },
+    {
+      "id": "IG-2026-W51-19",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C05_grossunfall-unfallfolgen.md",
+          "stelle": "Abschnitt 2"
+        }
+      ],
+      "kurz": "C05: Tabelle der Unfall- und Untersuchungsbegriffe (EUV, FlUUG, SUG, Havariekommando-Vereinbarung).",
+      "status": "zurueckgestellt",
+      "grund": "Richtlinie (EU) 2016/798 und Havariekommando-Vereinbarung nicht am Original geprüft.",
+      "wieder_vorlegen_ab": "2027-03-31"
+    },
+    {
+      "id": "IG-2026-W51-20",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C09_medizinische-versorgung-manv.md",
+          "stelle": "Abschnitt 2"
+        }
+      ],
+      "kurz": "C09: Tabelle der Sichtungskategorien und Kennzeichnungen nach den Sichtungs-Konsensus-Konferenzen.",
+      "status": "zurueckgestellt",
+      "grund": "Keine amtliche Fundstelle des BBK; nur Veröffentlichung in einer Fachzeitschrift.",
+      "wieder_vorlegen_ab": "2027-03-31"
+    },
+    {
+      "id": "IG-2026-W51-21",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/",
+          "stelle": "Abschnitt 4 der Inhaltsgerüste"
+        }
+      ],
+      "kurz": "Textmuster mit Platzhaltern je Baustein in Abschnitt 4 (nach dem Muster von C01).",
+      "status": "abgelehnt",
+      "grund": "Fachliche Abwägung des Herausgebers."
+    },
+    {
+      "id": "IG-2026-W51-22",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/",
+          "stelle": "Abschnitte 2 bis 5 der Inhaltsgerüste"
+        }
+      ],
+      "kurz": "Neufassung bestehender Prüffragen, Tabellen und Prüfpunkte (GPT-6), soweit freigegebene Regeln entfallen wären.",
+      "status": "abgelehnt",
+      "grund": "Würde freigegebene Regeln streichen (u. a. C18, Entscheidungen vom 04.11.2026; C10 und C17, EG-2026-W51); berechtigte Korrekturen als kleinster Eingriff in IG-2026-W51-02 bis -17 übernommen."
+    },
+    {
+      "id": "IG-2026-W51-23",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-18",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "evaluation/faelle/",
+          "stelle": "Bewertungsfälle"
+        }
+      ],
+      "kurz": "Fiktive Prüfszenarien beider Gutachten (96) als Bewertungsfälle aufnehmen.",
+      "status": "zurueckgestellt",
+      "grund": "Material außerhalb des Repositorys; Aufnahme erst bei Ausbau der Bewertungsfälle.",
+      "wieder_vorlegen_ab": "2027-03-31"
     }
   ]
 }
