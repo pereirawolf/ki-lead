@@ -54,7 +54,7 @@ describe("Kontext aus dem Profil", () => {
     ];
     expect(sopKennungenAbgleichen(liste, p!)).toEqual([
       "SOP-LEAD B01 Unwetter / Sturm v2.2.1",
-      "SOP-LEAD C11 Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit v1.3.0",
+      "SOP-LEAD C11 Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit v1.4.0",
       "SOP-LEAD B08 Stromausfall / Blackout v2.3.0",
     ]);
     // Nicht in S1 bestätigte (nicht beigefügte) SOPs entfallen

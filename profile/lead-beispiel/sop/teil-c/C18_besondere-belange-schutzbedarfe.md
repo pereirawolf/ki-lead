@@ -12,13 +12,13 @@ art_zuordnung: []
 art_hinweis: "stets die Ereignisart des Anlasses (A.1 Nr. 7); C18 fügt weder Ereignisart noch Sachverhalt hinzu und wird nie allein geführt"
 anschluss: "C09 für die medizinisch-pflegerische Versorgung; C16 für Evakuierung, Schutzunterbringung und Betreuung; C11 für Warnkanäle; B10, C14, C15 bei eigener Versorgungsfrage; B13 bei Aufnahmezusammenhang"
 zweck: "Durchgehende Prüfung, ob die Lagebewältigung den unterschiedlichen Voraussetzungen der Menschen gerecht wird: besondere Belange, eigene Möglichkeiten, Eignung der Maßnahmen, Nebenfolgen und Handlungsbedarf."
-version: "1.1.0"
-status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "17.12.2026"
+version: "1.2.0"
+status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
+stand: "18.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "17.12.2026 – UN-BRK Art. 11 (abgestimmte Übersetzung) und Hitzeschutzplan für Gesundheit des BMG, Abschnitt C.4, gezielt abgeglichen (EG-2026-W51-24)"
+quellen_geprueft_am: "18.12.2026 – BGG § 4 am Normtext, UN-BRK Art. 9 Abs. 1 (abgestimmte Übersetzung) und Deutsche Strategie zur Stärkung der Resilienz gegenüber Katastrophen (BR-Drs. 501/22, Maßnahmen 1.4, 3.13, 4.1) im Volltext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-02); 17.12.2026 – UN-BRK Art. 11 (abgestimmte Übersetzung) und Hitzeschutzplan für Gesundheit des BMG, Abschnitt C.4, gezielt abgeglichen (EG-2026-W51-24)"
 naechste_pruefung_faellig: "31.03.2027"
-pruefausloeser: "Neufassung oder Fortschreibung des Hitzeschutzplans für Gesundheit; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
+pruefausloeser: "Neufassung oder Fortschreibung des Hitzeschutzplans für Gesundheit; Änderung von BGG § 4 oder der Resilienzstrategie des Bundes; Rückblick nach A.8.3; Änderung von A.9.2, Kodierleitfaden, Darstellungsdatei oder Schema"
 ```
 
 ### 1. Anwendungsbereich und Befassungsanlässe
@@ -61,7 +61,7 @@ Die Liste bleibt offen; weitere Lebenssituationen (etwa Menschen in psychischen 
 |---|---|---|---|---|
 | R1 | Besondere Belange: Welche Menschen benötigen unter den konkreten Lagebedingungen zusätzliche oder anders gestaltete Unterstützung? | Lagemeldungen (A.3); Gruppenübersicht als Einstieg | L/R | Nur lagebezogen begründete Belange; keine pauschale Aufzählung; Gruppenzugehörigkeit allein ist kein Befund. |
 | R2 | Eigene Möglichkeiten und Unterstützung: Was können sie selbst, mit Bezugspersonen oder mit bestehenden Diensten bewältigen, und wie lange trägt das? | Einrichtungsträger und Dienste (B); Lagemeldungen (A.3) | R/I; D6 | Tragende Unterstützung als Puffer mit Reichweite benennen (A.5 Nr. 3); „ist versorgt“ ohne Reichweite genügt nicht. Selbsthilfefähigkeit weder unterstellen noch absprechen. |
-| R3 | Eignung der Maßnahmen: Sind Warnung, Schutz, Transport, Unterkunft und Versorgung für sie tatsächlich nutzbar? | Herausgebende bzw. anordnende Behörde; Lagemeldungen (A.3) | R/M; D6 | Nur bewerten, soweit Angaben vorliegen; sonst offene Prüffrage an die zuständige Stelle, kein Urteil. Warnlücken nach A.9.3 und C11. |
+| R3 | Eignung der Maßnahmen: Sind Warnung, Schutz, Transport, Unterkunft und Versorgung für sie tatsächlich nutzbar? | Herausgebende bzw. anordnende Behörde; Lagemeldungen (A.3) | R/M; D6 | Nur bewerten, soweit Angaben vorliegen; sonst offene Prüffrage an die zuständige Stelle, kein Urteil. Nutzbar heißt auffindbar, zugänglich und nutzbar ohne besondere Erschwernis und grundsätzlich ohne fremde Hilfe (§ 4 BGG); vorhanden ≠ nutzbar. Warnlücken nach A.9.3 und C11. |
 | R4 | Nebenfolgen: Erzeugen die Schutzmaßnahmen selbst zusätzliche Belastungen, etwa durch Trennung von Bezugspersonen, Verlust von Assistenz oder Unterbrechung der Versorgung? | Anordnende Behörde, Träger | R/M | Maßnahme und Nebenfolge getrennt darstellen; eine Nebenfolge ist kein Einwand gegen die Maßnahme. |
 | R5 | Handlungsbedarf: Was ist gesichert, was fehlt oder ist ungeklärt, und wer sollte bis wann prüfen oder entscheiden? | Lagemeldungen (A.3); Fristgrundlage nach A.4 | M | Empfehlung an zuständige Stellen (A.1 Nr. 4, A.4); Frist nur mit belegter Grundlage, sonst Bedingung oder nächster Prüfanlass. |
 
@@ -77,11 +77,29 @@ Die Liste bleibt offen; weitere Lebenssituationen (etwa Menschen in psychischen 
 
 **Mechanismen (vertiefende Suchhilfe):** M1 Warnung und Information · M2 Selbstschutz, Selbstrettung, Selbsthilfe · M3 Geräte- und Infrastrukturabhängigkeit (Strom, Aufzug, Wasserdruck, Kühlung, Wärme) · M4 Personal- und Dienstabhängigkeit (Pflege, Assistenz, Betreuung, Aufsicht) · M5 Schutzort und Unterkunft · M6 Institutionelle Bindung (ein Träger entscheidet statt der Person) · M7 Sichtbarkeit und Erreichbarkeit für Hilfe · M8 Exposition und Empfindlichkeit. Sie helfen, Menschen zu berücksichtigen, die in keiner Liste stehen; sie sind keine Kategorien der Meldung und keine Radarachsen.
 
+**Prüfpfade nach Lage** (kombinierbar, keine Eskalationsstufen):
+
+| Lage | Schwerpunkt | Stolperstelle |
+|---|---|---|
+| Länger dauernder Stromausfall mit häuslich geräteabhängig versorgten Menschen | R7, R2, R5; M3, M7 | Kein Zentralregister: Eine fehlende Zahl ist kein Nullbefund. Akkureichweite nur nach Angabe von Dienst oder Versorger; endet der Puffer vor der nächsten Ausgabe, gilt A.7.3. |
+| Hitzeperiode mit Pflegeeinrichtungen und alleinlebenden älteren Menschen | R1, R2, R6; M4, M8 | Die Hitzewarnung ist Anlass, kein Befund; Einsatzaufkommen ist keine Betroffenheit (B05). Belang nur lagebezogen begründen. |
+| Räumung oder Evakuierung mit Pflegeeinrichtung, besonderer Wohnform oder Hospiz | R3, R4, R6, R10; M6 | Angeordnet ≠ vollzogen (A.3). Dieselben Personen einmal führen (C09, C16). Nebenfolgen der Verlegung getrennt darstellen. |
+| Kälte, Sturm oder Hochwasser mit wohnungslosen Menschen | R8, R3; M5, M7 | Belegung ≠ Bedarf; Öffnungszeiten und Zugangsbedingungen der Schutzorte prüfen. |
+| Warnung oder Verhaltensempfehlung mit fraglicher Nutzbarkeit (Sprache, Sinnesbehinderung, Ortsunkundige) | R3 zuerst, dann R1, R5; M1 | Ausgelöst ≠ übertragen ≠ wahrgenommen (A.9.3, C11). Die Lücke gehört in den Text und zu D6, nicht zu D7. |
+| Ausfall von Aufzug, Druckerhöhung oder Heizung in Hochhäusern | R9, R2, R7; M2, M3 | Wiederversorgung des Netzes ≠ wiederhergestellte Gebäudefunktion. Brandschutz bewertet die zuständige Stelle (A.1 Nr. 8). |
+| Schließung von Kita, Schule oder Tagespflege als Schutzmaßnahme | R4, R5; M4, M6 | Die Nebenfolge trifft auch Personal kritischer Dienste (G14); sie ist kein Einwand gegen die Maßnahme. |
+
 ### 3. Auswertung: Prüfpunkte
 
-- **Befassung und Bewertung:** Die Befassung darf vorsorglich sein; Beurteilung, Tendenz und Radarwerte stützen sich nur auf Belege (A.3). Eine vorsorgliche Prüfung ergibt Prüfaufträge und Empfehlungen, keine Ist-Werte.
+- **Befassung und Bewertung:** Die Befassung darf vorsorglich sein; Beurteilung, Tendenz und Radarwerte stützen sich nur auf Belege (A.3). Eine vorsorgliche Prüfung ergibt Prüfaufträge und Empfehlungen, keine Ist-Werte. Bereits umgesetzte, belegte Vorsorgemaßnahmen einer Stelle (etwa eine geöffnete Wärmestube) sind dagegen Befunde und werden nach dem Kodierleitfaden behandelt (D3, Vorsorge vor einem Akutereignis).
+- **D1:** Wirkungsraum der Anlasslage nach der Dach-SOP; Standorte von Einrichtungen oder Wohnorte einer Gruppe bilden für sich keinen Wirkungsraum und erweitern ihn nicht (Kodierleitfaden D1).
 - **D2:** nach Kodierleitfaden D2 und A.3; Gruppenzugehörigkeit begründet keine Direktbetroffenheit.
+- **D3:** Bewertete Funktion nach Kodierleitfaden D3 (Auswahl der Funktion). Institutionelle Bindung (M6) ist keine Zurechnung: Der Träger einer Einrichtung zählt als Betreiber nur, wenn keine staatliche Steuerung belegt ist oder der Sachverhalt den Betrieb selbst betrifft; Heim- oder Pflegeaufsicht als Quelle ist nicht automatisch das Zurechnungszentrum.
+- **D4:** Nur tatsächlich eingesetzte ereignisbezogene externe Unterstützung mit Herkunftsort; reguläre Pflege-, Assistenz- und Lieferdienste zählen nicht (Kodierleitfaden D4, regulär beauftragte Dienstleister), zugesagte Plätze oder Transporte sind kein Einsatz.
+- **D5:** Zielzustand ausdrücklich benennen (etwa Rückkehr abgeschlossen, Dienste wieder aufgenommen); die Aufhebung einer Maßnahme ist nicht automatisch der Zielzustand (C18/R10, Kodierleitfaden D5).
 - **D6:** belegte Abhängigkeit (M3, M4) als Kopplung mit Puffer und voraussichtlicher Erschöpfung (C18/R2, A.5 Nr. 3); trägt ein belegter Ersatz die Funktion vollständig, nach Kodierleitfaden D6 Stufe 0 mit Puffer und Reichweite im Text. Belegte Warn- und Erreichbarkeitslücken für die Bevölkerung gehören in den Text und zu D6, nicht zu D7 (Kodierleitfaden D7; A.9.3).
+- **D7:** Informationslage der befassten Stellen zu den Belangen, etwa ob Träger und zuständige Stellen zentrale Fragen beantworten. Eine fehlende Zahl geräte- oder dienstabhängig versorgter Menschen wird nach ihrer Entscheidungsrelevanz abgebildet, nicht pauschal; eigene Recherchegrenzen erhöhen D7 nicht (Kodierleitfaden D7).
+- **D8:** Beobachtete Wechsel des Lagezustands der berührten Menschen im Bezugszeitraum, etwa vollzogene Verlegung oder Ausfall und Wiederkehr der Versorgung; ein erwartetes Pufferende ist kein Umschlag und gehört in Risiken und `Neubewertung bei:` (Kodierleitfaden D8).
 - **Beurteilung:** Eine belegte Lücke bei Menschen, die sich nicht selbst helfen können, kann auch bei kleiner Zahl „erheblich“ oder „kritisch“ tragen (A.1 Nr. 8, A.9.1). Abstrakte Verletzlichkeit begründet keine Höherstufung, aber einen Prüfauftrag. Belegte Nebenfolgen (C18/R4) fließen in Risiken und Empfehlungen ein.
 
 **Offenlassen:** D2 ohne belegte Personengrundlage; D5 ohne Prognose für den benannten Zielzustand (C18/R10). Ein belegter Belang kann beurteilt werden, auch wenn D2 nicht bezifferbar ist.
@@ -98,5 +116,10 @@ Nach der Dach-SOP. Je berührter Gruppe: Belang, tragende Unterstützung mit Rei
 
 - Übereinkommen der Vereinten Nationen über die Rechte von Menschen mit Behinderungen (UN-Behindertenrechtskonvention), Art. 11 (Gefahrensituationen und humanitäre Notlagen), zwischen Deutschland, Liechtenstein, Österreich und der Schweiz abgestimmte Übersetzung ([PDF, BMBFSFJ](https://www.bmbfsfj.bund.de/resource/blob/130320/44e4b593cb43126bd6b32753a1e4ec0e/vn-uebereinkommen-rechte-menschen-mit-behinderungen-data.pdf)): Schutz und Sicherheit von Menschen mit Behinderungen in Gefahrensituationen – trägt G02, R1 und R3.
 - Hitzeschutzplan für Gesundheit des BMG (Stand 27.07.2023), Abschnitt C.4 „Schutz vulnerabler Gruppen“ ([PDF](https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/H/Hitzeschutzplan/BMG_Hitzeschutzplan.pdf)) – trägt R6 und R7 bei Hitze (G03, G05, G08).
+- UN-Behindertenrechtskonvention, Art. 9 Abs. 1 Buchst. b (Zugänglichkeit von Informations-, Kommunikations- und anderen Diensten einschließlich Notdiensten), Fundstelle wie Art. 11 – trägt R3 und M1. Grenze: Verpflichtung der Vertragsstaaten; die Meldung prüft keine Rechtsverletzung und leitet keinen Anspruch im Einzelfall ab (A.9.4).
+- Deutsche Strategie zur Stärkung der Resilienz gegenüber Katastrophen (Strategie der Bundesregierung, [BR-Drs. 501/22](https://dserver.bundestag.de/brd/2022/0501-22.pdf)), Maßnahmen 1.4, 3.13 „Vulnerable Gruppen“ und 4.1 – tragen die Gruppenübersicht als Einstieg, R3 und M1 (barrierefreie und mehrsprachige Warnung und Information). Grenze: Die dortige Beschreibung ist nicht abschließend; sie begründet keinen Belang in der konkreten Lage (R1) und regelt keine Zuständigkeit.
+- [§ 4 Behindertengleichstellungsgesetz](https://www.gesetze-im-internet.de/bgg/__4.html) (Bundesgesetz; Begriff der Barrierefreiheit) – trägt die Stolperstelle zu R3. Grenze: Begriffsbestimmung; ob eine Stelle zur Barrierefreiheit verpflichtet ist, prüft die Meldung nicht.
 
-**Offene Punkte:** Weitere Kandidaten vor Aufnahme nach A.6 prüfen: Sendai-Rahmenwerk für Katastrophenvorsorge 2015–2030 (Fundstelle zu Menschen mit Behinderungen im Dokument belegen), einschlägige BBK-Veröffentlichungen; Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle.
+Landesrechtliche Vorgaben, etwa zur Notfallvorsorge von Einrichtungen, werden nach A.1 Nr. 8 mit Land, Fundstelle und Stand wiedergegeben. Die Fachgrundlagen regeln keine Stufen oder Kategorien; der Baustein führt deshalb keine Typologietabelle (A.10.1).
+
+**Offene Punkte:** Weitere Kandidaten vor Aufnahme nach A.6 prüfen: Sendai-Rahmenwerk für Katastrophenvorsorge 2015–2030 (Resolution A/RES/69/283; laut externem Gutachten Anlage II Nr. 7, 19 Buchst. d und g, 33 Buchst. b, 36 Buchst. a, am Dokument noch nicht selbst belegt), einschlägige BBK-Veröffentlichungen; Abgleich mit Hitze- und Kälteschutzkonzepten der übernehmenden Stelle. Erprobung an Kontrastfällen: Stromausfall mit und ohne bekannte Zahl häuslich beatmeter Menschen · Hitzewarnung ohne belegten Belang · Räumung mit Pflegeeinrichtung und Hospiz · Notunterkunft mit freien Plätzen, aber Zugangshürde · Warnung ohne Fassung in Gebärdensprache oder Leichter Sprache · Kita-Schließung mit Personalausfall in einem kritischen Dienst.

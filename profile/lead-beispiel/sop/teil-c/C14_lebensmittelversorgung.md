@@ -12,13 +12,13 @@ art_zuordnung: ["KRITIS-Ausfall", "Gesundheitliche Lage / Epidemie"]
 art_hinweis: "„KRITIS-Ausfall“ bei belegtem Ausfall oder wesentlicher Einschränkung der Lebensmittelversorgung als kritischer Dienstleistung; „Gesundheitliche Lage / Epidemie“ nur bei einschlägigen gesundheitlichen Folgen; sonst Prüfhilfe unter der Ereignisart der Ursache"
 anschluss: "B12; B08 bei belegtem oder fachbehördlich benanntem Zusammenhang mit einem Stromausfall, auch bei Kühl- oder Kassenausfall; B10 bei Wasserbezug; C13 Logistik, C16 Gemeinschaftsverpflegung, C09/C10 medizinisch bedingte Kost; C08 bei Tierseuchen, B11/C07 bei lebensmittelbedingten Erkrankungen; C17 nach konkretem Bezug"
 zweck: "Quellen- und Bedarfsdeckungsfragen für die Lebensmittelversorgung."
-version: "1.4.0"
-status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "17.12.2026"
+version: "1.5.0"
+status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
+stand: "18.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
-quellen_geprueft_am: "22.10.2026 – § 1 ESVG am Normtext gelesen; übrige Rechercheeinstiege vor Erstverwendung prüfen (A.6)"
+quellen_geprueft_am: "18.12.2026 – ESVG §§ 1, 3, 4, 12 und LFGB § 40 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-15); Verordnung (EG) Nr. 178/2002 Art. 19 und 50 im amtlichen Text auf EUR-Lex (Stammfassung, ABl. L 31 vom 01.02.2002) am 18.12.2026 im Browser gelesen, ohne Prüfsumme, spätere Änderungen nicht geprüft; §§ 5 und 6 ESVG, Verordnungen, Verwaltungsvereinbarungen und Reserven des Bundes nicht geprüft; 22.10.2026 – § 1 ESVG am Normtext gelesen; übrige Rechercheeinstiege vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
-pruefausloeser: "Änderung des ESVG; Feststellung oder Beendigung einer Versorgungskrise durch die Bundesregierung; Rückblick nach A.8.3"
+pruefausloeser: "Änderung des ESVG; Feststellung oder Beendigung einer Versorgungskrise durch die Bundesregierung; Änderung von § 40 LFGB oder der Verordnung (EG) Nr. 178/2002; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 bisherige_kennung: "N07"
 bisherige_ids: ["baustein-n07"]
 ```
@@ -50,7 +50,33 @@ bisherige_ids: ["baustein-n07"]
 
 **Amtliche Feststellung einer Versorgungskrise.** Nach § 1 Abs. 1 des Ernährungssicherstellungs- und -vorsorgegesetzes (ESVG) liegt eine Versorgungskrise vor, wenn die Bundesregierung festgestellt hat, dass die Versorgung mit lebensnotwendigen Lebensmitteln in wesentlichen Teilen des Bundesgebiets ernsthaft gefährdet ist – im Spannungs- oder Verteidigungsfall oder infolge einer Naturkatastrophe, eines besonders schweren Unglücksfalls, einer Sabotagehandlung, einer wirtschaftlichen Krisenlage oder eines vergleichbaren Ereignisses – und die Gefährdung ohne staatliche Eingriffe in den Markt nicht, nicht rechtzeitig oder nur mit unverhältnismäßigen Mitteln behoben werden kann; die Bundesregierung erklärt sie unverzüglich für beendet, sobald die Voraussetzungen entfallen (Abs. 2). Drei Ebenen getrennt belegen, analog C12/R10 (A.6 Fachgrundlagen): (1) Vorsorge und Marktleistung (Handel, Reserven des Bundes als Vorsorge) · (2) förmliche Feststellung der Versorgungskrise durch die Bundesregierung mit Datum und Fundstelle · (3) konkrete Maßnahme nach dem ESVG oder einer darauf gestützten Rechtsverordnung (zuständige Stelle, Produkt, Gebiet, Geltung). Eine örtliche Abgabelücke ist ohne Feststellung keine Versorgungskrise im Rechtssinn; eine Feststellung belegt umgekehrt keine ungedeckte Versorgung im Referenzraum. Im Meldungstext „Versorgungskrise (§ 1 ESVG) laut Feststellung der Bundesregierung vom …“ schreiben, sonst den Begriff vermeiden. Die Feststellung bestimmt keinen Radarwert.
 
+**Amtliche Feststellungen und Meldungen im Überblick.** Die Tabelle dient der Recherche. Feststellung, Maßnahme oder Meldung werden mit Stelle, Fundstelle und Datum übernommen; sie bilden keine Stufenfolge.
+
+| Feststellung bzw. Meldung (ESVG, Lebensmittelrecht) | Feststellende Stelle und Voraussetzung | Abgrenzung für die Befassung |
+|---|---|---|
+| Keine Feststellung | – | Regelfall auch bei örtlichen Abgabelücken; Versorgung nach Bedarf, Bestand und Abgabe belegen (R1 bis R3). |
+| Versorgungskrise (§ 1 ESVG) | Bundesregierung; Voraussetzungen im Absatz oben | Rechtsstatus; belegt keine ungedeckte Versorgung im Referenzraum. Die Erklärung der Beendigung (§ 1 Abs. 2 ESVG) und das Außerkrafttreten einzelner Maßnahmen gesondert mit Fundstelle belegen. |
+| Rechtsverordnung zur Sicherstellung der Grundversorgung (§ 4 ESVG) | Bundesministerium, nur in einer festgestellten Versorgungskrise; Ausführung durch die Länder (§ 3 ESVG) | Maßnahme mit Stelle, Erzeugnis, Gebiet und Geltung (R5); rechtliche Möglichkeit ≠ angeordnete Maßnahme. |
+| Rücknahme oder Rückruf (Art. 19 VO (EG) Nr. 178/2002) | Lebensmittelunternehmer, wenn ein Lebensmittel die Anforderungen an die Lebensmittelsicherheit nicht erfüllt; er unterrichtet die Behörden | Sicherheit eines Erzeugnisses, keine Mengenlage; C14 nur für eine belegte Versorgungsfolge. Betroffene Menge und Ersatz bis zur tatsächlichen Abgabe geeigneter Ernährung belegen (R2, R5); mehrfache Veröffentlichung desselben Rückrufs ist keine zusätzliche Menge. |
+| Information der Öffentlichkeit (§ 40 LFGB) | Zuständige Behörde, wenn Information oder Rückruf des Unternehmens nicht oder nicht rechtzeitig erfolgt | Wie Rückruf; bei Erkrankungen B11/C07. |
+| Meldung im Schnellwarnsystem (Art. 50 VO (EG) Nr. 178/2002) | Mitgliedstaaten, Kommission und EFSA bei ernstem Gesundheitsrisiko | Behördennetz; sagt nichts über Verfügbarkeit im Referenzraum. |
+
+Die Feststellungen und Meldungen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen.
+
 **Ersatzversorgung und staatliche Instrumente:** Bedarfsfeststellung, Anforderung, Entscheidung bzw. Freigabe, Zuführung, Verarbeitung, betriebene Ausgabe und erreichte Bedarfsdeckung unterscheiden. Eine staatliche Lebensmittelreserve ist weder automatisch örtlich verfügbar noch eine ausgegebene Mahlzeit; Logistik und Verpflegungskapazität bleiben Teil des Versorgungspfads. Freigabe von Reserven und Anwendung besonderer Sicherstellungsinstrumente rechtlich und tatsächlich getrennt prüfen; weder Versorgungskrise noch Eingriffsbefugnis oder Zuteilung allein aus Marktstörung, Katastrophenfall oder LEAD-Beurteilung ableiten. Rechtsgrundlage, zuständige Stelle, Geltung und getroffene Entscheidung nur nach aktueller amtlicher Quelle (A.6); reguläre Hilfsversorgung der Gefahrenabwehr kann eigene Wege haben.
+
+**Prüfpfade nach Lage** (kombinierbar, keine Eskalationsstufen):
+
+| Lage | Schwerpunkt | Stolperstelle |
+|---|---|---|
+| Länger andauernder Stromausfall | B08 als Dach; R4, R3, Absatz „Sichere Nutzbarkeit und Verarbeitung“ | Stromausfall ≠ Verderb; wieder eingeschaltete Kühlung ≠ Unbedenklichkeit. Kassen- und Bestellausfall getrennt von fehlender Ware. |
+| Warenbestand ohne funktionierende Abgabe | R3, R5 | Bestand ≠ erreichbare Abgabe; geplant ≠ eingerichtet ≠ genutzt. |
+| Abgeschnittener Ort oder gestörte Belieferung | C13 für die Transportleistung; R1, R6 | Ware im Zentrallager ist nicht am Bedarfspunkt; Reichweite ist Risikofenster, keine D5-Dauer. |
+| Ungedeckter besonderer Ernährungsbedarf in Einrichtung oder Unterkunft | R1, Absatz „Eignung und Zugang“ mit C16 und C09/C10 | Wenige Betroffene können ohne Ersatz zeitkritisch sein; keine pauschale Betroffenheit nach Gruppenzugehörigkeit. |
+| Rückruf, Produktwarnung oder Kontaminationsverdacht | Abschnitt 1; B11/C07 bei Erkrankungen | Lebensmittelsicherheit ≠ Mengenmangel; C14 nur für die Versorgungsfolge. |
+| Tierseuche oder Ernteausfall mit Produktionsfolgen | C08 bzw. B05; R2 | Produktions- oder Preisfolge ≠ ungedeckte Grundversorgung. |
+| Leere Regale, Vorratskäufe, Preisanstieg | R2, R3 | Marktbeobachtung ≠ Versorgungslücke; ohne benannten Prüfbedarf keine Befassung (A.1 Nr. 1). |
+| Festgestellte Versorgungskrise oder Bereitstellung staatlicher Reserven | Absätze „Amtliche Feststellung einer Versorgungskrise“ und „Ersatzversorgung und staatliche Instrumente“; R5 | Feststellung ≠ ungedeckte Versorgung im Referenzraum; Reserve ≠ ausgegebene Mahlzeit. |
 
 ### 3. Auswertung: Prüfpunkte
 
@@ -60,7 +86,8 @@ bisherige_ids: ["baustein-n07"]
 - **D4:** Tatsächlich eingesetzte ereignisbezogene externe Unterstützung; reguläre Handelsbelieferung und Herkunft der Lebensmittel zählen nicht.
 - **D5:** Belastbare Restdauer bis zum benannten Versorgungsziel; Lieferankündigung oder Bestandsreichweite allein belegen keine Wiederherstellung.
 - **D6:** Konkrete Kopplung an Energie, Wasser, Zahlung oder Bestellung, Transport, Verarbeitung oder institutionelle Versorgung, keine allgemeine Sektorliste.
-- **D7/D8:** Entscheidungsrelevante Informationslücken und beobachteter Verlauf; leere Regale, schmaleres Sortiment oder mehr Medienmeldungen belegen weder eine höhere Informationsstufe noch Versorgungsdynamik.
+- **D7:** Entscheidungsrelevante Informationslücken der befassten Stellen, etwa zu nutzbarem Bestand, Abgabe oder Nachschub; leere Regale oder mehr Medienmeldungen belegen keine höhere Informationsstufe (Kodierleitfaden D7).
+- **D8:** Beobachteter Verlauf der Versorgung im Bezugszeitraum; ein schmaleres Sortiment oder mehr Medienmeldungen belegen keine Versorgungsdynamik (Kodierleitfaden D8).
 
 **Beurteilung/Tendenz:** Nach tatsächlich ungedecktem Bedarf bzw. fachlich begründetem Vorsorgebedarf, nutzbarem Ersatz, Zeitkritikalität und Verlauf im Referenzraum; keine Stufe aus Produktzahl, Preis oder der Bezeichnung „Versorgungskrise“.
 
@@ -76,7 +103,7 @@ Nach B12 bzw. der Dach-SOP der Ursache und A.9.1. „Lage & Ereignis“: betroff
 
 **Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
 
-- Ernährungssicherstellungs- und -vorsorgegesetz (ESVG): [§ 1 Versorgungskrise](https://www.gesetze-im-internet.de/esvg/__1.html) – trägt den Absatz „Amtliche Feststellung einer Versorgungskrise“ sowie R2 und R5; Maßnahmen und Verordnungsermächtigungen der §§ 2 ff. vor Verwendung am Normtext prüfen.
-- Lebensmittelsicherheit (Abgrenzung, Abschnitt 1): Lebensmittel- und Futtermittelgesetzbuch (LFGB) und Verordnung (EG) Nr. 178/2002 (Schnellwarnsystem, Rückruf), Fundstellen vor Verwendung prüfen (A.6) – eine Produktwarnung oder ein Rückruf ist für sich keine Versorgungslage dieses Bausteins; sie werden nach der tatsächlich einschlägigen Ursache und ihren Auswirkungen erfasst, bei gesundheitlicher Lage über B11/C07.
+- Ernährungssicherstellungs- und -vorsorgegesetz (ESVG): [§ 1 Versorgungskrise](https://www.gesetze-im-internet.de/esvg/__1.html) – trägt den Absatz „Amtliche Feststellung einer Versorgungskrise“ sowie R2 und R5. [§ 3](https://www.gesetze-im-internet.de/esvg/__3.html) (Ausführung durch die Länder, bei Verteidigungszwecken im Auftrag des Bundes; zuständige Behörde nach Landesrecht), [§ 4](https://www.gesetze-im-internet.de/esvg/__4.html) (Rechtsverordnungen des Bundesministeriums in einer Versorgungskrise, unter anderem zu Herstellung, Bezug, Verteilung und Abgabe) und [§ 12](https://www.gesetze-im-internet.de/esvg/__12.html) (Vollzugsvorkehrungen und Verwaltungsvereinbarungen von Bund und Ländern) – tragen R5 und den Absatz „Ersatzversorgung und staatliche Instrumente“. Grenze: Ermächtigung und Vorkehrung belegen keine angeordnete Maßnahme und keinen Bestand; Einzelweisungen und einstweilige Anordnungen (§§ 5, 6), Verordnungen und Verwaltungsvereinbarungen wurden nicht geprüft.
+- Lebensmittelsicherheit (Abgrenzung, Abschnitt 1): [Verordnung (EG) Nr. 178/2002](https://eur-lex.europa.eu/eli/reg/2002/178/oj), Art. 19 (Rücknahme, Rückruf und Unterrichtung der Behörden durch den Lebensmittelunternehmer) und Art. 50 (Schnellwarnsystem von Mitgliedstaaten, Kommission und EFSA). Lebensmittel- und Futtermittelgesetzbuch (LFGB), [§ 40](https://www.gesetze-im-internet.de/lfgb/__40.html) (Information der Öffentlichkeit durch die zuständige Behörde, wenn Information oder Rückruf des Unternehmens nicht oder nicht rechtzeitig erfolgt) – eine Produktwarnung oder ein Rückruf ist für sich keine Versorgungslage dieses Bausteins; sie werden nach der tatsächlich einschlägigen Ursache und ihren Auswirkungen erfasst, bei gesundheitlicher Lage über B11/C07. Grenze: Die Normen betreffen die Sicherheit einzelner Erzeugnisse, nicht Menge und Verteilung.
 
 **Offene Punkte:** Zuständige Ernährungsvorsorgebehörden der Länder nach A.1 Nr. 8 wiedergeben, die landesrechtliche SOP konkretisiert sie; Meldewege, Freigabe- und Abgabeverfahren und Pflegefunktion festlegen. Übungsfälle zu Warenbestand ohne funktionierende Abgabe, besonderen Ernährungsbedarfen, Kühlkettenstörung bei Stromausfall und Reservebereitstellung ohne Verarbeitung.

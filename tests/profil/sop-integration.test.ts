@@ -165,12 +165,17 @@ describe("SOP-Querverweise in Teil B und C", () => {
     for (const art of JSON.parse(zeile)) expect(katalog).toContain(art);
   });
 
-  it("die Statusangaben der Übersicht passen zu den Dateiköpfen", () => {
-    const beispiel = dateien.filter((d) => d.kennung.startsWith("C") && /^status: "Beispielfassung/m.test(d.text)).map((d) => d.kennung);
+  // IG-2026-W51-01: Übersicht und A.1 Nr. 7 verweisen auf den Dateikopf und zählen keine Bausteine auf.
+  it("die Statusangaben stehen nur im Dateikopf (IG-2026-W51-01)", () => {
+    for (const d of dateien.filter((x) => x.kennung.startsWith("C"))) {
+      expect(d.text, d.kennung).toMatch(/^status: "(Beispielfassung|Inhaltsgerüst) – /m);
+    }
     const absatz = readme.split("\n").find((z) => z.startsWith("Jeder Baustein trägt seinen Status im Dateikopf"))!;
     expect(absatz, "Statusabsatz der Übersicht").toBeTruthy();
-    for (const k of beispiel) expect(absatz).toContain(k);
-    expect(readFileSync(`${sopOrdner}/A_Gemeinsame-Regeln.md`, "utf-8")).not.toMatch(/in dieser Beispielfassung alle\)/);
+    expect(absatz).not.toMatch(/\bC\d{2}\b/);
+    const teilA = readFileSync(`${sopOrdner}/A_Gemeinsame-Regeln.md`, "utf-8");
+    expect(teilA).toContain("die Dach-SOPs sowie die Bausteine mit diesem Status im Dateikopf");
+    expect(teilA).not.toMatch(/in dieser Beispielfassung alle\)/);
   });
 });
 

@@ -8,6 +8,13 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.12.0 – 18.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json` (Konsolidierung von sechs externen KI-Gutachten zu den Inhaltsgerüsten der SOP-Sammelmappe, Commit `749b610`), vom Herausgeber am 18.12.2026 freigegeben: 17 Befunde umgesetzt, 3 abgelehnt, 3 zurückgestellt. Zweite Stelle: neue fachliche Inhalte und Statuswechsel in der Sammelmappe; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
+
+- **SOP-LEAD-Sammelmappe 3.31.0:** 14 Bausteine (C02, C04, C06–C11, C13–C18) mit geprüften Fachgrundlagen, Prüfpfaden und Prüfpunkten zu allen Achsen als Beispielfassung; C03 und C05 ausgebaut, aber weiter Inhaltsgerüst; A.1 Nr. 7 und README verweisen auf den Status im Dateikopf; Quellenregister fortgeschrieben. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- Arbeitsanweisungen geprüft: kein Anpassungsbedarf (sie nennen keine Beispielfassungen und wiederholen A.1 Nr. 7 nicht). Kodierleitfaden, Darstellungsdatei, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.11.0 – 17.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51.json` (Konsolidierung dreier externer KI-Gutachten zur SOP-Sammelmappe, Commit `749b610`), vom Herausgeber am 17.12.2026 freigegeben: 31 Befunde umgesetzt, EG-2026-W51-30 und -33 abgelehnt. Zweite Stelle: berichtigte Rechtsvoraussetzungen und neue fachliche Inhalte in der Sammelmappe; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
