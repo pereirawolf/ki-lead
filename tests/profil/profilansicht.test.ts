@@ -51,7 +51,7 @@ describe("Anzeigetitel und Versions-Tags", () => {
 
   it("Anzahl und Gruppenhinweis nennen die Inhaltsgerüste", async () => {
     const { profil: p } = await profil("lead-beispiel");
-    expect(sopAnzahl(p!)).toBe("17 Dach-SOPs · 18 ergänzende Bausteine, davon 16 Inhaltsgerüste");
+    expect(sopAnzahl(p!)).toBe("17 Dach-SOPs · 18 ergänzende Bausteine, davon 2 Inhaltsgerüste");
     const gruppen = sopGruppen(p!);
     expect(gruppenHinweis(gruppen[0].sops)).toBeUndefined();
     // Leseblöcke mit einem ausgearbeiteten Baustein (Beispielfassung, z. B. C01, C12) tragen keinen Inhaltsgerüst-Hinweis
@@ -70,8 +70,8 @@ describe("Steckbrief und Lesetext", () => {
     const { profil: p } = await profil("lead-beispiel");
     const c11 = fachSops(p!).find((s) => s.nummer === "C11")!;
     const sb = Object.fromEntries(sopSteckbrief(c11).map((a) => [a.label, a.wert]));
-    expect(sb.Version).toBe("1.3.0");
-    expect(sb.Bearbeitungsstand).toMatch(/^Inhaltsgerüst/);
+    expect(sb.Version).toBe("1.4.0");
+    expect(sb.Bearbeitungsstand).toMatch(/^Beispielfassung/);
     expect(sb.Ereignisart).toBe("KRITIS-Ausfall, Cyberangriff / IT-Sicherheitsvorfall");
     expect(sb["Frühere Kennung"]).toBe("N02");
     const t = sopLesetext(c11);

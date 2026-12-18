@@ -1,8 +1,8 @@
 {
   "format": "ki-lead-quellenpruefung/1",
-  "stand": "2026-12-17",
+  "stand": "2026-12-18",
   "basis_commit": "e980a5520f905243fbf183c48920eb1af3399b11",
-  "umfang": "Alle URLs der Pflegequellen von Teil A, B und C (ohne Lesefassung und Archiv) sowie ergänzend geprüfte amtliche Einstiege; keine vollständige Fach- oder Rechtsprüfung. Ergänzung 22.10.2026: Fachgrundlagen (Rechtsnormen) aus dem Arbeitspaket AP2; Prüfung über ein Webabrufwerkzeug ohne Prüfsumme (Feld prueftiefe). Ergänzung 26.10.2026: BSH- und DWD-Einstiege für B01, B02, B06 und C13 (S068, S073–S075; KP-2026-W44-24), Webabruf ohne Prüfsumme. Ergänzung 17.12.2026: Nachprüfung und neue Einträge aus der Konsolidierung externer Gutachten (EG-2026-W51), Webabruf ohne Prüfsumme; Angaben externer Gutachten als solche gekennzeichnet (Feld prueftiefe).",
+  "umfang": "Alle URLs der Pflegequellen von Teil A, B und C (ohne Lesefassung und Archiv) sowie ergänzend geprüfte amtliche Einstiege; keine vollständige Fach- oder Rechtsprüfung. Ergänzung 22.10.2026: Fachgrundlagen (Rechtsnormen) aus dem Arbeitspaket AP2; Prüfung über ein Webabrufwerkzeug ohne Prüfsumme (Feld prueftiefe). Ergänzung 26.10.2026: BSH- und DWD-Einstiege für B01, B02, B06 und C13 (S068, S073–S075; KP-2026-W44-24), Webabruf ohne Prüfsumme. Ergänzung 17.12.2026: Nachprüfung und neue Einträge aus der Konsolidierung externer Gutachten (EG-2026-W51), Webabruf ohne Prüfsumme; Angaben externer Gutachten als solche gekennzeichnet (Feld prueftiefe). Ergänzung 18.12.2026: Fachgrundlagen und Rechercheeinstiege aus der Konsolidierung der Gutachten zu den Inhaltsgerüsten (IG-2026-W51); Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme, nicht abrufbare Quellen als abruf_offen mit Angabe des externen Gutachtens (Feld prueftiefe).",
   "bedeutung": "Technischer Abruf, Rechercheeignung, gezielter Inhaltsabgleich und aktueller Ereignisnachweis werden getrennt. Inhaltsabruf per Direkt-HTTP ergänzte Webabrufe mit häufigen Zugriffssperren. Keine Sperre wurde umgangen; nur öffentlich abrufbare Seiten. SHA-256 bezeichnet geladene Bytes, nicht eine amtliche Fassungsbeglaubigung.",
   "pruefungen": [
     {
@@ -1029,9 +1029,7 @@
     {
       "id": "S039",
       "url": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren.html",
-      "fundstellen": [
-        "sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md"
-      ],
+      "fundstellen": [],
       "abrufzeit_utc": "2026-10-21T20:16:11+00:00",
       "http_status": 200,
       "end_url": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren.html",
@@ -1052,7 +1050,8 @@
         "hinweis": "WebFetch lehnte die exakte URL mit der Endung naturgefahren.html ab (Allowlist). Die Suche liefert nur die Variante naturgefahren_node.html. Ob die .html-Variante funktioniert, ist nicht festgestellt. Die bestätigte _node-Seite 'Naturgefahren - BBK' nennt geologische Gefahren wie Erdbeben, Felsstürze und Hangrutschungen als KRITIS-Gefahr. Sie eignet sich nur zur allgemeinen Einordnung, ohne Angaben zum Wirkungsraum.",
         "nachfolger_url": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren_node.html",
         "nachfolger_bestaetigt": true
-      }
+      },
+      "ersetzt_durch": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren_node.html"
     },
     {
       "id": "S040",
@@ -2426,8 +2425,7 @@
       "prueftiefe": "Übersichtsseite laut externem Gutachten (Claude Fable 5.2) am 17.12.2026 abgerufen; einzelne Vorschriften nicht gelesen",
       "offene_nachpruefung": "Einzelne Vorschriften vor Verwendung am Normtext lesen.",
       "fundstellen": [
-        "sop/teil-b/B10_trinkwasserversorgung.md",
-        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+        "sop/teil-b/B10_trinkwasserversorgung.md"
       ],
       "belegt_aktuelles_ereignis": false
     },
@@ -2522,10 +2520,7 @@
       "status": "dokument_oder_einstieg_abgerufen",
       "prueftiefe": "Übersichtsseite am 17.12.2026 abgerufen; Überschriften §§ 1, 2 abgeglichen (EG-2026-W51-28)",
       "offene_nachpruefung": "Einzelne Vorschriften vor Verwendung am Normtext lesen.",
-      "fundstellen": [
-        "sop/teil-c/C13_verkehr-transport-logistik.md",
-        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
-      ],
+      "fundstellen": [],
       "belegt_aktuelles_ereignis": false
     },
     {
@@ -2541,6 +2536,1302 @@
       "offene_nachpruefung": "Art. 1 und Anhang im Volltext abgleichen.",
       "fundstellen": [
         "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "RESILIENZSTRATEGIE",
+      "url": "https://dserver.bundestag.de/brd/2022/0501-22.pdf",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Deutsche Strategie zur Stärkung der Resilienz gegenüber Katastrophen (BR-Drs. 501/22)",
+      "abrufzeit_utc": "2026-12-17T23:25:40+00:00",
+      "http_status": 200,
+      "end_url": "https://dserver.bundestag.de/brd/2022/0501-22.pdf",
+      "content_type": "application/pdf",
+      "sha256": "bcbbb31367d173c5230a8d1408b0d85a02c09fa1ddae17c9644bd01e1c24fbb1",
+      "bytes": 3463018,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Dokument bzw. Seite am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-02)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C18: Maßnahmen 1.4, 3.13 und 4.1; begründet keinen Belang im Einzelfall.",
+      "fundstellen": [
+        "sop/teil-c/C18_besondere-belange-schutzbedarfe.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2002-178",
+      "url": "https://eur-lex.europa.eu/eli/reg/2002/178/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verordnung (EG) Nr. 178/2002 (Lebensmittelrecht)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-15)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C14: Art. 19 Rücknahme und Rückruf, Art. 50 Schnellwarnsystem.",
+      "fundstellen": [
+        "sop/teil-c/C14_lebensmittelversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2016-429",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/429/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verordnung (EU) 2016/429 (Tiergesundheitsrecht)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-10)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C08: Art. 9 Seuchenbekämpfungsvorschriften je Kategorie.",
+      "fundstellen": [
+        "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2022-123",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/123/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verordnung (EU) 2022/123 (Rolle der EMA bei Krisenvorsorge)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-12)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C10: Art. 2 Begriffe; EU-Ebene neben der nationalen Stufe.",
+      "fundstellen": [
+        "sop/teil-c/C10_arzneimittel-medizinisches-material.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2022-2371",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2371/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verordnung (EU) 2022/2371 (schwerwiegende grenzüberschreitende Gesundheitsgefahren)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-09)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C07: Art. 19 Warnmeldungen, Art. 20 Risikobewertung; keine Bewertung für Deutschland.",
+      "fundstellen": [
+        "sop/teil-c/C07_infektionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2024-1860",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1860/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verordnung (EU) 2024/1860 (Informationspflicht bei Lieferunterbrechungen von Medizinprodukten)",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf des Amtsblatt-PDF (CELEX 32024R1860) am 18.12.2026 ohne Prüfsumme; Art. 1 Nr. 1 und Geltungsbeginn abgeglichen (IG-2026-W51-12)",
+      "offene_nachpruefung": "Volltext mit Prüfsumme nachholen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C10: Art. 1 Nr. 1; Ankündigung des Herstellers, kein Nachweis örtlicher Nichtverfügbarkeit.",
+      "fundstellen": [
+        "sop/teil-c/C10_arzneimittel-medizinisches-material.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2020-687",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2020/687/oj",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Delegierte Verordnung (EU) 2020/687 (Seuchenprävention und -bekämpfung)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-10)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C08: Art. 21 Sperrzone; Mindestradien im Anhang.",
+      "fundstellen": [
+        "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EU2019-123",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R0123",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Durchführungsverordnung (EU) 2019/123 (Netzfunktionen des Flugverkehrsmanagements)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-05)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C04: Art. 2 Nr. 13, Art. 19, 20; Koordinierung auf Netzebene, keine Luftraumsperrung.",
+      "fundstellen": [
+        "sop/teil-c/C04_vulkanasche.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBK-LOKALEWARNKONZEPTE",
+      "url": "https://warnung-der-bevoelkerung.de/wp-content/uploads/2024/04/BBK_LokaleWarnkonzepte_Final.pdf",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "BBK: Leitfaden „Lokale Warnkonzepte“ (2024)",
+      "status": "abruf_offen",
+      "prueftiefe": "Aus der Prüfumgebung nicht abrufbar (Netzwerkfreigabe); Inhalt nach externem Gutachten (Claude Fable 5.2 bzw. GPT-6, Inhaltsabgleich ohne Volltext), nicht selbst geprüft (IG-2026-W51-13)",
+      "offene_nachpruefung": "Zitierte Artikel bzw. Kapitel im amtlichen Volltext abgleichen.",
+      "zweck_und_pruefgrenze": "Grundlage der Warnstufentabelle in C11 (Kapitel 3.1, 3.3.4); Empfehlung, keine Rechtsnorm.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBK-NATURGEFAHREN",
+      "url": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren_node.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "BBK: Naturgefahren",
+      "abrufzeit_utc": "2026-12-18T00:05:27+00:00",
+      "http_status": 200,
+      "end_url": "https://www.bbk.bund.de/DE/Themen/Kritische-Infrastrukturen/KRITIS-Gefahrenlagen/Naturgefahren/naturgefahren_node.html",
+      "content_type": "text/html;charset=utf-8",
+      "sha256": "c6b5dbd0dc87cba3a586b295aeda941c53e310fdd0ad1c60477a10a76f27af3b",
+      "bytes": 123939,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Dokument bzw. Seite am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-03)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Rechercheeinstieg C02/R1 (Nachfolgeadresse von S039); kein Vor-Ort-Befund.",
+      "fundstellen": [
+        "sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBK-MOWAS",
+      "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/MoWaS/mowas_node.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "BBK: Modulares Warnsystem (MoWaS)",
+      "abrufzeit_utc": "2026-12-18T00:05:25+00:00",
+      "http_status": 200,
+      "end_url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/MoWaS/mowas_node.html",
+      "content_type": "text/html;charset=utf-8",
+      "sha256": "fa704f00886c22a1bce75a86c07add8fc00028c2105d3ed21fbbb8ae1c1c605f",
+      "bytes": 123567,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Dokument bzw. Seite am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Produktbeschreibung C11/R3: Auslösung, Übertragungsweg, Endgeräte; nennt keine Warnstufen.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBK-CELLBROADCAST",
+      "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/Cell-Broadcast/cell-broadcast_node.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "BBK: Cell Broadcast",
+      "abrufzeit_utc": "2026-12-18T00:05:26+00:00",
+      "http_status": 200,
+      "end_url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/Cell-Broadcast/cell-broadcast_node.html",
+      "content_type": "text/html;charset=utf-8",
+      "sha256": "c8f9b01b3ad215bb09b9912268ba092bed0927417fcb58179713bd762e725346",
+      "bytes": 105731,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Dokument bzw. Seite am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Produktbeschreibung C11/R3: Empfangsvoraussetzungen; kein Versandnachweis.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "KZV-PDF",
+      "url": "https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Zivilschutz/konzeption-zivile-verteidigung-kzv.pdf?__blob=publicationFile",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Konzeption Zivile Verteidigung (KZV) vom 24.08.2016, Download beim BBK",
+      "abrufzeit_utc": "2026-12-17T23:26:48+00:00",
+      "http_status": 200,
+      "end_url": "https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Zivilschutz/konzeption-zivile-verteidigung-kzv.pdf?__blob=publicationFile",
+      "content_type": "application/pdf",
+      "sha256": "0a0239a5d3b188df8634f822e10ba70707b1ad2d37cc704576dada485a4ac74e",
+      "bytes": 757068,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Dokument bzw. Seite am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-11, IG-2026-W51-08)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C09 und C16: Abschnitte 6.6 bis 6.8; Planungsrahmen, kein Kapazitätsnachweis.",
+      "fundstellen": [
+        "sop/teil-c/C09_medizinische-versorgung-manv.md",
+        "sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "AMG-47",
+      "url": "https://www.gesetze-im-internet.de/amg_1976/__47.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Arzneimittelgesetz, § 47 Vertriebsweg",
+      "abrufzeit_utc": "2026-12-17T23:28:23+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/amg_1976/__47.html",
+      "content_type": "text/html",
+      "sha256": "ccd73f5e7ac54b24dade0e7d0d6a6a45f36947ecafd5945b86bc2a2d2d662eaf",
+      "bytes": 13965,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-12)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C10: medizinische Gase (Abs. 1 Nr. 2 Buchst. e); Produktstatus im Einzelfall belegen.",
+      "fundstellen": [
+        "sop/teil-c/C10_arzneimittel-medizinisches-material.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ASG-1",
+      "url": "https://www.gesetze-im-internet.de/asg/__1.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Arbeitssicherstellungsgesetz, § 1 Vorrang des freien Arbeitsvertrags",
+      "abrufzeit_utc": "2026-12-17T23:53:28+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/asg/__1.html",
+      "content_type": "text/html",
+      "sha256": "1079e51498b984a958d252b2f87c44ee35b54c0d7e8aa2e0eb08b5bf7e8adf33",
+      "bytes": 3890,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C17: Sicherstellungsrahmen Arbeitsleistungen; keine Verpflichtung im Einzelfall belegt.",
+      "fundstellen": [
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ASG-3",
+      "url": "https://www.gesetze-im-internet.de/asg/__3.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Arbeitssicherstellungsgesetz, § 3 Voraussetzungen für die Sicherstellung von Arbeitsleistungen",
+      "abrufzeit_utc": "2026-12-17T23:53:29+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/asg/__3.html",
+      "content_type": "text/html",
+      "sha256": "a82e19b95f6ab484f6f18d275a0b649134bda7bffda76d409bbca06ba1604e09",
+      "bytes": 3953,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C17: Anwendungsvoraussetzung (Verteidigungsfall, Art. 12a GG).",
+      "fundstellen": [
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BBERGG-69",
+      "url": "https://www.gesetze-im-internet.de/bbergg/__69.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Bundesberggesetz, § 69 Allgemeine Aufsicht",
+      "abrufzeit_utc": "2026-12-17T23:38:09+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/bbergg/__69.html",
+      "content_type": "text/html",
+      "sha256": "88cb00411b7de1d280fce8726df6c4118495d27e1ffc6eed6144e58012e75fc3",
+      "bytes": 5202,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-03)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C02: Bergaufsicht bei Bergbaubezug; zuständige Behörde nach Landesrecht.",
+      "fundstellen": [
+        "sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BDBOSG-2",
+      "url": "https://www.gesetze-im-internet.de/bdbosg/__2.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "BDBOS-Gesetz, § 2 Aufgaben",
+      "abrufzeit_utc": "2026-12-17T23:38:42+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/bdbosg/__2.html",
+      "content_type": "text/html",
+      "sha256": "08fc6f8a93e5a6add0f11e424ee2e7978604bff54a2b891341473fdd30478a6e",
+      "bytes": 6110,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Aufbau und Betrieb des Digitalfunks BOS; Betrieb in den Ländern nicht geprüft.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "BGG-4",
+      "url": "https://www.gesetze-im-internet.de/bgg/__4.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Behindertengleichstellungsgesetz, § 4 Barrierefreiheit",
+      "abrufzeit_utc": "2026-12-17T23:25:39+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/bgg/__4.html",
+      "content_type": "text/html",
+      "sha256": "dcd3deee983e55032b3d71f0d30ebae00d45f901ae2137b539f55cfbb5f91a45",
+      "bytes": 3951,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-02)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C18: Begriff der Barrierefreiheit für R3.",
+      "fundstellen": [
+        "sop/teil-c/C18_besondere-belange-schutzbedarfe.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "DWDG-4",
+      "url": "https://www.gesetze-im-internet.de/dwdg/__4.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "DWD-Gesetz, § 4 Aufgaben",
+      "abrufzeit_utc": "2026-12-17T23:31:05+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/dwdg/__4.html",
+      "content_type": "text/html",
+      "sha256": "2a72947115985f5cf5058987f15fb646f1a17c785cf511928e9b9670a0da0905",
+      "bytes": 8675,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-05)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C04: meteorologische Sicherung der Luftfahrt, Unterstützung im Katastrophen- und Bevölkerungsschutz.",
+      "fundstellen": [
+        "sop/teil-c/C04_vulkanasche.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ESVG-12",
+      "url": "https://www.gesetze-im-internet.de/esvg/__12.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Ernährungssicherstellungs- und -vorsorgegesetz, § 12 Vollzugsvorkehrungen",
+      "abrufzeit_utc": "2026-12-17T23:31:22+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/esvg/__12.html",
+      "content_type": "text/html",
+      "sha256": "ebae1e77e8d32b07ac638946ba224a07e1bee07d50e0b52a4f923439a852c312",
+      "bytes": 4287,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-15)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C14: Vorkehrungen und Zusammenarbeit von Bund und Ländern.",
+      "fundstellen": [
+        "sop/teil-c/C14_lebensmittelversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ESVG-3",
+      "url": "https://www.gesetze-im-internet.de/esvg/__3.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Ernährungssicherstellungs- und -vorsorgegesetz, § 3 Ausführung des Gesetzes",
+      "abrufzeit_utc": "2026-12-17T23:38:43+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/esvg/__3.html",
+      "content_type": "text/html",
+      "sha256": "5070fde38e5c291ccf45208dee61ab3165b2228dc56059a01d6e7f974b1afe44",
+      "bytes": 4940,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-15)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C14: Ausführung durch die Länder, bei Verteidigungszwecken im Auftrag des Bundes.",
+      "fundstellen": [
+        "sop/teil-c/C14_lebensmittelversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ESVG-4",
+      "url": "https://www.gesetze-im-internet.de/esvg/__4.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Ernährungssicherstellungs- und -vorsorgegesetz, § 4 Ermächtigungen zum Erlass von Rechtsverordnungen",
+      "abrufzeit_utc": "2026-12-17T23:32:11+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/esvg/__4.html",
+      "content_type": "text/html",
+      "sha256": "1152e460f1ccfab18009818d5743b8c03e16a4b14e05ebe9c08d5824e988456f",
+      "bytes": 7479,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-15)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C14: Verordnungsermächtigung in einer Versorgungskrise; keine angeordnete Maßnahme belegt.",
+      "fundstellen": [
+        "sop/teil-c/C14_lebensmittelversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "GEOLDG-1",
+      "url": "https://www.gesetze-im-internet.de/geoldg/__1.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Geologiedatengesetz, § 1 Zweck",
+      "abrufzeit_utc": "2026-12-17T23:39:32+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/geoldg/__1.html",
+      "content_type": "text/html",
+      "sha256": "caf7b393f08e8875e662ab013d6073c284bee85be2c5ce3ec5f55216ee915fba",
+      "bytes": 4864,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-03)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C02: Erkennen und Bewerten von Geogefahren als Gesetzeszweck.",
+      "fundstellen": [
+        "sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "GEOLDG-5",
+      "url": "https://www.gesetze-im-internet.de/geoldg/__5.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Geologiedatengesetz, § 5 Aufgaben der zuständigen Behörde",
+      "abrufzeit_utc": "2026-12-17T23:40:05+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/geoldg/__5.html",
+      "content_type": "text/html",
+      "sha256": "f2901e32d49d9142618cbcc14c69796cf53a3f95ee00338c8c3b501b3c994608",
+      "bytes": 7255,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-03)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C02: Information der Gefahrenabwehrbehörde bei dringenden Geogefahren (Abs. 1 Satz 2).",
+      "fundstellen": [
+        "sop/teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "GG-30",
+      "url": "https://www.gesetze-im-internet.de/gg/art_30.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Grundgesetz, Art. 30",
+      "abrufzeit_utc": "2026-12-17T23:49:18+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/gg/art_30.html",
+      "content_type": "text/html",
+      "sha256": "88c0d0609d3921af5cad5f8c6e4eef05c9347caa66120b44335a5d07e162e6ff",
+      "bytes": 3546,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-07)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C06: allgemeine Zuständigkeit der Länder; nennt weder Stellen noch Verfahren.",
+      "fundstellen": [
+        "sop/teil-c/C06_kampfmittelfund.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "IFSG-12",
+      "url": "https://www.gesetze-im-internet.de/ifsg/__12.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Infektionsschutzgesetz, § 12 Übermittlungen und Mitteilungen auf Grund völker- und unionsrechtlicher Vorschriften",
+      "abrufzeit_utc": "2026-12-17T23:35:41+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/ifsg/__12.html",
+      "content_type": "text/html",
+      "sha256": "9ed7e86754a1e3cf663f0ea8291497cbcdee40601cf5913172fcf567a281adeb",
+      "bytes": 7936,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-09)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C07: Meldeweg bei möglichen Notlagen nach IGV und VO (EU) 2022/2371.",
+      "fundstellen": [
+        "sop/teil-c/C07_infektionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "IFSG-30",
+      "url": "https://www.gesetze-im-internet.de/ifsg/__30.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Infektionsschutzgesetz, § 30 Absonderung",
+      "abrufzeit_utc": "2026-12-17T23:27:37+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/ifsg/__30.html",
+      "content_type": "text/html",
+      "sha256": "2117aadf5ccbf99c900c31fb33d990516f7728d4f882e664dbc3f09d7a0ac457",
+      "bytes": 7687,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-09)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C07 und C16: Absonderung, Abgrenzung zur Evakuierung.",
+      "fundstellen": [
+        "sop/teil-c/C07_infektionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "IFSG-41",
+      "url": "https://www.gesetze-im-internet.de/ifsg/__41.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Infektionsschutzgesetz, § 41 Abwasser",
+      "abrufzeit_utc": "2026-12-17T23:35:57+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/ifsg/__41.html",
+      "content_type": "text/html",
+      "sha256": "87360657d4086692967c48fac1c016f2b1ea81f5ce25073a3e823f0dba65138f",
+      "bytes": 4234,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15: infektionshygienische Anforderungen und Überwachung der Abwasserbeseitigung.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "IGVDG-3",
+      "url": "https://www.gesetze-im-internet.de/igv-dg/__3.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "IGV-Durchführungsgesetz, § 3 Nationale IGV-Anlaufstelle",
+      "abrufzeit_utc": "2026-12-17T23:40:54+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/igv-dg/__3.html",
+      "content_type": "text/html",
+      "sha256": "47b6ddb29f69d54cd50c9b206e98c8efcd6120081f9127989096bb8cd7602507",
+      "bytes": 4283,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-09)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C07: nationale IGV-Anlaufstelle im GMLZ.",
+      "fundstellen": [
+        "sop/teil-c/C07_infektionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "KRWG-20",
+      "url": "https://www.gesetze-im-internet.de/krwg/__20.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Kreislaufwirtschaftsgesetz, § 20 Pflichten der öffentlich-rechtlichen Entsorgungsträger",
+      "abrufzeit_utc": "2026-12-17T23:36:46+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/krwg/__20.html",
+      "content_type": "text/html",
+      "sha256": "376b174d7f5348d1306bac70e55a881c6ea8bc7ba065269fd7e148a162a162b4",
+      "bytes": 8215,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15: Entsorgungspflicht; Leistungsfähigkeit im Einzelfall belegen.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "KRWG-48",
+      "url": "https://www.gesetze-im-internet.de/krwg/__48.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Kreislaufwirtschaftsgesetz, § 48 Abfallbezeichnung, gefährliche Abfälle",
+      "abrufzeit_utc": "2026-12-17T23:37:03+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/krwg/__48.html",
+      "content_type": "text/html",
+      "sha256": "1c6f5c16560ebef74fe9f3565cce9a13d5d6242d8355e582c5f5d2cdaf5cb44a",
+      "bytes": 4059,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15: Einstufung gefährlicher Abfälle; keine eigene Einstufung.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "LFGB-40",
+      "url": "https://www.gesetze-im-internet.de/lfgb/__40.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Lebensmittel- und Futtermittelgesetzbuch, § 40 Information der Öffentlichkeit",
+      "abrufzeit_utc": "2026-12-17T23:37:04+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/lfgb/__40.html",
+      "content_type": "text/html",
+      "sha256": "6e9040bf63ce20c75b0085bd97b045f6b89bb9efeba0d0a4b3e5981d49ab8392",
+      "bytes": 13985,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-15)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C14: Behördeninformation; Sicherheit eines Erzeugnisses, keine Mengenlage.",
+      "fundstellen": [
+        "sop/teil-c/C14_lebensmittelversorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "LUFTVG-26",
+      "url": "https://www.gesetze-im-internet.de/luftvg/__26.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Luftverkehrsgesetz, § 26 Luftsperrgebiete und Gebiete mit Flugbeschränkungen",
+      "abrufzeit_utc": "2026-12-17T23:37:36+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/luftvg/__26.html",
+      "content_type": "text/html",
+      "sha256": "8aafd0da9cb35c391f70c50e34dfad1d864492ae4fb5707a74e0ae6c0dab2fe6",
+      "bytes": 3659,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-05)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C04: Trennung von Advisory und amtlicher Beschränkung; festlegende Stelle aus der Bekanntmachung.",
+      "fundstellen": [
+        "sop/teil-c/C04_vulkanasche.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "EINHZEITG-6",
+      "url": "https://www.gesetze-im-internet.de/me_einhg/__6.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Einheiten- und Zeitgesetz, § 6 Physikalisch-Technische Bundesanstalt",
+      "abrufzeit_utc": "2026-12-17T23:53:46+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/me_einhg/__6.html",
+      "content_type": "text/html",
+      "sha256": "87e7bd3903a401301e0c0a1a1ece38f7467748c2b5ec66bc9cde7c488cc23a9b",
+      "bytes": 6153,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-04)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C03: Darstellung und Verbreitung der gesetzlichen Zeit (Abs. 2 Nr. 2).",
+      "fundstellen": [
+        "sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "NOTRUFV-3",
+      "url": "https://www.gesetze-im-internet.de/notrufv/__3.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Notrufverordnung, § 3 Einzugsgebiete",
+      "abrufzeit_utc": "2026-12-17T23:55:25+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/notrufv/__3.html",
+      "content_type": "text/html",
+      "sha256": "a0a152b7dd49b4a3c59fda9d62730580412ae226596c639836102147b04730bf",
+      "bytes": 7006,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Festlegung von Notrufabfragestellen und Ersatz-Notrufabfragestellen nach Landesrecht.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "NOTRUFV-4",
+      "url": "https://www.gesetze-im-internet.de/notrufv/__4.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Notrufverordnung, § 4 Notrufverbindungen",
+      "abrufzeit_utc": "2026-12-17T23:41:26+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/notrufv/__4.html",
+      "content_type": "text/html",
+      "sha256": "6c1558aaf0c0e247fa7f1f99d26f43e57c650b60e2294e2d2ac539cf6eccb434",
+      "bytes": 14173,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Notrufverbindungen, angekündigte Unterbrechungen (Abs. 3).",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TIERGESG-27",
+      "url": "https://www.gesetze-im-internet.de/tiergesg/__27.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Tiergesundheitsgesetz, § 27 Friedrich-Loeffler-Institut",
+      "abrufzeit_utc": "2026-12-17T23:49:19+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tiergesg/__27.html",
+      "content_type": "text/html",
+      "sha256": "eb270bfcc73b90afc72875f45b4187b9bfa4f853a2f595c89f0edccd9db80041",
+      "bytes": 11812,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-10)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C08: Risikobewertungen und Beratung durch das FLI.",
+      "fundstellen": [
+        "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TIERNEBG-3",
+      "url": "https://www.gesetze-im-internet.de/tiernebg/__3.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Tierische Nebenprodukte-Beseitigungsgesetz, § 3 Beseitigungspflicht",
+      "abrufzeit_utc": "2026-12-17T23:42:32+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tiernebg/__3.html",
+      "content_type": "text/html",
+      "sha256": "729e01a3a32cc629e75df77fd796d786b93f5f14bcc9e48253348687d8e3a8c2",
+      "bytes": 10147,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-10, IG-2026-W51-16)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C08 und C15: Beseitigungspflicht der zuständigen Behörde.",
+      "fundstellen": [
+        "sop/teil-c/C08_tierseuchen-zoonotische-expositionslagen.md",
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-164",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__164.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 164 Notruf",
+      "abrufzeit_utc": "2026-12-17T23:42:32+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__164.html",
+      "content_type": "text/html",
+      "sha256": "cdd79065b0851f5993a4c563d17e9769a6b5b6de7ce4f547ccca453f7f6fe203",
+      "bytes": 11655,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Notrufverbindungen als Pflicht der Anbieter.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-164A",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__164a.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 164a Öffentliche Warnungen",
+      "abrufzeit_utc": "2026-12-17T23:42:49+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__164a.html",
+      "content_type": "text/html",
+      "sha256": "2b71ec78ed2dfe3568d85c5983beb23027dd93da7bb7e93644da1f84a146c3e3",
+      "bytes": 10130,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Aussendung von Warnungen über Mobilfunknetze.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-168",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__168.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 168 Meldung eines Sicherheitsvorfalls",
+      "abrufzeit_utc": "2026-12-17T23:49:19+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__168.html",
+      "content_type": "text/html",
+      "sha256": "360cac62ae71d11cf7502fe1af0f6da7a146b5781fb7aa8901260d00944f0904",
+      "bytes": 9830,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: gestufte Meldung an BNetzA und BSI; Meldungen nicht öffentlich.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-184",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__184.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 184 Anwendungsbereich",
+      "abrufzeit_utc": "2026-12-17T23:44:10+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__184.html",
+      "content_type": "text/html",
+      "sha256": "78d2f569feb98989a9a42ade5790318f0a2a1668ee705503bb5e7d0f9f2544a8",
+      "bytes": 4503,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: Sicherstellung einer Mindestversorgung bei erheblichen Störungen und im Spannungs- oder Verteidigungsfall.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-185",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__185.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 185 Sicherstellungspflichten",
+      "abrufzeit_utc": "2026-12-17T23:49:19+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__185.html",
+      "content_type": "text/html",
+      "sha256": "3d08c908cfdbbc7b4bd9261e690545e0f10736a11d4ddb435ebe28b44932b6b5",
+      "bytes": 5539,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: sicherzustellende Dienste.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "TKG-186",
+      "url": "https://www.gesetze-im-internet.de/tkg_2021/__186.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Telekommunikationsgesetz, § 186 Telekommunikationsbevorrechtigung",
+      "abrufzeit_utc": "2026-12-17T23:44:58+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/tkg_2021/__186.html",
+      "content_type": "text/html",
+      "sha256": "a22f23aa4e5dfe8d378ae3e947c9124d6165d09b74f52dcdaf9b27b569d659c5",
+      "bytes": 6681,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11: vorrangige Bereitstellung und Entstörung für Bevorrechtigte.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKLG-1",
+      "url": "https://www.gesetze-im-internet.de/verklg/__1.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verkehrsleistungsgesetz, § 1 Zweck",
+      "abrufzeit_utc": "2026-12-17T23:57:08+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/verklg/__1.html",
+      "content_type": "text/html",
+      "sha256": "18237007b1621889460d32049e34a4a335e427ab61424fc19fdb84070c34ea5b",
+      "bytes": 4871,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-14)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C13: Anlässe der Sicherung von Verkehrsleistungen, auch ohne Verteidigungsbezug.",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKLG-2",
+      "url": "https://www.gesetze-im-internet.de/verklg/__2.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verkehrsleistungsgesetz, § 2 Anwendung",
+      "abrufzeit_utc": "2026-12-17T23:54:35+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/verklg/__2.html",
+      "content_type": "text/html",
+      "sha256": "22202a97692b065ed6447a0daadee203352799c1619aea5396d3eca12e30fead",
+      "bytes": 4799,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-14)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C13: Entscheidung des Bundesministeriums bzw. Feststellung der Bundesregierung als Voraussetzung.",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKLG-7",
+      "url": "https://www.gesetze-im-internet.de/verklg/__7.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verkehrsleistungsgesetz, § 7 Anforderungsberechtigte, koordinierende und zuständige Behörde",
+      "abrufzeit_utc": "2026-12-17T23:57:41+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/verklg/__7.html",
+      "content_type": "text/html",
+      "sha256": "b199102e6a4874b96a469eee694dbf1c45a5b154fb2832720ff1f93d36ced47a",
+      "bytes": 8246,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-14)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C13: anforderungsberechtigte Bundesbehörden, koordinierende Behörde (BALM).",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKSIG-1",
+      "url": "https://www.gesetze-im-internet.de/verksig/__1.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verkehrssicherstellungsgesetz, § 1",
+      "abrufzeit_utc": "2026-12-17T23:55:23+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/verksig/__1.html",
+      "content_type": "text/html",
+      "sha256": "f2951e465c43e05b8938137a7ad1c9ff83b8881a314a525396bb0219e84828ce",
+      "bytes": 6497,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-14, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C13 und C17: Gegenstand der Rechtsverordnungen.",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "VERKSIG-2",
+      "url": "https://www.gesetze-im-internet.de/verksig/__2.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Verkehrssicherstellungsgesetz, § 2 Voraussetzungen und Grenzen der Rechtsverordnungen",
+      "abrufzeit_utc": "2026-12-17T23:55:24+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/verksig/__2.html",
+      "content_type": "text/html",
+      "sha256": "72a5d82dfdee360320c9b92195fa18178d75348667f268b7a5c2a54fc483e949",
+      "bytes": 4521,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-14, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C13 und C17: Anwendung nur nach Maßgabe von Art. 80a GG (Abs. 3).",
+      "fundstellen": [
+        "sop/teil-c/C13_verkehr-transport-logistik.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "WASSIG-1",
+      "url": "https://www.gesetze-im-internet.de/wassig/__1.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Wassersicherstellungsgesetz, § 1",
+      "abrufzeit_utc": "2026-12-17T23:45:15+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/wassig/__1.html",
+      "content_type": "text/html",
+      "sha256": "34928ffad67d9424a2649e6901d4d00bef1e3450d61a48d5ed03645a12aaa4b4",
+      "bytes": 5729,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15 und C17: Zwecke für den Verteidigungsfall einschließlich Abwasser und Entwässerung.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "WASSIG-2",
+      "url": "https://www.gesetze-im-internet.de/wassig/__2.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Wassersicherstellungsgesetz, § 2 Verpflichtung zu Maßnahmen der Vorsorge",
+      "abrufzeit_utc": "2026-12-17T23:49:20+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/wassig/__2.html",
+      "content_type": "text/html",
+      "sha256": "8968e2c664307ed8717adbf0738310843dbf8b177e6b1780c61611b2054f770b",
+      "bytes": 6940,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15 und C17: Vorsorgepflichten der Anlageninhaber.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "WHG-56",
+      "url": "https://www.gesetze-im-internet.de/whg_2009/__56.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Wasserhaushaltsgesetz, § 56 Pflicht zur Abwasserbeseitigung",
+      "abrufzeit_utc": "2026-12-17T23:46:35+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/whg_2009/__56.html",
+      "content_type": "text/html",
+      "sha256": "346cc3af6335e329e91b8ada2fa9c2d607cc0b563979dc00bee0035deb67ca42",
+      "bytes": 3860,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-16)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C15: Abwasserbeseitigungspflichtige nach Landesrecht.",
+      "fundstellen": [
+        "sop/teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-10",
+      "url": "https://www.gesetze-im-internet.de/zsg/__10.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 10 Aufenthaltsregelung",
+      "abrufzeit_utc": "2026-12-17T23:27:04+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__10.html",
+      "content_type": "text/html",
+      "sha256": "e739a54e530521dddb681dd85842cb7c00c5e8bf097b15d1b3e3c13d540a509c",
+      "bytes": 4604,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-08, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C16 und C17: Aufenthaltsregelung und Evakuierung nach Maßgabe von Art. 80a GG.",
+      "fundstellen": [
+        "sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-11",
+      "url": "https://www.gesetze-im-internet.de/zsg/__11.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 11 Einbeziehung des Katastrophenschutzes",
+      "abrufzeit_utc": "2026-12-17T23:46:52+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__11.html",
+      "content_type": "text/html",
+      "sha256": "4525257dfef046819cefe2de2aa6e4bf3501ee16a14c99920c14d14d765eec29",
+      "bytes": 4140,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C17: Katastrophenschutz nimmt Zivilschutzaufgaben wahr.",
+      "fundstellen": [
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-13",
+      "url": "https://www.gesetze-im-internet.de/zsg/__13.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 13 Ausstattung",
+      "abrufzeit_utc": "2026-12-17T23:27:05+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__13.html",
+      "content_type": "text/html",
+      "sha256": "780811113716fa18e96b0e6817d395d5fa58f69398df742e0030faf65d0ed449",
+      "bytes": 4491,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-11, IG-2026-W51-08)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C09 und C16: ergänzende Ausstattung des Bundes; Ausstattung ist kein Einsatz.",
+      "fundstellen": [
+        "sop/teil-c/C09_medizinische-versorgung-manv.md",
+        "sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-16",
+      "url": "https://www.gesetze-im-internet.de/zsg/__16.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 16 Koordinierungsmaßnahmen; Ressourcenmanagement",
+      "abrufzeit_utc": "2026-12-17T23:46:53+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__16.html",
+      "content_type": "text/html",
+      "sha256": "c199e4a72f42a102b771962f07650c9ea6beeea5bd27121df0fd6902f7e1de6f",
+      "bytes": 4540,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-06, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C05 und C17: Unterstützung und Koordinierung auf Ersuchen.",
+      "fundstellen": [
+        "sop/teil-c/C05_grossunfall-unfallfolgen.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-18",
+      "url": "https://www.gesetze-im-internet.de/zsg/__18.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 18 Zusammenarbeit von Bund und Ländern",
+      "abrufzeit_utc": "2026-12-17T23:27:37+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__18.html",
+      "content_type": "text/html",
+      "sha256": "b3a87e9dbbb9add714c62d3be42b865189bf56f88084fe1fae84c2ce4e06171b",
+      "bytes": 4560,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-08, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C16 und C17: Risikoanalyse, Standards und Rahmenkonzepte.",
+      "fundstellen": [
+        "sop/teil-c/C16_evakuierung-schutzunterbringung-betreuung.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-2",
+      "url": "https://www.gesetze-im-internet.de/zsg/__2.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 2 Auftragsverwaltung",
+      "abrufzeit_utc": "2026-12-17T23:51:29+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__2.html",
+      "content_type": "text/html",
+      "sha256": "76af8f235a6feaf96733dac6db83d8fb6a9b38bfa7b67113a8ec759f28e73f18",
+      "bytes": 4272,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C17: Ausführung durch Länder und Kommunen im Auftrag des Bundes.",
+      "fundstellen": [
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-21",
+      "url": "https://www.gesetze-im-internet.de/zsg/__21.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 21 Planung der gesundheitlichen Versorgung",
+      "abrufzeit_utc": "2026-12-17T23:56:36+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__21.html",
+      "content_type": "text/html",
+      "sha256": "1731f662b9af8f4769347076c897fea3be32227feed98c5b4417904c94e5438b",
+      "bytes": 5662,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-11)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C09: Planung für den Verteidigungsfall; kein Kapazitätsnachweis.",
+      "fundstellen": [
+        "sop/teil-c/C09_medizinische-versorgung-manv.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-23",
+      "url": "https://www.gesetze-im-internet.de/zsg/__23.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 23 Sanitätsmaterialbevorratung",
+      "abrufzeit_utc": "2026-12-17T23:48:28+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__23.html",
+      "content_type": "text/html",
+      "sha256": "020b9a75adf381d12a98e8b6296dac3fb0180d0c93573877119a7996e07f3c62",
+      "bytes": 4503,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-11, IG-2026-W51-12)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C09 und C10: Sanitätsmaterial des Bundes; kein Bestandsnachweis.",
+      "fundstellen": [
+        "sop/teil-c/C09_medizinische-versorgung-manv.md",
+        "sop/teil-c/C10_arzneimittel-medizinisches-material.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ZSKG-6",
+      "url": "https://www.gesetze-im-internet.de/zsg/__6.html",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "Zivilschutz- und Katastrophenhilfegesetz, § 6 Warnung der Bevölkerung",
+      "abrufzeit_utc": "2026-12-17T23:50:56+00:00",
+      "http_status": 200,
+      "end_url": "https://www.gesetze-im-internet.de/zsg/__6.html",
+      "content_type": "text/html",
+      "sha256": "0c74245ca2931f799b063ef9da3d7d138771014091bc961bd700c27d715b6518",
+      "bytes": 4394,
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Normtext am 18.12.2026 per Direktabruf im Volltext gelesen; die in der SOP zitierten Stellen abgeglichen (IG-2026-W51-13, IG-2026-W51-17)",
+      "offene_nachpruefung": "Vor Verwendung im Ereignisfall geltende Fassung und Bezug prüfen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C11 und C17: Warnung im Verteidigungsfall durch die Landesbehörden im Auftrag des Bundes.",
+      "fundstellen": [
+        "sop/teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md",
+        "sop/teil-c/C17_zivile-verteidigung-zivile-folgen.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "GSC-NAGU",
+      "url": "https://www.gsc-europa.eu/system-service-status/nagu-information",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "European GNSS Service Centre: Notice Advisory to Galileo Users (NAGU)",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 18.12.2026 ohne Prüfsumme; Herausgeber und Meldungsarten (einschließlich Zeitdienst) abgeglichen (IG-2026-W51-04)",
+      "offene_nachpruefung": "Volltext mit Prüfsumme nachholen.",
+      "zweck_und_pruefgrenze": "Rechercheeinstieg C03/R5: Systemmeldungen zu Galileo einschließlich Zeitdienst; keine Aussage zur örtlichen Anwendung.",
+      "fundstellen": [
+        "sop/teil-c/C03_weltraumwetter-navigation-zeitreferenz.md"
+      ],
+      "belegt_aktuelles_ereignis": false
+    },
+    {
+      "id": "ICAO-9766",
+      "url": "https://www.icao.int/sites/default/files/METP/Documents/Handbook-on-the-IAVW.Doc-9766.pdf",
+      "pruefdatum": "2026-12-18",
+      "im_basisbestand": false,
+      "titel": "ICAO Doc 9766, Handbook on the International Airways Volcano Watch",
+      "status": "gezielter_inhaltsabgleich",
+      "prueftiefe": "Webabruf am 18.12.2026 ohne Prüfsumme (gespeicherte Kopie, erste rund 100.000 Zeichen); Tabelle 4-4, Abschnitte 4.2.5 und 4.6.1 sowie Teil 2 gezielt abgeglichen (IG-2026-W51-05)",
+      "offene_nachpruefung": "Volltext mit Prüfsumme nachholen.",
+      "zweck_und_pruefgrenze": "Fachgrundlage C04: Farbcode (Tabelle 4-4), Produkte und Zuständigkeitsgebiete der VAAC.",
+      "fundstellen": [
+        "sop/teil-c/C04_vulkanasche.md"
       ],
       "belegt_aktuelles_ereignis": false
     }

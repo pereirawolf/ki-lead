@@ -10,13 +10,50 @@ Dieser Verlauf führt ausschließlich SOP-Änderungen. Änderungen an Kodierleit
 
 | Datei oder Ordner | Fassung | Status |
 |---|---|---|
-| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.30.0 vom 17.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
-| `quellenregister.json` | Stand 17.12.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
-| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.30.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
+| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.31.0 vom 18.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
+| `quellenregister.json` | Stand 18.12.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
+| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.31.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
 | `archiv/SOP-LEAD_Sammelmappe_v2.0.1.md` | 2.0.1 vom 19.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v2.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe_v2.0.md`; SHA-256 `f2ebf614ea54cf977173d0026f2ee2e501467b53646fac2c25b5a089289a9b93`) |
 | `archiv/SOP-LEAD_Sammelmappe_v1.0.1.md` | 1.0.1 vom 17.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v1.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe.md`; SHA-256 `6c4d27a42845758661ae285837585373f8122e5481e4017b61d929dddb4b0626`) |
 
 **Kennungen in älteren Einträgen:** Einträge bis Fassung 2.0.1 nennen die damaligen Nummern („SOP 08“, „N05“); die Zuordnung zu B01–B17 und C01–C17 steht in der Konkordanz der README. Historische Angaben in Meldungen und Review-Dokumenten werden nicht umgeschrieben.
+
+## [3.31.0] – 18.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json` (Konsolidierung von sechs externen KI-Gutachten zu den Inhaltsgerüsten C02–C11 und C13–C18, je Paket GPT-6 und Claude Fable 5.2, Commit `749b610`), vom Herausgeber am 18.12.2026 freigegeben: Leitfassung Claude Fable 5.2, aus GPT-6 nur gezielte Korrekturen; Statuswechsel nach Gegenlesen der tragenden Normen im Volltext; Teil A und README mit Verweis auf den Dateikopf. Umgesetzt IG-2026-W51-01 bis -17; abgelehnt IG-2026-W51-18, -21, -22; zurückgestellt -19, -20, -23. Vorschläge, die PR #208 bereits erledigt hatte, entfallen; alle übrigen sind auf den Stand nach PR #208 übertragen. Zweite Stelle: neue fachliche Inhalte und Statuswechsel; keine Änderung an Kodier- oder Quellenregeln, Kodierleitfaden, Darstellungsdatei oder Schema.
+
+### Geändert – Status und Teil A
+
+- **A.1 Nr. 7 und README:** Die Beispielfassungen werden nicht mehr aufgezählt; maßgeblich ist der Status im Dateikopf (IG-2026-W51-01).
+- **Statuswechsel zur Beispielfassung:** C02, C04, C06–C11 und C13–C18 tragen den Status „Beispielfassung“; C03 und C05 bleiben Inhaltsgerüst, weil tragende Belege fehlen (IG-2026-W51-04, -06).
+
+### Geändert – Bausteine
+
+- **C18 1.2.0 (IG-2026-W51-02):** Prüfpfade nach Lage, Prüfpunkte D1, D3–D5, D7, D8; Fachgrundlagen um UN-BRK Art. 9 Abs. 1 Buchst. b, Resilienzstrategie (Maßnahmen 1.4, 3.13, 4.1) und § 4 BGG ergänzt; Barrierefreiheit als Prüfmaßstab in R3; belegte Vorsorgemaßnahmen sind Befunde (Kodierleitfaden D3). Sendai-Rahmenwerk weiter in den offenen Punkten.
+- **C02 1.3.0 (IG-2026-W51-03):** Fachgrundlagen GeolDG §§ 1, 5 und BBergG § 69; Prüfpfade nach Lage; D3 und D4 getrennt; BBK-Einstieg „Naturgefahren“ unter neuer Adresse; Stolperstelle zu Bodenbewegungsdaten.
+- **C03 1.2.0 (IG-2026-W51-04):** Fachgrundlage EinhZeitG § 6 Abs. 2 Nr. 2; Prüfpfade nach Lage; D1 und D2 getrennt; Galileo-Systemmeldungen (GSC) als Einstieg in R5. Keine Skalentabelle (Linie EG-2026-W51-30); Status bleibt Inhaltsgerüst.
+- **C04 1.3.0 (IG-2026-W51-05):** Tabelle der Farbcodes und Produkte nach ICAO Doc 9766 mit Übergabe zwischen VAAC; Fachgrundlagen ICAO Doc 9766, DWD-Gesetz § 4, Durchführungsverordnung (EU) 2019/123, LuftVG § 26; Prüfpfade; D1–D4 getrennt.
+- **C05 1.2.0 (IG-2026-W51-06):** R7 psychosoziale Notfallversorgung, Personenauskunft und Angehörigeninformation; Fachgrundlage ZSKG § 16; Prüfpfade; D3, D4, D7, D8 getrennt; Stolperstelle zu geänderter Sichtungsangabe. Tabelle der Unfall- und Untersuchungsbegriffe zurückgestellt; Status bleibt Inhaltsgerüst.
+- **C06 1.3.0 (IG-2026-W51-07):** Fachgrundlage Art. 30 GG mit Verweis auf Landesrecht; Prüfpfade; D7 und D8 getrennt; Stolperstelle Verkehrsregelung ≠ Freigabe.
+- **C16 1.4.0 (IG-2026-W51-08):** R7 zur Schutzmaßnahme selbst; Tabelle der Schutzmaßnahmen nach Grundlage und anordnender Stelle; Fachgrundlagen ZSKG §§ 10, 13, 18, Konzeption Zivile Verteidigung 6.6 und 6.7 (Download beim BBK), BBK-Betreuungsmodul; Prüfpfade.
+- **C07 1.5.0 (IG-2026-W51-09):** Fachgrundlagen IfSG §§ 12, 30, IGV-DG § 3, Verordnung (EU) 2022/2371 Art. 19; Prüfpfade; D1, D2, D5 eigene Zeilen; D3 berücksichtigt belegte Vorsorge (Kodierleitfaden D3); Stolperstelle zu Nachmeldungen in R3.
+- **C08 1.4.0 (IG-2026-W51-10):** Tabelle der Seuchenkategorien um Sperrzone (Art. 21 Delegierte Verordnung (EU) 2020/687) und Risikoeinschätzung des FLI ergänzt; Fachgrundlagen TierGesG § 27, TierNebG § 3 und EU-Recht über EUR-Lex; Prüfpfade; D7 und D8 getrennt.
+- **C09 1.4.0 (IG-2026-W51-11):** Fachgrundlagen ZSKG §§ 13, 21, 23 und Konzeption Zivile Verteidigung 6.8; Prüfpfade; D7 und D8 getrennt; Entlastung erst mit gesicherter Anschlussversorgung (R2); D2 mit bestätigter Mindestzahl (Kodierleitfaden, Grundregel 6).
+- **C10 1.5.0 (IG-2026-W51-12):** § 79 Abs. 5 AMG mit zwei getrennten Anlässen; § 52b Abs. 3e AMG statt pauschaler Aussage zur Meldung; Fundstellen § 47 AMG, Verordnung (EU) 2022/123, § 23 ZSKG; Informationspflicht nach Verordnung (EU) 2024/1860 für Medizinprodukte; Prüfpfade; D7 und D8 getrennt.
+- **C11 1.4.0 (IG-2026-W51-13):** Fachgrundlagen TKG §§ 164, 164a, 168, 184–186, NotrufV §§ 3, 4, BDBOSG § 2, ZSKG § 6, BBK zu MoWaS und Cell Broadcast; Tabelle der Warnstufen im Modularen Warnsystem; Absatz „Meldung und Sicherstellung nach dem TKG“; Prüfpfade; D1, D3–D5, D8; Darstellung je Meldungsbereich; Ersatz-Notrufabfragestelle als Stolperstelle in R4.
+- **C13 1.4.0 (IG-2026-W51-14):** Absatz und Tabelle zur staatlichen Sicherung von Verkehrsleistungen; Fachgrundlagen VerkLG §§ 1, 2, 7 und VerkSiG §§ 1, 2; Prüfpfade; D7 und D8 getrennt; Pufferreichweite ist kein D5-Wert (R5).
+- **C14 1.5.0 (IG-2026-W51-15):** Tabelle der amtlichen Feststellungen und Meldungen (ESVG, Lebensmittelrecht) mit Beendigung der Versorgungskrise; Fundstellen ESVG §§ 3, 4, 12, LFGB § 40, Verordnung (EG) Nr. 178/2002; Prüfpfade; D7 und D8 getrennt; Stolperstelle Rückruf bis zur Abgabe.
+- **C15 1.2.0 (IG-2026-W51-16):** Fachgrundlagen WHG § 56, IfSG § 41, KrWG §§ 20, 48, TierNebG § 3, WasSiG §§ 1, 2; Tierkörper nicht pauschal Abfallrecht (§ 2 Abs. 2 Nr. 2 KrWG); Prüfpfade; D7 und D8 getrennt.
+- **C17 1.6.0 (IG-2026-W51-17):** Aufgaben nach RRGV Nr. 18 Abs. 1 und Gliederung der Kapitel 19–23 mit Unterkapiteln; Fundstellen ZSKG §§ 2, 6, 10, 11, 16, 18, WasSiG, VerkSiG und ASG (statt „ArbSiG“) mit Anwendungsvoraussetzung je Gesetz; D3 nach § 2 Abs. 1 ZSKG; Prüfpfade; D1, D2, D4, D5, D7; Darstellung je Meldungsbereich.
+
+### Nicht übernommen
+
+- BKG-Skalentabelle in C03 (IG-2026-W51-18, abgelehnt wie EG-2026-W51-30), „Textmuster“ je Baustein (IG-2026-W51-21) und die Neufassungen bestehender Prüffragen, Tabellen und Prüfpunkte aus GPT-6, soweit sie freigegebene Regeln gestrichen hätten (IG-2026-W51-22).
+- Zurückgestellt: Tabelle der Unfall- und Untersuchungsbegriffe in C05 (IG-2026-W51-19), Sichtungskategorien in C09 (IG-2026-W51-20), Prüfszenarien beider Gutachten als Material für Bewertungsfälle (IG-2026-W51-23).
+
+### Quellenregister
+
+- 64 neue Einträge; Normtexte und BBK-Dokumente per Direktabruf mit Prüfsumme gelesen. Sieben Quellen (EU-Rechtsakte über EUR-Lex, BBK-Leitfaden „Lokale Warnkonzepte“) waren aus der Prüfumgebung nicht abrufbar und sind als `abruf_offen` mit Angabe des externen Gutachtens geführt. S039 durch die neue BBK-Adresse ersetzt; Fundstellen von WASSIG und VERKSIG nachgeführt.
 
 ## [3.30.0] – 17.12.2026
 

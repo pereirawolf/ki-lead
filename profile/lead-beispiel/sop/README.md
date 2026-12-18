@@ -1,6 +1,6 @@
 # SOP-LEAD – Standardvorgehensweisen (Beispielfassung)
 
-Beispielfassung für KI-LEAD · Fassung 3.30.0 vom 17.12.2026 · Änderungen im Änderungsverlauf [`CHANGELOG.md`](CHANGELOG.md)
+Beispielfassung für KI-LEAD · Fassung 3.31.0 vom 18.12.2026 · Änderungen im Änderungsverlauf [`CHANGELOG.md`](CHANGELOG.md)
 
 Die Mappe enthält gemeinsame Regeln (Teil A), je Ereignisart des Katalogs eine Dach-SOP nach dem LEAD-Schema (Teil B) sowie Themen- und Querschnittsbausteine, die unter den bestehenden Ereignisarten verwendet werden (Teil C). Gemeinsame Regeln stehen einmal in Teil A und gelten für jede SOP und jeden Baustein; Teil B und Teil C nennen nur ihre lageartspezifischen Abweichungen, Prüffragen und Stolperstellen. Die Rolle „Koordinierungsstelle“ steht beispielhaft für eine Stelle, die Meldungen mehrerer Stellen zu einem übergreifenden Lagebild zusammenführt.
 
@@ -51,38 +51,38 @@ Jeder Baustein trägt seinen Status im Dateikopf, entweder als ausgearbeitete Be
 | Kennung | Thema | Typ | Datei | Fassung | bisher |
 |---|---|---|---|---|---|
 | C01 | Radiologische / nukleare Lage | Themenbaustein | [`teil-c/C01_radiologische-nukleare-lage.md`](teil-c/C01_radiologische-nukleare-lage.md) | 1.2.3 | N01 |
-| C02 | Massenbewegungen, Bodenversagen und Gebäudeeinsturz | Themenbaustein | [`teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md`](teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md) | 1.2.1 | N09 |
-| C03 | Weltraumwetter und Störungen von Navigation und Zeitreferenz | Themenbaustein | [`teil-c/C03_weltraumwetter-navigation-zeitreferenz.md`](teil-c/C03_weltraumwetter-navigation-zeitreferenz.md) | 1.1.3 | N15 |
-| C04 | Vulkanasche mit Deutschland- oder Versorgungsbezug | Themenbaustein | [`teil-c/C04_vulkanasche.md`](teil-c/C04_vulkanasche.md) | 1.2.0 | N18 |
-| C05 | Großunfall und überörtliche Unfallfolgen | Themenbaustein | [`teil-c/C05_grossunfall-unfallfolgen.md`](teil-c/C05_grossunfall-unfallfolgen.md) | 1.1.1 | N16 |
-| C06 | Kampfmittelfund mit Räumung oder Versorgungsauswirkung | Themenbaustein | [`teil-c/C06_kampfmittelfund.md`](teil-c/C06_kampfmittelfund.md) | 1.2.1 | N17 |
+| C02 | Massenbewegungen, Bodenversagen und Gebäudeeinsturz | Themenbaustein | [`teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md`](teil-c/C02_massenbewegungen-bodenversagen-gebaeudeeinsturz.md) | 1.3.0 | N09 |
+| C03 | Weltraumwetter und Störungen von Navigation und Zeitreferenz | Themenbaustein | [`teil-c/C03_weltraumwetter-navigation-zeitreferenz.md`](teil-c/C03_weltraumwetter-navigation-zeitreferenz.md) | 1.2.0 | N15 |
+| C04 | Vulkanasche mit Deutschland- oder Versorgungsbezug | Themenbaustein | [`teil-c/C04_vulkanasche.md`](teil-c/C04_vulkanasche.md) | 1.3.0 | N18 |
+| C05 | Großunfall und überörtliche Unfallfolgen | Themenbaustein | [`teil-c/C05_grossunfall-unfallfolgen.md`](teil-c/C05_grossunfall-unfallfolgen.md) | 1.2.0 | N16 |
+| C06 | Kampfmittelfund mit Räumung oder Versorgungsauswirkung | Themenbaustein | [`teil-c/C06_kampfmittelfund.md`](teil-c/C06_kampfmittelfund.md) | 1.3.0 | N17 |
 
 **Leseblock: Gesundheit und medizinische Versorgung**
 
 | Kennung | Thema | Typ | Datei | Fassung | bisher |
 |---|---|---|---|---|---|
-| C07 | Infektionslagen – Auslandsausbruch und lokale Häufung | Themenbaustein | [`teil-c/C07_infektionslagen.md`](teil-c/C07_infektionslagen.md) | 1.4.0 | N11 |
-| C08 | Tierseuchen und zoonotische Expositionslagen | Themenbaustein | [`teil-c/C08_tierseuchen-zoonotische-expositionslagen.md`](teil-c/C08_tierseuchen-zoonotische-expositionslagen.md) | 1.3.0 | N10 |
-| C09 | Medizinische und pflegerische Versorgungslage und MANV-Folgen | Themenbaustein | [`teil-c/C09_medizinische-versorgung-manv.md`](teil-c/C09_medizinische-versorgung-manv.md) | 1.3.1 | N04 |
-| C10 | Arzneimittel und kritisches medizinisches Material | Themenbaustein | [`teil-c/C10_arzneimittel-medizinisches-material.md`](teil-c/C10_arzneimittel-medizinisches-material.md) | 1.4.0 | N12 |
+| C07 | Infektionslagen – Auslandsausbruch und lokale Häufung | Themenbaustein | [`teil-c/C07_infektionslagen.md`](teil-c/C07_infektionslagen.md) | 1.5.0 | N11 |
+| C08 | Tierseuchen und zoonotische Expositionslagen | Themenbaustein | [`teil-c/C08_tierseuchen-zoonotische-expositionslagen.md`](teil-c/C08_tierseuchen-zoonotische-expositionslagen.md) | 1.4.0 | N10 |
+| C09 | Medizinische und pflegerische Versorgungslage und MANV-Folgen | Themenbaustein | [`teil-c/C09_medizinische-versorgung-manv.md`](teil-c/C09_medizinische-versorgung-manv.md) | 1.4.0 | N04 |
+| C10 | Arzneimittel und kritisches medizinisches Material | Themenbaustein | [`teil-c/C10_arzneimittel-medizinisches-material.md`](teil-c/C10_arzneimittel-medizinisches-material.md) | 1.5.0 | N12 |
 
 **Leseblock: Versorgung, Kommunikation und Logistik**
 
 | Kennung | Thema | Typ | Datei | Fassung | bisher |
 |---|---|---|---|---|---|
-| C11 | Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit | Themenbaustein | [`teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md`](teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md) | 1.3.0 | N02 |
+| C11 | Telekommunikation, Notruf, BOS-Kommunikation und Warnfähigkeit | Themenbaustein | [`teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md`](teil-c/C11_telekommunikation-notruf-bos-warnfaehigkeit.md) | 1.4.0 | N02 |
 | C12 | Kraftstoff- und Wärmeversorgung | Themenbaustein | [`teil-c/C12_kraftstoff-waerme.md`](teil-c/C12_kraftstoff-waerme.md) | 1.3.0 | N05 |
-| C13 | Verkehr, Transport und kritische Logistik | Themenbaustein | [`teil-c/C13_verkehr-transport-logistik.md`](teil-c/C13_verkehr-transport-logistik.md) | 1.3.1 | N06 |
-| C14 | Lebensmittelversorgung | Themenbaustein | [`teil-c/C14_lebensmittelversorgung.md`](teil-c/C14_lebensmittelversorgung.md) | 1.4.0 | N07 |
-| C15 | Abwasser, Sanitärhygiene und kritische Entsorgung | Themenbaustein | [`teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md`](teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md) | 1.1.3 | N08 |
+| C13 | Verkehr, Transport und kritische Logistik | Themenbaustein | [`teil-c/C13_verkehr-transport-logistik.md`](teil-c/C13_verkehr-transport-logistik.md) | 1.4.0 | N06 |
+| C14 | Lebensmittelversorgung | Themenbaustein | [`teil-c/C14_lebensmittelversorgung.md`](teil-c/C14_lebensmittelversorgung.md) | 1.5.0 | N07 |
+| C15 | Abwasser, Sanitärhygiene und kritische Entsorgung | Themenbaustein | [`teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md`](teil-c/C15_abwasser-sanitaerhygiene-entsorgung.md) | 1.2.0 | N08 |
 
 **Leseblock: Lageübergreifende Querschnitte**
 
 | Kennung | Thema | Typ | Datei | Fassung | bisher |
 |---|---|---|---|---|---|
-| C16 | Evakuierung, Schutzunterbringung und Betreuung | Querschnittsbaustein | [`teil-c/C16_evakuierung-schutzunterbringung-betreuung.md`](teil-c/C16_evakuierung-schutzunterbringung-betreuung.md) | 1.3.0 | N03 |
-| C17 | Zivile Verteidigung – zivile Schutz- und Versorgungsfolgen | Querschnittsbaustein | [`teil-c/C17_zivile-verteidigung-zivile-folgen.md`](teil-c/C17_zivile-verteidigung-zivile-folgen.md) | 1.5.0 | N13 |
-| C18 | Besondere Belange und Schutzbedarfe von Menschen (vulnerable Gruppen) | Querschnittsbaustein | [`teil-c/C18_besondere-belange-schutzbedarfe.md`](teil-c/C18_besondere-belange-schutzbedarfe.md) | 1.1.0 | – |
+| C16 | Evakuierung, Schutzunterbringung und Betreuung | Querschnittsbaustein | [`teil-c/C16_evakuierung-schutzunterbringung-betreuung.md`](teil-c/C16_evakuierung-schutzunterbringung-betreuung.md) | 1.4.0 | N03 |
+| C17 | Zivile Verteidigung – zivile Schutz- und Versorgungsfolgen | Querschnittsbaustein | [`teil-c/C17_zivile-verteidigung-zivile-folgen.md`](teil-c/C17_zivile-verteidigung-zivile-folgen.md) | 1.6.0 | N13 |
+| C18 | Besondere Belange und Schutzbedarfe von Menschen (vulnerable Gruppen) | Querschnittsbaustein | [`teil-c/C18_besondere-belange-schutzbedarfe.md`](teil-c/C18_besondere-belange-schutzbedarfe.md) | 1.2.0 | – |
 
 Mehrfachlagen und gemeinsame Engpassressourcen (Review-Kennung N14) sowie Notbetrieb und Kalibrierung (P01, P02) sind Redaktionsregeln in Teil A (A.7.4, A.7.5, A.10.3), keine Bausteine; deshalb gab es bis Fassung 2.0.1 keinen Baustein N14, und die Lücke wird nicht durch einen weiteren Baustein gefüllt.
 
