@@ -12,12 +12,13 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie", "KRITIS-Ausfall"]
 art_hinweis: "„Gesundheitliche Lage / Epidemie“ mit ausdrücklich benanntem Tiergesundheits- bzw. Zoonosebezug, auch ohne Humanerkrankung; „KRITIS-Ausfall“ nur bei belegtem eigenständigem Funktionsausfall"
 anschluss: "B11; C07 bei humaner Infektionslage, C09/C10 bei medizinischen Folgen, C13 Transport, C14 Lebensmittelversorgung, C15 bei Sanitär- oder Entsorgungsfolgen"
 zweck: "Getrennte Erfassung von veterinärfachlicher Lage, humaner Exposition, Kapazitätsbindung und Versorgungsfolgen."
-version: "1.3.0"
-status: "Inhaltsgerüst – vor Verwendung Quellen, Fachzuständigkeit und organisationsspezifische Verfahren konkretisieren"
-stand: "17.12.2026"
+version: "1.4.0"
+status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
+stand: "18.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
+quellen_geprueft_am: "18.12.2026 – TierGesG § 27 und TierNebG § 3 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-10); Verordnung (EU) 2016/429 Art. 9 und Delegierte Verordnung (EU) 2020/687 Art. 21 nur nach externem Gutachten, amtlicher Volltext nicht abgerufen; zur Durchführungsverordnung (EU) 2018/1882 siehe Quellenregister (EG-2026-W51-29); Anhänge, Landesrecht und Arbeitsschutzregeln nicht geprüft"
 naechste_pruefung_faellig: "31.03.2027"
-pruefausloeser: "Änderung der Durchführungsverordnung (EU) 2018/1882 oder der Verordnung (EU) 2016/429; Rückblick nach A.8.3"
+pruefausloeser: "Änderung von TierGesG § 27, TierNebG § 3, der Verordnung (EU) 2016/429, der Durchführungsverordnung (EU) 2018/1882 oder der Delegierten Verordnung (EU) 2020/687; geänderte Form der Risikoeinschätzung des FLI; Rückblick nach A.8.3; Änderung von Kodierleitfaden, Darstellungsdatei oder Schema"
 bisherige_kennung: "N10"
 bisherige_ids: ["baustein-n10"]
 ```
@@ -43,8 +44,10 @@ bisherige_ids: ["baustein-n10"]
 | C | Gelistete Seuche, die für einige Mitgliedstaaten von Belang ist; Maßnahmen gegen die Ausbreitung in seuchenfreie Gebiete oder Gebiete mit Tilgungsprogramm | Status des betroffenen Gebiets mit Stelle und Stand nennen; kein Schluss auf das Bundesgebiet. |
 | D | Maßnahmen gegen die Ausbreitung beim Eingang in die Union oder bei Verbringungen zwischen Mitgliedstaaten | Verbringungsbeschränkungen sind keine Versorgungslücke (Absatz „Maßnahmenraum und Versorgung“, C14). |
 | E | Überwachung innerhalb der Union | Überwachungs- und Meldestatus; für sich kein Befassungsanlass. |
+| Sperrzone aus Schutz- und Überwachungszone, bei Bedarf weitere Sperrzonen (Art. 21 Delegierte Verordnung (EU) 2020/687) | Von der zuständigen Behörde unverzüglich nach amtlicher Bestätigung eines Ausbruchs einer Seuche der Kategorie A festgelegt; Mindestradien im Anhang der Verordnung | Maßnahmengebiet, kein Ausbruchsgebiet und keine Bevölkerungsbetroffenheit (R3, D1). Gebiet und Geltung aus der Allgemeinverfügung übernehmen, keinen Radius selbst ansetzen. |
+| Risikoeinschätzung des Friedrich-Loeffler-Instituts (§ 27 Abs. 2 TierGesG) | Fachbewertung der Bundesoberbehörde mit Datum | Keine Rechtsstufe und kein Radarwert (R1); eine erwartete Zunahme begründet Vorbereitungsfragen, keine Ist-Werte (R4). |
 
-Die Kategorien dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen; sie sagen nichts über das zoonotische Potenzial.
+Kategorien, Zonen und Einschätzungen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennungen; sie sagen nichts über das zoonotische Potenzial.
 
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
@@ -63,6 +66,18 @@ Die Kategorien dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Ken
 
 **Maßnahmenraum und Versorgung:** Fachliche Risikobewertung, amtliche Feststellung, geltende Gebiets- oder Betriebsmaßnahme und tatsächlich wirksame Einschränkung mit zuständiger Stelle, Gebiet, Stand und Gültigkeit auseinanderhalten. Eine Ausbruchskarte ersetzt keine aktuelle Allgemeinverfügung; eine Restriktionszone belegt weder Infektion aller Tiere noch Exposition aller Menschen. Verbringungs-, Handels- oder Betriebsbeschränkungen sind nicht automatisch Lebensmittelknappheit oder unsichere Ware; den Weg über Verarbeitung, Transport und Ersatz bis zum betroffenen Bedarf nach C14 prüfen. Fehlendes zoonotisches Potenzial sagt nichts über Verbringungsregeln oder Bekämpfungspflichten. Rechtsfolgen und Ausnahmen nur nach aktueller zuständiger Quelle; wirtschaftliche Verluste getrennt, nicht als Ersatzmaß für D2 oder D6.
 
+**Prüfpfade nach Lage** (kombinierbar, keine Eskalationsstufen):
+
+| Lage | Schwerpunkt | Stolperstelle |
+|---|---|---|
+| Ausbrüche in Tierbeständen mit Sperrzonen | R1, R3, R4, R6 | Sperrzone ≠ Ausbruchsgebiet; Tierzahlen sind kein D2. Humanrisiko getrennt nach Fachbewertung. |
+| Nicht zoonotische Seuche mit hohem Bekämpfungs- und Beseitigungsbedarf | R4, R3, R5 | Fehlendes Humanrisiko schließt Bevölkerungsschutzrelevanz nicht aus; gebundene Kräfte nach A.7.4. Wirtschaftlicher Verlust ≠ Versorgungsausfall. |
+| Berufliche Exposition bei der Bekämpfung, keine Erkrankung | R2, Absätze „Humaner Prüfpfad“ und „Schutz und Einsetzbarkeit von Personal“ | Exposition ≠ Fall; Personen unter Beobachtung sind nicht allein deshalb direkt betroffen (D2). |
+| Bestätigter Humanfall einer Zoonose | R2, dann C07 und B11 | Der humane Teil geht an C07; der veterinäre Teil bleibt hier. Ein Sachverhalt, keine doppelte Zählung. |
+| Engpass bei der Tierkörperbeseitigung | R4, R6 mit C15 | Abgeholt ≠ beseitigt; reguläre Abfallentsorgung ist ohne Fachbeleg kein Ersatz. |
+| Ausbruch im grenznahen Ausland | R1, R3 mit A.1 Nr. 6 | Eine deutsche Zone belegt keine deutschen Fälle; ausländische Zahlen nicht übertragen. |
+| Fachbehörde erwartet eine Zunahme | R1, R4; frühe Befassung (A.1 Nr. 1) | Risikoeinschätzung ist Fachbewertung, kein Radarwert. Die Tendenz stützt sich auf eine Prognose der Fachbehörde für das Zeitfenster, bei Folgesachverhalten nur mit belegter Kopplung (Kodierleitfaden, Abschnitt 4). |
+
 ### 3. Auswertung: Prüfpunkte
 
 - **D1:** Belegter Wirkungsraum der für den Bevölkerungsschutz bewerteten Lage, etwa der tatsächlichen Schutz-, Unterstützungs- oder Versorgungswirkung. Seuchenverbreitung und Maßnahmengebiet als Sachverhalt darstellen, nicht in Bevölkerungsbetroffenheit umdeuten.
@@ -71,7 +86,8 @@ Die Kategorien dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Ken
 - **D4:** Herkunft tatsächlich eingesetzter ereignisbezogener externer Unterstützung; Bedarf, Bereitschaft, Zusage oder regulärer Dienstvertrag reichen nicht.
 - **D5:** Belastbare Restdauer bis zum gewählten Ziel (Fachklärung, aufgehobene Maßnahme, gesicherter Beseitigungs- oder Versorgungspfad, Entlastung gebundener Fähigkeiten); Aufhebungsbedingungen und Prognose unterscheiden.
 - **D6:** Konkrete Kopplung an Behandlung oder Pflege, Beseitigung, Transport, Lebensmittelversorgung oder eine andere kritische Funktion; wirtschaftlicher Verlust und Tierzahl legen keine Stufe fest.
-- **D7/D8:** Entscheidungsrelevante Lücken und beobachtete Veränderung nach Abgleich von Population, Meldeweise, Gebiet und Datenstand; mehr Proben, Nachmeldungen oder geänderte Zählweise belegen allein keine Ausbreitung.
+- **D7:** Entscheidungsrelevante Lücken der befassten Stellen nach Abgleich von Population, Meldeweise, Gebiet und Datenstand; unterschiedliche Meldesysteme oder Karten sind vor diesem Abgleich kein Widerspruch (Kodierleitfaden D7).
+- **D8:** Beobachtete Veränderung der für den Bevölkerungsschutz bewerteten Lage im Bezugszeitraum; mehr Proben, Nachmeldungen oder geänderte Zählweise belegen allein keine Ausbreitung, eine erwartete Zunahme ist kein Umschlag (Kodierleitfaden D8).
 
 **Beurteilung/Tendenz:** Veterinäre Schwere, Humanrisiko, Kapazitäts- und Versorgungsfolgen und gegenwärtige Bevölkerungsschutzrelevanz getrennt begründen. Fehlende Humanerkrankung schließt erhebliche Unterstützungsfolgen nicht aus; viele Tierausbrüche begründen keine hohe Humangefährdung in Deutschland. Auslandsgeschehen und deutscher Bezug nach A.1 Nr. 6 und B11 trennen.
 
@@ -87,6 +103,10 @@ Nach B11. „Lage & Ereignis“: veterinärer Befund nach Population, Raum, Stat
 
 **Fachgrundlagen** (A.6; sie bestätigen kein aktuelles Ereignis und werden im Quellenverzeichnis der Meldung nur geführt, wenn eine Aussage darauf beruht):
 
-- Verordnung (EU) 2016/429 (Tiergesundheitsrecht), Art. 9, und [Durchführungsverordnung (EU) 2018/1882](https://eur-lex.europa.eu/eli/reg_impl/2018/1882) (Kategorien gelisteter Seuchen, in der jeweils geltenden Fassung) – tragen die Tabelle der Seuchenkategorien. Sperrzonen und Bekämpfungsmaßnahmen im Einzelnen (Delegierte Verordnung (EU) 2020/687, Tiergesundheitsgesetz) vor Verwendung am Normtext prüfen (A.6).
+- EU-Tiergesundheitsrecht: [Verordnung (EU) 2016/429](https://eur-lex.europa.eu/eli/reg/2016/429/oj), Art. 9 (Seuchenbekämpfungsvorschriften für die Kategorien gelisteter Seuchen), [Durchführungsverordnung (EU) 2018/1882](https://eur-lex.europa.eu/eli/reg_impl/2018/1882) (Zuordnung der gelisteten Seuchen zu den Kategorien, in der jeweils geltenden Fassung) und [Delegierte Verordnung (EU) 2020/687](https://eur-lex.europa.eu/eli/reg_del/2020/687/oj), Art. 21 (Sperrzone) – tragen die Tabelle in Abschnitt 2 und R3. Grenze: Kategorie und Zone beschreiben Bekämpfungspflichten und Maßnahmengebiete, nicht Humanrisiko, Betroffenheit oder Versorgungsfolgen; Mindestradien und die Zuordnung einzelner Seuchen stehen in den Anhängen und werden aus der geltenden Fassung oder der Angabe der Veterinärbehörde übernommen.
+- TierGesG: [§ 27 Tiergesundheitsgesetz](https://www.gesetze-im-internet.de/tiergesg/__27.html) (Bundesgesetz; Abs. 2 Risikobewertungen und Beobachtung der Tiergesundheitslage durch das Friedrich-Loeffler-Institut, Abs. 6 Beratung der Landesbehörden auf Anfrage, Abs. 9 Anwendung „Tierseuchennachrichten“). Trägt C08/R1 und die Tabelle in Abschnitt 2. Grenze: Das Institut bewertet und berät; Feststellung und Bekämpfung liegen bei den zuständigen Behörden der Länder (A.1 Nr. 8).
+- TierNebG: [§ 3 Tierische Nebenprodukte-Beseitigungsgesetz](https://www.gesetze-im-internet.de/tiernebg/__3.html) (Bundesgesetz; Beseitigungspflicht der zuständigen Behörde für Material der Kategorien 1 und 2, Übertragung auf Anlagenbetreiber möglich). Trägt C08/R4 und den Absatz „Unterstützungs- und Beseitigungspfad“. Grenze: Die zuständige Behörde und die Kapazität nennt die Norm nicht; beides fallbezogen belegen.
 
-**Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden. Pflegefunktion, Meldewege, die Schnittstelle zwischen Veterinär-, Gesundheits- und Arbeitsschutzbehörden und Prüfanlässe organisationsspezifisch festlegen. Übungsfälle zu nicht zoonotischer Seuche mit Kapazitätsbedarf, beruflicher Exposition ohne Erkrankung, bestätigtem Humanfall und längerem Beseitigungs- oder Versorgungsnachlauf.
+Zuständigkeit und Anordnungsform der Veterinärbehörden richten sich nach Landesrecht (A.1 Nr. 8). Arbeitsschutzregeln und technische Vorgaben zur Bekämpfung sind keine Fachgrundlage.
+
+**Offene Punkte:** Öffentliche Tierseucheninformation und zugangsbeschränkte Meldesysteme mit Abdeckung, Definition und Datenstand unterscheiden. Die EU-Rechtsakte (Art. 9 VO (EU) 2016/429, Art. 21 und Anhang DelVO (EU) 2020/687) im amtlichen Volltext abgleichen (A.6). Pflegefunktion, Meldewege, die Schnittstelle zwischen Veterinär-, Gesundheits- und Arbeitsschutzbehörden und Prüfanlässe organisationsspezifisch festlegen. Übungsfälle zu nicht zoonotischer Seuche mit Kapazitätsbedarf, beruflicher Exposition ohne Erkrankung, bestätigtem Humanfall und längerem Beseitigungs- oder Versorgungsnachlauf.
