@@ -23,9 +23,17 @@ const einbindungen = dateien.flatMap((datei) =>
 );
 
 describe("GitHub Actions", () => {
-  it("TP-2026-W44-36: die Workflows binden Actions ein (Wächter gegen eine leere Prüfung; seit 0.6.17 mit „Betreiberbuild“, seit 10.11.2026 mit dem Job „browser“, seit 17.12.2026 mit „SOP-Fassungen sichern“, seit 18.12.2026 mit „Repository sichern“)", () => {
-    expect(dateien).toEqual(["betreiberbuild.yml", "mistral-probe.yml", "pages.yml", "release.yml", "sicherung.yml", "sop-fassungen.yml"]);
-    expect(einbindungen.length).toBe(24);
+  it("TP-2026-W44-36: die Workflows binden Actions ein (Wächter gegen eine leere Prüfung; seit 0.6.17 mit „Betreiberbuild“, seit 10.11.2026 mit dem Job „browser“, seit 17.12.2026 mit „SOP-Fassungen sichern“, seit 18.12.2026 mit „Repository sichern“, seit 20.12.2026 mit „iOS für TestFlight“)", () => {
+    expect(dateien).toEqual([
+      "betreiberbuild.yml",
+      "ios-testflight.yml",
+      "mistral-probe.yml",
+      "pages.yml",
+      "release.yml",
+      "sicherung.yml",
+      "sop-fassungen.yml",
+    ]);
+    expect(einbindungen.length).toBe(26);
   });
 
   it("TP-2026-W44-51: der Betreiberbuild startet nur von Hand, liest nur und veröffentlicht nichts", () => {
@@ -38,6 +46,21 @@ describe("GitHub Actions", () => {
     expect(text).not.toMatch(/^\s+(push|pull_request|schedule|release):/m);
     expect(text).toMatch(/^permissions:\n  contents: read\n/m);
     expect(text).not.toMatch(/deploy-pages|upload-pages-artifact|softprops|zenodo|npm sbom|npm publish/i);
+  });
+
+  it("iOS für TestFlight (20.12.2026): startet nur von Hand, liest nur, nur im Hauptrepository, Schlüssel nur aus Secrets und nach dem Lauf entfernt", () => {
+    const text = readFileSync(`${WORKFLOWS}/ios-testflight.yml`, "utf-8")
+      .split(/\r?\n/)
+      .filter((z) => !/^\s*#/.test(z))
+      .join("\n");
+    expect(text).toMatch(/^on:\n  workflow_dispatch:\n/m);
+    expect(text).not.toMatch(/^\s+(push|pull_request|pull_request_target|schedule|release):/m);
+    expect(text).toMatch(/^permissions:\n  contents: read\n/m);
+    expect(text).toMatch(/^ {4}if: github\.repository == 'pereirawolf\/ki-lead'$/m);
+    expect(text).toMatch(/^ {4}environment: testflight$/m);
+    expect(text).toContain("ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}");
+    expect(text).toMatch(/- name: Schlüssel entfernen\n\s+if: always\(\)\n\s+run: rm -rf "\$RUNNER_TEMP\/asc"/);
+    expect(text).not.toMatch(/upload-artifact|deploy-pages|npm publish|gh release/);
   });
 
   it.each(einbindungen.map((e) => [`${e.datei}:${e.nr}`, e.zeile] as const))(

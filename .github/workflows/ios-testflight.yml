@@ -1,0 +1,116 @@
+# iOS-App für TestFlight (M5): baut KI-LEAD für iPhone und iPad auf einem macOS-Runner, signiert über den
+# API-Schlüssel von App Store Connect (automatische Signierung in der Cloud, ohne Zertifikat im Repository) und lädt
+# den Build zu TestFlight hoch. Kein Mac nötig. Verteilung nur an eingeladene Testerinnen und Tester, nicht im App Store.
+#
+# Start nur von Hand: „Actions“ → „iOS für TestFlight“ → „Run workflow“. Einrichtung einmalig (Apple-Konto, App in
+# App Store Connect, Secrets in der Umgebung „testflight“): docs/NATIV.md, Abschnitt „TestFlight ohne Mac“.
+# Buildnummer: aus der Version (0.9.14 → 914) mit der Laufnummer dahinter (914.7), damit jeder Upload neu ist.
+# Kein Release, kein Tag, keine Veröffentlichung im App Store; der Schlüssel liegt nur während des Laufs im Runner.
+name: iOS für TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      nur_intern:
+        description: "Nur für interne Tester (Mitglieder des App-Store-Connect-Teams), ohne Beta-Prüfung durch Apple"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    if: github.repository == 'pereirawolf/ki-lead'
+    runs-on: macos-26
+    environment: testflight
+    timeout-minutes: 45
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Zugangsdaten vorhanden
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          fehlt=""
+          for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do [ -n "${!n}" ] || fehlt="$fehlt $n"; done
+          if [ -n "$fehlt" ]; then echo "::error::Secrets fehlen in der Umgebung „testflight“:$fehlt (docs/NATIV.md)"; exit 1; fi
+      - run: npm ci
+      - run: npx vitest run tests/nativ
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Version und Buildnummer
+        run: |
+          version=$(node -p "require('./package.json').version")
+          build=$(node -p "const [a,b,c]=require('./package.json').version.split('.').map(Number); a*10000+b*100+c")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "BUILD=$build.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          xcodebuild -version
+          xcodebuild -list -project ios/App/App.xcodeproj
+      - name: API-Schlüssel ablegen
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+      - name: Archivieren
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/KI-LEAD.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD"
+      - name: Zu TestFlight hochladen
+        env:
+          NUR_INTERN: ${{ inputs.nur_intern }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>testFlightInternalTestingOnly</key><$NUR_INTERN/>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/KI-LEAD.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
+      - name: Zusammenfassung
+        env:
+          NUR_INTERN: ${{ inputs.nur_intern }}
+        run: |
+          {
+            echo "## KI-LEAD $VERSION ($BUILD) an TestFlight übergeben"
+            echo ""
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Nur interne Tester: $NUR_INTERN"
+            echo "- Nach der Verarbeitung bei Apple (meist 5–30 Minuten) erscheint der Build in App Store Connect → TestFlight."
+          } >> "$GITHUB_STEP_SUMMARY"
