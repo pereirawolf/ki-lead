@@ -11,11 +11,17 @@ import type { Rolle } from "./einstellungen";
 export const MODELL_NAMEN: Record<string, string> = {
   "claude-haiku-5-5": "Haiku 5.5",
   "claude-sonnet-5-5": "Sonnet 5.5",
+  "claude-sonnet-5-6": "Sonnet 5.6",
   "claude-opus-5-5": "Opus 5.5",
+  "claude-opus-5-6": "Opus 5.6",
   "claude-fable-5-1": "Fable 5.1",
+  "claude-fable-5-2": "Fable 5.2",
   "gpt-6-luna": "GPT-6 Luna",
+  "gpt-6.1-terra": "GPT-6.1 Terra",
   "gpt-6.1-sol": "GPT-6.1 Sol",
+  "gpt-6.2-sol": "GPT-6.2 Sol",
   "gpt-6-astra": "GPT-6 Astra",
+  "gpt-6.3-astra": "GPT-6.3 Astra",
   "mistral-small-2603": "Mistral Small 4",
   "mistral-medium-3-5": "Mistral Medium 3.5",
   "mistral-large-4": "Mistral Large 4",
@@ -28,6 +34,26 @@ export const MODELL_NAMEN: Record<string, string> = {
 export function modellName(modell: string): string {
   if (modell.startsWith(OLLAMA_PRAEFIX)) return `${modell.slice(OLLAMA_PRAEFIX.length)} (lokal)`;
   return MODELL_NAMEN[modell] || modell;
+}
+
+/**
+ * Vom Anbieter abgekündigte Modelle (seit 0.9.15): Tag der Abschaltung und Ersatz laut Anbieter. Sie bleiben bis dahin
+ * wählbar und tragen in der Auswahl einen Hinweis. Quelle: https://docs.mistral.ai/models/overview, abgerufen 22.12.2026.
+ */
+export const ABKUENDIGUNGEN: Record<string, { abschaltung: string; ersatz: string }> = {
+  "mistral-medium-3-5": { abschaltung: "30.04.2027", ersatz: "mistral-large-4" },
+};
+
+/** Kurzform für Auswahllisten, z. B. „Abschaltung 30.04.2027“; leer ohne Abkündigung */
+export function abkuendigungKurz(modell: string): string {
+  const a = ABKUENDIGUNGEN[modell];
+  return a ? `Abschaltung ${a.abschaltung}` : "";
+}
+
+/** Hinweis als Satz; leer ohne Abkündigung */
+export function abkuendigungSatz(modell: string): string {
+  const a = ABKUENDIGUNGEN[modell];
+  return a ? `${modellName(modell)} ist abgekündigt: Abschaltung laut Anbieter am ${a.abschaltung}, als Ersatz nennt er ${modellName(a.ersatz)}.` : "";
 }
 
 /** „keine“ seit 0.6.3 für lokale Modelle ohne Kosten beim Anbieter */

@@ -67,9 +67,18 @@ export const APP_MODELLE: Record<Rolle, string> = {
   kurzfassung: "claude-sonnet-5-5",
 };
 
+/**
+ * Wählbare Modelle je Anbieter. Seit 0.9.15 (Freigabe des Herausgebers vom 22.12.2026) mit den Nachfolgern Sonnet 5.6,
+ * Opus 5.6, Fable 5.2, gpt-6.2-sol und gpt-6.3-astra sowie gpt-6.1-terra. Die bisherigen Modelle bleiben wählbar, damit
+ * frühere Läufe vergleichbar sind. Die neuen Modelle sind in KI-LEAD nicht erprobt; Standard-Profile, Mix-Profile und
+ * Vorgabe der App ändern sich dadurch nicht.
+ */
 export const MODELL_GRUPPEN: { anbieter: string; modelle: string[] }[] = [
-  { anbieter: "Anthropic", modelle: ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1"] },
-  { anbieter: "OpenAI", modelle: ["gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"] },
+  {
+    anbieter: "Anthropic",
+    modelle: ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-sonnet-5-6", "claude-opus-5-5", "claude-opus-5-6", "claude-fable-5-1", "claude-fable-5-2"],
+  },
+  { anbieter: "OpenAI", modelle: ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.3-astra"] },
   { anbieter: "Mistral", modelle: ["mistral-small-2603", "mistral-medium-3-5", "mistral-large-4"] },
 ];
 
@@ -531,9 +540,10 @@ export function orientierungJeSachverhalt(e: Partial<Pick<Einstellungen, "orient
 /**
  * Modelle, die eine Websuche nicht erzwingen lassen (seit 0.6.0, KP-2026-W44-05). Anthropic: Opus 5.5, Sonnet 5.5,
  * Fable 5.1 und Mythos 5.1 lehnen erzwungene Werkzeugnutzung mit Fehler 400 ab (Anthropic, „Building with extended
- * thinking“, abgerufen 26.10.2026). OpenAI und Mistral: nicht belegt erprobt, daher nicht erzwungen.
+ * thinking“, abgerufen 26.10.2026), ebenso Opus 5.6, Sonnet 5.6, Fable 5.2 und Mythos 5.2 („Define tools“, abgerufen
+ * 22.12.2026; seit 0.9.15). OpenAI und Mistral: nicht belegt erprobt, daher nicht erzwungen.
  */
-const OHNE_ERZWUNGENE_SUCHE = /^claude-(opus-5-5|sonnet-5-5|fable-5-1|mythos-5-1)/;
+const OHNE_ERZWUNGENE_SUCHE = /^claude-((opus|sonnet)-5-[56]|(fable|mythos)-5-[12])/;
 
 /** Ob die App die Websuche bei diesem Modell erzwingen kann; sonst entscheidet das Modell, und die App zählt nach */
 export function sucheErzwingbar(modell: string): boolean {

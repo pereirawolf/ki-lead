@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Kasten „Entstehung“ im Schritt „Prüfen und Exportieren“ (seit 0.9.15): LEAD-Meldung-v2 führt das Werkzeug als Objekt
-// und Modelle, SOP und Kodierleitfaden an anderer Stelle als v1. Bis 0.9.14 brach die Ansicht nach jeder KI-Erfassung
+// Kasten „Entstehung“ im Schritt „Prüfen und Exportieren“ (seit 0.9.16): LEAD-Meldung-v2 führt das Werkzeug als Objekt
+// und Modelle, SOP und Kodierleitfaden an anderer Stelle als v1. Bis 0.9.15 brach die Ansicht nach jeder KI-Erfassung
 // ab, weil das Objekt als Text ausgegeben wurde; die Beispielmeldungen führen kein Werkzeug und fielen nicht auf.
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import React from "react";

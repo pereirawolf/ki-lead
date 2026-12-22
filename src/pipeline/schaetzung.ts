@@ -156,7 +156,9 @@ export const MESSWERTE: Record<string, Messwert> = {
   "erfassung|mistral-medium-3-5|high": { sekunden: [90, 360], usd: [0.2, 0.65], vorlaeufig: true },
   // Vergleichslauf Ilka, EU-Endpunkt: 165–213 s, 0,12–0,18 USD, 18 047–24 852 Ausgabetoken, zum Teil mit gelesenen
   // Cache-Token (Läufe 20261024-225845-7ngp, -230206-jlcg, -230531-dh4z)
-  "verdichtung|mistral-large-4|high": { sekunden: [150, 270], usd: [0.1, 0.25] },
+  // Seit 0.9.15 auf den gesenkten Listenpreis umgerechnet (0,70/2,10 statt 1,36/4,18 USD, Faktor 0,50–0,52): 0,061–0,092 USD,
+  // Spanne nach der Regel oben 0,06–0,15 statt 0,10–0,25 USD; die Dauer bleibt
+  "verdichtung|mistral-large-4|high": { sekunden: [150, 270], usd: [0.06, 0.15] },
 };
 
 const STUFEN: Aufwand[] = ["low", "medium", "high", "xhigh", "max"];

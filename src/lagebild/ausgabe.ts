@@ -124,8 +124,8 @@ export function sopNachweis(entstehung: unknown): string {
 }
 
 /**
- * Entstehung als Zeilen für den Prüfschritt, immer als Text (seit 0.9.15): v1 mit Texten auf oberster Ebene,
- * LEAD-Meldung-v2 mit Werkzeug als Objekt, Modellen je Stufe und Kodierleitfaden unter `regelwerk`. Bis 0.9.14 gab der
+ * Entstehung als Zeilen für den Prüfschritt, immer als Text (seit 0.9.16): v1 mit Texten auf oberster Ebene,
+ * LEAD-Meldung-v2 mit Werkzeug als Objekt, Modellen je Stufe und Kodierleitfaden unter `regelwerk`. Bis 0.9.15 gab der
  * Prüfschritt das Werkzeug unverändert aus und brach nach jeder KI-Erfassung nach v2 ab.
  */
 export function entstehungZeilen(entstehung: unknown): { titel: string; text: string }[] {

@@ -1,4 +1,5 @@
-// Listenpreise in USD je Million Token (Stand 18.10.2026, Mistral 24.10.2026; ohne Gewähr). Ollama (lokal) 0.
+// Listenpreise in USD je Million Token (Stand 22.12.2026; ohne Gewähr). Ollama (lokal) 0. Mistral Medium 3.5 (abgekündigt)
+// steht nicht mehr auf der Preisseite von Mistral; hinterlegt bleibt der Preis vom 24.10.2026.
 // Quellen: https://platform.claude.com/docs/en/about-claude/pricing, https://developers.openai.com/api/docs/pricing und
 // https://docs.mistral.ai/inference/pricing (Token). Den Preis der Mistral-Websuche (30 USD je 1 000 Aufrufe) nennt
 // diese Seite nicht; er stammt aus einer Übersicht Dritter (developer.puter.com, Oktober 2026) und ist unbestätigt.
@@ -33,8 +34,9 @@ export const MISTRAL_EU_FAKTOR = 1.1;
 
 const REGELN: PreisRegel[] = [
   { muster: /^claude-fable-5-1/, preis: { eingabe: 10, cacheSchreiben: 12.5, cacheLesen: 0.25, ausgabe: 50 } },
-  { muster: /^claude-opus-5-5/, preis: { eingabe: 4, cacheSchreiben: 5, cacheLesen: 0.2, ausgabe: 20 } },
-  { muster: /^claude-sonnet-5-5/, preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 } },
+  { muster: /^claude-fable-5-2/, preis: { eingabe: 8, cacheSchreiben: 10, cacheLesen: 0.2, ausgabe: 40 } },
+  { muster: /^claude-opus-5-[56]/, preis: { eingabe: 4, cacheSchreiben: 5, cacheLesen: 0.2, ausgabe: 20 } },
+  { muster: /^claude-sonnet-5-[56]/, preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 } },
   {
     muster: /^claude-haiku-5-5/,
     preis: { eingabe: 0.1, cacheSchreiben: 0.125, cacheLesen: 0.01, ausgabe: 0.5 },
@@ -43,10 +45,13 @@ const REGELN: PreisRegel[] = [
   },
   // OpenAI (Standard, kurzer Kontext; Langkontext-Preise sind höher und hier nicht abgebildet)
   { muster: /^gpt-6-astra/, preis: { eingabe: 10, cacheSchreiben: 12.5, cacheLesen: 1, ausgabe: 50 }, abrufKostet: true },
-  { muster: /^gpt-6\.1-sol/, preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 }, abrufKostet: true },
+  { muster: /^gpt-6\.3-astra/, preis: { eingabe: 8, cacheSchreiben: 10, cacheLesen: 0.4, ausgabe: 40 }, abrufKostet: true },
+  { muster: /^gpt-6\.[12]-sol/, preis: { eingabe: 2, cacheSchreiben: 2.5, cacheLesen: 0.1, ausgabe: 10 }, abrufKostet: true },
+  { muster: /^gpt-6\.1-terra/, preis: { eingabe: 1, cacheSchreiben: 1.25, cacheLesen: 0.05, ausgabe: 5 }, abrufKostet: true },
   { muster: /^gpt-6-luna/, preis: { eingabe: 0.1, cacheSchreiben: 0.125, cacheLesen: 0.01, ausgabe: 0.5 }, abrufKostet: true },
   // Mistral (kein Aufpreis für das Schreiben in den Cache; die Conversations-API meldet gecachte Token nicht gesondert)
-  { muster: /^mistral-large-4/, preis: { eingabe: 1.36, cacheSchreiben: 1.36, cacheLesen: 0.14, ausgabe: 4.18 }, websuche: 0.03, regional: MISTRAL_EU_FAKTOR },
+  // Large 4: bis 0.9.14 mit dem Preis vom 24.10.2026 (1,36/4,18 USD), seither von Mistral gesenkt
+  { muster: /^mistral-large-4/, preis: { eingabe: 0.7, cacheSchreiben: 0.7, cacheLesen: 0.07, ausgabe: 2.1 }, websuche: 0.03, regional: MISTRAL_EU_FAKTOR },
   { muster: /^mistral-medium-3-5/, preis: { eingabe: 1.5, cacheSchreiben: 1.5, cacheLesen: 0.15, ausgabe: 7.5 }, websuche: 0.03, regional: MISTRAL_EU_FAKTOR },
   {
     muster: /^mistral-small-2603/,
@@ -75,7 +80,7 @@ function regel(modell: string): PreisRegel | undefined {
 /** USD je Websuche (Anthropic, OpenAI) */
 export const PREIS_WEBSUCHE = 0.01;
 
-export const PREISSTAND = "18.10.2026 (Mistral 24.10.2026)";
+export const PREISSTAND = "22.12.2026";
 
 /** Listenpreis für Ausgabetoken (USD je Million, kurzer Kontext); null, wenn das Modell nicht in der Tabelle steht. */
 export function ausgabePreis(modell: string): number | null {

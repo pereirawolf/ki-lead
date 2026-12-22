@@ -327,6 +327,9 @@ describe("Punkt 8: Recherchetiefe je Lauf", () => {
     expect(feld(WEBSUCHEN)!.disabled).toBe(false);
 
     await eingeben(auswahl("S2"), "mistral-medium-3-5");
+    // seit 0.9.15: Hinweis auf die Abschaltung in Auswahl und Modellangabe
+    expect(auswahl("S2").selectedOptions[0].textContent).toContain("Abschaltung 30.04.2027");
+    expect(auswahl("S2").closest("fieldset")!.textContent).toContain("Mistral Medium 3.5 ist abgekündigt: Abschaltung laut Anbieter am 30.04.2027");
     expect(document.querySelector(".modellwahl-recherche")).toBeNull();
     expect(seitentext()).toContain("Mit Mistral Medium 3.5 über den EU-Endpunkt von Mistral recherchiert S2 nicht im Web");
     expect(kopfzeile()).toContain("ohne Websuche");
