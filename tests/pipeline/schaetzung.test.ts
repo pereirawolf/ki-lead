@@ -129,7 +129,8 @@ describe("Schätzung von Dauer und Kosten", () => {
     ["verdichtung|claude-sonnet-5-5|medium", [217.9, 273.5], [0.6828, 0.7617]],
     ["s1|mistral-small-2603|high", [23.3, 37.4], [0.0102, 0.0116]],
     ["verdichtung|mistral-medium-3-5|high", [109.0, 189.0], [0.2275, 0.3355]],
-    ["verdichtung|mistral-large-4|high", [165.4, 212.9], [0.1216, 0.178]],
+    // Kosten auf den Listenpreis vom 22.12.2026 umgerechnet: Minimum × 2,10/4,18, Maximum × 0,70/1,36 (Protokoll: 0,1216–0,1780)
+    ["verdichtung|mistral-large-4|high", [165.4, 212.9], [0.0611, 0.0916]],
     // Vergleichslauf Ilka mit LEAD-Meldung-v2 vom 14.11.2026, App 0.9.0, Läufe 20261114-212312-o7hv, -213436-m8s6,
     // -214703-7mqq (AV-2026-W46-02); S1 über der Schwelle für den Preis langer Prompts
     ["s1|claude-haiku-5-5|high", [115.1, 169.6], [0.1316, 0.1664]],
@@ -149,7 +150,7 @@ describe("Schätzung von Dauer und Kosten", () => {
     expect(MESSWERTE["verdichtung|claude-sonnet-5-5|medium"]).toEqual({ sekunden: [150, 480], usd: [0.55, 1.25] });
     expect(MESSWERTE["verdichtung|gpt-6-astra|high"]).toEqual({ sekunden: [240, 420], usd: [1.5, 2.15] });
     expect(MESSWERTE["verdichtung|mistral-medium-3-5|high"]).toEqual({ sekunden: [90, 240], usd: [0.2, 0.45] });
-    expect(MESSWERTE["verdichtung|mistral-large-4|high"]).toEqual({ sekunden: [150, 270], usd: [0.1, 0.25] });
+    expect(MESSWERTE["verdichtung|mistral-large-4|high"]).toEqual({ sekunden: [150, 270], usd: [0.06, 0.15] });
     expect(MESSWERTE["verdichtung|gpt-6-astra|xhigh"]).toEqual({ sekunden: [330, 540], usd: [0.9, 2.3] });
   });
 

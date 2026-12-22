@@ -138,6 +138,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.12 | letzter Commit des Pull Requests „Dokumentationsprüfung KW 49: Entwurfsvermerk und SOP-Nachweis nach LEAD-Meldung-v2, Doku nachgezogen; 0.9.12“ |
 | 0.9.13 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 48: Bedingung nur_wenn, Zeitfelder, Kodierleitfaden 2.3.0; 0.9.13“ |
 | 0.9.14 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 49: Fassungen im Lagebild, Gemeindeverbände, Kennungen und erstmals_gemeldet aus der Maske; 0.9.14“ |
+| 0.9.15 | letzter Commit des Pull Requests „Neue Modelle von Anthropic und OpenAI wählbar, Mistral Medium 3.5 als abgekündigt gekennzeichnet; 0.9.15“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -183,6 +184,28 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.15] – 22.12.2026
+
+Grundlage: Abgleich der wählbaren Modelle mit den Dokumentationen von Anthropic, OpenAI und Mistral am 22.12.2026, freigegeben vom Herausgeber am selben Tag. Keine API-Aufrufe und keine Messläufe; Profile, SOPs, Arbeitsanweisungen, Schemata, Standard-Profile, Mix-Profile, Vorgabe der App und gespeicherte Einstellungen bleiben unverändert.
+
+### Hinzugefügt
+
+- **Weitere Modelle zur Auswahl:** `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-fable-5-2`, `gpt-6.1-terra`, `gpt-6.2-sol` und `gpt-6.3-astra` mit Anzeigename, Listenpreis und Aufwandsstufen (alle fünf). Die bisherigen Modelle bleiben wählbar, damit frühere Läufe vergleichbar sind. Die neuen Modelle sind in KI-LEAD nicht erprobt; die Schätzung kennzeichnet sie als „grob, ohne Messwert“, Vermerke aus Testläufen gibt es für sie nicht.
+- **Hinweis auf abgekündigte Modelle:** Mistral schaltet `mistral-medium-3-5` am 30.04.2027 ab und nennt Large 4 als Ersatz. Die Auswahl nennt den Tag der Abschaltung, die Modellangabe je Lauf und „Modelle und Aufwand“ dazu den Ersatz (`ABKUENDIGUNGEN` in `src/pipeline/modellkunde.ts`). Medium 3.5 bleibt bis dahin im Standard-Profil Mistral; den Ersatz bestimmt ein Vergleichslauf (Spezifikation, offener Punkt 15).
+
+### Geändert
+
+- **Listenpreise, Stand 22.12.2026** (`src/anbieter/preise.ts`): Mistral Large 4 0,70/2,10 statt 1,36/4,18 USD je Million Token (Eingabe/Ausgabe); die gemessene Kostenspanne der Verdichtung mit Large 4 „hoch“ ist umgerechnet (0,06–0,15 statt 0,10–0,25 USD), die Dauer bleibt. Übrige Preise unverändert; Medium 3.5 steht nicht mehr auf der Preisseite, der bisherige Preis bleibt hinterlegt.
+- **Orientierungssuche in S1:** Sonnet 5.6, Opus 5.6, Fable 5.2 und Mythos 5.2 lehnen eine erzwungene Websuche wie ihre Vorgänger mit Fehler 400 ab; die App erzwingt sie dort nicht und zählt nach (`OHNE_ERZWUNGENE_SUCHE` in `src/pipeline/einstellungen.ts`).
+
+### Dokumentation
+
+- Spezifikation 0.9.15 (Abschnitt 5.4, offener Punkt 15), [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md). Versionsangaben 0.9.15 in `package.json`, README, `CITATION.cff` und den nativen Projekten.
+
+### Tests
+
+- `tests/pipeline/modellkunde.test.ts` (3 neu), `tests/anbieter/preise.test.ts` (1 neu); erweitert: `tests/pipeline/aufwand.test.ts`, `tests/pipeline/recherche-pflicht.test.ts`, `tests/ui/einstellungen.test.ts`, `tests/ui/modellwahl.test.ts`; geändertes Soll nach dem Preis von Large 4: `tests/pipeline/schaetzung.test.ts`, `tests/anbieter/preise.test.ts`.
 
 ## [0.9.14] – 07.12.2026
 

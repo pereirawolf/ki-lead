@@ -39,7 +39,7 @@ import {
   type ModellWahl as Wahl,
   type Rolle,
 } from "../pipeline/einstellungen";
-import { kostenklasse, modellName, preisSatz, vermerkFuer, vermerkKurz } from "../pipeline/modellkunde";
+import { abkuendigungKurz, abkuendigungSatz, kostenklasse, modellName, preisSatz, vermerkFuer, vermerkKurz } from "../pipeline/modellkunde";
 import {
   feldWirkt,
   hoechstkostenText,
@@ -238,8 +238,9 @@ function ModellWahlBlock({
     const kk = kostenklasse(m);
     const v = vermerkFuer(r, m);
     return (
-      [modellName(m), kk && (kk === "keine" ? "ohne Kosten" : `Kosten ${kk}`), v && vermerkKurz(v, aufwandTitel)].filter(Boolean).join(" · ") +
-      (ohneSchluessel(m) ? ` – kein Schlüssel für ${ANBIETER_NAME[anbieterVon(m)]}` : "")
+      [modellName(m), kk && (kk === "keine" ? "ohne Kosten" : `Kosten ${kk}`), v && vermerkKurz(v, aufwandTitel), abkuendigungKurz(m)]
+        .filter(Boolean)
+        .join(" · ") + (ohneSchluessel(m) ? ` – kein Schlüssel für ${ANBIETER_NAME[anbieterVon(m)]}` : "")
     );
   };
 
@@ -281,6 +282,7 @@ function ModellWahlBlock({
         </label>
         <p className="hinweis" id={`${id}-${r}-info`}>
           {ANBIETER_NAME[anbieterVon(m)]}, Kennung {m}. {preisSatz(m)}
+          {abkuendigungSatz(m) && ` ${abkuendigungSatz(m)}`}
           {v ? ` Aus den Testläufen: ${v.befund} Gemessen mit „${aufwandTitel(v.aufwand)}“.` : ""}
           {r === "erfassung" ? " Für S2 Recherche und Entwurf liegen noch keine Vergleichsläufe vor." : ""}
         </p>

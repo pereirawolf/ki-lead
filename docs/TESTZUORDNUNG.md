@@ -1629,3 +1629,16 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 18.12.2026 (täglic
 | Zugang nur über Secrets, ohne Actions Dritter und ohne Ausgabe der Zugangsdaten | Workflow „Repository sichern“ › Zugang nur über Secrets … | `tests/ci/sicherung.test.ts` (neu) |
 
 Mitgeführt mit geändertem Soll: `tests/ci/actions.test.ts` (TP-2026-W44-36: sechs Workflow-Dateien, 24 Einbindungen).
+
+## Modellauswahl, Stand 22.12.2026 (0.9.15)
+
+Soll unabhängig vom Code: Dokumentationen und Preisseiten von Anthropic, OpenAI und Mistral, abgerufen am 22.12.2026; Umfang nach der Freigabe des Herausgebers vom selben Tag.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Nachfolger zusätzlich wählbar, bisherige Modelle bleiben | Auswahl und Abkündigungen seit 0.9.15 › bietet die Nachfolger … | `tests/pipeline/modellkunde.test.ts` |
+| Standard-Profile und Vermerke ohne die neuen, nicht erprobten Modelle | Auswahl und Abkündigungen seit 0.9.15 › kein Standard-Profil … | `tests/pipeline/modellkunde.test.ts` |
+| Mistral Medium 3.5 mit Abschaltung und Ersatz, andere Modelle ohne Hinweis | Auswahl und Abkündigungen seit 0.9.15 › Mistral Medium 3.5 … | `tests/pipeline/modellkunde.test.ts` |
+| Listenpreise der neuen Modelle, Vorgänger unverändert | Modelle seit 0.9.15 › kennt die Listenpreise … | `tests/anbieter/preise.test.ts` |
+
+Mitgeführt mit erweitertem oder geändertem Soll: `tests/pipeline/aufwand.test.ts` (Stufen der neuen Modelle), `tests/pipeline/recherche-pflicht.test.ts` (keine erzwungene Suche), `tests/pipeline/schaetzung.test.ts` und `tests/anbieter/preise.test.ts` (Preis von Large 4), `tests/ui/einstellungen.test.ts` und `tests/ui/modellwahl.test.ts` (Hinweis auf die Abschaltung).

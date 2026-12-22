@@ -280,10 +280,15 @@ describe("Einstellungen: KI-Profil unter „Modelle und Aufwand“", () => {
     ]);
     expect(aufwand().value).toBe("high");
     expect(gesetzt.at(-1)!.aufwand.verdichtung).toBe("high");
+    // seit 0.9.15: abgekündigtes Modell in der Auswahl und einmal unter der Tabelle gekennzeichnet
+    const option = document.querySelector('select[aria-label="Modell S2 Verdichtung"] option[value="mistral-medium-3-5"]')!;
+    expect(option.textContent).toBe("mistral-medium-3-5 · Abschaltung 30.04.2027");
+    expect(document.querySelector(".bereich-inhalt")!.textContent!.split("Mistral Medium 3.5 ist abgekündigt").length).toBe(2);
     // „niedrig“ bleibt beim Wechsel zurück zu Anthropic erhalten
     await eingeben(aufwand(), "low");
     await eingeben(document.querySelector('select[aria-label="Modell S2 Verdichtung"]') as HTMLSelectElement, "claude-opus-5-5");
     expect(aufwand().value).toBe("low");
+    expect(document.querySelector(".bereich-inhalt")!.textContent).not.toContain("ist abgekündigt");
     expect(document.querySelector(".bereich-inhalt")!.textContent).toContain("Zur Wahl stehen je Modell nur die Stufen, die der Anbieter anbietet");
   });
 
