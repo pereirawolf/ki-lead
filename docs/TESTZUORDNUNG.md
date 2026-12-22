@@ -1642,3 +1642,13 @@ Soll unabhängig vom Code: Dokumentationen und Preisseiten von Anthropic, OpenAI
 | Listenpreise der neuen Modelle, Vorgänger unverändert | Modelle seit 0.9.15 › kennt die Listenpreise … | `tests/anbieter/preise.test.ts` |
 
 Mitgeführt mit erweitertem oder geändertem Soll: `tests/pipeline/aufwand.test.ts` (Stufen der neuen Modelle), `tests/pipeline/recherche-pflicht.test.ts` (keine erzwungene Suche), `tests/pipeline/schaetzung.test.ts` und `tests/anbieter/preise.test.ts` (Preis von Large 4), `tests/ui/einstellungen.test.ts` und `tests/ui/modellwahl.test.ts` (Hinweis auf die Abschaltung).
+
+## Prüfschritt: Entstehung nach LEAD-Meldung-v2 (0.9.16)
+
+Soll unabhängig vom Code: Fehlermeldung des Herausgebers vom 22.12.2026; Aufbau von `entstehung` nach `formate/lead-meldung-v2/kern.schema.json`.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Prüfschritt nach KI-Erfassung nach v2 zeigt Werkzeug, Modelle je Stufe, SOP und Kodierleitfaden als Text | Prüfschritt: Entstehung › LEAD-Meldung-v2 nach KI-Erfassung … | `tests/ui/pruefen-entstehung.test.ts` (neu) |
+| SOP-Angabe: „keine“, „nicht dokumentiert“ oder keine Zeile | Prüfschritt: Entstehung › LEAD-Meldung-v2 ohne SOP … | `tests/ui/pruefen-entstehung.test.ts` (neu) |
+| Angaben nach v1 unverändert | Prüfschritt: Entstehung › v1-Profil … | `tests/ui/pruefen-entstehung.test.ts` (neu) |
