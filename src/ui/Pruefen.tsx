@@ -14,6 +14,7 @@ import { dateiAnbieten } from "../speicher/speicher";
 import { RadarGrafik } from "./Radar";
 import { pdfVorladen } from "../dokumente/vorladen";
 import { rangBeurteilung } from "../lagebild/lagebild";
+import { entstehungZeilen } from "../lagebild/ausgabe";
 import { bestaetigen } from "./bestaetigung";
 import { feldSchluessel } from "./feldBefunde";
 import { erstmalsGemeldetErgaenzen } from "../kern/zeitstrahl";
@@ -176,16 +177,11 @@ export function Pruefen({
       {ent && (
         <div className="kasten kasten-info">
           <h3>Entstehung</h3>
-          <p>Verfahren: {ent.verfahren}</p>
-          {ent.werkzeug && <p>Werkzeug: {ent.werkzeug}</p>}
-          {ent.modell && <p>Modell: {ent.modell}</p>}
-          {ent.erstellt && <p>Erstellt: {ent.erstellt}</p>}
-          {Array.isArray(ent.sop) ? (
-            <p>Beigefügte SOP und Bausteine (KI-Kontext, Teil A gilt immer): {ent.sop.length ? ent.sop.join("; ") : "keine"}</p>
-          ) : (
-            ent.verfahren === "KI-Entwurf" && <p>Beigefügte SOP und Bausteine: nicht dokumentiert</p>
-          )}
-          {ent.kodierleitfaden && <p>Kodierleitfaden: {ent.kodierleitfaden}</p>}
+          {entstehungZeilen(ent).map((z) => (
+            <p key={z.titel}>
+              {z.titel}: {z.text}
+            </p>
+          ))}
           <p className="hinweis">
             Ein KI-Entwurf bleibt als solcher gekennzeichnet, auch nach Bearbeitung. Fachliche Prüfung und Freigabe erfolgen über den Freigabeblock.
           </p>

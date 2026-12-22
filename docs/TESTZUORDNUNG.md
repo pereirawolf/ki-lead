@@ -1629,3 +1629,13 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 18.12.2026 (täglic
 | Zugang nur über Secrets, ohne Actions Dritter und ohne Ausgabe der Zugangsdaten | Workflow „Repository sichern“ › Zugang nur über Secrets … | `tests/ci/sicherung.test.ts` (neu) |
 
 Mitgeführt mit geändertem Soll: `tests/ci/actions.test.ts` (TP-2026-W44-36: sechs Workflow-Dateien, 24 Einbindungen).
+
+## Prüfschritt: Entstehung nach LEAD-Meldung-v2 (0.9.15)
+
+Soll unabhängig vom Code: Fehlermeldung des Herausgebers vom 22.12.2026; Aufbau von `entstehung` nach `formate/lead-meldung-v2/kern.schema.json`.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Prüfschritt nach KI-Erfassung nach v2 zeigt Werkzeug, Modelle je Stufe, SOP und Kodierleitfaden als Text | Prüfschritt: Entstehung › LEAD-Meldung-v2 nach KI-Erfassung … | `tests/ui/pruefen-entstehung.test.ts` (neu) |
+| SOP-Angabe: „keine“, „nicht dokumentiert“ oder keine Zeile | Prüfschritt: Entstehung › LEAD-Meldung-v2 ohne SOP … | `tests/ui/pruefen-entstehung.test.ts` (neu) |
+| Angaben nach v1 unverändert | Prüfschritt: Entstehung › v1-Profil … | `tests/ui/pruefen-entstehung.test.ts` (neu) |

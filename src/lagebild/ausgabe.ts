@@ -4,9 +4,10 @@ import { fassungsstand, svSchluessel, ueberholungsArt } from "./fassungen";
 import { handlungsbedarfTextV2, kennzahlenTextV2, quellenverzeichnisV2, zeitstrahlTextV2 } from "../kern/v2darstellung";
 import { aufloesen } from "../kern/schema";
 import { holeWert, generischerPfad, type Segment } from "../kern/pfad";
-import { bezeichnung, rollenBezeichnung, feldUi, istAusgeblendet, radarFuer, radarWerte, radarZeilen } from "../kern/ui";
+import { alsText as nurText, bezeichnung, rollenBezeichnung, feldUi, istAusgeblendet, radarFuer, radarWerte, radarZeilen } from "../kern/ui";
 import { quellenFuerSachverhalt, sachverhalte } from "../kern/quellen";
 import { datumDE } from "../kern/ausgabe";
+import { zeitDE } from "../kern/baustein";
 import { listeAlsText } from "../kern/listen";
 import { gliedereAnalyse, gliedereBewertung } from "../kern/kennsaetze";
 import type { Profil, RadarDef } from "../kern/typen";
@@ -120,6 +121,38 @@ export function sopNachweis(entstehung: unknown): string {
   const liste = sopEintraege(e);
   if (liste) return liste.length ? liste.join("; ") : "keine";
   return e.verfahren === "KI-Entwurf" ? "nicht dokumentiert" : "";
+}
+
+/**
+ * Entstehung als Zeilen für den Prüfschritt, immer als Text (seit 0.9.15): v1 mit Texten auf oberster Ebene,
+ * LEAD-Meldung-v2 mit Werkzeug als Objekt, Modellen je Stufe und Kodierleitfaden unter `regelwerk`. Bis 0.9.14 gab der
+ * Prüfschritt das Werkzeug unverändert aus und brach nach jeder KI-Erfassung nach v2 ab.
+ */
+export function entstehungZeilen(entstehung: unknown): { titel: string; text: string }[] {
+  type Obj = Record<string, unknown>;
+  const objekt = (v: unknown): Obj => (v && typeof v === "object" ? (v as Obj) : {});
+  const verbinden = (...teile: unknown[]) => teile.map(nurText).filter(Boolean).join(" ");
+  const e = objekt(entstehung);
+  const werkzeug = objekt(e.werkzeug);
+  const modelle = Array.isArray(e.modelle) ? e.modelle.map(objekt) : [];
+  const erstellt = nurText(e.erstellt);
+  const mitSop = sopEintraege(e) !== undefined;
+  return [
+    { titel: "Verfahren", text: nurText(e.verfahren) },
+    { titel: "Werkzeug", text: nurText(e.werkzeug) || verbinden(werkzeug.name, werkzeug.version) },
+    {
+      titel: "Modell",
+      text:
+        nurText(e.modell) ||
+        modelle
+          .map((m) => verbinden(m.stufe, m.anbieter, m.modell))
+          .filter(Boolean)
+          .join("; "),
+    },
+    { titel: "Erstellt", text: zeitDE(erstellt) || erstellt },
+    { titel: `Beigefügte SOP und Bausteine${mitSop ? " (KI-Kontext, Teil A gilt immer)" : ""}`, text: sopNachweis(e) },
+    { titel: "Kodierleitfaden", text: nurText(e.kodierleitfaden) || nurText(objekt(e.regelwerk).kodierleitfaden) },
+  ].filter((z) => z.text);
 }
 
 /** Spalten der Rohtabelle: Datei, Meldungsfelder, Status, Sachverhaltsfelder, Quellen, Schemaprüfung. */

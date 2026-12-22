@@ -138,6 +138,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.12 | letzter Commit des Pull Requests „Dokumentationsprüfung KW 49: Entwurfsvermerk und SOP-Nachweis nach LEAD-Meldung-v2, Doku nachgezogen; 0.9.12“ |
 | 0.9.13 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 48: Bedingung nur_wenn, Zeitfelder, Kodierleitfaden 2.3.0; 0.9.13“ |
 | 0.9.14 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 49: Fassungen im Lagebild, Gemeindeverbände, Kennungen und erstmals_gemeldet aus der Maske; 0.9.14“ |
+| 0.9.15 | letzter Commit des Pull Requests „Prüfschritt nach KI-Erfassung: Entstehung nach LEAD-Meldung-v2 darstellen; 0.9.15“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -183,6 +184,18 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.15] – 22.12.2026
+
+Grundlage: Fehlermeldung des Herausgebers vom 22.12.2026.
+
+### Behoben
+
+- **„Prüfen und Exportieren“ nach einer KI-Erfassung:** Die Ansicht brach mit „Diese Ansicht konnte nicht dargestellt werden“ (React-Fehler 31) ab, weil der Kasten „Entstehung“ das Werkzeug nach LEAD-Meldung-v2 (`{name, version}`) als Text ausgab. Die Meldung selbst war gültig. Der Kasten stellt jetzt beide Formen dar und nennt bei v2 auch Modelle je Stufe, beigefügte SOP und Kodierleitfaden; bisher fehlten sie, und bei den SOP stand „nicht dokumentiert“ (`entstehungZeilen` in `src/lagebild/ausgabe.ts`, `src/ui/Pruefen.tsx`).
+
+### Tests
+
+- Neu `tests/ui/pruefen-entstehung.test.ts` (3): Entstehung nach einer KI-Erfassung nach v2, SOP-Angabe leer und fehlend, v1 unverändert. Gegenprobe: Zwei der drei Tests scheitern am Stand vor diesem Pull Request, der erste mit der gemeldeten Fehlermeldung. Die Beispielmeldungen führen kein `werkzeug`, daher fiel der Fehler bisher nicht auf.
 
 ## [0.9.14] – 07.12.2026
 
