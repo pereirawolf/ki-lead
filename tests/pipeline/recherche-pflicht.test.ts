@@ -160,6 +160,8 @@ describe("KP-2026-W44-04/-05: Orientierungssuche als Bestandteil von S1", () => 
       false,
       false,
     ]);
+    // seit 0.9.15: auch die Nachfolger lehnen tool_choice ab (Anthropic, „Define tools“, 22.12.2026)
+    for (const m of ["claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2", "claude-mythos-5-2"]) expect(sucheErzwingbar(m), m).toBe(false);
     const basis = { modell: "claude-haiku-5-5", maxTokens: 1000, system: [{ text: "x" }], nachrichten: [{ role: "user" as const, content: "Los" }] };
     expect(anfrageKoerper({ ...basis, werkzeuge: { websuche: { maxUses: 1 }, erzwingen: "websuche" } }).tool_choice).toEqual({
       type: "tool",

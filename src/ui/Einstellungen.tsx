@@ -56,6 +56,7 @@ import {
   type ModellProfil,
   type Rolle,
 } from "../pipeline/einstellungen";
+import { abkuendigungKurz, abkuendigungSatz } from "../pipeline/modellkunde";
 import { hoechstkostenText, pflichtRegel, RECHERCHE_STUFEN, stufenWerteText, stufeVon, wirkungText, type StufeId } from "../pipeline/recherchetiefe";
 import {
   ABLAGEN,
@@ -909,6 +910,7 @@ function ModelleBereich({
   zeige: (b: EinstellungsBereich) => void;
 }) {
   const setze = (teil: Partial<E>) => setEinstellungen({ ...e, ...teil });
+  const abgekuendigt = [...new Set(ROLLEN.map((r) => wirksam(r.id, e, profil)))].filter((m) => abkuendigungSatz(m));
   return (
     <section className="schritt-inhalt" aria-labelledby="einstellungen-bereich-titel">
       <h2 id="einstellungen-bereich-titel">Modelle und Aufwand</h2>
@@ -953,7 +955,7 @@ function ModelleBereich({
                       <optgroup key={g.anbieter} label={g.anbieter}>
                         {g.modelle.map((m) => (
                           <option key={m} value={m}>
-                            {m}
+                            {[m, abkuendigungKurz(m)].filter(Boolean).join(" · ")}
                           </option>
                         ))}
                       </optgroup>
@@ -983,6 +985,8 @@ function ModelleBereich({
           })}
         </tbody>
       </table>
+      {/* Abgekündigte Modelle der wirksamen Wahl (seit 0.9.15), je Modell ein Satz */}
+      {abgekuendigt.length > 0 && <p className="hinweis">{abgekuendigt.map(abkuendigungSatz).join(" ")}</p>}
       <p className="hinweis">
         Zur Wahl stehen je Modell nur die Stufen, die der Anbieter anbietet; Mistral kennt nur „niedrig – ohne Nachdenken“ und „hoch – mit Nachdenken“. Lehnt
         ein Mistral-Modell die Angabe ab, versucht die App es einmal ohne sie und vermerkt das im Laufprotokoll. Lokale Modelle über Ollama erhalten keinen

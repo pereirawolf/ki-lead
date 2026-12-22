@@ -4,6 +4,8 @@
 // fünf Stufen); OpenAI, Modellseite gpt-6-astra (low bis max; luna und sol nach einer Drittquelle ebenso, „none“ bietet
 // die App nicht an); Mistral, Reasoning-Dokumentation und Modellkarte Medium 3.5 (Small 4, Medium 3.5 und Large 4 nur
 // „none“ und „high“). „high“ ist bei Mistral am EU-Endpunkt erprobt (Vergleichslauf Ilka, 24.10.2026), „none“ nicht.
+// Seit 0.9.15 (Stand 22.12.2026, Dokumentation der Anbieter): Sonnet 5.6, Opus 5.6, Fable 5.2, gpt-6.1-terra, gpt-6.2-sol
+// und gpt-6.3-astra kennen ebenfalls alle fünf Stufen; „none“ von Terra bietet die App nicht an.
 // Unbekannte Modelle erhalten alle Stufen; dort entscheidet der Anbieter. Ollama (seit 0.6.3, TP-2026-W44-26): Die App
 // sendet keinen Aufwand, das lokale Modell bestimmt selbst; angeboten wird nur eine feste Stufe („mittel“) für Anzeige,
 // Schätzung und Laufprotokoll. Ebenso der Endpunkt der Stelle (seit 0.6.17, TP-2026-W44-49): kein reasoning_effort.
@@ -27,8 +29,8 @@ export const MISTRAL_LARGE_STUFEN: Aufwand[] = ["low", "medium", "high"];
 export const OLLAMA_STUFEN: Aufwand[] = ["medium"];
 
 export const AUFWAND_JE_MODELL: { muster: RegExp; stufen: Aufwand[] }[] = [
-  { muster: /^claude-(haiku|sonnet|opus)-5-5|^claude-fable-5-1/, stufen: ALLE_STUFEN },
-  { muster: /^gpt-6-(luna|astra)|^gpt-6\.1-sol/, stufen: ALLE_STUFEN },
+  { muster: /^claude-haiku-5-5|^claude-(sonnet|opus)-5-[56]|^claude-fable-5-[12]/, stufen: ALLE_STUFEN },
+  { muster: /^gpt-6-(luna|astra)|^gpt-6\.1-terra|^gpt-6\.[12]-sol|^gpt-6\.3-astra/, stufen: ALLE_STUFEN },
   { muster: /^mistral-large-4/, stufen: MISTRAL_LARGE_STUFEN },
   { muster: /^mistral-(small-2603|medium-3-5)/, stufen: MISTRAL_STUFEN },
   { muster: /^ollama:/, stufen: OLLAMA_STUFEN },

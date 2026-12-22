@@ -28,6 +28,9 @@ describe("AV-2026-W43-01: angebotene Stufen je Modell", () => {
   it("Anthropic und OpenAI alle fünf, Mistral Small und Medium nur niedrig (none) und hoch (high), Large 4 niedrig bis hoch, unbekannte alle", () => {
     for (const m of ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1", "gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"])
       expect(aufwandStufenFuer(m), m).toEqual(ALLE);
+    // seit 0.9.15 (Dokumentation der Anbieter, 22.12.2026)
+    for (const m of ["claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"])
+      expect(aufwandStufenFuer(m), m).toEqual(ALLE);
     for (const m of ["mistral-small-2603", "mistral-medium-3-5"]) expect(aufwandStufenFuer(m), m).toEqual(["low", "high"]);
     // TP-2026-W44-53: Large 4 lehnt none ab und nimmt low, medium und high (Mistral-Probe vom 31.10.2026)
     expect(aufwandStufenFuer("mistral-large-4")).toEqual(["low", "medium", "high"]);

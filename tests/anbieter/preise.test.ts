@@ -11,6 +11,30 @@ describe("Preise", () => {
   });
 });
 
+// Soll: Preisseiten der Anbieter, abgerufen am 22.12.2026 (USD je Million Token: Eingabe, Cache schreiben, Cache lesen, Ausgabe)
+describe("Modelle seit 0.9.15", () => {
+  const PREISE: [string, number, number, number, number][] = [
+    ["claude-sonnet-5-6", 2, 2.5, 0.1, 10],
+    ["claude-opus-5-6", 4, 5, 0.2, 20],
+    ["claude-fable-5-2", 8, 10, 0.2, 40],
+    ["gpt-6.1-terra", 1, 1.25, 0.05, 5],
+    ["gpt-6.2-sol", 2, 2.5, 0.1, 10],
+    ["gpt-6.3-astra", 8, 10, 0.4, 40],
+    // Vorgänger unverändert
+    ["claude-fable-5-1", 10, 12.5, 0.25, 50],
+    ["gpt-6-astra", 10, 12.5, 1, 50],
+  ];
+  it("kennt die Listenpreise der neuen Modelle; die Vorgänger behalten ihre", () => {
+    const leer = { eingabe: 0, ausgabe: 0, cacheSchreiben: 0, cacheLesen: 0, websuchen: 0, abrufe: 0 };
+    for (const [m, eingabe, schreiben, lesen, ausgabe] of PREISE) {
+      expect(kostenAnfrage(m, { ...leer, eingabe: 1_000_000 }), `${m} Eingabe`).toBeCloseTo(eingabe, 10);
+      expect(kostenAnfrage(m, { ...leer, cacheSchreiben: 1_000_000 }), `${m} Cache schreiben`).toBeCloseTo(schreiben, 10);
+      expect(kostenAnfrage(m, { ...leer, cacheLesen: 1_000_000 }), `${m} Cache lesen`).toBeCloseTo(lesen, 10);
+      expect(kostenAnfrage(m, { ...leer, ausgabe: 1_000_000 }), `${m} Ausgabe`).toBeCloseTo(ausgabe, 10);
+    }
+  });
+});
+
 describe("Verteiler", () => {
   it("kennt OpenAI-Preise", () => {
     expect(kostenAnfrage("gpt-6-luna", { eingabe: 1_000_000, ausgabe: 1_000_000, cacheLesen: 0, cacheSchreiben: 0, websuchen: 0, abrufe: 0 })).toBeCloseTo(0.6);
@@ -19,11 +43,11 @@ describe("Verteiler", () => {
 
 describe("Mistral", () => {
   const leer = { eingabe: 0, ausgabe: 0, cacheLesen: 0, cacheSchreiben: 0, websuchen: 0, abrufe: 0 };
-  it("kennt die Listenpreise vom 24.10.2026 (USD je Million Token: Eingabe/Ausgabe)", () => {
+  it("kennt die Listenpreise (USD je Million Token: Eingabe/Ausgabe)", () => {
     const million = { ...leer, eingabe: 1_000_000, ausgabe: 1_000_000 };
     expect(kostenAnfrage("mistral-small-2603", million)).toBeCloseTo(0.15 + 0.6, 10);
     expect(kostenAnfrage("mistral-medium-3-5", million)).toBeCloseTo(1.5 + 7.5, 10);
-    expect(kostenAnfrage("mistral-large-4", million)).toBeCloseTo(1.36 + 4.18, 10);
+    expect(kostenAnfrage("mistral-large-4", million)).toBeCloseTo(0.7 + 2.1, 10); // seit 22.12.2026, vorher 1,36 + 4,18
   });
 
   it("rechnet die Websuche mit 0,03 USD statt 0,01 USD; Seitenabrufe kosten nichts extra", () => {
