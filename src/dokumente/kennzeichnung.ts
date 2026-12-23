@@ -1,4 +1,5 @@
-// Maschinenlesbare Kennzeichnung KI-erzeugter Ausgaben (KI-Verordnung Art. 50 Abs. 2; docs/KI-VERORDNUNG.md, 6.1).
+// Kennzeichnung KI-erzeugter Ausgaben, maschinenlesbar (KI-Verordnung Art. 50 Abs. 2; docs/KI-VERORDNUNG.md, 6.1) und als
+// sichtbarer Vermerk am Anfang des Inhalts (Grunddesign LD-M04, seit 0.9.17).
 //
 // Grundlage ist die Angabe im Entstehungsfeld der Meldung (`ui.rollen.entstehung_feld`, z. B. `_entstehung.verfahren`):
 // „KI-Entwurf“ = KI-erzeugt, jede andere Angabe = nicht KI-erzeugt, fehlendes Feld = unbekannt. Die App erfindet keine
@@ -6,45 +7,11 @@
 //
 // Grenzen: Ein Wasserzeichen im Text erzeugt KI-LEAD nicht (fremde Modelle), und die Metadaten sind nicht signiert.
 
-import type { Meldung, Profil } from "../kern/typen";
+import type { KiHerkunft } from "../kern/kiherkunft";
 import { APP_KENNUNG } from "../kern/version";
-
-export type KiHerkunft = "ki" | "manuell" | "unbekannt";
 
 /** IPTC Digital Source Type für Inhalte, die ganz oder teilweise von einem trainierten Modell stammen */
 export const IPTC_KI_TEILWEISE = "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia";
-
-export interface Herkunftsangabe {
-  herkunft: KiHerkunft;
-  modell?: string;
-  werkzeug?: string;
-  erstellt?: string;
-}
-
-/** Herkunft einer Meldung aus ihrem Entstehungsfeld */
-export function herkunftAusMeldung(d: Meldung | undefined, profil: Profil): Herkunftsangabe {
-  const feld = profil.ui.rollen?.entstehung_feld;
-  const e = feld && d && typeof d === "object" ? (d as Record<string, any>)[feld] : undefined;
-  if (!e || typeof e !== "object" || typeof e.verfahren !== "string" || !e.verfahren) return { herkunft: "unbekannt" };
-  const text = (v: unknown) => (typeof v === "string" && v ? v : undefined);
-  // LEAD-Meldung-v2 (seit 0.8.0, UP-2026-W45-04): Modelle je Stufe als Liste, Werkzeug als Objekt
-  const modelle = Array.isArray(e.modelle) ? [...new Set(e.modelle.map((m: any) => text(m?.modell)).filter(Boolean))].join(", ") : "";
-  const werkzeug =
-    e.werkzeug && typeof e.werkzeug === "object" ? [text(e.werkzeug.name), text(e.werkzeug.version)].filter(Boolean).join(" ") : text(e.werkzeug);
-  return {
-    herkunft: e.verfahren === "KI-Entwurf" ? "ki" : "manuell",
-    modell: text(e.modell) ?? (modelle || undefined),
-    werkzeug: werkzeug || undefined,
-    erstellt: text(e.erstellt),
-  };
-}
-
-/** Zusammengefasste Herkunft mehrerer Meldungen: KI, sobald eine KI-erzeugt ist; manuell nur, wenn alle manuell sind */
-export function herkunftMehrerer(angaben: Herkunftsangabe[]): KiHerkunft {
-  if (angaben.some((a) => a.herkunft === "ki")) return "ki";
-  if (angaben.length && angaben.every((a) => a.herkunft === "manuell")) return "manuell";
-  return "unbekannt";
-}
 
 export const HERKUNFT_TEXT: Record<KiHerkunft, string> = {
   ki: "KI-generiert (Entwurf mit KI-Unterstützung)",
@@ -94,13 +61,19 @@ export function xmpPaket(o: { titel: string; herkunft: KiHerkunft; modell?: stri
 
 /**
  * Kopfzeile für die Management Summary als Text. Die Kurzfassung entsteht immer durch ein KI-Modell; die Zeile nennt
- * Werkzeug und Modell. Sie steht nur in der heruntergeladenen Datei, nicht im Text zum Kopieren.
+ * Werkzeug und Modell. Sie entsteht nach der Meldung und braucht deshalb eine eigene Prüfung, auch wenn die Meldung
+ * freigegeben ist (Leitlinien C/2026/6005, Rn. 136). Seit 0.9.17 steht die Zeile auch im Text zum Kopieren.
  */
 export function kurzfassungKopf(modell: string | undefined): string {
-  return `[KI-generiert mit ${APP_KENNUNG}${modell ? `, Modell ${modell}` : ""}; vor Verwendung fachlich prüfen]`;
+  return `[KI-Entwurf mit ${APP_KENNUNG}${modell ? `, Modell ${modell}` : ""}; eigene Prüfung nötig, auch bei freigegebener Meldung]`;
 }
 
-/** Text der Management Summary für die TXT-Datei: Kopfzeile, Leerzeile, unveränderter Text */
-export function kurzfassungAlsDatei(text: string, modell: string | undefined): string {
+/** Text der Management Summary zum Kopieren und für die TXT-Datei: Kopfzeile, Leerzeile, unveränderter Text */
+export function kurzfassungMitKopf(text: string, modell: string | undefined): string {
   return `${kurzfassungKopf(modell)}\n\n${text}`;
+}
+
+/** Klartext aus einer Meldung (Feldauszug) mit ihrem Vermerk in der ersten Zeile; ohne KI-Herkunft unverändert */
+export function textMitVermerk(text: string, vermerk: string): string {
+  return vermerk ? `[${vermerk}]\n\n${text}` : text;
 }

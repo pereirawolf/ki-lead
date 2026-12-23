@@ -12,7 +12,7 @@ import { eintraegeFuer, zeitstrahlAnzeige, zeitstrahlText } from "../../kern/zei
 import { datumDE } from "../../kern/ausgabe";
 import { gliedereAnalyse, gliedereBewertung } from "../../kern/kennsaetze";
 import { herkunftsrolleAnzeige, type SvEintrag } from "../../lagebild/lagebild";
-import { Absender, Marke, SvMarken } from "./bausteine";
+import { Absender, KiMarke, Marke, SvMarken } from "./bausteine";
 
 /** Filter der Sachverhalte; leer = alle. Art, Land und Suche seit UX-2026-W45-14 */
 export interface SvFilter {
@@ -135,6 +135,7 @@ export function Sachverhaltsliste({
               {s.arten.length > 0 && <span className="lb-sv-angabe">{s.arten.join(", ")}</span>}
               {s.eintritt && <span className="lb-sv-angabe">Eintritt {datumDE(s.eintritt)}</span>}
               {kennung && <span className="lb-kennung-inline">{kennung}</span>}
+              <KiMarke e={s.eintrag} profil={profil} />
               {r.herkunft && <Marke farbe="amt">Herkunft: {herkunftsrolleAnzeige(profil, s.herkunftsrolle)}</Marke>}
               {bezugGeladen(s).length > 0 && <span className="lb-sv-bezug">Bezug auf {bezugGeladen(s).length} geladene</span>}
               {kennung && (genanntIn.get(kennung)?.length ?? 0) > 0 && (

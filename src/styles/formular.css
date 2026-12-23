@@ -728,6 +728,10 @@ textarea[aria-invalid="true"] {
   margin-top: 0.75rem;
 }
 
+.kurzfassung-vermerk {
+  margin: 0.75rem 0 0.4rem;
+}
+
 .kurzfassung-text {
   white-space: pre-wrap;
   font-family: var(--schrift);

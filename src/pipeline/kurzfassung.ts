@@ -5,7 +5,7 @@
 
 import type { Fortschritt, LlmAnbieter } from "../anbieter/typen";
 import type { AnbieterOptionenTeil } from "../anbieter/optionen";
-import { datumDE } from "../kern/ausgabe";
+import { datumDE, freigabeStand } from "../kern/ausgabe";
 import { holeWert, teilePfad } from "../kern/pfad";
 import { enumWerte, unterSchema } from "../kern/schema";
 import { parseQuellen, sachverhalte } from "../kern/quellen";
@@ -242,10 +242,7 @@ export function fristenText(d: Meldung, profil: Profil): string {
  * dadurch den Vermerk und eine Meldung zur Freigabe keinen (DK-2026-W49-01).
  */
 export function entwurfsVermerk(d: Meldung, profil: Profil): string {
-  const r = profil.ui.rollen;
-  if (!r.status_feld || !r.status_final) return "";
-  const freigegeben = r.status_freigegeben || r.status_final;
-  return holeWert(d, r.status_feld) === freigegeben ? "" : "ENTWURF – Meldung nicht freigegeben";
+  return freigabeStand(d, profil) === "nicht freigegeben" ? "ENTWURF – Meldung nicht freigegeben" : "";
 }
 
 export function woerter(t: string): number {

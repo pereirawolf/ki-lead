@@ -1,16 +1,10 @@
 // Maschinenlesbare KI-Kennzeichnung der Ausgaben (KI-Verordnung Art. 50 Abs. 2; docs/KI-VERORDNUNG.md, 6.1), seit 0.5.4.
 import { describe, expect, it } from "vitest";
 import { profil, V1_PROFIL } from "../support/dateien";
-import { ilkaMeldung } from "../support/fixtures";
+import { ilkaMeldung, ilkaMeldungV2 } from "../support/fixtures";
 import { lagebildAlsPdf, meldungAlsPdf } from "../../src/dokumente/pdf";
-import {
-  herkunftAusMeldung,
-  herkunftMehrerer,
-  IPTC_KI_TEILWEISE,
-  kurzfassungAlsDatei,
-  pdfSchluesselwoerter,
-  xmpPaket,
-} from "../../src/dokumente/kennzeichnung";
+import { IPTC_KI_TEILWEISE, kurzfassungMitKopf, pdfSchluesselwoerter, textMitVermerk, xmpPaket } from "../../src/dokumente/kennzeichnung";
+import { herkunftAusMeldung, herkunftMehrerer, kiVermerk, kiVermerkMehrerer } from "../../src/kern/kiherkunft";
 
 const roh = async (b: Blob) => new TextDecoder("latin1").decode(new Uint8Array(await b.arrayBuffer()));
 const IPTC = "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia";
@@ -63,7 +57,8 @@ describe("PDF einer Meldung", () => {
     expect(pdf).toContain("/Keywords (KI-LEAD, KI-generiert)");
     expect(pdf).toMatch(/\/Creator \(KI-LEAD \d+\.\d+\.\d+\)/);
     expect(pdf).toContain("/Lang (de-DE)");
-    expect(pdf).toContain("Erstellt mit KI-LEAD · KI-generiert".replace("·", "\xb7"));
+    // seit 0.9.17 mit dem Stand der Freigabe statt „KI-generiert“
+    expect(pdf).toContain("Erstellt mit KI-LEAD \xb7 KI-Entwurf, nicht freigegeben");
   });
   it("kennzeichnet eine manuelle Meldung nicht als KI-generiert", async () => {
     const p = (await profil(V1_PROFIL)).profil!;
@@ -100,15 +95,81 @@ describe("PDF des Lagebilds", () => {
   });
 });
 
-describe("Management Summary als Datei", () => {
+describe("Management Summary zum Kopieren und als Datei", () => {
   it("beginnt mit einer Kopfzeile mit Werkzeug und Modell, der Text folgt unverändert", () => {
-    const datei = kurzfassungAlsDatei("Kernaussage.\n\nBewertung & Tendenz: erheblich", "claude-sonnet-5-5");
+    const datei = kurzfassungMitKopf("Kernaussage.\n\nBewertung & Tendenz: erheblich", "claude-sonnet-5-5");
     const [kopf, leer, ...rest] = datei.split("\n");
-    expect(kopf).toMatch(/^\[KI-generiert mit KI-LEAD \d+\.\d+\.\d+, Modell claude-sonnet-5-5; vor Verwendung fachlich prüfen\]$/);
+    expect(kopf).toMatch(/^\[KI-Entwurf mit KI-LEAD \d+\.\d+\.\d+, Modell claude-sonnet-5-5; eigene Prüfung nötig, auch bei freigegebener Meldung\]$/);
     expect(leer).toBe("");
     expect(rest.join("\n")).toBe("Kernaussage.\n\nBewertung & Tendenz: erheblich");
   });
   it("nennt ohne Modell nur das Werkzeug", () => {
-    expect(kurzfassungAlsDatei("x", undefined).split("\n")[0]).toMatch(/^\[KI-generiert mit KI-LEAD \d+\.\d+\.\d+; vor Verwendung/);
+    expect(kurzfassungMitKopf("x", undefined).split("\n")[0]).toMatch(/^\[KI-Entwurf mit KI-LEAD \d+\.\d+\.\d+; eigene Prüfung nötig/);
+  });
+});
+
+// Seit 0.9.17 (EG-2026-W52-01 bis -04, Freigabe des Herausgebers vom 23.12.2026; Grunddesign 1.14, LD-M04)
+describe("Sichtbarer Vermerk zur KI-Herkunft", () => {
+  it("nennt nach LEAD-Meldung-v2 nur eine gezeichnete Freigabe „freigegeben“, nie „geprüft“", async () => {
+    const p = (await profil("lead-beispiel")).profil!;
+    const th = ilkaMeldungV2("TH");
+    expect(th.entstehung.verfahren).toBe("KI-Entwurf");
+    const mit = (status: string) => kiVermerk({ ...th, status }, p);
+    expect(mit("freigegeben")).toBe("KI-Entwurf, freigegeben");
+    for (const status of ["entwurf", "zur_freigabe", "zurueckgezogen"]) expect(mit(status), status).toBe("KI-Entwurf, nicht freigegeben");
+    // Als Entwurf ausgegeben: nicht freigegeben, auch wenn das Statusfeld anderes sagt
+    expect(kiVermerk({ ...th, status: "freigegeben" }, p, { entwurf: true })).toBe("KI-Entwurf, nicht freigegeben");
+  });
+  it("nennt nach v1 „final“, weil v1 keinen Status der Freigabe kennt", async () => {
+    const p = (await profil(V1_PROFIL)).profil!;
+    expect(kiVermerk({ ...ilkaMeldung("TH"), _status: "final" }, p)).toBe("KI-Entwurf, final");
+    expect(kiVermerk({ ...ilkaMeldung("TH"), _status: "Entwurf" }, p)).toBe("KI-Entwurf, nicht freigegeben");
+  });
+  it("bleibt ohne KI-Herkunft leer und deutet den Status eines fremden Schemas nicht", async () => {
+    const p = (await profil("lead-beispiel")).profil!;
+    const th = ilkaMeldungV2("TH");
+    expect(kiVermerk({ ...th, entstehung: { verfahren: "manuell" } }, p)).toBe("");
+    expect(kiVermerk({ ...th, entstehung: undefined }, p)).toBe("");
+    expect(kiVermerk(undefined, p)).toBe("");
+    expect(kiVermerk(th, p, { fremd: true })).toBe("KI-Entwurf");
+  });
+  it("zählt in einer Zusammenstellung KI-Entwürfe und fehlende Angaben", () => {
+    const n = (ki: number, manuell: number, unbekannt: number) =>
+      kiVermerkMehrerer([
+        ...Array(ki).fill({ herkunft: "ki" }),
+        ...Array(manuell).fill({ herkunft: "manuell" }),
+        ...Array(unbekannt).fill({ herkunft: "unbekannt" }),
+      ]);
+    expect(n(3, 4, 0)).toBe("Enthält KI-Entwürfe (3 von 7 Meldungen)");
+    expect(n(7, 4, 1)).toBe("Enthält KI-Entwürfe (7 von 12 Meldungen, 1 ohne Herkunftsangabe)");
+    expect(n(0, 4, 1)).toBe("");
+  });
+  it("steht im PDF der Meldung vor dem Inhalt, bei Freigabe mit dem neuen Stand", async () => {
+    const p = (await profil("lead-beispiel")).profil!;
+    const th = ilkaMeldungV2("TH");
+    const vorInhalt = (pdf: string, vermerk: string) => {
+      expect(pdf).toContain(vermerk);
+      // „Kennung dieser Fassung“ ist die erste Zeile der Kopftabelle
+      expect(pdf.indexOf(vermerk)).toBeLessThan(pdf.indexOf("(Kennung dieser Fassung)"));
+    };
+    vorInhalt(await roh(meldungAlsPdf({ ...th, status: "entwurf" }, p, true)), "(KI-Entwurf, nicht freigegeben \xb7 Einzelheiten unter");
+    vorInhalt(await roh(meldungAlsPdf({ ...th, status: "freigegeben" }, p, false)), "(KI-Entwurf, freigegeben \xb7 Einzelheiten unter");
+    const manuell = await roh(meldungAlsPdf({ ...th, status: "entwurf", entstehung: { verfahren: "manuell", erstellt: null } }, p, true));
+    expect(manuell).not.toContain("KI-Entwurf");
+  });
+  it("steht im PDF des Lagebilds mit Zahlen unter der Kopfzeile", async () => {
+    const p = (await profil("lead-beispiel")).profil!;
+    const manuell = { ...ilkaMeldungV2("HE"), entstehung: { verfahren: "manuell", erstellt: null } };
+    const kopf = [["Sachverhalt"], ["x"]];
+    const teil = (daten: any) => ({ daten, titel: "Meldung", zusatz: [] });
+    const gemischt = await roh(lagebildAlsPdf(p, "Lagebild", kopf, [teil(manuell), teil(ilkaMeldungV2("TH"))], "23.12.2026"));
+    expect(gemischt).toContain("(Enth\xe4lt KI-Entw\xfcrfe \\(1 von 2 Meldungen\\))");
+    expect(gemischt).toContain("erstellt mit KI-LEAD \xb7 enth\xe4lt KI-Entw\xfcrfe");
+    const ohne = await roh(lagebildAlsPdf(p, "Lagebild", kopf, [teil(manuell)], "23.12.2026"));
+    expect(ohne).not.toContain("KI-Entw");
+  });
+  it("steht im Feldauszug in der ersten Zeile, ohne KI-Herkunft bleibt der Text unverändert", () => {
+    expect(textMitVermerk("Text", "KI-Entwurf, nicht freigegeben")).toBe("[KI-Entwurf, nicht freigegeben]\n\nText");
+    expect(textMitVermerk("Text", "")).toBe("Text");
   });
 });

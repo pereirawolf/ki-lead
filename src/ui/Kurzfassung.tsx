@@ -1,6 +1,6 @@
 // Management Summary im eigenen Schritt der Meldung (seit 0.5.17, vorher im Schritt „Prüfen und Exportieren“): KI-Fassung für die Leitung
 // (gespeichert je Profil, mit Hinweis, wenn die Meldung sich seither geändert hat) und
-// der bisherige Feldauszug ohne Quellenverweise als Rückfallebene ohne KI.
+// der bisherige Feldauszug ohne Quellenverweise als Rückfallebene ohne neuen KI-Lauf.
 // Die Fassung wird nur auf Knopfdruck erstellt. Sie wird geleert, wenn die Meldung in der Maske durch eine
 // andere ersetzt wird (neue Meldung, Meldung öffnen, Übernahme eines KI-Entwurfs) und bei der Übergabe von
 // Meldungen an die KI-Verdichtung, sowie von Hand über „Leeren“.
@@ -24,7 +24,8 @@ import { kurzfassungErstellen, kurzfassungsFingerabdruck, schaetzeKurzfassungFue
 import { dauerText, kostenText } from "../pipeline/schaetzung";
 import { LaufAnzeigeStand } from "./kiErfassung/anzeigeStand";
 import { LaufUhr } from "./LaufUhr";
-import { kurzfassungAlsDatei } from "../dokumente/kennzeichnung";
+import { kiVermerk } from "../kern/kiherkunft";
+import { kurzfassungMitKopf, textMitVermerk } from "../dokumente/kennzeichnung";
 import { bestaetigen } from "./bestaetigung";
 
 export interface KiZugang {
@@ -104,7 +105,7 @@ export function KurzfassungKasten({
     melden({ stufe: "ms", titel });
     return () => melden(null);
   }, [laeuft, melden, titel]);
-  const auszug = useMemo(() => managementSummary(meldung, profil), [meldung, profil]);
+  const auszug = useMemo(() => textMitVermerk(managementSummary(meldung, profil), kiVermerk(meldung, profil)), [meldung, profil]);
 
   useEffect(() => {
     let gueltig = true;
@@ -203,17 +204,21 @@ export function KurzfassungKasten({
               ))}
             </ul>
           )}
+          {/* Vermerk am Text (seit 0.9.17, EG-2026-W52-02): Die Freigabe der Meldung deckt eine danach erzeugte KI-Fassung nicht */}
+          <p className="kurzfassung-vermerk">
+            <strong>KI-Entwurf, eigene Prüfung nötig.</strong> Eine Freigabe der Meldung gilt nicht für diese Fassung.
+          </p>
           <pre className="kurzfassung-text">{kf.text}</pre>
           <p className="material-meta">
             Erstellt {new Date(kf.erstellt).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })} mit {kf.eintrag.modell},{" "}
             {formatUsd(kf.eintrag.kostenUsd)}.
           </p>
           <div className="aktionen">
-            <Kopieren text={kf.text} />
+            <Kopieren text={kurzfassungMitKopf(kf.text, kf.eintrag.modell)} />
             <button
               type="button"
               className="knopf leise"
-              onClick={() => dateiAnbieten(kurzfassungAlsDatei(kf.text, kf.eintrag.modell), basisName + "_Management-Summary.txt", "text/plain;charset=utf-8")}
+              onClick={() => dateiAnbieten(kurzfassungMitKopf(kf.text, kf.eintrag.modell), basisName + "_Management-Summary.txt", "text/plain;charset=utf-8")}
             >
               Als TXT speichern
             </button>
@@ -298,7 +303,7 @@ export function KurzfassungKasten({
       </div>
 
       <details className="summary">
-        <summary>Feldauszug ohne KI (Klartext ohne Quellenverweise)</summary>
+        <summary>Feldauszug (ohne neuen KI-Lauf, Klartext ohne Quellenverweise)</summary>
         <pre>{auszug}</pre>
         <div className="aktionen">
           <Kopieren text={auszug} />

@@ -131,6 +131,19 @@ export function ausgabeStatus(d: Meldung, ui: UiKonfig, final: boolean): string 
   return r.status_final;
 }
 
+/**
+ * Stand der Freigabe einer Meldung nach ihrem Statusfeld: „freigegeben“ mit dem Status der Rolle status_freigegeben
+ * (LEAD-Meldung-v2); ohne diese Rolle (v1) „final“ mit status_final, denn v1 kennt keinen eigenen Status der Freigabe;
+ * sonst „nicht freigegeben“. Ohne Statusrollen leer.
+ */
+export function freigabeStand(d: Meldung, profil: Profil): "" | "freigegeben" | "final" | "nicht freigegeben" {
+  const r = profil.ui.rollen;
+  if (!r.status_feld || !r.status_final) return "";
+  const status = holeWert(d, r.status_feld);
+  if (r.status_freigegeben) return status === r.status_freigegeben ? "freigegeben" : "nicht freigegeben";
+  return status === r.status_final ? "final" : "nicht freigegeben";
+}
+
 /** Klartext-Kurzfassung ohne Quellenverweise, zum Kopieren in Mail oder Vermerk. */
 export function managementSummary(d: Meldung, profil: Profil): string {
   const ui = profil.ui;

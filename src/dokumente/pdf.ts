@@ -14,7 +14,8 @@ import { gliedereFeld } from "../kern/kennsaetze";
 import { zeitstrahlOrdnen } from "../kern/zeitstrahl";
 import type { Meldung, Profil, RadarDef } from "../kern/typen";
 import { APP_KENNUNG } from "../kern/version";
-import { herkunftAusMeldung, herkunftMehrerer, pdfSchluesselwoerter, xmpPaket, type KiHerkunft } from "./kennzeichnung";
+import { herkunftAusMeldung, herkunftMehrerer, kiVermerk, kiVermerkMehrerer, type KiHerkunft } from "../kern/kiherkunft";
+import { pdfSchluesselwoerter, xmpPaket } from "./kennzeichnung";
 
 const BLAU: [number, number, number] = [31, 79, 130];
 
@@ -432,7 +433,7 @@ function seitenfuss(doc: jsPDF, text: string) {
   for (let s = 1; s <= seiten; s++) {
     doc.setPage(s);
     doc.setFontSize(7.5);
-    doc.setTextColor(120, 128, 136);
+    doc.setTextColor(90, 100, 110); // seit 0.9.17 mindestens 4,5:1 auf Weiß (vorher rund 4:1)
     doc.text(pdfText(`${text} · Seite ${s} von ${seiten}`), 14, 290);
   }
 }
@@ -448,8 +449,16 @@ function kennzeichnen(doc: jsPDF, titel: string, herkunft: KiHerkunft, modell?: 
   doc.addMetadata(xmpPaket({ titel, herkunft, modell }), true);
 }
 
-/** Sichtbarer Zusatz in der Fußzeile bei KI-Herkunft */
-const fussKi = (herkunft: KiHerkunft) => (herkunft === "ki" ? " · KI-generiert" : "");
+/** Vermerk zur KI-Herkunft als eigene Zeile unter der Kopfzeile (seit 0.9.17, LD-M04); liefert die nächste freie Höhe */
+function vermerkZeichnen(doc: jsPDF, text: string, y: number): number {
+  if (!text) return y;
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "bold");
+  doc.setTextColor(20, 20, 20);
+  doc.text(pdfText(text), 14, y + 1);
+  doc.setFont("helvetica", "normal");
+  return y + 5;
+}
 
 /**
  * Vermerk einer finalen Ausgabe trotz Schemabefund (seit 0.6.15, TP-2026-W44-42): Der Abschlusscheck (SOP-LEAD A.5)
@@ -481,9 +490,10 @@ export function meldungAlsPdf(d: Meldung, profil: Profil, entwurf: boolean, opti
     doc.text("ENTWURF", 105, 150, { angle: 45, align: "center" });
   }
   doc.setTextColor(20, 20, 20);
-  meldungZeichnen(doc, d, profil, 27);
+  const ki = kiVermerk(d, profil, { entwurf });
+  meldungZeichnen(doc, d, profil, vermerkZeichnen(doc, ki && `${ki} · Einzelheiten unter „Entstehung“ am Ende`, 27));
   const h = herkunftAusMeldung(d, profil);
-  seitenfuss(doc, `Erstellt mit KI-LEAD${fussKi(h.herkunft)}`);
+  seitenfuss(doc, `Erstellt mit KI-LEAD${ki ? ` · ${ki}` : ""}`);
   const vermerk = !entwurf && (optionen.schemaBefunde ?? 0) > 0 ? schemaVermerk(optionen.schemaBefunde!) : undefined;
   if (vermerk) {
     const seiten = doc.getNumberOfPages();
@@ -517,11 +527,15 @@ export function lagebildAlsPdf(profil: Profil, titel: string, uebersicht: string
   doc.setFontSize(9);
   doc.setTextColor(90, 100, 110);
   doc.text(pdfText(`${profil.manifest.name} · Schema ${profil.manifest.meldung.schema_id} · ${meldungen.length} Meldung(en) · Stand ${stand}`), 14, 22);
-  let startY = 27;
+  const angaben = meldungen.map((m) => herkunftAusMeldung(m.daten, profil));
+  const ki = kiVermerkMehrerer(angaben);
+  let startY = vermerkZeichnen(doc, ki, 27);
   if (vermerk) {
+    doc.setFontSize(9);
+    doc.setTextColor(90, 100, 110);
     const zeilen: string[] = doc.splitTextToSize(pdfText(vermerk), 182);
-    doc.text(zeilen, 14, 27);
-    startY = 27 + zeilen.length * 4.2;
+    doc.text(zeilen, 14, startY);
+    startY += zeilen.length * 4.2;
   }
   doc.setTextColor(20, 20, 20);
   autoTable(doc, {
@@ -537,8 +551,8 @@ export function lagebildAlsPdf(profil: Profil, titel: string, uebersicht: string
     doc.addPage();
     meldungZeichnen(doc, m.daten, profil, 16, m.titel, m.zusatz);
   });
-  const herkunft = herkunftMehrerer(meldungen.map((m) => herkunftAusMeldung(m.daten, profil)));
-  seitenfuss(doc, `${titel} · erstellt mit KI-LEAD${fussKi(herkunft)}`);
+  const herkunft = herkunftMehrerer(angaben);
+  seitenfuss(doc, `${titel} · erstellt mit KI-LEAD${ki ? " · enthält KI-Entwürfe" : ""}`);
   kennzeichnen(doc, titel, herkunft);
   return doc.output("blob");
 }

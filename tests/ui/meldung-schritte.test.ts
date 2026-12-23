@@ -59,7 +59,7 @@ describe("Meldung: Management Summary als eigener Schritt", () => {
     expect(schrittTitel()).toBe("Prüfen und Exportieren");
     expect(knopf("Final als JSON exportieren")).toBeTruthy();
     expect(inhalt().querySelector(".kurzfassung")).toBeNull();
-    expect(inhalt().textContent).not.toContain("Feldauszug ohne KI");
+    expect(inhalt().textContent).not.toContain("Feldauszug (ohne neuen KI-Lauf");
 
     await klick("Weiter: Management Summary");
     expect(schrittTitel()).toBe("Management Summary");
@@ -69,7 +69,7 @@ describe("Meldung: Management Summary als eigener Schritt", () => {
     expect(kasten.querySelector("h3")).toBeNull();
     expect(inhalt().querySelectorAll("h2")).toHaveLength(1);
     expect(kasten.textContent).toContain("Eine konsolidierte Fassung für die Behördenleitung");
-    expect(kasten.textContent).toContain("Feldauszug ohne KI");
+    expect(kasten.textContent).toContain("Feldauszug (ohne neuen KI-Lauf");
     expect(kasten.textContent).toContain("API-Schlüssel für Anthropic hinterlegen");
     expect(knopf("Final als JSON exportieren")).toBeUndefined();
     expect(knopf(/^Weiter:/)).toBeUndefined();

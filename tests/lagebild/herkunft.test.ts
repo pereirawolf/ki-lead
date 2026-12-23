@@ -133,6 +133,27 @@ describe("I114-A1: Herkunft in Rohtabelle, CSV und Kopiervorlage", () => {
   });
 });
 
+describe("EG-2026-W52-01: Vermerk zur KI-Herkunft in der Kopiervorlage (seit 0.9.17)", () => {
+  test("je Sachverhalt vor den Analysefeldern, in HTML und Klartext; ohne KI-Herkunft nicht", async () => {
+    const p = (await profil("lead-beispiel")).profil!;
+    const dateien = beispielDateien(p, "beispiele/orkantief-ilka");
+    const mit = (aendern: (d: any) => void) => {
+      const d = JSON.parse(dateien.find((x) => x.name.includes("_TH_"))!.text);
+      aendern(d);
+      const { eintraege } = einlesen([{ ...dateien[0]!, name: "TH.json", text: JSON.stringify(d) }], p);
+      return alleSachverhalte(eintraege, p)[0]!;
+    };
+    const ki = mit((d) => (d.status = "zur_freigabe"));
+    const html = kopiervorlageHtml(ki, p);
+    expect(html).toContain("<b>KI-Entwurf, nicht freigegeben</b>");
+    expect(html.indexOf("KI-Entwurf")).toBeLessThan(html.indexOf("Lage &amp; Ereignis"));
+    expect(kopiervorlageText(ki, p).split("\n")[2]).toBe("KI-Entwurf, nicht freigegeben");
+    const manuell = mit((d) => (d.entstehung = { verfahren: "manuell", erstellt: null }));
+    expect(kopiervorlageHtml(manuell, p)).not.toContain("KI-Entwurf");
+    expect(kopiervorlageText(manuell, p)).not.toContain("KI-Entwurf");
+  });
+});
+
 /** Beispielprofil mit geänderter Darstellungsdatei, frisch geladen */
 async function ladenMitRollen(rollen: Record<string, unknown>, schemaMitKritis = true) {
   const d = leseOrdner(repoPfad("profile", "lead-beispiel"));

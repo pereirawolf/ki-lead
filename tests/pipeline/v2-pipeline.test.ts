@@ -757,7 +757,7 @@ describe("UP-2026-W45-04: Kennzahlregeln an einer Stelle (Kodierleitfaden Abschn
 
 describe("UP-2026-W45-04: KI-Kennzeichnung aus der Entstehung nach v2", () => {
   it("Herkunft, Modelle und Werkzeug aus der Entstehung der Nachbearbeitung (PDF-Metadaten, Lagebild)", async () => {
-    const { herkunftAusMeldung } = await import("../../src/dokumente/kennzeichnung");
+    const { herkunftAusMeldung } = await import("../../src/kern/kiherkunft");
     const k = await kontextV2(land);
     k.lauf.stufen.push({ stufe: "S2 Recherche und Entwurf", start: "", modell: "claude-opus-5-5" });
     const d = nachbearbeitenV2(kiAusgabe(), k, "claude-opus-5-5", aus());
