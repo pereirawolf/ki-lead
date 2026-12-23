@@ -267,6 +267,18 @@ describe("UX-2026-W45-23, -24: Kopiervorlage", () => {
   });
 });
 
+describe("EG-2026-W52-05: Marke „KI-Entwurf“ am Sachverhalt (seit 0.9.17)", () => {
+  it("steht in „Sachverhalte“ und „Kopiervorlage“ an jedem Sachverhalt des Beispiels", async () => {
+    await ilka(); // alle sieben Meldungen des Beispiels sind KI-Entwürfe
+    const mitMarke = (auswahl: string) => [...document.querySelectorAll(auswahl)].filter((x) => x.textContent?.includes("KI-Entwurf"));
+    await klick(knopf(/^Sachverhalte/));
+    await bisWahr(() => expect(document.querySelectorAll(".lb-sv-zeile")).toHaveLength(8));
+    expect(mitMarke(".lb-sv-angaben")).toHaveLength(8);
+    await klick(knopf("Kopiervorlage"));
+    expect(mitMarke(".lb-vorlage-angaben")).toHaveLength(8);
+  });
+});
+
 describe("UX-2026-W45-25: Rohtabelle", () => {
   it("Kernspalten vorn, Zellen gekürzt und je Zeile aufklappbar", async () => {
     await ilka();

@@ -7,6 +7,7 @@ import { holeWert, generischerPfad, type Segment } from "../kern/pfad";
 import { alsText as nurText, bezeichnung, rollenBezeichnung, feldUi, istAusgeblendet, radarFuer, radarWerte, radarZeilen } from "../kern/ui";
 import { quellenFuerSachverhalt, sachverhalte } from "../kern/quellen";
 import { datumDE } from "../kern/ausgabe";
+import { kiVermerk } from "../kern/kiherkunft";
 import { zeitDE } from "../kern/baustein";
 import { listeAlsText } from "../kern/listen";
 import { gliedereAnalyse, gliedereBewertung } from "../kern/kennsaetze";
@@ -318,6 +319,10 @@ export function kopiervorlageHtml(s: SvEintrag, profil: Profil, radarBild?: Rada
   ].join("");
   zeilen.push(`<tr><td colspan="2" style="${S.titel}"><b>${html(s.bezeichnung || "(ohne Bezeichnung)")}</b>${zusatz}</td></tr>`);
 
+  // Vermerk zur KI-Herkunft der Meldung, bleibt beim Einfügen in Word stehen (seit 0.9.17, EG-2026-W52-01)
+  const ki = kiVermerk(s.eintrag.daten, profil, { fremd: !!s.eintrag.fremd });
+  if (ki) zeilen.push(`<tr><td colspan="2" style="${S.stelle}"><b>${html(ki)}</b></td></tr>`);
+
   for (const feld of r.sv_analysefelder || []) zeile(bezeichnung(ui, `${sv}.${feld}`), html(gliedereAnalyse(holeWert(s.sv, feld), ui) || "–"));
   // LEAD-Meldung-v2 (seit 0.8.3, UP-2026-W45-06): Maßnahmen und Empfehlungen aus dem Block handlungsbedarf
   const hb = handlungsbedarfTextV2(s.sv?.handlungsbedarf);
@@ -386,7 +391,8 @@ export function kopiervorlageText(s: SvEintrag, profil: Profil): string {
   const ui = profil.ui;
   const r = ui.rollen;
   const herkunft = r.herkunft ? ` · Herkunft: ${herkunftsrolleAnzeige(profil, s.herkunftsrolle)}` : "";
-  const z: string[] = [absender(s.eintrag, profil) + herkunft, s.bezeichnung || "(ohne Bezeichnung)"];
+  const ki = kiVermerk(s.eintrag.daten, profil, { fremd: !!s.eintrag.fremd });
+  const z: string[] = [absender(s.eintrag, profil) + herkunft, s.bezeichnung || "(ohne Bezeichnung)", ...(ki ? [ki] : [])];
   for (const feld of r.sv_analysefelder || []) z.push("", bezeichnung(ui, `${r.sachverhalte}[].${feld}`), gliedereAnalyse(holeWert(s.sv, feld), ui) || "–");
   const hb = handlungsbedarfTextV2(s.sv?.handlungsbedarf);
   if (hb) z.push("", bezeichnung(ui, `${r.sachverhalte}[].handlungsbedarf`), hb);

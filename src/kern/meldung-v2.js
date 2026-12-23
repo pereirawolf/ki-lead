@@ -101,7 +101,15 @@ function format(zone, art) {
     f =
       art === "versatz"
         ? new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" })
-        : new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+        : new Intl.DateTimeFormat("en-US", {
+            timeZone: zone,
+            hourCycle: "h23",
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+            hour: "numeric",
+            minute: "numeric",
+          });
     formate.set(schluessel, f);
   }
   return f;
@@ -656,6 +664,12 @@ function entstehungV1(e, zone, hinweise) {
     hinweise.push("entstehung: in v1 nicht angegeben, als „manuell“ übernommen – prüfen");
     return { verfahren: "manuell", erstellt: null };
   }
+  if (e.verfahren !== "KI-Entwurf" && e.verfahren !== "manuell")
+    hinweise.push(
+      e.verfahren
+        ? `entstehung.verfahren: „${e.verfahren}“ in v2 nicht vorgesehen, als „manuell“ übernommen – prüfen, ob KI beteiligt war`
+        : "entstehung.verfahren: in v1 nicht angegeben, als „manuell“ übernommen – prüfen",
+    );
   const out = { verfahren: e.verfahren === "KI-Entwurf" ? "KI-Entwurf" : "manuell", erstellt: zeitV2(e.erstellt, zone) };
   const w = /^(KI-LEAD)\s+(\S+)\s+·\s+Profil\s+(\S+)\s+(\S+)\s+·\s+Lauf\s+(\S+)$/.exec(e.werkzeug || "");
   if (w) {

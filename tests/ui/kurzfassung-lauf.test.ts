@@ -9,7 +9,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import React, { act } from "react";
 import { profil } from "../support/dateien";
-import { ilkaMeldung } from "../support/fixtures";
+import { ilkaMeldung, ilkaMeldungV2 } from "../support/fixtures";
 import { aushaengen, bisWahr, einhaengen, klick, knopf, reactUmgebung, seitentext, takt } from "../support/dom";
 import { speicherLeeren, type SpeicherZustand } from "../support/speicher";
 import { STANDARD } from "../../src/pipeline/einstellungen";
@@ -60,7 +60,7 @@ afterEach(async () => {
   speicherLeeren(db);
 });
 
-async function zeigen(laufMelden: (l: KopfLauf | null) => void) {
+async function zeigen(laufMelden: (l: KopfLauf | null) => void, meldung = ilkaMeldung("TH")) {
   const p = (await profil("lead-beispiel")).profil!;
   const { KurzfassungKasten } = await import("../../src/ui/Kurzfassung");
   const zugang: KiZugangWert = {
@@ -72,11 +72,7 @@ async function zeigen(laufMelden: (l: KopfLauf | null) => void) {
     laufMelden,
   };
   await einhaengen(
-    React.createElement(
-      KiZugangContext.Provider,
-      { value: zugang },
-      React.createElement(KurzfassungKasten, { profil: p, meldung: ilkaMeldung("TH"), eigenerSchritt: true }),
-    ),
+    React.createElement(KiZugangContext.Provider, { value: zugang }, React.createElement(KurzfassungKasten, { profil: p, meldung, eigenerSchritt: true })),
   );
 }
 
@@ -137,6 +133,33 @@ describe("Management Summary: Laufanzeige und KI-Chip", () => {
     await aushaengen();
     await takt();
     expect(meldungen.at(-1)).toBeNull();
+  });
+});
+
+describe("EG-2026-W52-02, -07: KI-Vermerk an Management Summary und Meldungstext (seit 0.9.17)", () => {
+  it("steht am Text, wird mitkopiert und nennt die eigene Prüfung; der Meldungstext beginnt mit dem Vermerk der Meldung", async () => {
+    let kopiert = "";
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t: string) => void (kopiert = t) }, configurable: true });
+    await zeigen(() => {}, { ...ilkaMeldungV2("TH"), status: "entwurf" });
+    const auszug = document.querySelector("details.summary")!;
+    expect(auszug.querySelector("summary")?.textContent).toBe("Meldungstext zum Kopieren");
+    expect(auszug.querySelector(".hinweis")?.textContent).toContain("Ohne neuen KI-Lauf");
+    expect(auszug.querySelector("pre")?.textContent).toMatch(/^\[KI-Entwurf, nicht freigegeben\]\n\n/);
+
+    await weitergabeBestaetigen();
+    await klick(knopf("Management Summary erstellen"));
+    await bisWahr(() => steuerung.wartet);
+    steuerung.antworten();
+    await bisWahr(() => expect(document.querySelector(".kurzfassung-text")).not.toBeNull());
+    expect(document.querySelector(".kurzfassung-vermerk")?.textContent).toBe(
+      "KI-Entwurf, eigene Prüfung nötig. Eine Freigabe der Meldung gilt nicht für diese Fassung.",
+    );
+    await klick([...document.querySelectorAll<HTMLButtonElement>(".kurzfassung .aktionen button")].find((b) => b.textContent === "Text kopieren")!);
+    await bisWahr(() => expect(kopiert).not.toBe(""));
+    const [kopf, leer, ...rest] = kopiert.split("\n");
+    expect(kopf).toMatch(/^\[KI-Entwurf mit KI-LEAD .*claude-sonnet-5-5; eigene Prüfung nötig, auch bei freigegebener Meldung\]$/);
+    expect(leer).toBe("");
+    expect(rest.join("\n")).toBe(document.querySelector(".kurzfassung-text")!.textContent);
   });
 });
 

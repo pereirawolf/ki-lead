@@ -4,7 +4,7 @@
 
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Profil } from "../../kern/typen";
-import { holeWert } from "../../kern/pfad";
+import { herkunftAusMeldung } from "../../kern/kiherkunft";
 import {
   absenderTeile,
   farbeBeurteilung,
@@ -268,6 +268,11 @@ export function Punkt({
   );
 }
 
+/** Marke „KI-Entwurf“ an Meldung und Sachverhalt (Sachverhalte und Kopiervorlage seit 0.9.17, EG-2026-W52-05) */
+export function KiMarke({ e, profil }: { e: LagebildEintrag; profil: Profil }) {
+  return herkunftAusMeldung(e.daten, profil).herkunft === "ki" ? <Marke farbe="grau">KI-Entwurf</Marke> : null;
+}
+
 /** Marken einer Meldung: Schema (nur bei Abweichung oder fremdem Schema), Migration, eigene Meldung, Entwurf, KI-Entwurf; seit 0.6.13 Herkunft (Rolle „herkunft“) */
 export function Marken({ e, profil, eigen }: { e: LagebildEintrag; profil: Profil; eigen: boolean }) {
   const r = profil.ui.rollen;
@@ -294,7 +299,7 @@ export function Marken({ e, profil, eigen }: { e: LagebildEintrag; profil: Profi
       {e.hinweise.length > 0 && <Marke farbe="orange">migriert</Marke>}
       {eigen && <Marke farbe="amt">eigene Meldung</Marke>}
       {!e.fremd && statusVon(e, profil) === r.status_entwurf && <Marke farbe="gelb">{r.status_entwurf}</Marke>}
-      {r.entstehung_feld && holeWert(e.daten, [r.entstehung_feld, "verfahren"]) === "KI-Entwurf" && <Marke farbe="grau">KI-Entwurf</Marke>}
+      <KiMarke e={e} profil={profil} />
       {r.herkunft && <Marke farbe="amt">Herkunft: {herkunftsrolleAnzeige(profil, herkunftsrolleVon(e, profil))}</Marke>}
     </>
   );

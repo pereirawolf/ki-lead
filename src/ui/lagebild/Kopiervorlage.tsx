@@ -10,7 +10,7 @@ import { svKennung, type SvEintrag } from "../../lagebild/lagebild";
 import { kopiervorlageHtml, kopiervorlageText } from "../../lagebild/ausgabe";
 import { kennsaetzeFuer } from "../../lagebild/redaktion";
 import { radarPng } from "../radarBild";
-import { Absender, KopierKnopf, Marke, SvMarken } from "./bausteine";
+import { Absender, KiMarke, KopierKnopf, Marke, SvMarken } from "./bausteine";
 
 const TRENNER_HTML = "<p>&nbsp;</p>";
 const TRENNER_TEXT = "\n\n――――――――――\n\n";
@@ -73,6 +73,7 @@ export function Kopiervorlage({ profil, sortiert }: { profil: Profil; sortiert: 
                 <span className="lb-vorlage-angaben">
                   <Absender e={s.eintrag} profil={profil} zeile />
                   <SvMarken s={s} profil={profil} />
+                  <KiMarke e={s.eintrag} profil={profil} />
                   {fristen.length > 0 && (
                     <span className="lb-vorlage-frist">
                       {ks.handlungsrelevant || "Handlungsrelevant bis:"} {fristen.join("; ")}

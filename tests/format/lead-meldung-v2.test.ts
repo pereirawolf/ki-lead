@@ -614,6 +614,21 @@ describe("LEAD-Meldung-v2: Migration aus v1", () => {
     expect(JSON.stringify(v1)).toBe(vorher);
   });
 
+  // EG-2026-W52-06: Bis 0.9.16 wurde ein unbekanntes Verfahren ohne Hinweis zu „manuell“
+  it("weist auf ein in v2 nicht vorgesehenes oder fehlendes Verfahren hin, bekannte Werte ohne Hinweis", () => {
+    const v1 = json("tests/fixtures/lead-beispiel-v1/beispiele/orkantief-ilka/LEAD-Meldung_TH_2026-10-14T10-30_FIKTIV_Orkantief-Ilka.json");
+    const mit = (verfahren: string) => {
+      const { meldung, hinweise } = migriereV1({ ...v1, _entstehung: { ...v1._entstehung, verfahren } }, FEST);
+      return { verfahren: meldung.entstehung.verfahren, hinweise: hinweise.filter((h) => h.startsWith("entstehung.verfahren")) };
+    };
+    const fremd = mit("KI-modifiziert");
+    expect(fremd.verfahren).toBe("manuell");
+    expect(fremd.hinweise).toEqual([expect.stringMatching(/„KI-modifiziert“.*prüfen, ob KI beteiligt war/)]);
+    expect(mit("").hinweise).toEqual([expect.stringMatching(/nicht angegeben.*prüfen/)]);
+    expect(mit("KI-Entwurf")).toEqual({ verfahren: "KI-Entwurf", hinweise: [] });
+    expect(mit("manuell")).toEqual({ verfahren: "manuell", hinweise: [] });
+  });
+
   it("lehnt fremde Schemakennungen ab", () => {
     expect(() => migriereV1({ schema: "Lagebild-Justiz-Meldung-v1" })).toThrow(/Nicht migrierbar/);
   });

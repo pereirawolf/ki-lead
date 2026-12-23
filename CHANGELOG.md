@@ -140,6 +140,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.14 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 49: Fassungen im Lagebild, Gemeindeverbände, Kennungen und erstmals_gemeldet aus der Maske; 0.9.14“ |
 | 0.9.15 | letzter Commit des Pull Requests „Neue Modelle von Anthropic und OpenAI wählbar, Mistral Medium 3.5 als abgekündigt gekennzeichnet; 0.9.15“ |
 | 0.9.16 | letzter Commit des Pull Requests „Prüfschritt nach KI-Erfassung: Entstehung nach LEAD-Meldung-v2 darstellen; 0.9.16“ |
+| 0.9.17 | letzter Commit des Pull Requests „KI-Vermerk mit Stand der Freigabe in allen Ausgaben, auch beim Kopieren; 0.9.17“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -185,6 +186,32 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.17] – 23.12.2026
+
+Grundlage: Abgleich mit den EU-Symbolen und den Leitlinien der Kommission zu Art. 50 KI-VO (C/2026/6005) und Prüfung einer externen Rückmeldung (Befunddatei `ki-lead-befund_externes-gutachten_2026-W52.json`), freigegeben vom Herausgeber am 23.12.2026 (EG-2026-W52-01 bis -10). Formate, Profile und gespeicherte Meldungen bleiben unverändert.
+
+### Behoben
+
+- **Kopiervorlage für Word ohne KI-Vermerk:** Jeder Block trägt jetzt vor den Analysefeldern den Vermerk der Meldung, etwa „KI-Entwurf, nicht freigegeben“, in HTML und Klartext (EG-2026-W52-01).
+- **Management Summary:** Die Kennzeichnungszeile wird mitkopiert; bisher stand sie nur in der TXT-Datei. Am Text steht „KI-Entwurf, eigene Prüfung nötig“, auch bei freigegebener Meldung (EG-2026-W52-02).
+- **Migration von LEAD-Meldung-v1:** Ein Verfahren, das v2 nicht kennt, wurde ohne Hinweis zu „manuell“. Der Wert bleibt „manuell“, die Migration weist jetzt darauf hin (EG-2026-W52-06).
+
+### Geändert
+
+- **PDF der Meldung:** Vermerk unter dem Titel; die Fußzeile nennt den Stand der Freigabe statt „KI-generiert“ und ist dunkler (Kontrast vorher rund 4:1) (EG-2026-W52-03, -04).
+- **PDF des Lagebilds:** „Enthält KI-Entwürfe (3 von 7 Meldungen)“ mit der Zahl der Meldungen ohne Herkunftsangabe statt „KI-generiert“ für das ganze Lagebild; die Metadaten bleiben unverändert (EG-2026-W52-04).
+- **Auswertung:** Marke „KI-Entwurf“ auch unter „Sachverhalte“ und „Kopiervorlage“ (EG-2026-W52-05).
+- **„Meldungstext zum Kopieren“ statt „Feldauszug ohne KI“** (Schritt „Management Summary“): Der Auszug kann aus einem KI-Entwurf stammen, und „Feldauszug“ war kaum verständlich. Darunter steht, was der Text enthält; bei einem KI-Entwurf nennt die erste Zeile den Vermerk der Meldung. Die Datei heißt `…_Meldungstext.txt` statt `…_Feldauszug.txt` (EG-2026-W52-07).
+- Herkunft und Vermerk stehen im Kern (`src/kern/kiherkunft.ts`), bisher in `src/dokumente/kennzeichnung.ts`.
+
+### Dokumentation
+
+- Grunddesign 1.14 (LD-M04, gilt auch für die Schwester-Apps), [docs/KI-VERORDNUNG.md](docs/KI-VERORDNUNG.md) 1.10 (Leitlinien nach dem Amtsblatt, EU-Symbole), Spezifikation 0.9.17, [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md) (Abbildung von `_entstehung`), [docs/VORLAGEN.md](docs/VORLAGEN.md) 1.5 (V1 Nr. 6), [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md), Befundregister (EG-2026-W52-08). Nicht übernommen: EU-Symbol als fester Bestandteil (-09), eigener Prüfstatus neben der Freigabe (-10).
+
+### Tests
+
+- 11 neu, siehe [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md), Abschnitt „Sichtbarer KI-Vermerk in Ausgaben und Auswertung“.
 
 ## [0.9.16] – 22.12.2026
 

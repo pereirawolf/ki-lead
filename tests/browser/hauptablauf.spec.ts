@@ -32,7 +32,7 @@ test("Meldung: Entwurf als JSON speichern und die heruntergeladene Datei wieder 
 });
 
 // Seit 0.9.0 sechs Schritte (mit „Übergreifende Lage“), Management Summary bleibt der letzte
-test("Meldung: letzter Schritt „Management Summary“ nach „Prüfen und Exportieren“ (seit 0.5.17), Feldauszug ohne KI", async ({ page }) => {
+test("Meldung: letzter Schritt „Management Summary“ nach „Prüfen und Exportieren“ (seit 0.5.17), Meldungstext zum Kopieren", async ({ page }) => {
   const netz = await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
   const schritte = page.getByRole("navigation", { name: "Schritte" }).getByRole("button");
@@ -43,12 +43,12 @@ test("Meldung: letzter Schritt „Management Summary“ nach „Prüfen und Expo
     .first()
     .click();
   await expect(page.getByRole("button", { name: "Final als JSON exportieren" })).toBeVisible();
-  await expect(page.getByText("Feldauszug ohne KI")).toHaveCount(0);
+  await expect(page.getByText("Meldungstext zum Kopieren")).toHaveCount(0);
   await page.getByRole("button", { name: "Weiter: Management Summary" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Management Summary" })).toBeVisible();
-  await page.getByText("Feldauszug ohne KI").click();
+  await page.getByText("Meldungstext zum Kopieren").click();
   const [txt] = await Promise.all([page.waitForEvent("download"), page.locator("details.summary").getByRole("button", { name: "Als TXT speichern" }).click()]);
-  expect(txt.suggestedFilename()).toMatch(/_Feldauszug\.txt$/);
+  expect(txt.suggestedFilename()).toMatch(/_Meldungstext\.txt$/);
   expect(netz.ki).toHaveLength(0);
   expect(netz.fremd).toEqual([]);
 });
