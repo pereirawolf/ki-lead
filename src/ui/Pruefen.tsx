@@ -59,6 +59,7 @@ export function Pruefen({
   teil,
   befunde,
   zumFeld,
+  ausgegeben,
 }: {
   profil: Profil;
   meldung: Meldung;
@@ -67,6 +68,8 @@ export function Pruefen({
   befunde?: { schema: { pfad?: string; text: string }[]; pflicht: Befund[] };
   /** Vom Befund zum Feld (Schritt wechseln, Feld fokussieren) */
   zumFeld?: (pfad: string) => void;
+  /** Nach einer finalen Ausgabe mit den ausgegebenen Daten (seit 0.9.18, EG-2026-W52-11) */
+  ausgegeben?: (m: Meldung) => void;
 }) {
   const r = profil.ui.rollen;
   const alsFinal = useMemo(() => mitFeld(meldung, r.status_feld, ausgabeStatus(meldung, profil.ui, true)), [meldung, r, profil.ui]);
@@ -109,6 +112,7 @@ export function Pruefen({
     const daten = ausgabeDaten(final);
     if (!(await finalFreigeben(final))) return;
     dateiAnbieten(JSON.stringify(daten, null, 2) + "\n", dateiname(daten, profil, !final, jetzt) + ".json", "application/json");
+    if (final) ausgegeben?.(daten);
   };
   const [pdfFehler, setPdfFehler] = useState<string | null>(null);
   const pdf = async (final: boolean) => {
@@ -125,6 +129,7 @@ export function Pruefen({
         dateiname(daten, profil, !final, jetzt) + ".pdf",
         "application/pdf",
       );
+      if (final) ausgegeben?.(daten);
     } catch (e) {
       setPdfFehler(`Das PDF konnte nicht erzeugt werden (${(e as Error)?.message || String(e)}). Die Meldung lässt sich weiterhin als JSON speichern.`);
     }

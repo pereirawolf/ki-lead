@@ -22,6 +22,7 @@ import type { Befund, Meldung, Profil } from "../kern/typen";
 import { istEigeneStelle } from "../kern/ui";
 import { kontext, nachName, normSchluessel, type GebietVerzeichnis } from "../kern/gebiete";
 import { GEBIETE_KERN, gebieteVermerk } from "./gebieteDaten";
+import { uuidV7 } from "../kern/uuid";
 import { zoneOder } from "../kern/zeit";
 import { APP_VERSION } from "../kern/version";
 import { fachSops, sopIdsAufloesen } from "./kontext";
@@ -31,22 +32,6 @@ import type { Kontext } from "./stufen";
 import { meldungenImMaterial } from "./zeitstrahl";
 
 const istObjekt = (x: unknown): x is Record<string, any> => !!x && typeof x === "object" && !Array.isArray(x);
-
-/** UUID Version 7 (zeitlich sortierbar, RFC 9562); `zufall` liefert Zahlen in [0, 1) (Tests) */
-export function uuidV7(jetzt: Date, zufall?: () => number): string {
-  const b = new Uint8Array(16);
-  if (zufall) for (let i = 0; i < 16; i++) b[i] = Math.floor(zufall() * 256) & 255;
-  else globalThis.crypto.getRandomValues(b);
-  let ms = Math.max(0, Math.floor(jetzt.getTime()));
-  for (let i = 5; i >= 0; i--) {
-    b[i] = ms % 256;
-    ms = Math.floor(ms / 256);
-  }
-  b[6] = (b[6]! & 0x0f) | 0x70;
-  b[8] = (b[8]! & 0x3f) | 0x80;
-  const hex = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
 
 /** Schlüssel, deren Werte Zeitangaben sind (Kern von LEAD-Meldung-v2) */
 const ZEITFELDER = new Set(["zeit", "bekannt_seit", "veroeffentlicht", "datenstand", "stand", "termin", "bis", "von", "ende", "zeitpunkt"]);

@@ -11,11 +11,26 @@ export interface BestaetigungOptionen {
   nein?: string;
 }
 
+/** Einer von mehreren Wegen einer Rückfrage */
+export interface Weg<T extends string> {
+  wert: T;
+  /** Beschriftung mit eigenem Verb */
+  text: string;
+}
+
 let laufendeNummer = 0;
 
 /** Zeigt die Frage und liefert true bei Bestätigung, false bei „Abbrechen“ oder Escape */
-export function bestaetigen(frage: string, optionen: BestaetigungOptionen = {}): Promise<boolean> {
-  return new Promise<boolean>((fertig) => {
+export async function bestaetigen(frage: string, optionen: BestaetigungOptionen = {}): Promise<boolean> {
+  return (await waehlen(frage, [{ wert: "ja", text: optionen.ja ?? "Bestätigen" }], optionen.nein)) === "ja";
+}
+
+/**
+ * Rückfrage mit einem oder mehreren Wegen (seit 0.9.18, Grunddesign LD-B04); liefert den gewählten Wert, null bei
+ * „Abbrechen“ oder Escape. Der erste Weg ist der Hauptknopf.
+ */
+export function waehlen<T extends string>(frage: string, wege: Weg<T>[], neinText = "Abbrechen"): Promise<T | null> {
+  return new Promise<T | null>((fertig) => {
     const vorher = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const nr = ++laufendeNummer;
     const dialog = document.createElement("dialog");
@@ -27,7 +42,7 @@ export function bestaetigen(frage: string, optionen: BestaetigungOptionen = {}):
     text.textContent = frage;
     const aktionen = document.createElement("div");
     aktionen.className = "aktionen";
-    const knopf = (beschriftung: string, klasse: string, antwort: "ja" | "nein") => {
+    const knopf = (beschriftung: string, klasse: string, antwort: string) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = klasse;
@@ -35,13 +50,15 @@ export function bestaetigen(frage: string, optionen: BestaetigungOptionen = {}):
       b.textContent = beschriftung;
       return b;
     };
-    const nein = knopf(optionen.nein ?? "Abbrechen", "knopf", "nein");
-    const ja = knopf(optionen.ja ?? "Bestätigen", "knopf primaer", "ja");
-    aktionen.append(nein, ja);
+    const nein = knopf(neinText, "knopf", "nein");
+    // Hauptknopf rechts außen, weitere Wege davor
+    const ja = wege.map((w, i) => ({ wert: w.wert, el: knopf(w.text, i ? "knopf" : "knopf primaer", i ? w.wert : "ja") }));
+    const reihe = [nein, ...ja.map((w) => w.el).reverse()];
+    aktionen.append(...reihe);
     dialog.append(text, aktionen);
 
     let erledigt = false;
-    const schliessen = (antwort: boolean) => {
+    const schliessen = (antwort: T | null) => {
       if (erledigt) return;
       erledigt = true;
       if (dialog.open && typeof dialog.close === "function") dialog.close();
@@ -49,21 +66,22 @@ export function bestaetigen(frage: string, optionen: BestaetigungOptionen = {}):
       if (vorher?.isConnected) vorher.focus();
       fertig(antwort);
     };
-    ja.addEventListener("click", () => schliessen(true));
-    nein.addEventListener("click", () => schliessen(false));
+    for (const w of ja) w.el.addEventListener("click", () => schliessen(w.wert));
+    nein.addEventListener("click", () => schliessen(null));
     // Escape: bei showModal als „cancel“, sonst als Taste
     dialog.addEventListener("cancel", (e) => {
       e.preventDefault();
-      schliessen(false);
+      schliessen(null);
     });
     dialog.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        schliessen(false);
+        schliessen(null);
       } else if (e.key === "Tab") {
         // Fokus bleibt im Dialog (die Browser lassen sonst den Wechsel in die Adressleiste zu)
         e.preventDefault();
-        (document.activeElement === ja ? nein : ja).focus();
+        const i = reihe.indexOf(document.activeElement as HTMLButtonElement);
+        reihe[(i + (e.shiftKey ? -1 : 1) + reihe.length) % reihe.length]!.focus();
       }
     });
 

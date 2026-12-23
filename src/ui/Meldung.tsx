@@ -10,6 +10,8 @@ import { pruefeGegenSchema } from "../kern/validierung";
 import { pflichtHinweise } from "../kern/kennsaetze";
 import { quellenHinweise } from "../kern/quellen";
 import { nurWennAnzeige } from "../kern/ui";
+import { istAnders, istFreigegeben, istGezeichnet, istInhalt, neueFassung, ohneFreigabe, type FassungsArt } from "../kern/neuefassung";
+import { istV2 } from "../kern/referenzen";
 import type { Meldung as MeldungTyp, Profil, Schritt } from "../kern/typen";
 import { Einleitung } from "./Einleitung";
 import { Feld } from "./Feld";
@@ -21,7 +23,7 @@ import { EingabehilfeKontext, type EingabehilfeKontextWert } from "./eingabehilf
 import { eingabehilfeVerlauf } from "./eingabehilfeVerlauf";
 import { befundeJeFeld, befundeUnter, feldSchluessel, FeldBefundeKontext, sichtbareBefunde, type FeldBefundeWert } from "./feldBefunde";
 import { scrollVerhalten } from "./bewegung";
-import { bestaetigen } from "./bestaetigung";
+import { bestaetigen, waehlen } from "./bestaetigung";
 import { springeZu, useSprung, zumSeitenanfang } from "./sprung";
 import { useAktivImBild } from "./leiste";
 import { ProfilZeile } from "./ProfilZeile";
@@ -103,10 +105,87 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
   useLayoutEffect(() => {
     stand.current = meldung;
   });
-  const setze = (segs: Segment[], wert: unknown) => {
-    const m = mitWert(stand.current, segs, wert);
+  const uebernehmen = (m: MeldungTyp) => {
     stand.current = m;
     setMeldung(m);
+  };
+  /** Änderungen, die auf die Antwort zur neuen Fassung warten; null, solange keine Rückfrage offen ist */
+  const wartend = useRef<[Segment[], unknown][] | null>(null);
+  /** Zählt abgebrochene Änderungen; die Felder zeigen danach wieder den Stand der Meldung */
+  const [verworfen, setVerworfen] = useState(0);
+  /**
+   * Änderung aus einem Feld. Eine freigegebene Fassung bleibt unverändert (seit 0.9.18, EG-2026-W52-11): Die erste
+   * Änderung fragt nach und legt eine neue Fassung an. Ist die Freigabe nur eingetragen und noch nicht ausgegeben,
+   * entfernt eine inhaltliche Änderung sie; die Kennung bleibt.
+   */
+  const setze = (segs: Segment[], wert: unknown) => {
+    if (wartend.current) {
+      wartend.current.push([segs, wert]);
+      return;
+    }
+    const alt = stand.current;
+    const anders = istAnders(holeWert(alt, segs), wert);
+    if (istFreigegeben(alt, profil)) {
+      if (!anders) return;
+      wartend.current = [[segs, wert]];
+      void neueFassungFragen();
+      return;
+    }
+    const entfernen = anders && istInhalt(segs, profil) && istGezeichnet(alt, profil);
+    uebernehmen(mitWert(entfernen ? ohneFreigabe(alt, profil) : alt, segs, wert));
+    if (entfernen)
+      setMeldungen({ art: "hinweis", zeilen: ["Der Inhalt wurde geändert. Die eingetragene Freigabe ist entfernt und muss neu gezeichnet werden."] });
+  };
+  const neueFassungFragen = async () => {
+    const feld = document.activeElement;
+    const eingabe = feld instanceof HTMLTextAreaElement || (feld instanceof HTMLInputElement && feld.selectionStart !== null) ? feld : null;
+    const cursor = eingabe?.selectionStart ?? null;
+    const v2 = istV2(stand.current);
+    let art: FassungsArt | null;
+    if (v2)
+      art = await waehlen<FassungsArt>(
+        "Diese Meldung ist freigegeben. Änderungen ergeben eine neue Fassung ohne Freigabe.\n\nBerichtigen: gleicher Stand, ein Fehler wird korrigiert.\nFortschreiben: neuer Stand, Meldezeitpunkt jetzt.",
+        [
+          { wert: "berichtigung_von", text: "Berichtigen" },
+          { wert: "fortschreibung_von", text: "Fortschreiben" },
+        ],
+      );
+    else
+      art = (await bestaetigen("Diese Meldung ist freigegeben. Eine Änderung hebt die Freigabe auf.", { ja: "Freigabe aufheben" })) ? "berichtigung_von" : null;
+    const aenderungen = wartend.current ?? [];
+    wartend.current = null;
+    if (!art) {
+      eingabehilfeVerlauf.verwerfen("");
+      // Eingabefelder mit eigenem Zwischenstand neu aufbauen und den Fokus dorthin zurückgeben
+      if (feld instanceof HTMLElement && feld.matches("input, textarea, select") && aenderungen[0]) {
+        setVerworfen((n) => n + 1);
+        sprungZiel.current = feldSchluessel(aenderungen[0][0]);
+        setOffenesZiel(sprungZiel.current);
+        setSprungNr((n) => n + 1);
+      }
+      return;
+    }
+    uebernehmen(aenderungen.reduce((m, [segs, wert]) => mitWert(m, segs, wert), neueFassung(stand.current, profil, art)));
+    const unveraendert = "Status Entwurf. Die freigegebene Fassung bleibt in ihrer Datei unverändert.";
+    setMeldungen({
+      art: "ok",
+      zeilen: !v2
+        ? ["Freigabe aufgehoben, Status Entwurf."]
+        : art === "berichtigung_von"
+          ? [`Neue Fassung angelegt (Berichtigung), ${unveraendert}`]
+          : [
+              `Neue Fassung angelegt (Fortschreibung), ${unveraendert}`,
+              "Der Meldezeitpunkt steht auf jetzt. Bitte Meldezeitraum und Änderung zur Vormeldung prüfen.",
+            ],
+    });
+    if (eingabe && cursor !== null)
+      requestAnimationFrame(() => {
+        if (eingabe.isConnected && document.activeElement === eingabe) eingabe.setSelectionRange(cursor, cursor);
+      });
+  };
+  /** Nach einer finalen Ausgabe mit gezeichneter Freigabe ist die Fassung in der Maske die freigegebene */
+  const ausgegeben = (m: MeldungTyp) => {
+    if (istFreigegeben(m, profil)) uebernehmen(m);
   };
   const dok = `${profil.hash}:${dokument}`;
   useLayoutEffect(() => eingabehilfeVerlauf.dokument(dok), [dok]);
@@ -339,12 +418,19 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
                   {aktuell.felder.map((feld) => {
                     const segs = teilePfad(feld);
                     return (
-                      <Feld key={feld} profil={profil} knoten={unterSchema(profil.schema, segs)} segs={segs} wert={holeWert(meldung, segs)} setze={setze} />
+                      <Feld
+                        key={`${feld}:${verworfen}`}
+                        profil={profil}
+                        knoten={unterSchema(profil.schema, segs)}
+                        segs={segs}
+                        wert={holeWert(meldung, segs)}
+                        setze={setze}
+                      />
                     );
                   })}
                 </MeldungWurzelKontext.Provider>
               </MeldungZoneKontext.Provider>
-              {aktuell.pruefung && <Pruefen profil={profil} meldung={meldung} teil="ausgabe" />}
+              {aktuell.pruefung && <Pruefen profil={profil} meldung={meldung} teil="ausgabe" ausgegeben={ausgegeben} />}
               {aktuell.kurzfassung && <KurzfassungKasten profil={profil} meldung={meldung} ki={ki} eigenerSchritt />}
               <div className="schritt-nav">
                 {schritt > 0 ? (
