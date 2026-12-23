@@ -1,6 +1,6 @@
 # KI-LEAD – Einordnung nach der KI-Verordnung und Systemkarte
 
-Fassung 1.9 vom 01.12.2026, gilt für App-Version 0.6.6 (Abschnitt 6.1 für 0.9.12, Abschnitt 9.1 für 0.7.13) und die mitgelieferten Profile (seit 1.4 auch „Lagebild Justiz“ 0.1.0) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 1.10 vom 23.12.2026, gilt für App-Version 0.6.6 (Abschnitt 6 für 0.9.17, Abschnitt 9.1 für 0.7.13) und die mitgelieferten Profile (seit 1.4 auch „Lagebild Justiz“ 0.1.0) · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Dieses Dokument ordnet KI-LEAD nach der Verordnung (EU) 2024/1689 (KI-Verordnung, KI-VO) in der Fassung der Verordnung (EU) 2026/1744 (Digital Omnibus on AI) ein und beschreibt das System. Es ist eine Einschätzung des Herausgebers, **keine Rechtsberatung** und keine verbindliche Einstufung. Wer KI-LEAD dienstlich erprobt, prüft die Einordnung für den eigenen Einsatz selbst.
 
@@ -68,23 +68,31 @@ Anbieter von KI-Systemen, die Text erzeugen, sorgen dafür, dass die Ausgaben in
 
 KI-LEAD erzeugt Text in allen drei Arbeitsprodukten. Ob die Pflicht den Herausgeber trifft, hängt von Abschnitt 3 und 4 ab. Unabhängig davon kennzeichnet KI-LEAD seine Ausgaben, soweit das ohne eigene Modelle möglich ist:
 
-| Ausgabe | Stand 0.9.11 |
+| Ausgabe | Stand 0.9.17 |
 |---|---|
 | Meldung als JSON | `entstehung.verfahren = "KI-Entwurf"` (LEAD-Meldung-v2; Beispiel-, Landes- und Musterprofil seit 0.9.0) mit Werkzeug, Profil, Regelwerk, Modellen je Stufe, Lauf und Erstellzeit; bei Profilen nach LEAD-Meldung-v1 (etwa „Lagebild Justiz“) `_entstehung.verfahren`. Fehlt ein Entstehungsfeld, meldet die Profilprüfung einen Hinweis (`KI_KENNZEICHNUNG_OHNE_ENTSTEHUNGSFELD`). |
-| Meldung als PDF | maschinenlesbar: XMP-Metadaten mit IPTC Digital Source Type `compositeWithTrainedAlgorithmicMedia` bei einem KI-Entwurf, Herkunft (`ki`, `manuell`, `unbekannt`) und Modell; Dokumenteigenschaften mit Ersteller „KI-LEAD &lt;Version&gt;“ und Schlüsselwort „KI-generiert“; Dokumentsprache. Sichtbar: Zeile „Entstehung“, Fußzeile „Erstellt mit KI-LEAD · KI-generiert“, Wasserzeichen „ENTWURF“ bis zur Freigabe |
-| Lagebild als PDF und CSV | PDF: Metadaten wie oben, „KI-generiert“, sobald eine enthaltene Meldung ein KI-Entwurf ist; CSV: Spalten „Entstehung“ und „SOP (Entstehung)“ |
-| Management Summary als TXT | erste Zeile „[KI-generiert mit KI-LEAD &lt;Version&gt;, Modell &lt;id&gt;; vor Verwendung fachlich prüfen]“; der Text zum Kopieren bleibt ohne diese Zeile |
+| Meldung als PDF | maschinenlesbar: XMP-Metadaten mit IPTC Digital Source Type `compositeWithTrainedAlgorithmicMedia` bei einem KI-Entwurf, Herkunft (`ki`, `manuell`, `unbekannt`) und Modell; Dokumenteigenschaften mit Ersteller „KI-LEAD &lt;Version&gt;“ und Schlüsselwort „KI-generiert“; Dokumentsprache. Sichtbar: Vermerk unter dem Titel und in der Fußzeile, etwa „KI-Entwurf, nicht freigegeben“, Zeile „Entstehung“, Wasserzeichen „ENTWURF“ bei Ausgabe als Entwurf |
+| Lagebild als PDF und CSV | PDF: Metadaten wie oben, sobald eine enthaltene Meldung ein KI-Entwurf ist; sichtbar unter der Kopfzeile die Zahl, etwa „Enthält KI-Entwürfe (3 von 7 Meldungen)“, dazu Meldungen ohne Herkunftsangabe; CSV: Spalten „Entstehung“ und „SOP (Entstehung)“ |
+| Kopiervorlage für Word | je Sachverhalt eine Zeile mit dem Vermerk der Meldung, in HTML und Klartext |
+| Management Summary als TXT und zum Kopieren | erste Zeile „[KI-Entwurf mit KI-LEAD &lt;Version&gt;, Modell &lt;id&gt;; eigene Prüfung nötig, auch bei freigegebener Meldung]“ |
+| Feldauszug als TXT und zum Kopieren | erste Zeile mit dem Vermerk der Meldung, wenn sie ein KI-Entwurf ist; der Auszug selbst entsteht ohne neuen KI-Lauf |
 | Laufprotokoll als JSON | Modell und Parameter je Stufe |
 
 Die Herkunft stammt immer aus dem Entstehungsfeld der Meldung; die App erfindet keine (`src/dokumente/kennzeichnung.ts`). Bei Meldungen nach LEAD-Meldung-v2 (KI-Pipeline seit App 0.8.0) setzt die App `entstehung` als Objekt mit Verfahren, Werkzeug, Profil, Regelwerk, Modellen je Stufe und Lauf; die Kennzeichnung liest Modelle und Werkzeug daraus. Kennzahlen, die aus einem Kennzahlen-Baustein übernommen sind, weist das Modul `lead-baustein` mit Datei und Prüfsumme aus; ihre Werte stammen aus dem Baustein, nicht aus dem Modell. Wird ein KI-Entwurf von Hand überarbeitet, bleibt er als „KI-Entwurf“ gekennzeichnet.
+
+**Wortlaut des sichtbaren Vermerks (seit 0.9.17):** „KI-Entwurf“ mit dem Stand der Freigabe: „freigegeben“ nur beim Status „freigegeben“ nach LEAD-Meldung-v2, bei Profilen nach v1 „final“, sonst „nicht freigegeben“. „Geprüft“ steht dort nie, weil die App eine inhaltliche Prüfung nicht feststellen kann (`src/kern/kiherkunft.ts`; Grunddesign [LD-M04](../design/README.md#ld-m04)). Das Schlüsselwort „KI-generiert“ in den Dokumenteigenschaften bleibt als maschinenlesbare Angabe unverändert.
 
 **Grenzen:** Die Metadaten sind nicht signiert. Ein Wasserzeichen im Text kann KI-LEAD nicht selbst erzeugen; das wäre Sache der Modellanbieter. Die zwei Ebenen des Verhaltenskodex erfüllt KI-LEAD deshalb nicht ([Spezifikation](SPEZIFIKATION.md), Abschnitt 10).
 
 ### 6.2 Veröffentlichte Texte (Abs. 4)
 
-Abs. 4 betrifft Betreiber, deren KI-erzeugte Texte veröffentlicht werden, um die Öffentlichkeit über Angelegenheiten von öffentlichem Interesse zu informieren. Lagemeldungen und Kurzfassungen im Dienstweg sind nicht öffentlich; Abs. 4 greift dann nicht.
+Abs. 4 betrifft Betreiber, deren KI-erzeugte Texte veröffentlicht werden, um die Öffentlichkeit über Angelegenheiten von öffentlichem Interesse zu informieren. Veröffentlicht ist ein Text, den ein unbestimmter, größerer Personenkreis lesen kann; Texte innerhalb einer Organisation gehören nicht dazu (Europäische Kommission, 2026a, Rn. 131). Lagemeldungen und Kurzfassungen im Dienstweg sind nicht öffentlich; Abs. 4 greift dann nicht.
 
-Wird eine Ausgabe doch veröffentlicht, entfällt die Pflicht zur Offenlegung nur, wenn der Text von einer Person inhaltlich geprüft oder redaktionell kontrolliert wurde **und** eine natürliche oder juristische Person die redaktionelle Verantwortung trägt. Nach den Leitlinien genügen Rechtschreibprüfung oder automatische Prüfungen dafür nicht (Orrick, 2026). Status „final“, der Block „Freigabe & Versand“ und die Prüfhinweise der App unterstützen diese Prüfung. Sie ersetzen sie nicht und begründen keine redaktionelle Verantwortung; die trägt die veröffentlichende Stelle.
+Wird eine Ausgabe doch veröffentlicht, etwa als Warnung vor Unwetter in einem sozialen Netzwerk, entfällt die Pflicht zur Offenlegung nur, wenn der Text von einer Person inhaltlich geprüft oder redaktionell kontrolliert wurde **und** eine natürliche oder juristische Person die redaktionelle Verantwortung trägt (Rn. 133). Rechtschreibprüfung, automatische Prüfungen oder eine flüchtige Freigabe genügen nicht (Rn. 135). Greift die KI nach der Prüfung noch einmal inhaltlich ein, gilt die Ausnahme nicht mehr (Rn. 136); eine Management Summary aus einer freigegebenen Meldung braucht deshalb eine eigene Prüfung. Name und Kontakt der verantwortlichen Person oder Stelle sollen öffentlich leicht zu finden sein (Rn. 138).
+
+Status „final“ oder „freigegeben“, der Block „Freigabe & Versand“ und die Prüfhinweise der App unterstützen diese Prüfung. Sie ersetzen sie nicht und begründen keine redaktionelle Verantwortung; die trägt die veröffentlichende Stelle.
+
+**EU-Symbole:** Die Kommission bietet für die Offenlegung nach Abs. 4 frei nutzbare Symbole an. Ihre Verwendung ist freiwillig und belegt keine Konformität (Europäische Kommission, 2026b). KI-LEAD verwendet sie nicht: Die Ausgaben sind Entwürfe für den Dienstweg, die Veröffentlichung ohne fachliche Prüfung liegt außerhalb der Zweckbestimmung (Abschnitt 2), und der Vermerk als Text sagt mehr als das Symbol (Entscheidung des Herausgebers vom 23.12.2026). Veröffentlicht eine Stelle eine Ausgabe ohne solche Prüfung, muss sie das offenlegen, spätestens wenn Lesende den Text zum ersten Mal sehen, klar und nicht versteckt (Rn. 132, 142 und 143). Dafür eignet sich das Grundsymbol mit einer Beschriftung in Worten bei der Überschrift; „vollständig KI-generiert“ passt nicht zu Ausgaben, an deren Gegenstand, Material und Prüfung Personen mitwirken. Die Verantwortung liegt bei der veröffentlichenden Stelle.
 
 ## 7. KI-Kompetenz (Art. 4)
 
@@ -172,17 +180,20 @@ Die Kennzahlen der Verdichtung messen Nähe zu einer Redaktionsfassung aus derse
 
 - Europäische Union (2024): Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz. Online abrufbar unter: https://eur-lex.europa.eu/eli/reg/2024/1689/oj [Zugriff: 24.10.2026]
 - Europäische Union (2026): Verordnung (EU) 2026/1744 (Digital Omnibus on AI), ABl. L vom 24.07.2026. Online abrufbar unter: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601744 [Zugriff: 24.10.2026]
+- Europäische Kommission (2026a): Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689, C/2026/6005, ABl. C vom 12.11.2026. Online abrufbar unter: https://eur-lex.europa.eu/eli/C/2026/6005/oj [Zugriff: 23.12.2026]
+- Europäische Kommission (2026b): EU-Icons für die Kennzeichnung von KI-generierten Inhalten. Online abrufbar unter: https://digital-strategy.ec.europa.eu/de/policies/eu-icons-labelling-ai-generated-content [Zugriff: 23.12.2026]
 - Europäische Kommission (o. J.): AI Act Service Desk, Artikel 2. Online abrufbar unter: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2 [Zugriff: 24.10.2026]
 - McCann FitzGerald (2026): Essential Services Spotlight: EU AI Act – Draft Guidelines on High-Risk AI Classification. Online abrufbar unter: https://www.mccannfitzgerald.com/knowledge/technology-and-innovation/essential-services-spotlight-eu-ai-act-draft-guidelines-on-high-risk-ai-classification [Zugriff: 24.10.2026]
 - nicfab (2026): Digital Omnibus on AI: Regulation (EU) 2026/1744 Is Published in the Official Journal. Online abrufbar unter: https://www.nicfab.eu/en/posts/digital-omnibus-ai-official-journal/ [Zugriff: 24.10.2026]
 - Orrick (2026): EU AI Act – Transparency Obligations for AI-Generated Content (Article 50). Online abrufbar unter: https://www.orrick.com/en/Insights/2026/08/EU-AI-Act-Transparency-Obligations-for-AI-Generated-Content-Article-50 [Zugriff: 24.10.2026]
 
-Prüftiefe: Der Wortlaut von Art. 2 stammt aus dem AI Act Service Desk der Kommission. Fundstelle und Fristen des Digital Omnibus sind einer Zusammenfassung mit Verweis auf das Amtsblatt entnommen; die Leitlinien zu Art. 6 und Art. 50 lagen am 24.10.2026 ebenfalls nur in Zusammenfassungen vor. Bei der nächsten Fassung gegen den Text im Amtsblatt und die Originaldokumente der Kommission prüfen. Anhang III Nr. 8 und Erwägungsgrund 61 sind in Fassung 1.4 nach dem Kenntnisstand des Herausgebers wiedergegeben; der amtliche Wortlaut war am 31.10.2026 nicht abrufbar und ist ebenfalls zu prüfen.
+Prüftiefe: Der Wortlaut von Art. 2 stammt aus dem AI Act Service Desk der Kommission. Fundstelle und Fristen des Digital Omnibus sind einer Zusammenfassung mit Verweis auf das Amtsblatt entnommen; die Leitlinien zu Art. 6 lagen am 24.10.2026 ebenfalls nur in Zusammenfassungen vor. Die Leitlinien zu Art. 50 sind für Abschnitt 6.2 am 23.12.2026 an der englischen Fassung im Amtsblatt geprüft (Rn. 131 bis 143), mit einem automatischen Seitenabruf und ohne Abgleich mit der deutschen Fassung; Abschnitt 6.1 stützt sich weiter auf die Zusammenfassung. Der Verhaltenskodex und die Dateien der EU-Symbole waren am 23.12.2026 nicht abrufbar. Bei der nächsten Fassung gegen den Text im Amtsblatt und die Originaldokumente der Kommission prüfen. Anhang III Nr. 8 und Erwägungsgrund 61 sind in Fassung 1.4 nach dem Kenntnisstand des Herausgebers wiedergegeben; der amtliche Wortlaut war am 31.10.2026 nicht abrufbar und ist ebenfalls zu prüfen.
 
 ## Änderungsverlauf
 
 | Fassung | Datum | Änderung |
 |---|---|---|
+| 1.10 | 23.12.2026 | Abschnitt 6.1: Vermerk „KI-Entwurf“ mit Stand der Freigabe am Anfang der Ausgaben, auch in Kopiervorlage, kopierter Management Summary und Feldauszug, Zahl der KI-Entwürfe im Lagebild (App 0.9.17); Abschnitt 6.2: Leitlinien C/2026/6005 nach dem Amtsblatt, eigene Prüfung der Management Summary, EU-Symbole (EG-2026-W52-08) |
 | 1.9 | 01.12.2026 | Abschnitt 6.1: Entstehungsfeld `entstehung` der Profile nach LEAD-Meldung-v2, `_entstehung` nur bei v1 (Profil „Lagebild Justiz“), Stand 0.9.12; CSV-Spalte „SOP (Entstehung)“ seit App 0.9.12 auch bei v2 befüllt; Abschnitt 9.4: `entstehung.regelwerk.sop` (DK-2026-W49-02, -03) |
 | 1.8 | 14.11.2026 | Abschnitt 6.1: Kennzeichnung bei Meldungen nach LEAD-Meldung-v2 (Entstehung als Objekt, Modelle je Stufe) und Herkunft übernommener Kennzahlen im Modul `lead-baustein` (App 0.8.0, UP-2026-W45-04) |
 | 1.7 | 06.11.2026 | Abschnitt 3: Endpunkt der Stelle (Betreiberbuild, seit App 0.6.17) mit Einordnung wie beim lokalen Modell (Einschätzung des Herausgebers); Abschnitt 9.1: Vorgabe der App nur, solange der Build Anthropic freigibt (OB-2026-W45-01). App unverändert |
