@@ -7824,6 +7824,27 @@
       "kurz": "Eigenes Merkmal „fachliche Prüfung“ neben Entstehung und Freigabe.",
       "status": "abgelehnt",
       "grund": "Das Format trennt Entstehung, Status und Freigabe bereits; eine inhaltliche Prüfung kann die App nicht feststellen."
+    },
+    {
+      "id": "EG-2026-W52-11",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/kern/ausgabe.ts",
+          "stelle": "ausgabeStatus"
+        },
+        {
+          "datei": "src/ui/Meldung.tsx",
+          "stelle": "setze"
+        }
+      ],
+      "kurz": "Freigegebene Meldung von Hand ändern: nach Rückfrage neue Fassung ohne Freigabe (Berichtigung oder Fortschreibung) statt unveränderter Freigabe.",
+      "status": "umgesetzt",
+      "pr": 215
     }
   ]
 }

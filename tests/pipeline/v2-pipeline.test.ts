@@ -12,6 +12,7 @@ import { strengesSchema } from "../../src/anbieter/schema";
 import { bausteineUebernehmen } from "../../src/kern/bausteinuebernahme";
 import { referenzBefunde } from "../../src/kern/referenzen";
 import type { Befund, Meldung, Profil } from "../../src/kern/typen";
+import { uuidV7 } from "../../src/kern/uuid";
 import { pruefeGegenSchema } from "../../src/kern/validierung";
 import { APP_FELDER_V2, ausgabeSchemaKi, istV2Profil } from "../../src/pipeline/ausgabeschema";
 import { BAUSTEIN_REGEL_V2, profilGrundlagen, steuerungsBlock, v2Ausgaberegeln } from "../../src/pipeline/kontext";
@@ -21,7 +22,6 @@ import {
   bausteineImMaterial,
   kennungenUndZeitstrahlV2,
   nachbearbeitenV2,
-  uuidV7,
   v2Vorgaben,
   zeitenErgaenzen,
   type V2Ausgabe,

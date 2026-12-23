@@ -5,7 +5,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { profilPflicht } from "../support/dateien";
-import { ilkaMeldung } from "../support/fixtures";
+import { ilkaMeldung as ilkaFreigegeben } from "../support/fixtures";
 import { aushaengen, bisWahr, einhaengen, eingeben, klick, knopf, reactUmgebung } from "../support/dom";
 import { speicherLeeren, type SpeicherZustand } from "../support/speicher";
 
@@ -27,6 +27,14 @@ vi.mock("../../src/anbieter/verteiler", async (original) => {
   }
   return { ...echt, Verteiler };
 });
+
+/** Beispielmeldung als Entwurf ohne Zeichnung: Eine freigegebene Meldung fragt seit 0.9.18 vor der ersten Änderung nach */
+const ilkaMeldung = (k: Parameters<typeof ilkaFreigegeben>[0]) => {
+  const m = ilkaFreigegeben(k);
+  m._status = "Entwurf";
+  for (const z of ["freigabe", "versand"]) m.freigabe[z] = { name: "", datum: "", hz: "" };
+  return m;
+};
 
 let profilId = "";
 beforeAll(async () => {
