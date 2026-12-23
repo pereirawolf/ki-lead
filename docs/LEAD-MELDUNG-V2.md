@@ -242,7 +242,7 @@ Die Felder `_status` und `_entstehung` behalten in `LEAD-Meldung-v1` ihren Unter
 | `kennung`, `bezug` | `kennung`, `bezug[{kennung}]` | Art des Bezugs und Meldungsfassung von Hand |
 | `freigabe.erfassung`, `.freigabe` | `freigabe.erfasst`, `.freigegeben` | Datum als Zeitpunkt der Zeichnung |
 | `freigabe.versand` | – | als Hinweis vermerkt |
-| `_entstehung` | `entstehung` | „KI-LEAD x · Profil id v · Lauf l“ → `werkzeug`, `profil`, `lauf_id`; SOP „SOP-LEAD 01 … v2.0“ → `{kennung: "B01", fassung: "2.0"}` |
+| `_entstehung` | `entstehung` | „KI-LEAD x · Profil id v · Lauf l“ → `werkzeug`, `profil`, `lauf_id`; SOP „SOP-LEAD 01 … v2.0“ → `{kennung: "B01", fassung: "2.0"}`; ein `verfahren` außer „manuell“ und „KI-Entwurf“ → `manuell` mit Hinweis in `migration.hinweise` (seit App 0.9.17) |
 
 Die Tests überführen alle mitgelieferten v1-Meldungen (Orkantief „Ilka“, Hochwasser an der Saale, Musterfassung, Prüfsteine); alle Ergebnisse bestehen beide Prüfebenen. Ein vervollständigtes Beispiel zeigt, wie eine Meldung nach der Durchsicht aussieht ([formate/lead-meldung-v2/beispiele/](../formate/lead-meldung-v2/beispiele/)).
 
@@ -284,6 +284,7 @@ Die Tests überführen alle mitgelieferten v1-Meldungen (Orkantief „Ilka“, H
 
 | Fassung | Datum | Änderung |
 |---|---|---|
+| 2.0 (Entwurf), Nachtrag 19 | 23.12.2026 | Format und Schemata unverändert: Die Migration von v1 weist auf ein Verfahren in `_entstehung` hin, das v2 nicht kennt (Abschnitt 11, App 0.9.17, EG-2026-W52-06) |
 | 2.0 (Entwurf), Nachtrag 18 | 07.12.2026 | Format und Schemata unverändert: Auswertung von `beziehungen` im Lagebild (Abschnitt 2, KL-2026-W49-01), sechsstellige Kennungen auch aus der Maske (Abschnitt 3, OB-2026-W49-01), `erstmals_gemeldet` auch bei Handerfassung (Abschnitt 5.2, OB-2026-W49-03); App 0.9.14 |
 | 2.0 (Entwurf), Nachtrag 17 | 01.12.2026 | Format und Schemata unverändert: Die Referenzprüfung meldet Kalendertage, die das Schemamuster zulässt, die es aber nicht gibt (etwa 30.02.), als Fehler (Abschnitt 8, Ebene 2; KL-2026-W47-02, App 0.9.13) |
 | 2.0 (Entwurf), Nachtrag 16 | 21.11.2026 | Format und Schemata unverändert: Regel für Gebietsschlüssel (Abschnitt 2): Ziffern nach dem Gemeindeverzeichnis, ISO 3166-1 für Staaten; `DE-TH` und Regionalschlüssel bleiben zulässig und werden umgerechnet. Migration und KI-Nachbearbeitung setzen für Länder die Ziffern; die App ergänzt Schlüssel aus dem Verzeichnis (App 0.9.8, Entscheidungen des Herausgebers vom 21.11.2026). Beispiele mit Ziffern |

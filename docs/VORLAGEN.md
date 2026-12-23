@@ -1,6 +1,6 @@
 # KI-LEAD – Vorlagen für die Erprobung in einer Stelle
 
-Fassung 1.4 vom 06.11.2026, gilt für App-Version 0.7.15 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Fassung 1.5 vom 23.12.2026, gilt für App-Version 0.9.17 (V1 Nr. 6), sonst 0.7.15 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Arbeitshilfen für Stellen, die KI-LEAD dienstlich erproben wollen. Die Vorlagen übernehmen, was die Dokumentation über KI-LEAD schon sagt, und verweisen auf die Fundstelle. Felder in eckigen Klammern füllt die Stelle selbst. Anwendungsbeispiele sind das Bundesrecht und das Thüringer Landesrecht; in anderen Ländern gelten die entsprechenden Vorschriften des Landes.
 
@@ -73,7 +73,7 @@ Das gilt für Auftrag, Material, Eingaben, eigene Profile und Rückmeldungen.
 
 **5. KI-Anbieter, Konto und Schlüssel.** Genutzt wird [Anbieter] über das Konto [der Stelle / …] nach Prüfung mit V4. Jeder Schlüssel wird nur für KI-LEAD angelegt und hat ein Ausgabenlimit von [Betrag] je [Zeitraum]. Ablage des Schlüssels: [„Gerätespeicher, mit Passphrase verschlüsselt“ / „Nur für diese Sitzung“] ([DATENSCHUTZ.md](DATENSCHUTZ.md), Abschnitt 9). [Bei Mistral: Trainingsnutzung abgeschaltet.]
 
-**6. Umgang mit Ergebnissen.** Ergebnisse sind Entwürfe. Sie werden nicht für reale Lagen, Meldungen oder Entscheidungen verwendet. Die KI-Kennzeichnung und der Entwurfsvermerk werden nicht entfernt; wer Text kopiert, etwa den Text der Management Summary, der ohne Kennzeichnungszeile kopiert wird, ergänzt die Kennzeichnung ([KI-VERORDNUNG.md](KI-VERORDNUNG.md), Abschnitt 6.1). Eine Veröffentlichung außerhalb der Stelle bedarf der fachlichen Prüfung und der Zustimmung von [Funktion].
+**6. Umgang mit Ergebnissen.** Ergebnisse sind Entwürfe. Sie werden nicht für reale Lagen, Meldungen oder Entscheidungen verwendet. Die KI-Kennzeichnung und der Entwurfsvermerk werden nicht entfernt, auch nicht beim Einfügen kopierter Texte in andere Dokumente ([KI-VERORDNUNG.md](KI-VERORDNUNG.md), Abschnitt 6.1). Eine Veröffentlichung außerhalb der Stelle bedarf der fachlichen Prüfung und der Zustimmung von [Funktion].
 
 **7. Laufprotokolle, Meldungen, Löschung.** KI-LEAD löscht nichts selbsttätig; ausgenommen ist die gespeicherte Management Summary, die beim Ersetzen der Meldung und bei der Übergabe an die KI-Verdichtung geleert wird ([DATENSCHUTZ.md](DATENSCHUTZ.md), Abschnitte 3 und 10). Die Teilnehmenden löschen Laufprotokolle, Management Summary, archivierte Testläufe und API-Schlüssel [nach … / spätestens mit Ende der Erprobung], mit Ende der Erprobung auch Zwischenstände, Meldungen und Lagebild, gemeinsam mit allen übrigen Daten über „Einstellungen → Daten → Alle Daten dieses Geräts löschen“ (in der nativen App einschließlich Schlüsselbund) oder durch Löschen der Websitedaten von `pereirawolf.github.io` im Browser bzw. der App ([DATENSCHUTZ.md](DATENSCHUTZ.md), Abschnitte 3 und 10). Exportierte Protokolle und Meldungen werden nur in [Ablage] gespeichert. Laufprotokolle und Kenndaten werden nicht zur Kontrolle von Verhalten oder Leistung einzelner Beschäftigter ausgewertet (V2).
 
@@ -279,3 +279,4 @@ Zugriff jeweils am 28.10.2026.
 | 1.3 | 03.11.2026 | V1 Nr. 7: Löschweg „Einstellungen → Daten → Alle Daten dieses Geräts löschen“ statt „kein eigener Löschweg“ (seit App 0.6.15; DK-2026-W45-02) |
 | 1.3 · Nachtrag | 09.11.2026 | V6 Option D: Verweis auf UEBERFUEHRUNG.md (Pull Request „Überführung in einen Wirkbetrieb: Orientierung und Muster einer Leistungsbeschreibung“) |
 | 1.4 | 06.11.2026 | V1 Nr. 7: Ausnahme Management Summary bei „löscht nichts selbsttätig“ (OB-2026-W45-02); V3 Teil 1: Risiken mit SICHERHEIT.md 3.10, Betreiberbuild und Endpunkt der Stelle (OB-2026-W45-04) |
+| 1.5 | 23.12.2026 | V1 Nr. 6: Die Kennzeichnung wird seit App 0.9.17 mitkopiert und bleibt auch beim Einfügen erhalten (EG-2026-W52-02) |
