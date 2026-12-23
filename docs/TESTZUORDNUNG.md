@@ -1663,8 +1663,8 @@ Soll unabhängig vom Code: Freigabe des Herausgebers vom 23.12.2026 (EG-2026-W52
 | Zahl der KI-Entwürfe und der Meldungen ohne Herkunftsangabe | Sichtbarer Vermerk zur KI-Herkunft › zählt in einer Zusammenstellung … | `tests/dokumente/kennzeichnung.test.ts` |
 | PDF der Meldung und des Lagebilds: Vermerk vor dem Inhalt | Sichtbarer Vermerk zur KI-Herkunft › steht im PDF … (2) | `tests/dokumente/kennzeichnung.test.ts` |
 | Kopiervorlage: Vermerk je Sachverhalt in HTML und Klartext | EG-2026-W52-01 … | `tests/lagebild/herkunft.test.ts` |
-| Management Summary: Vermerk am Text und beim Kopieren; Feldauszug mit Vermerk der Meldung | EG-2026-W52-02, -07 … | `tests/ui/kurzfassung-lauf.test.ts` |
+| Management Summary: Vermerk am Text und beim Kopieren; „Meldungstext zum Kopieren“ mit Vermerk der Meldung | EG-2026-W52-02, -07 … | `tests/ui/kurzfassung-lauf.test.ts` |
 | Marke „KI-Entwurf“ unter „Sachverhalte“ und „Kopiervorlage“ | EG-2026-W52-05 … | `tests/ui/ux-2026-w45.test.ts` |
 | Migration weist auf unbekanntes oder fehlendes Verfahren hin | weist auf ein in v2 nicht vorgesehenes … | `tests/format/lead-meldung-v2.test.ts` |
 
-Mitgeführt mit geändertem Soll: `tests/dokumente/kennzeichnung.test.ts` (Fußzeile und Kopfzeile der Management Summary), `tests/ui/meldung-schritte.test.ts` und `tests/browser/hauptablauf.spec.ts` (Bezeichnung des Feldauszugs), `tests/pipeline/v2-pipeline.test.ts` (Importpfad), `tests/format/lead-design.test.ts` (Kopfkommentar Grunddesign 1.14).
+Mitgeführt mit geändertem Soll: `tests/dokumente/kennzeichnung.test.ts` (Fußzeile und Kopfzeile der Management Summary), `tests/ui/meldung-schritte.test.ts` und `tests/browser/hauptablauf.spec.ts` („Meldungstext zum Kopieren“ statt „Feldauszug“), `tests/pipeline/v2-pipeline.test.ts` (Importpfad), `tests/format/lead-design.test.ts` (Kopfkommentar Grunddesign 1.14).

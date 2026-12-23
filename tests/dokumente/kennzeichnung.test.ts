@@ -168,7 +168,7 @@ describe("Sichtbarer Vermerk zur KI-Herkunft", () => {
     const ohne = await roh(lagebildAlsPdf(p, "Lagebild", kopf, [teil(manuell)], "23.12.2026"));
     expect(ohne).not.toContain("KI-Entw");
   });
-  it("steht im Feldauszug in der ersten Zeile, ohne KI-Herkunft bleibt der Text unverändert", () => {
+  it("steht im Meldungstext in der ersten Zeile, ohne KI-Herkunft bleibt der Text unverändert", () => {
     expect(textMitVermerk("Text", "KI-Entwurf, nicht freigegeben")).toBe("[KI-Entwurf, nicht freigegeben]\n\nText");
     expect(textMitVermerk("Text", "")).toBe("Text");
   });

@@ -136,13 +136,14 @@ describe("Management Summary: Laufanzeige und KI-Chip", () => {
   });
 });
 
-describe("EG-2026-W52-02, -07: KI-Vermerk an Management Summary und Feldauszug (seit 0.9.17)", () => {
-  it("steht am Text, wird mitkopiert und nennt die eigene Prüfung; der Feldauszug beginnt mit dem Vermerk der Meldung", async () => {
+describe("EG-2026-W52-02, -07: KI-Vermerk an Management Summary und Meldungstext (seit 0.9.17)", () => {
+  it("steht am Text, wird mitkopiert und nennt die eigene Prüfung; der Meldungstext beginnt mit dem Vermerk der Meldung", async () => {
     let kopiert = "";
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t: string) => void (kopiert = t) }, configurable: true });
     await zeigen(() => {}, { ...ilkaMeldungV2("TH"), status: "entwurf" });
     const auszug = document.querySelector("details.summary")!;
-    expect(auszug.querySelector("summary")?.textContent).toMatch(/^Feldauszug \(ohne neuen KI-Lauf/);
+    expect(auszug.querySelector("summary")?.textContent).toBe("Meldungstext zum Kopieren");
+    expect(auszug.querySelector(".hinweis")?.textContent).toContain("Ohne neuen KI-Lauf");
     expect(auszug.querySelector("pre")?.textContent).toMatch(/^\[KI-Entwurf, nicht freigegeben\]\n\n/);
 
     await weitergabeBestaetigen();

@@ -7766,7 +7766,7 @@
           "stelle": "Feldauszug"
         }
       ],
-      "kurz": "Feldauszug „ohne neuen KI-Lauf“ statt „ohne KI“, bei KI-Entwürfen mit Vermerk der Meldung.",
+      "kurz": "„Meldungstext zum Kopieren“ statt „Feldauszug ohne KI“, bei KI-Entwürfen mit Vermerk der Meldung.",
       "status": "umgesetzt",
       "pr": 214
     },

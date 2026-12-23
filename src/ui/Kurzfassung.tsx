@@ -1,6 +1,6 @@
 // Management Summary im eigenen Schritt der Meldung (seit 0.5.17, vorher im Schritt „Prüfen und Exportieren“): KI-Fassung für die Leitung
 // (gespeichert je Profil, mit Hinweis, wenn die Meldung sich seither geändert hat) und
-// der bisherige Feldauszug ohne Quellenverweise als Rückfallebene ohne neuen KI-Lauf.
+// der „Meldungstext zum Kopieren“ (bis 0.9.16 „Feldauszug“) ohne Quellenverweise als Rückfallebene ohne neuen KI-Lauf.
 // Die Fassung wird nur auf Knopfdruck erstellt. Sie wird geleert, wenn die Meldung in der Maske durch eine
 // andere ersetzt wird (neue Meldung, Meldung öffnen, Übernahme eines KI-Entwurfs) und bei der Übergabe von
 // Meldungen an die KI-Verdichtung, sowie von Hand über „Leeren“.
@@ -303,11 +303,12 @@ export function KurzfassungKasten({
       </div>
 
       <details className="summary">
-        <summary>Feldauszug (ohne neuen KI-Lauf, Klartext ohne Quellenverweise)</summary>
+        <summary>Meldungstext zum Kopieren</summary>
+        <p className="hinweis">Wortlaut der wichtigsten Felder, ohne Quellenverweise. Ohne neuen KI-Lauf erstellt.</p>
         <pre>{auszug}</pre>
         <div className="aktionen">
           <Kopieren text={auszug} />
-          <button type="button" className="knopf leise" onClick={() => dateiAnbieten(auszug, basisName + "_Feldauszug.txt", "text/plain;charset=utf-8")}>
+          <button type="button" className="knopf leise" onClick={() => dateiAnbieten(auszug, basisName + "_Meldungstext.txt", "text/plain;charset=utf-8")}>
             Als TXT speichern
           </button>
         </div>

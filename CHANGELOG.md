@@ -202,7 +202,7 @@ Grundlage: Abgleich mit den EU-Symbolen und den Leitlinien der Kommission zu Art
 - **PDF der Meldung:** Vermerk unter dem Titel; die Fußzeile nennt den Stand der Freigabe statt „KI-generiert“ und ist dunkler (Kontrast vorher rund 4:1) (EG-2026-W52-03, -04).
 - **PDF des Lagebilds:** „Enthält KI-Entwürfe (3 von 7 Meldungen)“ mit der Zahl der Meldungen ohne Herkunftsangabe statt „KI-generiert“ für das ganze Lagebild; die Metadaten bleiben unverändert (EG-2026-W52-04).
 - **Auswertung:** Marke „KI-Entwurf“ auch unter „Sachverhalte“ und „Kopiervorlage“ (EG-2026-W52-05).
-- **Feldauszug:** „Feldauszug (ohne neuen KI-Lauf, …)“ statt „ohne KI“, bei einem KI-Entwurf mit dem Vermerk der Meldung in der ersten Zeile (EG-2026-W52-07).
+- **„Meldungstext zum Kopieren“ statt „Feldauszug ohne KI“** (Schritt „Management Summary“): Der Auszug kann aus einem KI-Entwurf stammen, und „Feldauszug“ war kaum verständlich. Darunter steht, was der Text enthält; bei einem KI-Entwurf nennt die erste Zeile den Vermerk der Meldung. Die Datei heißt `…_Meldungstext.txt` statt `…_Feldauszug.txt` (EG-2026-W52-07).
 - Herkunft und Vermerk stehen im Kern (`src/kern/kiherkunft.ts`), bisher in `src/dokumente/kennzeichnung.ts`.
 
 ### Dokumentation

@@ -32,7 +32,7 @@ describe("T-01/T-02: Beispiel aus der Anforderung", () => {
   it("abgeleitete Ausgaben übernehmen den Basisnamen", async () => {
     const b = dateiname(meldung(), await beispiel(), false);
     expect(b + "_Management-Summary.txt").toBe("2026-10-20T20-31_LEAD-Meldung_Bund_THW_OV_Wesel_Management-Summary.txt");
-    expect(b + "_Feldauszug.txt").toMatch(/^2026-10-20T20-31_LEAD-Meldung_.*_Feldauszug\.txt$/);
+    expect(b + "_Meldungstext.txt").toMatch(/^2026-10-20T20-31_LEAD-Meldung_.*_Meldungstext\.txt$/);
   });
 });
 

@@ -73,7 +73,7 @@ export function kurzfassungMitKopf(text: string, modell: string | undefined): st
   return `${kurzfassungKopf(modell)}\n\n${text}`;
 }
 
-/** Klartext aus einer Meldung (Feldauszug) mit ihrem Vermerk in der ersten Zeile; ohne KI-Herkunft unverändert */
+/** Klartext aus einer Meldung („Meldungstext zum Kopieren“) mit ihrem Vermerk in der ersten Zeile; ohne KI-Herkunft unverändert */
 export function textMitVermerk(text: string, vermerk: string): string {
   return vermerk ? `[${vermerk}]\n\n${text}` : text;
 }

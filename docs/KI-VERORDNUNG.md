@@ -75,7 +75,7 @@ KI-LEAD erzeugt Text in allen drei Arbeitsprodukten. Ob die Pflicht den Herausge
 | Lagebild als PDF und CSV | PDF: Metadaten wie oben, sobald eine enthaltene Meldung ein KI-Entwurf ist; sichtbar unter der Kopfzeile die Zahl, etwa „Enthält KI-Entwürfe (3 von 7 Meldungen)“, dazu Meldungen ohne Herkunftsangabe; CSV: Spalten „Entstehung“ und „SOP (Entstehung)“ |
 | Kopiervorlage für Word | je Sachverhalt eine Zeile mit dem Vermerk der Meldung, in HTML und Klartext |
 | Management Summary als TXT und zum Kopieren | erste Zeile „[KI-Entwurf mit KI-LEAD &lt;Version&gt;, Modell &lt;id&gt;; eigene Prüfung nötig, auch bei freigegebener Meldung]“ |
-| Feldauszug als TXT und zum Kopieren | erste Zeile mit dem Vermerk der Meldung, wenn sie ein KI-Entwurf ist; der Auszug selbst entsteht ohne neuen KI-Lauf |
+| Meldungstext als TXT und zum Kopieren | erste Zeile mit dem Vermerk der Meldung, wenn sie ein KI-Entwurf ist; der Text selbst entsteht ohne neuen KI-Lauf |
 | Laufprotokoll als JSON | Modell und Parameter je Stufe |
 
 Die Herkunft stammt immer aus dem Entstehungsfeld der Meldung; die App erfindet keine (`src/dokumente/kennzeichnung.ts`). Bei Meldungen nach LEAD-Meldung-v2 (KI-Pipeline seit App 0.8.0) setzt die App `entstehung` als Objekt mit Verfahren, Werkzeug, Profil, Regelwerk, Modellen je Stufe und Lauf; die Kennzeichnung liest Modelle und Werkzeug daraus. Kennzahlen, die aus einem Kennzahlen-Baustein übernommen sind, weist das Modul `lead-baustein` mit Datei und Prüfsumme aus; ihre Werte stammen aus dem Baustein, nicht aus dem Modell. Wird ein KI-Entwurf von Hand überarbeitet, bleibt er als „KI-Entwurf“ gekennzeichnet.
@@ -193,7 +193,7 @@ Prüftiefe: Der Wortlaut von Art. 2 stammt aus dem AI Act Service Desk der Kommi
 
 | Fassung | Datum | Änderung |
 |---|---|---|
-| 1.10 | 23.12.2026 | Abschnitt 6.1: Vermerk „KI-Entwurf“ mit Stand der Freigabe am Anfang der Ausgaben, auch in Kopiervorlage, kopierter Management Summary und Feldauszug, Zahl der KI-Entwürfe im Lagebild (App 0.9.17); Abschnitt 6.2: Leitlinien C/2026/6005 nach dem Amtsblatt, eigene Prüfung der Management Summary, EU-Symbole (EG-2026-W52-08) |
+| 1.10 | 23.12.2026 | Abschnitt 6.1: Vermerk „KI-Entwurf“ mit Stand der Freigabe am Anfang der Ausgaben, auch in Kopiervorlage, kopierter Management Summary und Meldungstext, Zahl der KI-Entwürfe im Lagebild (App 0.9.17); Abschnitt 6.2: Leitlinien C/2026/6005 nach dem Amtsblatt, eigene Prüfung der Management Summary, EU-Symbole (EG-2026-W52-08) |
 | 1.9 | 01.12.2026 | Abschnitt 6.1: Entstehungsfeld `entstehung` der Profile nach LEAD-Meldung-v2, `_entstehung` nur bei v1 (Profil „Lagebild Justiz“), Stand 0.9.12; CSV-Spalte „SOP (Entstehung)“ seit App 0.9.12 auch bei v2 befüllt; Abschnitt 9.4: `entstehung.regelwerk.sop` (DK-2026-W49-02, -03) |
 | 1.8 | 14.11.2026 | Abschnitt 6.1: Kennzeichnung bei Meldungen nach LEAD-Meldung-v2 (Entstehung als Objekt, Modelle je Stufe) und Herkunft übernommener Kennzahlen im Modul `lead-baustein` (App 0.8.0, UP-2026-W45-04) |
 | 1.7 | 06.11.2026 | Abschnitt 3: Endpunkt der Stelle (Betreiberbuild, seit App 0.6.17) mit Einordnung wie beim lokalen Modell (Einschätzung des Herausgebers); Abschnitt 9.1: Vorgabe der App nur, solange der Build Anthropic freigibt (OB-2026-W45-01). App unverändert |
