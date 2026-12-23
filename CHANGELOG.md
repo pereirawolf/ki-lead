@@ -141,6 +141,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.15 | letzter Commit des Pull Requests „Neue Modelle von Anthropic und OpenAI wählbar, Mistral Medium 3.5 als abgekündigt gekennzeichnet; 0.9.15“ |
 | 0.9.16 | letzter Commit des Pull Requests „Prüfschritt nach KI-Erfassung: Entstehung nach LEAD-Meldung-v2 darstellen; 0.9.16“ |
 | 0.9.17 | letzter Commit des Pull Requests „KI-Vermerk mit Stand der Freigabe in allen Ausgaben, auch beim Kopieren; 0.9.17“ |
+| 0.9.18 | letzter Commit des Pull Requests „Freigegebene Meldung ändern: neue Fassung als Berichtigung oder Fortschreibung; 0.9.18“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -186,6 +187,29 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.18] – 23.12.2026
+
+Grundlage: Befund EG-2026-W52-11, Entscheidung des Herausgebers vom 23.12.2026 (Weg D). Formate, Profile und gespeicherte Meldungen bleiben unverändert.
+
+### Behoben
+
+- **Freigabe überlebte Änderungen von Hand:** Eine freigegebene Meldung ließ sich in der Maske ändern und unter derselben Kennung weiter als „freigegeben“ ausgeben, nach dem Öffnen ebenso wie nach einer finalen Ausgabe. Das Format verlangt dafür eine neue Fassung; die KI-Fortschreibung hielt das schon ein. Jetzt fragt die erste Änderung „Berichtigen“ (gleicher Stand) oder „Fortschreiben“ (neuer Stand, Meldezeitpunkt jetzt) und legt eine neue Fassung ohne Freigabe an, mit eigener Kennung und Verweis auf die freigegebene. „Abbrechen“ lässt alles unverändert. Bei Profilen nach LEAD-Meldung-v1 wird nur die Freigabe aufgehoben (`src/kern/neuefassung.ts`, `src/ui/Meldung.tsx`).
+- **Eingetragene, noch nicht ausgegebene Freigabe:** Eine inhaltliche Änderung entfernt sie mit Hinweis; die Kennung bleibt.
+
+### Geändert
+
+- Nach einer finalen Ausgabe mit gezeichneter Freigabe entspricht die Meldung in der Maske der ausgegebenen Fassung (Status, `erstmals_gemeldet`).
+- Rückfragen können mehrere Wege anbieten (`waehlen` in `src/ui/bestaetigung.ts`); Umschalt und Tab geht rückwärts.
+- `uuidV7` steht im Kern (`src/kern/uuid.ts`).
+
+### Dokumentation
+
+- Grunddesign 1.15 (LD-B04), Spezifikation 0.9.18, [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md) Nachtrag 20, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md), Befundregister.
+
+### Tests
+
+- Neu `tests/kern/neuefassung.test.ts` (6), `tests/ui/neue-fassung.test.ts` (5), `tests/browser/neue-fassung.spec.ts` (2).
 
 ## [0.9.17] – 23.12.2026
 

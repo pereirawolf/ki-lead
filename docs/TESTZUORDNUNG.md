@@ -1668,3 +1668,19 @@ Soll unabhängig vom Code: Freigabe des Herausgebers vom 23.12.2026 (EG-2026-W52
 | Migration weist auf unbekanntes oder fehlendes Verfahren hin | weist auf ein in v2 nicht vorgesehenes … | `tests/format/lead-meldung-v2.test.ts` |
 
 Mitgeführt mit geändertem Soll: `tests/dokumente/kennzeichnung.test.ts` (Fußzeile und Kopfzeile der Management Summary), `tests/ui/meldung-schritte.test.ts` und `tests/browser/hauptablauf.spec.ts` („Meldungstext zum Kopieren“ statt „Feldauszug“), `tests/pipeline/v2-pipeline.test.ts` (Importpfad), `tests/format/lead-design.test.ts` (Kopfkommentar Grunddesign 1.14).
+
+## Freigegebene Meldung ändern (0.9.18)
+
+Soll unabhängig vom Code: Entscheidung des Herausgebers vom 23.12.2026 (EG-2026-W52-11, Weg D); `docs/LEAD-MELDUNG-V2.md`, Abschnitte 1, 2 und 6.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Neue Fassung als Entwurf ohne Freigabe, eigene Kennung, ein Verweis, Original und Inhalt unverändert, schemagültig | neue Fassung nach LEAD-Meldung-v2 › Berichtigung … | `tests/kern/neuefassung.test.ts` (neu) |
+| Fortschreibung setzt den Meldezeitpunkt auf jetzt | neue Fassung nach LEAD-Meldung-v2 › Fortschreibung … | `tests/kern/neuefassung.test.ts` (neu) |
+| Auswertung erkennt die frühere Fassung als überholt, kein Konflikt der Kennungen | neue Fassung nach LEAD-Meldung-v2 › die Auswertung … | `tests/kern/neuefassung.test.ts` (neu) |
+| Freigabe erkennen und entfernen, v2 und v1; was als Änderung gilt | Freigabe erkennen und entfernen (3) | `tests/kern/neuefassung.test.ts` (neu) |
+| Rückfrage einmal je freigegebener Fassung; Wege, Fokus und Tab; Abbrechen ohne Wirkung | freigegebene Meldung ändern › fragt …, bietet …, Abbrechen … | `tests/ui/neue-fassung.test.ts` (neu) |
+| Eingetragene Freigabe entfällt; nach finaler Ausgabe gilt die Meldung als freigegeben | freigegebene Meldung ändern › eine nur eingetragene …, nach „Final …“ … | `tests/ui/neue-fassung.test.ts` (neu) |
+| Tippen geht nach der Rückfrage an derselben Stelle weiter; Escape | Berichtigen …, Escape … | `tests/browser/neue-fassung.spec.ts` (neu) |
+
+Mitgeführt: `tests/ui/eingabehilfen.test.ts` (Beispielmeldung als Entwurf ohne Zeichnung, Soll unverändert), `tests/pipeline/v2-pipeline.test.ts` (Importpfad `uuidV7`), `tests/format/lead-design.test.ts` (Kopfkommentar Grunddesign 1.15).
