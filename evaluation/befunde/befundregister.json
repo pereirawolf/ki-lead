@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-18",
+  "stand": "2026-12-23",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -7642,6 +7642,188 @@
       "status": "zurueckgestellt",
       "grund": "Material außerhalb des Repositorys; Aufnahme erst bei Ausbau der Bewertungsfälle.",
       "wieder_vorlegen_ab": "2027-03-31"
+    },
+    {
+      "id": "EG-2026-W52-01",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/lagebild/ausgabe.ts",
+          "stelle": "kopiervorlageHtml, kopiervorlageText"
+        }
+      ],
+      "kurz": "Kopiervorlage für Word: Vermerk „KI-Entwurf“ mit Stand der Freigabe je Sachverhalt.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-02",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/ui/Kurzfassung.tsx",
+          "stelle": "Text kopieren"
+        },
+        {
+          "datei": "src/dokumente/kennzeichnung.ts",
+          "stelle": "kurzfassungKopf"
+        }
+      ],
+      "kurz": "Management Summary: Kennzeichnungszeile mitkopieren, Vermerk am Text mit Hinweis auf eigene Prüfung auch bei freigegebener Meldung.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-03",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/dokumente/pdf.ts",
+          "stelle": "meldungAlsPdf, seitenfuss"
+        }
+      ],
+      "kurz": "PDF der Meldung: Vermerk unter dem Titel statt nur in der Fußzeile; Fußzeile mit ausreichendem Kontrast.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-04",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/dokumente/pdf.ts",
+          "stelle": "lagebildAlsPdf, Fußzeile"
+        }
+      ],
+      "kurz": "Wortlaut „KI-Entwurf“ mit Stand der Freigabe statt „KI-generiert“; Lagebild nennt die Zahl der KI-Entwürfe.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-05",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/ui/lagebild/Sachverhaltsliste.tsx",
+          "stelle": "Angaben je Sachverhalt"
+        },
+        {
+          "datei": "src/ui/lagebild/Kopiervorlage.tsx",
+          "stelle": "Kopf je Block"
+        }
+      ],
+      "kurz": "Marke „KI-Entwurf“ auch am Sachverhalt.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-06",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "src/kern/meldung-v2.js",
+          "stelle": "entstehungV1"
+        }
+      ],
+      "kurz": "Migration v1 nach v2: Hinweis, wenn ein unbekanntes Verfahren als „manuell“ übernommen wird.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-07",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/ui/Kurzfassung.tsx",
+          "stelle": "Feldauszug"
+        }
+      ],
+      "kurz": "Feldauszug „ohne neuen KI-Lauf“ statt „ohne KI“, bei KI-Entwürfen mit Vermerk der Meldung.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-08",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "design/rahmen.json",
+          "stelle": "LD-M04"
+        },
+        {
+          "datei": "docs/KI-VERORDNUNG.md",
+          "stelle": "Abschnitte 6.1 und 6.2"
+        }
+      ],
+      "kurz": "LD-M04 präzisieren; KI-VERORDNUNG.md nach den Leitlinien C/2026/6005, mit Hinweis zu den EU-Symbolen bei Veröffentlichung.",
+      "status": "umgesetzt",
+      "pr": 214
+    },
+    {
+      "id": "EG-2026-W52-09",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "design/rahmen.json",
+          "stelle": "LD-M04"
+        }
+      ],
+      "kurz": "EU-Symbol für KI-Inhalte als fester Bestandteil von Oberfläche und Dokumenten der App-Familie.",
+      "status": "abgelehnt",
+      "grund": "Freiwillig und auf veröffentlichte Inhalte nach Art. 50 Abs. 4 KI-VO gerichtet; der Vermerk als Text genügt (LD-M04, KI-VERORDNUNG.md, Abschnitt 6.2)."
+    },
+    {
+      "id": "EG-2026-W52-10",
+      "agent": "externes-gutachten",
+      "befunddatei": "ki-lead-befund_externes-gutachten_2026-W52.json",
+      "commit": "76a4470b9bf02bb1a9c6d0fa656e6a0b7c35f39f",
+      "entschieden_am": "2026-12-23",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "formate/lead-meldung-v2/kern.schema.json",
+          "stelle": "status, freigabe, entstehung"
+        }
+      ],
+      "kurz": "Eigenes Merkmal „fachliche Prüfung“ neben Entstehung und Freigabe.",
+      "status": "abgelehnt",
+      "grund": "Das Format trennt Entstehung, Status und Freigabe bereits; eine inhaltliche Prüfung kann die App nicht feststellen."
     }
   ]
 }
