@@ -16,7 +16,7 @@ import { uuidV7 } from "../../src/kern/uuid";
 import { pruefeGegenSchema } from "../../src/kern/validierung";
 import { APP_FELDER_V2, ausgabeSchemaKi, istV2Profil } from "../../src/pipeline/ausgabeschema";
 import { BAUSTEIN_REGEL_V2, profilGrundlagen, steuerungsBlock, v2Ausgaberegeln } from "../../src/pipeline/kontext";
-import { fristen, kurzfassungTreue, meldungFuerKurzfassung } from "../../src/pipeline/kurzfassung";
+import { fristen, fristenText, fruehesteFrist, kurzfassungTreue, meldungFuerKurzfassung } from "../../src/pipeline/kurzfassung";
 import { dateiLesen, type Material } from "../../src/pipeline/material";
 import {
   bausteineImMaterial,
@@ -715,6 +715,25 @@ describe("UP-2026-W45-04: Management Summary mit v2-Feldern (Fristen und abweich
     expect(k.sachverhalte[0].zeitstrahl).toBeUndefined();
     expect(k.sachverhalte[0].module["lead-baustein"]).toBeUndefined();
     expect(k.sachverhalte[0].module["lead-bevoelkerungsschutz"]).toBeDefined();
+  });
+
+  it("GK-2026-W51-01: Fristen der übergreifenden Lage erscheinen im Fristenblock und in „Handlungsrelevant bis“, wortgleiche einmal", () => {
+    const d = kopie(json(BEISPIEL_TH));
+    const frist = d.sachverhalte.flatMap((sv: any) => sv.handlungsbedarf?.fristen ?? [])[0];
+    for (const sv of d.sachverhalte) if (sv.handlungsbedarf) sv.handlungsbedarf.fristen = [];
+    d.uebergreifende_lage = {
+      handlungsbedarf: { fristen: [{ id: "F1", bis: "2026-10-14T18:00+02:00", aufgabe: "Kräfteanforderung bündeln", adressat: "Land", quellen: [] }] },
+    };
+    // Frist nur in der übergreifenden Lage
+    expect(fristen(d, land)).toEqual([
+      { datum: new Date("2026-10-14T16:00:00Z"), text: "14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)", ueberfaellig: false },
+    ]);
+    expect(fristenText(d, land)).toBe("Handlungsrelevant bis: 14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)");
+    expect(fruehesteFrist(d, land)).toBe("Handlungsrelevant bis: 14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)");
+    // mit einer späteren Frist eines Sachverhalts, die auch übergreifend steht: zeitlich geordnet, ohne Dublette
+    d.sachverhalte[0].handlungsbedarf = { ...d.sachverhalte[0].handlungsbedarf, fristen: [frist] };
+    d.uebergreifende_lage.handlungsbedarf.fristen.push(kopie(frist));
+    expect(fristen(d, land).map((f) => f.datum.toISOString())).toEqual(["2026-10-14T16:00:00.000Z", "2026-10-15T10:00:00.000Z"]);
   });
 
   it("abweichende Bewertung aus dem Feld zählt als vermerkt: „kritisch“ in der Kurzfassung ohne Hinweis", () => {
