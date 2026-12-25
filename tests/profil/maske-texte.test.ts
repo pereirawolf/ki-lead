@@ -3,7 +3,7 @@
 // Feldnamen („luecken“, „bausteine“), kein Auswahlwert einen Unterstrich, Feldhinweise des Schritts nennen keine Abschnitte von
 // Kodierleitfaden oder SOP (der verbindliche Verweis steht einmal in der Einleitung des Schritts), Empfehlungen heißen nicht
 // „Auftrag“, und die Darstellungsdatei der Vorlage im Format stimmt in den gemeinsamen Feldern mit dem Beispielprofil überein.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import { zufallslaengeFuer } from "../../src/kern/kennung";
@@ -104,5 +104,21 @@ describe("Maske „Ereignisse und Sachverhalte“: Beschriftungen und Leitfragen
       return !pruefe(null) && !pruefe("");
     });
     expect(unzulaessig.map(([p]) => p)).toEqual([]);
+  });
+
+  it("GK-2026-W51-10: Texte eines Profils ohne Lagenradar nennen weder Lagenradar noch Achsenkürzel noch dessen Fachgebiet", () => {
+    const ohneRadar = readdirSync(repoPfad("profile"), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => [d.name, lies(`profile/${d.name}/meldung.ui.json`) as UiKonfig] as const)
+      .filter(([, ui]) => !ui.radare?.lagenradar);
+    expect(ohneRadar.map(([name]) => name)).toContain("muster");
+    for (const [name, ui] of ohneRadar) {
+      const texte = Object.entries(ui.felder).map(([p, f]) => [p, `${f.label ?? ""} ${f.hinweis ?? ""}`] as const);
+      expect(
+        texte.filter(([, t]) => /Lagenradar|\bD[1-8]\b/.test(t)).map(([p]) => p),
+        name,
+      ).toEqual([]);
+    }
+    expect(JSON.stringify(lies("profile/muster/meldung.ui.json"))).not.toContain("Bevölkerungsschutz");
   });
 });
