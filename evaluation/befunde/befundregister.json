@@ -1,6 +1,6 @@
 {
   "format": "ki-lead-befundregister/1",
-  "stand": "2026-12-24",
+  "stand": "2026-12-25",
   "eintraege": [
     {
       "id": "ET-2026-W43-01",
@@ -7866,6 +7866,256 @@
       "kurz": "Grunddesign um Unterseiten ergänzen: nicht selbst in der Hauptnavigation, übergeordnete Seite markiert, Titel wie h1; eigenständige Hilfsseiten ohne Navigation ausgenommen.",
       "status": "umgesetzt",
       "pr": 216
+    },
+    {
+      "id": "GK-2026-W51-01",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/kurzfassung.ts",
+          "stelle": "fristenV2 (Z. 193–215), Schleife Z. 202"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-verdichtung.md",
+          "stelle": "Regel 8 (Z. 46)"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-kurzfassung.md",
+          "stelle": "Grundregeln (Z. 16)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.4 (Z. 108), A.7.3 (Z. 162)"
+        }
+      ],
+      "kurz": "Management Summary übernimmt auch die Fristen der übergreifenden Lage, wortgleiche einmal (Variante A).",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-02",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "hoch",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/kontext.ts",
+          "stelle": "steuerungsBlock, Bezug (Z. 371)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.2 (Z. 315), Beispiel (Z. 355)"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-verdichtung.md",
+          "stelle": "Regel 15 (Z. 53)"
+        }
+      ],
+      "kurz": "Steuerungsblock der Verdichtung nennt für den Bezug nur die Art „verdichtung“ (Kodierleitfaden 8.2).",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-03",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].kennung\"].hinweis (Z. 226; gleichlautend Landesprofil Z. 227, Vorlage Z. 226, formate/…/beispiel Z. 226)"
+        },
+        {
+          "datei": "docs/SPEZIFIKATION.md",
+          "stelle": "Abschnitt 5.1, Kennung (Z. 243)"
+        },
+        {
+          "datei": "docs/PROFILFORMAT.md",
+          "stelle": "Darstellungsdatei, `kennung` (Z. 173)"
+        },
+        {
+          "datei": "src/kern/kennung.ts",
+          "stelle": "zufallslaengeFuer (Z. 80–86), ZUFALL_V2 (Z. 27)"
+        }
+      ],
+      "kurz": "Hinweis zur Kennung, Spezifikation und Profilformat nennen für LEAD-Meldung-v2 sechs Zufallszeichen.",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-04",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/meldung.ui.json",
+          "stelle": "felder[\"sachverhalte[].zeitstrahl[].zeit\"] (Z. 434), felder[\"sachverhalte[].handlungsbedarf.fristen[].bis\"] (Z. 406), felder[\"uebergreifende_lage.handlungsbedarf.fristen[].bis\"] (Z. 854)"
+        },
+        {
+          "datei": "profile/lead-beispiel/meldung.schema.json",
+          "stelle": "$defs zeitstrahl_zeile (required zeit), frist (required bis)"
+        }
+      ],
+      "kurz": "„leer = unbekannt“ an Zeitstrahl-Zeit und Fristtermin gestrichen; vorgeschlagener Zusatz zur Bedingung entfällt (Teil A, A.4: ohne belegten Termin keine Frist).",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-05",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "quellIdentitaet (Z. 371–380)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 8.3, Regel 8 (Z. 342)"
+        },
+        {
+          "datei": "src/pipeline/zeitstrahl.ts",
+          "stelle": "quellKern (Z. 59–63)"
+        }
+      ],
+      "kurz": "Quellenidentität nach v2 mit Veröffentlichungstag, auf den Kalendertag gekürzt (Variante A).",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-06",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "README.md",
+          "stelle": "Profile (Z. 96)"
+        },
+        {
+          "datei": "README.md",
+          "stelle": "Funktionen, Zeitstrahl (Z. 40)"
+        },
+        {
+          "datei": "profile/lead-thueringen/README.md",
+          "stelle": "Arbeitsweise und Meldung (Z. 5–6)"
+        },
+        {
+          "datei": "profile/lead-thueringen/profil.json",
+          "stelle": "meldung.schema_id"
+        }
+      ],
+      "kurz": "README und README des Landesprofils auf LEAD-Meldung-v2 und Zeitstrahl je Sachverhalt.",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-07",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "formate/lead-meldung-v2/README.md",
+          "stelle": "Einleitung (Z. 5)"
+        },
+        {
+          "datei": "formate/lead-meldung-v2/README.md",
+          "stelle": "Werkzeug (Z. 27–28)"
+        }
+      ],
+      "kurz": "README des Formats mit Stand seit App 0.9.0; Migrationsbeispiel mit den eingefrorenen v1-Meldungen.",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-08",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/ui/GebietSuche.tsx",
+          "stelle": "vorrangDesProfils (Z. 31–35)"
+        },
+        {
+          "datei": "profile/lead-thueringen/profil.json",
+          "stelle": "variablen"
+        },
+        {
+          "datei": "CHANGELOG.md",
+          "stelle": "0.9.8, Neu, Gebietssuche (Z. 319)"
+        },
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "Gebietsschlüssel (Z. 100–104, 161–162)"
+        }
+      ],
+      "kurz": "Gebietssuche der Maske ermittelt das Land des Profils wie die KI-Nachbearbeitung (Variante A).",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-09",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "src/pipeline/s2s3.ts",
+          "stelle": "Reparatur S3 (Z. 497, 514, 523–526)"
+        },
+        {
+          "datei": "src/pipeline/nachbearbeitung-v2.ts",
+          "stelle": "Zeitstrahl: verworfene KI-Zeilen „Bewertung“ (Z. 527–530), Wiederherstellung (Z. 545–555), Sortierung (Z. 592–595)"
+        }
+      ],
+      "kurz": "Prüfbericht der Reparatur nennt die Pfade im vorgelegten Entwurf der KI (Variante B mit Umrechnung); Stellen der App gehen nicht an die KI.",
+      "status": "umgesetzt",
+      "pr": 217
+    },
+    {
+      "id": "GK-2026-W51-10",
+      "agent": "gesamtkonsistenz",
+      "befunddatei": "ki-lead-befund_gesamtkonsistenz_2026-W51.json",
+      "commit": "749b610254b68a493ab6d50c11e4fbb8c44290ff",
+      "entschieden_am": "2026-12-25",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/muster/meldung.ui.json",
+          "stelle": "Hinweise (Z. 286, 301, 335, 806)"
+        },
+        {
+          "datei": "profile/muster/kodierleitfaden.md",
+          "stelle": "Abschnitt 2 (Z. 16–20)"
+        }
+      ],
+      "kurz": "Hinweise der Vorlage ohne Verweise auf Lagenradar, D6 und Bevölkerungsschutz.",
+      "status": "umgesetzt",
+      "pr": 217
     }
   ]
 }
