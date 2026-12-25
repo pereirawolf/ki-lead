@@ -1,0 +1,424 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "erfassungstest",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-25T10:35:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+  "pruefumfang": "Erfassungstest KW 52/2026 am Beispielprofil profile/lead-beispiel (Profil 2.12.0; SOP-LEAD 3.31.0, Kodierleitfaden 2.5.0, Arbeitsanweisung Erfassung 2.1.0, Schema LEAD-Meldung-v2). Referenzraum Bund, t0 jeweils 25.12.2026 11:30 (Europe/Berlin), aktuelle Lage zu t0, Recherche über Websuche. Lagen vom Lauf selbst ausgewählt (Entscheidung des Herausgebers vom 25.12.2026). (1) Gasspeicher ungewöhnlich niedrig gefüllt, zusätzliche Abrufrechte für Januar 2027 (Dezember 2026), B09 mit C12, Quellen: https://bundesnetzagentur.de/aktuelle-gasversorgung, https://tradinghub.eu/en-gb/Home/ArtMID/2528/ArticleID/298/Results-of-Special-Tender-Press-Release, https://www.iwr.de/news/deutschlands-gasspeicher-leeren-sich-rasant-trading-hub-europe-startet-kurzfristige-sonderausschreibung-news40261, https://www.t-online.de/finanzen/aktuelles/id_101587512/dgb-vize-gasmangel-koennte-industrie-treffen.html, https://energien-speichern.de/ines-gas-szenarien-niedrige-speicherfuellstaende-gefaehrden-versorgungssicherheit-bei-extremer-kaelte/, https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261123_DWD.html, https://www.stuttgarter-zeitung.de/politik/gasspeicher-ab-diesem-fuellstand-wird-es-kritisch-79835844.html; (2) Brand in einem Seveso-Betrieb in Molsheim (Elsass) am 19.12.2026, Meldung im Nachlauf ohne belegten Deutschlandbezug, B07, Quellen: https://www.t-online.de/nachrichten/panorama/ungluecke/id_101585610/feuer-in-hochrisikobetrieb-bei-strassburg.html, https://fr.euronews.com/2026/12/19/alsace-cinq-blesses-dans-lincendie-dune-usine-safran-classee-a-haut-risque, https://lalibre.be/international/europe/2026/12/19/incendie-en-cours-sur-un-site-industriel-de-safran-classe-seveso-en-alsace-QJDK2MNW3JB3NNGW3XKTUULFNM, https://www.letribunaldunet.fr/faits-divers/incendie-safran-molsheim-seveso-confinement.html, https://www.bas-rhin.gouv.fr/, https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/c0Ap9Ypp6pFPw9P5mMOcdYglsPIjF9PR; (3) Festgestellter Versorgungsmangel bei Arzneimitteln mit Medroxyprogesteronacetat (Dezember 2026), B11 mit C10, Quellen: https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Zulassung/amInformationen/Lieferengpaesse/Bekanntmachung_79_5_amg_medroxyprogesteron.html?nn=995326, https://www.bfarm.de/DE/Arzneimittel/Arzneimittelinformationen/Lieferengpaesse/Massnahmen-des-BfArM/_artikel.html, https://www.apotheke-adhoc.de/nachrichten/detail/pharmazie/versorgungsmangel-bei-unverzichtbarem-krebsmedikament/, https://medikamio.com/de-de/medikamente/mpa-500-mg-hexal/pil, https://anwendungen.pharmnet-bund.de/lieferengpassmeldungen/public/csv, https://www.bfarm.de/DE/Arzneimittel/_FAQ/Arzneimittelinformationen/Lieferengpaesse/faq-liste.html. Meldungen mit Ajv, der Schemaprüfung und der Referenzprüfung der App geprüft: gültig, ein Hinweis (Q5 im Prüfstein Molsheim nicht zitiert). Offene Befunde: 10 (GK-2026-W51-11 bis -19, LF-2026-W49-01; GK-2026-W51-01 bis -10 sind Gegenstand des Branches befunde/offene-befunde-2026-W52, PR #217); Staugrenze nicht aktiv.",
+  "nicht_geprueft": [
+    "Ablage im Eingang: Das Werkzeug add_repo fehlt in geplanten Sitzungen, GitHub antwortete mit 403 (Repository für die Sitzung nicht freigegeben). Befunddatei und Prüfsteine nur als Dateien übergeben.",
+    "Offene Pull Requests nicht über die API abrufbar (403); über Remote-Branches und Commit-Texte eingegrenzt.",
+    "EUR-Lex (Richtlinie 2012/18/EU) zweimal nicht abrufbar; Fachgrundlage zu ET-2026-W52-02 deshalb nicht am Text geprüft.",
+    "Originalmitteilungen der Präfektur Bas-Rhin, BfArM-Lieferengpassregister und Volltext der Bekanntmachung nicht ausgewertet.",
+    "Seiten wurden über ein Abrufwerkzeug gelesen, das Inhalte zusammenfasst und teils Kopien vom 24. und 25.12.2026 liefert; einzelne Originalformulierungen nicht geprüft.",
+    "Vollständige Testreihe (npm test) nicht ausgeführt, nur der Prüfsteintest."
+  ],
+  "befunde": [
+    {
+      "id": "ET-2026-W52-01",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 6 (Z. 55)",
+          "ist": "Für Auslandsereignisse den konkreten Deutschlandbezug ausweisen"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 5, „Kein tragfähiger Gegenstand“",
+          "ist": "Liegen weder ein abgrenzbarer Gegenstand noch tragfähiges Material vor, simulierst du kein ausgefülltes Lagebild."
+        }
+      ],
+      "beobachtung": "Im Prüfstein 2026-W52_molsheim-industriebrand war das Ereignis gut abgrenzbar und berichtet, aber keiner der in A.1 Nr. 6 genannten Deutschlandbezüge belegt. Das Regelwerk sagt nicht, was dann zu tun ist: „Kein tragfähiger Gegenstand“ passt nicht, und das Beispiel der Kurzantwort zeigt eine Meldung mit „geringfügig“ trotz fehlenden Deutschlandbezugs. Entstanden ist eine Meldung mit sieben offenen Achsen. Dieselbe Lücke hat der Test KW 47 beim Vogtland-Beben als weitere Beobachtung notiert (ki-lead-befund_erfassungstest_2026-W47.json); im Register ist dazu nichts entschieden. Neue Erkenntnis: zweiter Fall, andere Ereignisart.",
+      "belege": [
+        {
+          "url": "https://www.t-online.de/nachrichten/panorama/ungluecke/id_101585610/feuer-in-hochrisikobetrieb-bei-strassburg.html",
+          "herausgeber": "t-online (dpa)",
+          "titel": "Feuer in Hochrisikobetrieb bei Straßburg",
+          "fassung_oder_stand": "19.12.2026",
+          "abgerufen_utc": "2026-12-25T10:20:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "A.1 Nr. 6 um das Prüfergebnis „kein Sachverhalt“ ergänzen; Arbeitsanweisung Abschnitt 5 verweist darauf. Abnahme: Für ein geprüftes Auslandsereignis ohne belegten Bezug und ohne Vorbereitungsbedarf nennt das Regelwerk genau ein Vorgehen.",
+        "neuer_text": "Ist nach Prüfung keiner dieser Gegenstände belegt und besteht auch kein Vorbereitungs- oder Abstimmungsbedarf nach Nr. 1, wird kein Sachverhalt angelegt. Die Kurzantwort nennt das geprüfte Ereignis, den Stand und den Grund."
+      },
+      "folgeaenderungen": [
+        "A_Gemeinsame-Regeln.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten",
+        "anweisung-erfassung.md, Abschnitt 5: Verweis auf A.1 Nr. 6; Vermerk zu den Arbeitsanweisungen nach A.10.2"
+      ],
+      "entscheidungsfrage": "(A) Kein Sachverhalt, Ergebnis nur in der Kurzantwort, wie vorgeschlagen. (B) Sachverhalt mit „geringfügig“ und offenen Achsen beibehalten und das ausdrücklich regeln. Empfehlung: A, weil eine fast leere Meldung im Lagebild Aufmerksamkeit bindet, ohne eine Entscheidung zu stützen.",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angepasst",
+        "anmerkung": "Herausgeber, 25.12.2026: „Kein Sachverhalt“ auch bei Wirkung im Inland ohne Prüf- oder Abstimmungsbedarf; Regel deshalb in A.1 Nr. 3, Verweis aus Nr. 6."
+      }
+    },
+    {
+      "id": "ET-2026-W52-02",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle der Prüffragen, nach B07/R6 (Z. 51)",
+          "ist": "Welche Schutz- und Entwarnungshinweise gelten?"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "B07/R5 (Z. 50)",
+          "ist": "grenzüberschreitende Gewässerfolgen getrennt"
+        }
+      ],
+      "beobachtung": "B07 fragt bei Unfällen im grenznahen Ausland nur nach Gewässerfolgen. Für Behördenleitungen in Grenzregionen ist die entscheidende Frage, ob deutsche Stellen rechtzeitig unterrichtet wurden und wer eine Wirkung auf deutschem Gebiet geprüft hat. Beim Brand in Molsheim (Seveso-Betrieb der oberen Klasse, Notfallplan aktiviert) blieb genau das offen, ohne dass eine Prüffrage darauf führte. Außerdem ordnet die Tabelle in Abschnitt 2 Anlagen nur nach der deutschen 12. BImSchV ein; für ausländische Anlagen fehlt ein Hinweis.",
+      "belege": [
+        {
+          "url": "https://www.t-online.de/nachrichten/panorama/ungluecke/id_101585610/feuer-in-hochrisikobetrieb-bei-strassburg.html",
+          "herausgeber": "t-online (dpa)",
+          "titel": "Feuer in Hochrisikobetrieb bei Straßburg",
+          "fassung_oder_stand": "19.12.2026",
+          "abgerufen_utc": "2026-12-25T10:20:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.letribunaldunet.fr/faits-divers/incendie-safran-molsheim-seveso-confinement.html",
+          "herausgeber": "Le Tribunal du Net",
+          "titel": "Incendie dans une usine Safran classée Seveso en Alsace",
+          "fassung_oder_stand": "19.12.2026 (Vormittag)",
+          "abgerufen_utc": "2026-12-25T10:24:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.bmluk.gv.at/themen/klima-und-umwelt/betrieblich_umweltschutz/anlagenbezogen_uws/seveso3.html",
+          "herausgeber": "BMLUK (Österreich)",
+          "titel": "Seveso III-RL und Helsinki-Konvention",
+          "fassung_oder_stand": "ohne Datum",
+          "abgerufen_utc": "2026-12-25T10:26:00Z",
+          "pruefweg": "suchtreffer",
+          "auszug": "raschen Information und Alarmierung potenziell betroffener Nachbarstaaten bei Industrieunfällen"
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "Eine Prüffrage B07/R7 für Ereignisse im grenznahen Ausland aufnehmen. Abnahme: B07 führt bei einem grenznahen Auslandsunfall zu Unterrichtung und Wirkungsprüfung auf deutscher Seite.",
+        "neuer_text": "| R7 | Bei einem Ereignis im grenznahen Ausland: Welche deutsche Stelle wurde wann und auf welchem Weg unterrichtet, und ist eine Wirkung auf deutschem Gebiet amtlich festgestellt oder ausgeschlossen? | Grenznahe Katastrophenschutzbehörden und Lagezentrum des Landes; GMLZ; Behörde des Ereignisstaats | L/M; D1/D3 | Warnraum, Messwerte und Verletzte im Ausland bleiben Auslandsangaben (A.1 Nr. 6). Keine Meldung deutscher Stellen gefunden ≠ keine Wirkung. Anlagenklasse nach Angabe der dortigen Behörde wiedergeben, nicht nach § 2 12. BImSchV einordnen. |"
+      },
+      "folgeaenderungen": [
+        "B07_industrieunfall-chemieunfall.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten",
+        "Optional Fachgrundlage: Richtlinie 2012/18/EU und UNECE-Übereinkommen über Industrieunfälle erst nach Prüfung am amtlichen Text ins Quellenregister (EUR-Lex war im Lauf nicht abrufbar)"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026"
+      }
+    },
+    {
+      "id": "ET-2026-W52-03",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "B09/R2, Spalte Hinweis/Stolperstelle (Z. 36)",
+          "ist": "Füllstand saisonal einordnen; Füllstand ist Vorsorgeanzeige, kein Versorgungsnachweis."
+        }
+      ],
+      "beobachtung": "B09/R2 lenkt auf den Füllstand. Entscheidungsrelevant war in der realen Lage aber etwas anderes: Laut Agenturbericht lagen einzelne Speicher im Süden unter 30 Prozent bei 44,4 Prozent im Bundesdurchschnitt, und mit sinkendem Füllstand nimmt die Entnahmeleistung ab. Beides fragt keine Prüffrage ab. Zusätzlich stand die Einschätzung der BNetzA („Gefahr gering“) neben der Modellrechnung eines Speicherverbands für extreme Kälte; B09 sagt nicht, wie ein solches Szenario einzuordnen ist.",
+      "belege": [
+        {
+          "url": "https://bundesnetzagentur.de/aktuelle-gasversorgung",
+          "herausgeber": "Bundesnetzagentur",
+          "titel": "Aktuelle Lage der Gasversorgung in Deutschland",
+          "fassung_oder_stand": "Lagebewertung vom 23.12.2026",
+          "abgerufen_utc": "2026-12-25T04:53:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.t-online.de/finanzen/aktuelles/id_101587512/dgb-vize-gasmangel-koennte-industrie-treffen.html",
+          "herausgeber": "t-online (dpa)",
+          "titel": "DGB-Vize: Gasmangel könnte Industrie treffen",
+          "fassung_oder_stand": "21.12.2026",
+          "abgerufen_utc": "2026-12-25T08:24:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.stuttgarter-zeitung.de/politik/gasspeicher-ab-diesem-fuellstand-wird-es-kritisch-79835844.html",
+          "herausgeber": "Stuttgarter Zeitung",
+          "titel": "Gasspeicher: Ab diesem Füllstand wird es kritisch",
+          "fassung_oder_stand": "09.12.2026",
+          "abgerufen_utc": "2026-12-24T06:04:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://energien-speichern.de/ines-gas-szenarien-niedrige-speicherfuellstaende-gefaehrden-versorgungssicherheit-bei-extremer-kaelte/",
+          "herausgeber": "Initiative Energien Speichern e. V.",
+          "titel": "INES-Gas-Szenarien",
+          "fassung_oder_stand": "10.11.2026",
+          "abgerufen_utc": "2026-12-25T10:22:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Hinweisspalte von B09/R2 ersetzen. Abnahme: R2 nennt Entnahmeleistung, regionale Verteilung und den Umgang mit Verbandsszenarien.",
+        "neuer_text": "Füllstand saisonal einordnen; er ist Vorsorgeanzeige, kein Versorgungsnachweis. Entnahmeleistung und regionale Verteilung getrennt erfassen: Der Bundesdurchschnitt zeigt weder, wie viel an einem kalten Tag verfügbar ist, noch wo es fehlt. Modellrechnungen von Verbänden sind bedingte Szenarien (P), keine Prognose der Fachbehörde."
+      },
+      "folgeaenderungen": [
+        "B09_gasversorgungsengpass.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026"
+      }
+    },
+    {
+      "id": "ET-2026-W52-04",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 3, D5 (Z. 84)",
+          "ist": "Lieferfähigkeit beim Hersteller allein belegt keine wieder gesicherte örtliche Versorgung."
+        },
+        {
+          "datei": "evaluation/faelle/ws2026-d1-arzneimittelmangel.json",
+          "stelle": "erwartungen.radar.d5",
+          "ist": "Zielzustand Lieferfähigkeit Ende Januar, rund 11 Wochen: 1–3 Monate"
+        }
+      ],
+      "beobachtung": "Widerspruch zwischen Baustein und Bewertungsfall: Der Referenzwert D5 = 5 stützt sich allein auf die von Herstellern erwartete Lieferfähigkeit. C10 lässt das nur für ein ausdrücklich benanntes Versorgungsziel zu und legt nahe, dass Lieferfähigkeit nicht genügt. Im Prüfstein 2026-W52_versorgungsmangel-mpa blieb D5 nach C10 offen; nach dem Maßstab des Bewertungsfalls wäre die gemeldete Lieferfähigkeit zum 31.03.2027 als Stufe 6 zu kodieren (96 Tage). Dieselbe Beleglage führt also zu zwei Ergebnissen. Der vorrangige Kodierleitfaden (D5) verlangt nur, den Zielzustand zu benennen und die Wahl zu begründen.",
+      "belege": [
+        {
+          "url": "https://medikamio.com/de-de/medikamente/mpa-500-mg-hexal/pil",
+          "herausgeber": "medikamio.com (Wiedergabe der BfArM-Lieferengpassmeldungen)",
+          "titel": "MPA 500 mg Hexal",
+          "fassung_oder_stand": "Registerstand 20.12.2026 (Ende 31.03.2027); Suchauszug mit Stand 08.11.2026 (Ende 14.12.2026)",
+          "abgerufen_utc": "2026-12-25T10:26:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "D5-Prüfpunkt in C10 klarstellen (Variante B). Abnahme: C10 und ws2026-d1 führen bei gleicher Beleglage zum selben Ergebnis.",
+        "neuer_text": "- **D5:** Restdauer nach belastbarer Prognose bis zum ausdrücklich benannten Versorgungsziel. Eine Herstellerangabe trägt D5 nur mit dem benannten Zielzustand „Lieferfähigkeit des Herstellers“; eine wieder gesicherte örtliche Versorgung belegt sie nicht."
+      },
+      "folgeaenderungen": [
+        "C10_arzneimittel-medizinisches-material.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten",
+        "bei Variante A stattdessen erwartungen.radar.d5 in evaluation/faelle/ws2026-d1-arzneimittelmangel.json auf offen setzen (Referenz des Workshops, nur mit fachlicher Zweitprüfung)"
+      ],
+      "entscheidungsfrage": "(A) C10 bleibt streng: D5 offen, solange nur der Hersteller Lieferfähigkeit ankündigt; der Bewertungsfall wird angepasst. (B) Lieferfähigkeit ist als benannter Zielzustand zulässig, mit Hinweis auf die Grenze; C10 wird wie vorgeschlagen klargestellt. Empfehlung: B, weil der Kodierleitfaden Betreiberprognosen mit benanntem Zielzustand zulässt und die Workshop-Referenz erhalten bleibt.",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante B"
+      }
+    },
+    {
+      "id": "ET-2026-W52-05",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, D3 (Z. 49)",
+          "ist": "Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, Ansprechstellen (Z. 71)",
+          "ist": "Fernleitungs- und Verteilnetzbetreiber"
+        }
+      ],
+      "beobachtung": "Die wichtigste Maßnahme der Lage war Vorsorge vor einem Engpass: Der Marktgebietsverantwortliche Trading Hub Europe sicherte Abrufrechte über 21.300 MW für Ende Januar, mit Zustimmung von BMWE und BNetzA. B09 nennt diese Funktion weder bei D3 noch bei den Ansprechstellen; im gesamten Regelwerk kommt der Marktgebietsverantwortliche nicht vor. D3 ließ sich deshalb als 5 (staatliche Zustimmung) oder 0 (Beschaffung durch einen Marktakteur) kodieren.",
+      "belege": [
+        {
+          "url": "https://tradinghub.eu/en-gb/Home/ArtMID/2528/ArticleID/298/Results-of-Special-Tender-Press-Release",
+          "herausgeber": "Trading Hub Europe GmbH",
+          "titel": "Results of Special Tender / Press Release",
+          "fassung_oder_stand": "23.12.2026",
+          "abgerufen_utc": "2026-12-25T02:04:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.iwr.de/news/deutschlands-gasspeicher-leeren-sich-rasant-trading-hub-europe-startet-kurzfristige-sonderausschreibung-news40261",
+          "herausgeber": "IWR",
+          "titel": "Trading Hub Europe startet kurzfristige Sonderausschreibung",
+          "fassung_oder_stand": "Dezember 2026",
+          "abgerufen_utc": "2026-12-25T06:30:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ergaenzen",
+        "beschreibung": "D3-Prüfpunkt um Vorsorge am Gasmarkt ergänzen und den Marktgebietsverantwortlichen bei den Ansprechstellen nennen. Abnahme: B09 legt für Vorsorgemaßnahmen am Gasmarkt eine Ebene fest.",
+        "neuer_text": "Vorsorge am Gasmarkt (z. B. gesicherte Abrufrechte des Marktgebietsverantwortlichen): Stützt sich die Kernaussage auf eine staatlich zugelassene oder veranlasste Vorsorge, gilt die zulassende Ebene; die Beschaffung selbst steht im Text. Reservierte Leistung ≠ abgerufene Leistung ≠ zusätzlich gespeichertes Gas."
+      },
+      "folgeaenderungen": [
+        "B09_gasversorgungsengpass.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten",
+        "Ansprechstellen: „Marktgebietsverantwortlicher“ nach „Bundesministerium für Wirtschaft und Energie“ einfügen"
+      ],
+      "entscheidungsfrage": "(A) Ebene der staatlichen Zulassung, also Bund (5), wie vorgeschlagen. (B) Ebene des handelnden Marktakteurs, also Betreiber (0). Empfehlung: A, weil der Kodierleitfaden (D3) belegte staatliche Steuerung dem Betrieb vorzieht.",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante A"
+      }
+    },
+    {
+      "id": "ET-2026-W52-06",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "C10/R6, Spalte Hinweis/Stolperstelle (Z. 56)",
+          "ist": "Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung."
+        }
+      ],
+      "beobachtung": "Beim Versorgungsmangel Medroxyprogesteronacetat hat sich das gemeldete Engpassende verschoben: Anfang November nannte die Registerwiedergabe den 14.12.2026, am 20.12.2026 den 31.03.2027. Für eine Behördenleitung ist das ein deutliches Warnzeichen, weil die Restbestände länger reichen müssen. C10 verlangt nur Prognosegeber und Stand, nicht den Vergleich mit früheren Angaben. Der Prüfpunkt D8 schließt Registeränderungen zu Recht als Dynamik aus; die Verschiebung hat dadurch im Regelwerk keinen Platz.",
+      "belege": [
+        {
+          "url": "https://medikamio.com/de-de/medikamente/mpa-500-mg-hexal/pil",
+          "herausgeber": "medikamio.com (Wiedergabe der BfArM-Lieferengpassmeldungen)",
+          "titel": "MPA 500 mg Hexal",
+          "fassung_oder_stand": "Registerstand 20.12.2026 (Ende 31.03.2027); Suchauszug mit Stand 08.11.2026 (Ende 14.12.2026)",
+          "abgerufen_utc": "2026-12-25T10:26:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Zulassung/amInformationen/Lieferengpaesse/Bekanntmachung_79_5_amg_medroxyprogesteron.html?nn=995326",
+          "herausgeber": "Bundesministerium für Gesundheit (veröffentlicht durch das BfArM)",
+          "titel": "Bekanntmachung nach § 79 Absatz 5 AMG, Medroxyprogesteronacetat",
+          "fassung_oder_stand": "Bekanntmachung vom 18.12.2026, veröffentlicht am 21.12.2026",
+          "abgerufen_utc": "2026-12-25T10:24:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Hinweisspalte von C10/R6 um den Vergleich mit früheren Angaben ergänzen. Abnahme: C10/R6 nennt die Verschiebung und das Feld, in das sie gehört.",
+        "neuer_text": "Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung. Gemeldetes Engpassende mit früheren Angaben vergleichen: Eine Verschiebung gehört in „Risiken & Auswirkungen“ und `Neubewertung bei:`, sie ist keine Versorgungsdynamik (D8)."
+      },
+      "folgeaenderungen": [
+        "C10_arzneimittel-medizinisches-material.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": null,
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026"
+      }
+    },
+    {
+      "id": "ET-2026-W52-07",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "B09/R2, Spalte „Prüfen für“ (Z. 36)",
+          "ist": "L; D8"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, D8 (Z. 50)",
+          "ist": "Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist."
+        }
+      ],
+      "beobachtung": "R2 ordnet Speicherdaten D8 zu, der D8-Prüfpunkt spricht nur vom stabilen Verlauf der Versorgung. Bei sinkendem Füllstand (47,4 Prozent am 09.12., 44,4 Prozent am 23.12.2026) und unveränderter Versorgung sind D8 = 0 und D8 = 1 begründbar. Der Kodierleitfaden (D8) nennt geänderte Kennwerte ohne Umschlag als Stufe 1; der Prüfstein folgt ihm.",
+      "belege": [
+        {
+          "url": "https://bundesnetzagentur.de/aktuelle-gasversorgung",
+          "herausgeber": "Bundesnetzagentur",
+          "titel": "Aktuelle Lage der Gasversorgung in Deutschland",
+          "fassung_oder_stand": "Lagebewertung vom 23.12.2026",
+          "abgerufen_utc": "2026-12-25T04:53:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Satz im D8-Prüfpunkt von B09 ersetzen. Abnahme: B09 nennt für sinkenden Speicherstand bei unveränderter Versorgung eine Stufe.",
+        "neuer_text": "Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist; ändert sich nur der Speicherstand, ist das höchstens Stufe 1 (Kennwert ohne Umschlag, Kodierleitfaden D8)."
+      },
+      "folgeaenderungen": [
+        "B09_gasversorgungsengpass.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": "(A) Höchstens Stufe 1, wie vorgeschlagen. (B) D8 = 0, weil der Speicherstand nur eine Vorsorgeanzeige ist. Empfehlung: A, weil sie dem vorrangigen Kodierleitfaden folgt.",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante A"
+      }
+    }
+  ],
+  "unauffaellig": [
+    "Ereignisart und Bausteinwahl in allen drei Lagen eindeutig (B09 mit C12, B07, B11 mit C10).",
+    "Umgang mit der Frühwarnstufe (B09, Abschnitt 3) und mit dem Status nach § 79 Abs. 5 AMG (C10, Tabelle) ohne Auslegungsproblem anwendbar.",
+    "Kein Übertrag ausländischer Betroffener auf D1, D2 und D4 (A.1 Nr. 6, Kodierleitfaden) eindeutig geregelt.",
+    "Tendenz bei einer vor t0 abgeschlossenen Lage seit OB-2026-W48-01 eindeutig: keine Angabe. Die im Test KW 47 dokumentierte Stolperstelle entsteht nicht mehr.",
+    "Weitere Beobachtung: D7 bei reiner Recherche in offenen Quellen – erneut unscharf (Prüfstein Versorgungsmangel, D7 = 1); schon im Test KW 47 notiert. Was die befassten Stellen wissen, ist öffentlich nicht erkennbar.",
+    "Weitere Beobachtung: Tendenz kennt keinen Wert für eine gleichbleibend stabile Lage; „Stabilisierung“ setzt sprachlich eine vorherige Verschlechterung voraus (Prüfstein Gasspeicher).",
+    "Weitere Beobachtung: D3 bei festgestelltem Versorgungsmangel – C10 behandelt nur Meldungen von BfArM und PEI, nicht die Feststellung durch das BMG (Bund) neben Gestattungen der Länder.",
+    "Weitere Beobachtung: C10 fragt nicht nach wiederholten Mängeln desselben Wirkstoffs (hier bereits 2021 bis 2022); für Trinkwasser regelt B10, Abschnitt 4, das seit ET-2026-W43-07.",
+    "Weitere Beobachtung: A.7.2 nennt nur abweichende Bewertungen von Ländern, Bund und Koordinierungsstelle; ob Verbände in bewertung.abweichende_bewertungen gehören, ist offen.",
+    "Weitere Beobachtung: Der Prüfauslöser von C10 „Bekanntmachung einer Feststellung nach § 79 Abs. 5 AMG“ ist mit der Bekanntmachung vom 18.12.2026 eingetreten (Hinweis für den Fristenlauf)."
+  ]
+}
