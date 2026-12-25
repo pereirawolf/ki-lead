@@ -8116,6 +8116,212 @@
       "kurz": "Hinweise der Vorlage ohne Verweise auf Lagenradar, D6 und Bevölkerungsschutz.",
       "status": "umgesetzt",
       "pr": 217
+    },
+    {
+      "id": "ET-2026-W52-01",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/A_Gemeinsame-Regeln.md",
+          "stelle": "A.1 Nr. 6 (Z. 55)"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 5, „Kein tragfähiger Gegenstand“"
+        }
+      ],
+      "kurz": "A.1 Nr. 3 „Kein Sachverhalt“ für geprüfte Ereignisse ohne Bedeutung und ohne Informations-, Vorbereitungs- oder Abstimmungsbedarf, im Ausland wie im Inland (angepasst).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-02",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "Abschnitt 2, Tabelle der Prüffragen, nach B07/R6 (Z. 51)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B07_industrieunfall-chemieunfall.md",
+          "stelle": "B07/R5 (Z. 50)"
+        }
+      ],
+      "kurz": "B07/R7: Unterrichtung deutscher Stellen und amtlich geprüfte Wirkung bei Ereignissen im grenznahen Ausland.",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-03",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "B09/R2, Spalte Hinweis/Stolperstelle (Z. 36)"
+        }
+      ],
+      "kurz": "B09/R2: Entnahmeleistung und regionale Verteilung neben dem Füllstand; Verbandsszenarien sind keine Prognose der Fachbehörde.",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-04",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "Abschnitt 3, D5 (Z. 84)"
+        },
+        {
+          "datei": "evaluation/faelle/ws2026-d1-arzneimittelmangel.json",
+          "stelle": "erwartungen.radar.d5"
+        }
+      ],
+      "kurz": "C10 D5: Herstellerangabe trägt D5 nur mit dem benannten Zielzustand „Lieferfähigkeit des Herstellers“ (Variante B).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-05",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, D3 (Z. 49)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 5, Ansprechstellen (Z. 71)"
+        }
+      ],
+      "kurz": "B09 D3: bei staatlich zugelassener Vorsorge am Gasmarkt gilt die zulassende Ebene; Marktgebietsverantwortlicher als Ansprechstelle (Variante A).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-06",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C10_arzneimittel-medizinisches-material.md",
+          "stelle": "C10/R6, Spalte Hinweis/Stolperstelle (Z. 56)"
+        }
+      ],
+      "kurz": "C10/R6: gemeldetes Engpassende mit früheren Angaben vergleichen; Verschiebung ist keine Dynamik (D8).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-07",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "B09/R2, Spalte „Prüfen für“ (Z. 36)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B09_gasversorgungsengpass.md",
+          "stelle": "Abschnitt 3, D8 (Z. 50)"
+        }
+      ],
+      "kurz": "B09 D8: sinkender Speicherstand bei unveränderter Versorgung höchstens Stufe 1 (Variante A).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-08",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52-b.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 4.3, `eintritt` (Z. 99)"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 4.3, `eintritt` (Z. 99)"
+        }
+      ],
+      "kurz": "Arbeitsanweisung Erfassung 4.3: Beispiel zu eintritt passt zum Beginn der Wirkung; früherer Ursprung in lage_ereignis und Zeitstrahl (Variante A).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-09",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52-b.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B04_erdbeben.md",
+          "stelle": "Abschnitt 3, D3 (Z. 45)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D3, „Ohne Akutereignis“ (Z. 89)"
+        }
+      ],
+      "kurz": "B04 D3: Erdbebenüberwachung trägt D3 nicht; ohne Schaden und Gefahrenabwehr offen (Variante A).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
+    },
+    {
+      "id": "ET-2026-W52-10",
+      "agent": "erfassungstest",
+      "befunddatei": "ki-lead-befund_erfassungstest_2026-W52-b.json",
+      "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 3, „Offenlassen“ (Z. 91)"
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 3, D6 (Z. 86)"
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D6, Stufe 0 (Z. 121)"
+        }
+      ],
+      "kurz": "C07 D6: Stufe 0 nach durchgeführter Prüfung ohne Kopplung auch beim Auslandsprofil (Variante A).",
+      "status": "umgesetzt",
+      "entschieden_am": "2026-12-25",
+      "pr": 218
     }
   ]
 }
