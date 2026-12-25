@@ -8,6 +8,14 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.13.0 – 25.12.2026
+
+Grundlage: Erfassungstest KW 52 mit Nachtest, Befunddateien `ki-lead-befund_erfassungstest_2026-W52.json` und `ki-lead-befund_erfassungstest_2026-W52-b.json` (Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: zehn Befunde umgesetzt, ET-2026-W52-01 angepasst. Zweite Stelle: geänderte Regeln; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.
+
+- **SOP-LEAD-Sammelmappe 3.32.0:** A.1 Nr. 3 „Kein Sachverhalt“, B04, B07, B09, C07 und C10. Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- **Arbeitsanweisung Erfassung 2.2.0:** 4.3, `eintritt`: Beispiel passt zum Beginn der Wirkung, ein früherer Ursprung steht in `lage_ereignis` und im Zeitstrahl (ET-2026-W52-08, Variante A); Abschnitt 5, „Kein tragfähiger Gegenstand“: Verweis auf A.1 Nr. 3 (ET-2026-W52-01).
+- Arbeitsanweisungen Verdichtung und Kurzfassung geprüft: kein Anpassungsbedarf. Kodierleitfaden, Darstellungsdatei, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.12.1 – 25.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_offen_2026-W52.json` (Sammellauf offener Befunde KW 52/2026, Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: GK-2026-W51-03 und -04. Dritte Stelle: berichtigte Feldhinweise; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.

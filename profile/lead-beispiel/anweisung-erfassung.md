@@ -1,6 +1,6 @@
 # Arbeitsanweisung Modus A (Erfassung): Eigenmeldung nach der LEAD-Meldevorlage
 
-Beispielfassung für KI-LEAD · Fassung 2.1.0 vom 21.11.2026 · abgestimmt auf das Meldungsformat LEAD-Meldung-v2 (Schemakennung `LEAD-Meldung-v2`), die SOP-LEAD-Sammelmappe ab Fassung 3.24.0 und den Kodierleitfaden LEAD ab Fassung 2.0.0 in der Beispielfassung · gilt mit der Arbeitsanweisung Verdichtung ab 3.0.0 und der Arbeitsanweisung Kurzfassung ab 2.5.0 (Gültigkeitsstand: SOP-LEAD Teil A; Änderungen im Profilverlauf)
+Beispielfassung für KI-LEAD · Fassung 2.2.0 vom 25.12.2026 · abgestimmt auf das Meldungsformat LEAD-Meldung-v2 (Schemakennung `LEAD-Meldung-v2`), die SOP-LEAD-Sammelmappe ab Fassung 3.32.0 und den Kodierleitfaden LEAD ab Fassung 2.0.0 in der Beispielfassung · gilt mit der Arbeitsanweisung Verdichtung ab 3.0.0 und der Arbeitsanweisung Kurzfassung ab 2.5.0 (Gültigkeitsstand: SOP-LEAD Teil A; Änderungen im Profilverlauf)
 
 Gliederung: 1. Rolle · 2. Arbeitsprodukt · 3. Grundlagen und Rangfolge · 4. Regeln (4.1 SOP-Auswahl und -Anwendung, 4.2 Recherche und Belegbarkeit, 4.3 Meldungszuschnitt, Redaktion und Quellen, 4.4 Bewertung und Lagenradar) · 5. Ausgabe. Achsenregeln, Quellenkategorien und Rangfolge stehen nur im Kodierleitfaden (SOP-LEAD A.10.2); diese Anweisung verweist darauf und nennt nur, was für die KI hinzukommt.
 
