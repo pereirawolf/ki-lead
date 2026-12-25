@@ -353,9 +353,13 @@ const zeilenInhalt = (z: any) =>
   ]);
 const zeilenNr = (id: unknown) => Number(/^Z(\d+)$/.exec(String(id ?? ""))?.[1] ?? 0);
 
-/** Quellenidentität: Herausgeber, Titel und Fundstelle (ohne ID, Kategorie, Zugriff, Datenstand, Zugang) */
+/**
+ * Quellenidentität: Herausgeber, Datum (`veroeffentlicht`), Titel und Fundstelle (ohne ID, Kategorie, Zugriff, Datenstand,
+ * Zugang; Kodierleitfaden 8.3, Regel 8). Das Datum zählt als Kalendertag, eine nachgetragene Uhrzeit ändert die Quelle
+ * nicht (seit 0.9.19, GK-2026-W51-05, Entscheidung des Herausgebers vom 25.12.2026).
+ */
 const quellIdentitaet = (q: any) =>
-  [q?.herausgeber, q?.titel, q?.url]
+  [q?.herausgeber, String(q?.veroeffentlicht ?? "").slice(0, 10), q?.titel, q?.url]
     .map((x) =>
       String(x ?? "")
         .replace(/\s+/g, " ")

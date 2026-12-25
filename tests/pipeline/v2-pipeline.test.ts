@@ -367,6 +367,23 @@ describe("UP-2026-W45-04: Kennungen, Bezug und Zeitstrahl nach v2 (Abschnitte 3 
     nachbearbeitenV2(roh, k, "m", a, { zufall: zufall() });
     expect(a.befunde.find((b) => b.code === "QUELLE_ID_VORMELDUNG")?.text).toContain("Q1 der Vormeldung steht jetzt unter Q2");
   });
+
+  it("GK-2026-W51-05: gleiche Adresse mit anderem Veröffentlichungstag ist eine andere Quelle, eine andere Uhrzeit desselben Tags nicht", async () => {
+    const vor = vormeldung();
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    const konflikt = (veroeffentlicht: [vorher: string, jetzt: string]) => {
+      vor.quellen[0].veroeffentlicht = veroeffentlicht[0];
+      const roh = kiAusgabe();
+      roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+      roh.quellen[0].veroeffentlicht = veroeffentlicht[1];
+      const a = aus();
+      nachbearbeitenV2(roh, k, "m", a, { zufall: zufall() });
+      return a.befunde.find((b) => b.code === "QUELLE_ID_VORMELDUNG")?.text;
+    };
+    expect(konflikt(["2026-10-13", "2026-10-14"])).toContain(`${vor.quellen[0].id} bezeichnet jetzt eine andere Quelle`);
+    expect(konflikt(["2026-10-14", "2026-10-14T09:30+02:00"])).toBeUndefined();
+    expect(konflikt(["2026-10-14", "2026-10-14"])).toBeUndefined();
+  });
 });
 
 describe("UP-2026-W45-04: Übernahme aus Kennzahlen-Bausteinen (Modul lead-baustein, Entscheidungen vom 03.11.2026)", () => {
