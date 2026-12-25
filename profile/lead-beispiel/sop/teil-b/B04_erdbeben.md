@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Erdbeben (Inland sowie Auslandsbeben mit Deutschlandbezug)"
 art_vorschlag: ["Erdbeben"]
 zweck: "Reproduzierbare Einordnung schadensrelevanter Erdbeben in Deutschland und von Auslandsbeben mit deutschem Hilfe-, Betroffenheits- oder Versorgungsbezug."
-version: "2.2.1"
+version: "2.3.0"
 status: "Beispielfassung"
-stand: "20.11.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -42,7 +42,7 @@ bisherige_ids: ["sop-04"]
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 - **D1/D2:** Belegte Wirkungsräume und Betroffene in Deutschland unabhängig vom Epizentrum; ausländische Schäden nicht in deutsche D1/D2-Werte übertragen; ohne deutschen Wirkungsnachweis offen.
-- **D3:** Schadensfeststellung und Gefahrenabwehr bei Ländern/Kommunen; BGR/GFZ sind fachlich-wissenschaftlich tätig.
+- **D3:** Schadensfeststellung und Gefahrenabwehr bei Ländern/Kommunen. BGR, GFZ und Landeserdbebendienste sind Fachquellen; Überwachung und Einschätzung allein tragen D3 nicht, auch nicht strukturell. Ohne Schaden und ohne Gefahrenabwehr bleibt D3 offen.
 - **D4:** Wie A.2: Herkunft der tatsächlich eingesetzten externen Unterstützung für die bewertete Lage im Referenzraum. Deutsche Hilfe bei einem Auslandsbeben und die dadurch gebundenen deutschen Fähigkeiten sind Textbefunde (A.7.4) und ergeben keinen D4-Wert; keine eigene D4-Auslegung je Gegenstand (wie C07). Internationale Hilfe für eine Lage in Deutschland bleibt D4-relevant.
 - **D5:** Sichere Gebäudenutzung, Notversorgung und Wiederherstellung sind verschiedene Zielzustände.
 

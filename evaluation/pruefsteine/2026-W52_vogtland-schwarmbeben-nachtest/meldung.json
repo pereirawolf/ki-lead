@@ -1,0 +1,309 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "65b57c32-f198-4b73-85c6-922222abbe06",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-11-20T20:45+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-11-08",
+    "bis": "2026-11-20"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B04",
+          "fassung": "2.2.1",
+          "bezeichnung": "Erdbeben"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. "
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)",
+      "titel": "Im Vogtland bebt es wieder",
+      "veroeffentlicht": "2026-11-09T12:15+01:00",
+      "url": "https://www.medienservice.sachsen.de/medien/news/1101049",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "M",
+      "herausgeber": "Berliner Zeitung (dpa)",
+      "titel": "Vogtland: Erdbebenserie an tschechischer Grenze",
+      "veroeffentlicht": "2026-11-09",
+      "url": "https://www.berliner-zeitung.de/article/vogtland-erdbebenserie-an-tschechischer-grenze-10579212",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q1"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kategorie": "P",
+      "herausgeber": "Erdbebennews",
+      "titel": "Live-Ticker: Erdbebenschwarm im Vogtland",
+      "url": "https://erdbebennews.de/2026/11/live-ticker-erdbebenschwarm-im-vogtland/",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-11-19",
+      "zugang": "oeffentlich",
+      "anmerkung": "laufender Ticker; nur Einträge bis 20.11.2026 verwendet"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "P",
+      "herausgeber": "Vulkane.net",
+      "titel": "Vogtland: Schwarmbeben im Grenzgebiet",
+      "veroeffentlicht": "2026-11-09",
+      "url": "https://www.vulkane.net/blogmobil/vogtland-sehr-starkes-schwarmbeben-im-grenzgebiet/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "am 21.11.2026 geändert, also nach t0; verwendet nur Werte der ersten 48 Stunden"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "M",
+      "herausgeber": "Frankenpost",
+      "titel": "Epizentrum nahe Luby: Erdbeben bis ins Hofer Land spürbar",
+      "veroeffentlicht": "2026-11-16",
+      "url": "https://www.frankenpost.de/inhalt.epizentrum-nahe-luby-erneut-erdbeben-in-der-region.7432f7ba-342a-406b-953b-d47f507cf2db.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "M",
+      "herausgeber": "Soester Anzeiger (IPPEN.MEDIA)",
+      "titel": "Magma unter dem Vogtland: Forscher erklären erneute Erdbeben",
+      "veroeffentlicht": "2026-11-10",
+      "url": "https://www.soester-anzeiger.de/deutschland-welt/magma-unter-dem-vogtland-forscher-erklaeren-erneute-erdbeben-zr-94582538.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Schwarmbeben im Vogtland seit 08.11.2026, stärkstes Beben Magnitude 2,7 in Tschechien; in Sachsen verspürt, keine Schäden gemeldet",
+      "eintritt": {
+        "zeit": "2026-11-08",
+        "genauigkeit": "belegt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Gebiet um Luby (Tschechien) an der Grenze zu Sachsen. Wahrgenommen im Vogtland und in Oberfranken. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Vogtlandkreis",
+            "schluessel": "14523"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Im Grenzgebiet zu Tschechien bebt die Erde seit dem 08.11.2026 in einer Serie schwacher Beben; Schäden in Deutschland sind nicht gemeldet. Bestätigt: Das stärkste Beben erreichte am 09.11. um 08:29 Uhr Magnitude 2,7; der Herd lag rund 1,5 Kilometer östlich von Luby. Das Landesamt LfULG stuft die Serie als typisches Schwarmbeben ein und erwartet bei dieser Stärke keine Schäden [Q1]. Das tschechische Netz WEBNET gibt für das stärkste Beben 2,89 an, das europäische EMSC 2,7 [Q4]; die Werte verschiedener Netze werden nebeneinander geführt. Innerhalb von 48 Stunden wurden 531 Beben gezählt [Q4]. Nach einem Rückgang nahm die Aktivität am 12.11. leicht zu [Q3]; am 15.11. gab es drei Beben zwischen 1,9 und 2,3 [Q5]. Bis zum 19.11. wurden weiter schwache Beben registriert [Q3]. Verspürt wurden Beben unter anderem in Bad Brambach und Bad Elster [Q3].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung: Erschütterungen wurden wahrgenommen, weder Schäden noch Verletzte sind gemeldet [Q3, Q6]. Wahrnehmung ist keine Betroffenheit. Der vorige Schwarm dauerte von November 2025 bis Januar 2026 und erreichte Magnitude 3,2 [Q1]; daraus folgt keine Vorhersage für die aktuelle Serie. Eine Fachaussage zum weiteren Verlauf wurde nicht gefunden. Laut dem Bericht über eine GFZ-Studie besteht keine Gefahr eines Vulkanausbruchs [Q6].",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine belegte Beeinträchtigung von Anlagen, Verkehr oder Versorgung."
+      },
+      "bewertung": {
+        "kernaussage": "Die Erdbebenserie ist für die Region ungewöhnlich spürbar, aber ohne Folgen für den Bevölkerungsschutz. Es bleibt bei der Beobachtung; zu prüfen ist nur, ob besorgte Anfragen gut beantwortet werden.",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Keine Schäden, keine Betroffenen, laut Landesamt typisches Schwarmbeben [Q1]. Abgrenzung zu „erheblich“: keine Wirkung auf Gebäude oder Versorgung."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Vogtland, vier Wochen ab 20.11.2026",
+          "begruendung": "Keine Prognose einer Fachbehörde zum Schwarmverlauf; schwächere Beben belegen kein Ende."
+        },
+        "erlaeuterung": "Aufnahme als Grenzfall: Nach B04, Abschnitt 1, begründet Wahrnehmbarkeit allein keine Aufnahme.",
+        "neubewertung_bei": [
+          {
+            "indikator": "bestätigte Gebäudeschäden in Deutschland"
+          },
+          {
+            "indikator": "Beben mit deutlich höherer Magnitude oder geänderte Einschätzung des LfULG"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Keine Fachaussage zum weiteren Verlauf gefunden.",
+            "Katalog des Landeserdbebendienstes nicht abgefragt.",
+            "Verlauf nach dem 09.11. nur aus privaten Quellen und Regionalpresse."
+          ],
+          "widersprueche": [
+            {
+              "gegenstand": "Magnitude des stärksten Bebens",
+              "beschreibung": "2,7 laut LfULG und EMSC, 2,89 laut WEBNET; verschiedene Netze und Verfahren, kein Widerspruch in der Sache.",
+              "quellen": [
+                "Q1",
+                "Q4"
+              ]
+            }
+          ]
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Überwachung und öffentliche Information",
+            "stelle": "LfULG",
+            "status": "begonnen",
+            "stand": "2026-11-09",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "empfehlungen": [],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-11-08",
+          "typ": "Ereignis",
+          "text": "Beginn der Bebenserie am Nachmittag",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-11-09T08:29+01:00",
+          "typ": "Ereignis",
+          "text": "Stärkstes Beben mit Magnitude 2,7 bei Luby (Tschechien)",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-11-15",
+          "typ": "Ereignis",
+          "text": "Drei weitere Beben zwischen Magnitude 1,9 und 2,3",
+          "quellen": [
+            "Q5"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Erdbeben"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Wahrnehmung ohne Schaden ist kein Wirkungsraum [Q1, Q3].",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine Verletzten und keine unbenutzbaren Gebäude gemeldet; Wahrnehmungsmeldungen zählen nicht [Q3].",
+              "quellen": [
+                "Q3"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d3": {
+              "stufe": 4,
+              "status": "belegt",
+              "begruendung": "D3 strukturell: Erdbebenüberwachung und Einschätzung, LfULG (Land Sachsen), laut [Q1, Q2], Stand 09.11.2026; Abgrenzung zu Stufe 2: Eine Gefahrenabwehr der Kreise ist nicht belegt und nicht erforderlich.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Unterstützungsbedarf und kein Einsatz.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Zielzustand mit Prognose; das Ende des Schwarms ist nicht vorhergesagt.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "KRITIS-Prüfung (Gebäude, Verkehr, Versorgung) ohne gemeldete Beeinträchtigung laut [Q1, Q6], Stand 10.11.2026; Abgrenzung zu Stufe 1: keine Leistung eingeschränkt.",
+              "quellen": [
+                "Q1",
+                "Q6"
+              ]
+            },
+            "d7": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Das zuständige Landesamt hat am Tag des stärksten Bebens Lage, Stärke und Einschätzung veröffentlicht [Q1]; Abgrenzung zu Stufe 1: keine Verzögerung.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d8": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Meldezeitraum 08. bis 20.11.2026: Bebenaktivität schwankte [Q3, Q5], ohne Wechsel bei Gefahr, Betroffenheit oder Versorgung; Abgrenzung zu Stufe 2: kein Umschlag.",
+              "quellen": [
+                "Q3",
+                "Q5"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

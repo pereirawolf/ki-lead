@@ -1,0 +1,91 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_wiesbaden-abkochgebot-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Abkochgebot für Teile der Wiesbadener Innenstadt nach Pseudomonas-Befund (25.09.–17.10.2026), Meldung im Nachlauf (Nachtest)",
+    "t0": "2026-10-24T13:00",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Trinkwasserversorgung"
+    ],
+    "sop": [
+      "B10"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.wiesbaden.de/pressemitteilungen/pressereferat/oktober/abkochgebot-fuer-trinkwasser-mit-sofortiger-wirkung-aufgehoben",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.wiesbaden.de/pressemitteilungen/pressereferat/september/vorsorgliches-abkochgebot-fuer-trinkwasser-in-der-innenstadt",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/oktober/trinkwasser-aktuelle-proben-unauffaellig-aufhebung-des-abkochgebots-fruehestens-samstag-moeglich",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "abgerufen_utc": "2026-10-24T10:50Z"
+    },
+    {
+      "url": "https://wiesbadenaktuell.de/2026/10/08/keine-entwarnung-beim-trinkwasser-abkochgebot-fuer-wiesbadener-innenstadt-bleibt-bestehen/",
+      "herausgeber": "wiesbadenaktuell.de",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/2025/oktober/251031-Vorsorgliches-Abkochgebot-fuer-Trinkwasser",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://piwi.wiesbaden.de/dokument/v/3566895",
+      "herausgeber": "Stadtverordnetenversammlung Wiesbaden",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.ad-hoc-news.de/wissenschaft/wiesbaden-entscheidung-ueber-abkochgebot-fruehestens-am-17-oktober/70329520",
+      "herausgeber": "ad-hoc-news.de",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "Personenzahl nicht ermittelt; Straßenliste und Karte (PDF-Anlagen) nicht ausgewertet, Einrichtungen im Gebiet nur aus einem Medienbericht.",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "Q3 und Q5 in der ukrainischen Sprachfassung zitiert, entgegen Kodierleitfaden Abschnitt 5.",
+      "stelle": "quellen"
+    },
+    {
+      "beschreibung": "E1 stützt die Frage nach den Warnwegen auf ein Dokument, das Beschwerden von Einwohnern wiedergibt.",
+      "stelle": "sachverhalte[0].handlungsbedarf.empfehlungen"
+    },
+    {
+      "beschreibung": "Gebietsschlüssel selbst eingetragen, obwohl die Arbeitsanweisung (4.3) das der App überlässt.",
+      "stelle": "sachverhalte[0].raum.gebiete"
+    },
+    {
+      "beschreibung": "Q7 (Senioreneinrichtungen im Umfeld) nur als Suchauszug gelesen, in der Meldung nicht so gekennzeichnet.",
+      "stelle": "quellen"
+    }
+  ],
+  "befunde": []
+}

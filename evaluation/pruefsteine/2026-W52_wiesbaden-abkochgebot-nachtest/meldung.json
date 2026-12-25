@@ -1,0 +1,332 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "d9ed6fbd-ab0e-49f1-9b8b-f2178a06dab0",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-10-24T13:00+02:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-09-25",
+    "bis": "2026-10-24"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B10",
+          "fassung": "2.2.2",
+          "bezeichnung": "Trinkwasserversorgung"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. Meldung im Nachlauf."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "titel": "Abkochgebot für Trinkwasser mit sofortiger Wirkung aufgehoben",
+      "veroeffentlicht": "2026-10-17",
+      "url": "https://www.wiesbaden.de/pressemitteilungen/pressereferat/oktober/abkochgebot-fuer-trinkwasser-mit-sofortiger-wirkung-aufgehoben",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "A",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "titel": "Vorsorgliches Abkochgebot für Trinkwasser in der Innenstadt",
+      "veroeffentlicht": "2026-09-25",
+      "url": "https://www.wiesbaden.de/pressemitteilungen/pressereferat/september/vorsorgliches-abkochgebot-fuer-trinkwasser-in-der-innenstadt",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "A",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "titel": "Trinkwasser: aktuelle Proben unauffällig, Aufhebung frühestens Samstag möglich",
+      "veroeffentlicht": "2026-10-14",
+      "url": "https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/oktober/trinkwasser-aktuelle-proben-unauffaellig-aufhebung-des-abkochgebots-fruehestens-samstag-moeglich",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "wiesbadenaktuell.de",
+      "titel": "Keine Entwarnung beim Trinkwasser: Abkochgebot bleibt bestehen",
+      "veroeffentlicht": "2026-10-08",
+      "url": "https://wiesbadenaktuell.de/2026/10/08/keine-entwarnung-beim-trinkwasser-abkochgebot-fuer-wiesbadener-innenstadt-bleibt-bestehen/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "A",
+      "herausgeber": "Landeshauptstadt Wiesbaden",
+      "titel": "Vorsorgliches Abkochgebot für Trinkwasser (2025)",
+      "veroeffentlicht": "2025-10-31",
+      "url": "https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/2025/oktober/251031-Vorsorgliches-Abkochgebot-fuer-Trinkwasser",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "Stadtverordnetenversammlung Wiesbaden",
+      "titel": "Vorlage 25-F-22-0101 zur Trinkwasserverunreinigung 2025",
+      "veroeffentlicht": "2025-11-05",
+      "url": "https://piwi.wiesbaden.de/dokument/v/3566895",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q7",
+      "kategorie": "M",
+      "herausgeber": "ad-hoc-news.de",
+      "titel": "Wiesbaden: Entscheidung über Abkochgebot frühestens am 17. Oktober",
+      "veroeffentlicht": "2026-10-15",
+      "url": "https://www.ad-hoc-news.de/wissenschaft/wiesbaden-entscheidung-ueber-abkochgebot-fruehestens-am-17-oktober/70329520",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Abkochgebot in Teilen der Wiesbadener Innenstadt nach drei Wochen aufgehoben; Ursache nicht benannt, zweiter Fall binnen eines Jahres",
+      "eintritt": {
+        "zeit": "2026-09-25",
+        "genauigkeit": "belegt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Teile der Innenstadt von Wiesbaden (Hessen) rund um Kurhaus und Kurpark. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Wiesbaden",
+            "schluessel": "06414"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Das Abkochgebot in Teilen der Wiesbadener Innenstadt ist seit dem 17.10.2026 aufgehoben; es war die zweite Einschränkung binnen eines Jahres, und eine Ursache ist nicht benannt. Bestätigt: Das Gesundheitsamt der Stadt ordnete am 25.09. ein vorsorgliches Abkochgebot an, nachdem nahe dem Kurhaus das Bakterium Pseudomonas aeruginosa nachgewiesen worden war [Q2]. Belastete Leitungsabschnitte und Bauteile wurden ausgetauscht oder abgetrennt, das Netz gespült [Q1, Q3]. Drei aufeinanderfolgende Proben im Abstand von mindestens zwei Tagen waren einwandfrei; danach hob das Gesundheitsamt das Gebot auf [Q1]. Zahl der Betroffenen: keine Angabe. Laut einem Medienbericht lagen drei Senioreneinrichtungen im Umfeld [Q7]. Am 31.10.2025 hatte ein Abkochgebot fast das gesamte Stadtgebiet betroffen [Q5]; damals wurden Enterokokken gefunden [Q6].",
+        "risiken_auswirkungen": "Wirkung zu t0: keine Einschränkung mehr, die Wasserqualität entspricht nach amtlicher Angabe wieder der Trinkwasserverordnung [Q1]. Während des Gebots durfte Leitungswasser nur abgekocht zum Trinken, Kochen, Zähneputzen und zur Wundreinigung verwendet werden, für Risikogruppen auch zum Waschen und Duschen [Q2]. Erkrankungen sind nicht berichtet. Szenario: Bleibt die Ursache offen, ist eine weitere Einschränkung im selben Netz möglich; eine amtliche Prognose dazu gibt es nicht.",
+        "abhaengigkeiten_interdependenzen": "Zu t0 keine belegte Kopplung. Während des Gebots war nach Prüfung nur die Trinkwasserversorgung selbst berührt; ob Senioreneinrichtungen Ersatzwasser brauchten, ist nicht belegt. Zum Fall 2025 berichteten Einwohner laut Vorlage der Stadtverordneten, dass Warnhinweise schlecht oder spät ankamen [Q6]."
+      },
+      "bewertung": {
+        "kernaussage": "Die Lage ist abgeschlossen. Für die Vorsorge bleibt wichtig: Zwei Abkochgebote binnen eines Jahres ohne öffentlich benannte Ursache werfen die Frage auf, ob Netzzustand und Warnwege überprüft wurden.",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Einschränkung beendet, keine Erkrankungen berichtet, Abkochen war als Ersatz möglich [Q1, Q2]. Abgrenzung zu „erheblich“: keine zu t0 fortbestehende Versorgungsfolge."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Wiesbaden, ab 24.10.2026",
+          "begruendung": "Zu t0 abgeschlossen; der Rückgang bis zur Aufhebung ist keine Tendenz."
+        },
+        "erlaeuterung": "Kodiert ist der Zustand zu t0 nach Aufhebung.",
+        "neubewertung_bei": [
+          {
+            "indikator": "Erneuter mikrobiologischer Befund oder neues Abkochgebot im Netz von Wiesbaden"
+          },
+          {
+            "indikator": "Veröffentlichung der Ursache mit Bezug zum Netzzustand"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Ursache nicht öffentlich benannt.",
+            "Zahl der betroffenen Personen und Einrichtungen nicht angegeben.",
+            "Kein Beleg zu Ersatzversorgung."
+          ],
+          "widersprueche": [
+            {
+              "gegenstand": "Anweisung zum Abkochen",
+              "beschreibung": "Einmal sprudelnd aufkochen und zehn Minuten abkühlen lassen (Stadt) gegenüber mindestens eine Minute sprudelnd kochen (Medienbericht); maßgeblich ist die amtliche Anweisung.",
+              "quellen": [
+                "Q2",
+                "Q4"
+              ]
+            }
+          ]
+        },
+        "abschluss": {
+          "ende": "2026-10-17",
+          "offene_punkte": "Ursache der Verunreinigung",
+          "nachsorge": "Gesundheitsamt Wiesbaden und Wasserversorgungsbetriebe"
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Vorsorgliches Abkochgebot",
+            "stelle": "Gesundheitsamt Wiesbaden",
+            "status": "beendet",
+            "stand": "2026-10-17",
+            "quellen": [
+              "Q1"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Spülung des Netzes, Austausch oder Abtrennung belasteter Bauteile",
+            "stelle": "Wasserversorgungsbetriebe der Stadt Wiesbaden und ESWE Versorgung",
+            "status": "umgesetzt",
+            "stand": "2026-10-14",
+            "quellen": [
+              "Q3"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Gesundheitsamt und Wasserversorger Wiesbaden",
+            "auftrag": "Prüfen, ob die Fälle 2025 und 2026 eine gemeinsame Ursache im Netz haben und ob die Warnwege seit 2025 verbessert wurden.",
+            "anlass": "Zweites Abkochgebot binnen eines Jahres [Q1, Q5]; Kritik an der Warnung 2025 [Q6].",
+            "termin": null,
+            "bedingung": "nach Abschluss der Ursachenklärung",
+            "quellen": [
+              "Q1",
+              "Q5",
+              "Q6"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-09-25",
+          "typ": "Maßnahme",
+          "text": "Gesundheitsamt ordnet Abkochgebot für Teile der Innenstadt an",
+          "quellen": [
+            "Q2"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-10-17",
+          "typ": "Wiederherstellung",
+          "text": "Abkochgebot nach drei einwandfreien Proben aufgehoben",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Trinkwasserversorgung"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 kein Raum mit eingeschränkter Versorgung; das Gebot endete am 17.10.2026 [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 niemand betroffen; für den Zeitraum davor fehlt eine Personenzahl [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d3": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "D3 Funktion: hygienische Freigabe und Bewertung der Proben, Gesundheitsamt Wiesbaden (untere Gesundheitsbehörde), laut [Q1], 17.10.2026; Abgrenzung zu Stufe 1: Kreisaufgabe der kreisfreien Stadt, keine Gemeindeaufgabe.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 keine Unterstützungsleistung; auch für den Zeitraum davor keine externe Hilfe belegt.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d5": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Zielzustand hygienische Freigabe seit 17.10.2026 erreicht laut [Q1]; Abgrenzung entfällt.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Zu t0 keine beeinträchtigte Dienstleistung, Trinkwasser nach amtlicher Angabe wieder einwandfrei [Q1]; Abgrenzung zu Stufe 1: keine Verzögerung.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d7": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Aufhebung und Kriterien sind amtlich und überprüfbar dokumentiert [Q1, Q3], die Ursache ist nicht benannt; Stand 17.10.2026. Abgrenzung zu Stufe 2: Für den Abschluss fehlt keine entscheidende Angabe.",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ]
+            },
+            "d8": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "Meldezeitraum 25.09. bis 24.10.2026: Anordnung und Aufhebung des Gebots [Q1, Q2]; die Aufhebung war als frühester Termin angekündigt. Abgrenzung zu Stufe 3: kein mehrfacher Wechsel.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

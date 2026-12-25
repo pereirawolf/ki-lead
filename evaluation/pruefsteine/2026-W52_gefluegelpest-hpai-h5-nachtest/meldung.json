@@ -1,0 +1,338 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "7eb0fbf4-63eb-4e9a-a304-0589ea15fc5a",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-11-20T20:45+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-10-26",
+    "bis": "2026-11-20"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B11",
+          "fassung": "2.5.0",
+          "bezeichnung": "Gesundheitliche Lage / Epidemie"
+        },
+        {
+          "kennung": "C08",
+          "fassung": "1.4.0",
+          "bezeichnung": "Tierseuchen und zoonotische Expositionslagen"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. Teile der alten Meldung zu dieser Lage waren vor der Erfassung bereits bekannt."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Friedrich-Loeffler-Institut (FLI)",
+      "titel": "Aviäre Influenza (AI) / Geflügelpest – Risikoeinschätzung vom 06.11.2026 (Kurztext der Übersichtsseite)",
+      "veroeffentlicht": "2026-11-06",
+      "url": "https://www.fli.de/de/aktuelles/tierseuchengeschehen/aviaere-influenza-ai-gefluegelpest/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "Seite inzwischen fortgeschrieben (09.12.2026); verwendet ist nur der datierte Kurztext für November, ohne Risikostufen"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "M",
+      "herausgeber": "inFranken.de (dpa)",
+      "titel": "Vogelgrippe breitet sich aus – FLI erhöht Risikostufen",
+      "veroeffentlicht": "2026-11-07",
+      "url": "https://www.infranken.de/deutschland/vogelgrippe-breitet-sich-aus-fli-erhoeht-risikostufen-art-6409396",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "M",
+      "herausgeber": "Geflügelnews",
+      "titel": "Geflügelpest-Ticker 2026",
+      "url": "https://www.gefluegelnews.de/article/geflugelpest-breitet-sich-weiter-aus-aktuelle-falle-im-uberblick",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-11-20",
+      "zugang": "oeffentlich",
+      "anmerkung": "laufender Ticker; nur Einträge bis 20.11.2026 verwendet"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "Volksstimme (dpa)",
+      "titel": "Geflügelpest trifft Betrieb mit 39.000 Legehennen",
+      "veroeffentlicht": "2026-11-12",
+      "url": "https://www.volksstimme.de/panorama/geflugelpest-trifft-betrieb-mit-39-000-legehennen-4355411",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "A",
+      "herausgeber": "EFSA, ECDC, EU-Referenzlabor",
+      "titel": "Avian influenza overview June–August 2026",
+      "url": "https://www.ecdc.europa.eu/sites/default/files/documents/avian-influenza-overview-june-august-2026.pdf",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-08-31",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "Ministerium für Landwirtschaft, Umwelt und Verbraucherschutz Brandenburg",
+      "titel": "Geflügelpest bei einem Wildvogel im Landkreis Oder-Spree amtlich festgestellt",
+      "veroeffentlicht": "2026-11-06",
+      "url": "https://mleuv.brandenburg.de/mleuv/de/aktuelles/presseinformationen/detail/~06-11-2026-gefluegelpest-lk-os-festgestellt",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Geflügelpest (HPAI H5) nimmt zu: FLI erhöht Risikostufen, Ausbrüche in Haltungen in vier Ländern; kein Fall beim Menschen in Deutschland bekannt",
+      "eintritt": {
+        "zeit": null,
+        "genauigkeit": "unbekannt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Geflügelhaltungen in Schleswig-Holstein, Niedersachsen, Mecklenburg-Vorpommern und Brandenburg; Wildvögel auch in weiteren Ländern. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Schleswig-Holstein"
+          },
+          {
+            "name": "Niedersachsen"
+          },
+          {
+            "name": "Mecklenburg-Vorpommern"
+          },
+          {
+            "name": "Brandenburg"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Die Geflügelpest breitet sich seit Ende Oktober wieder aus, eine Folge für die Versorgung oder Gesundheit der Bevölkerung ist nicht belegt. Tiergesundheit: Das FLI erwartete am 06.11.2026 für November weitere Nachweise bei Geflügel und Wildvögeln [Q1, Q6]. Nach Agenturberichten hob es das Risiko für Wildvögel und für den Eintrag in Haltungen von moderat auf hoch, für die Verschleppung zwischen Haltungen von gering auf moderat [Q2]. Aus einem Fachpresse-Ticker lassen sich vom 26.10. bis 20.11. elf Ausbrüche in Haltungen in vier Ländern auszählen (eigene Auszählung, keine amtliche Zahl) [Q3]. Der größte betraf einen Betrieb mit 39.000 Legehennen im Landkreis Uckermark [Q4]. Menschen: Laut RKI, wiedergegeben von dpa, ist in Deutschland bislang niemand erkrankt [Q2]. EFSA und ECDC bewerten das Risiko für die Allgemeinheit in der EU als gering, für beruflich Exponierte als gering bis moderat (Stand 31.08.2026) [Q5].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung: Tötung von Beständen, Schutz- und Überwachungszonen und Stallpflichten in einzelnen Kreisen [Q3, Q4]. Diese Gebiete sind keine Gebiete betroffener Bevölkerung. Prognose des FLI: weiterer Anstieg im November [Q1]. Szenario (Einschätzung der Koordinierungsstelle): Mehrere große Ausbrüche zugleich könnten Personal und Beseitigungskapazität in einzelnen Kreisen binden; dafür gibt es bisher keinen Beleg.",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine beeinträchtigte kritische Dienstleistung; wirtschaftliche Verluste und Transportverbote sind kein Versorgungsausfall. Mögliche Kette (Szenario): zeitgleiche Großausbrüche → Engpass bei Tötung, Transport und Beseitigung → verzögerte Bekämpfung. Puffer und Auslastung der Beseitigungsbetriebe: keine belastbare Angabe."
+      },
+      "bewertung": {
+        "kernaussage": "Das Tierseuchengeschehen nimmt zu, der Bevölkerungsschutz ist zu t0 nicht gefordert. Da das FLI weitere Ausbrüche erwartet, lautet die Vorbereitungsfrage an die Länder: Reichen Personal, Beseitigungskapazität und Arbeitsschutz für mehrere große Ausbrüche zugleich?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Keine Folge für Gesundheit, Versorgung oder Kräfte des Bevölkerungsschutzes belegt [Q2, Q3]. Abgrenzung zu „erheblich“: kein Engpass und kein Fall beim Menschen bekannt."
+        },
+        "tendenz": {
+          "richtung": "Verschärfung",
+          "bezug": "Tierseuchengeschehen in Deutschland, 20.11. bis 30.11.2026",
+          "begruendung": "Gestützt auf die Prognose des FLI für November [Q1]. Sie gilt für das Tierseuchengeschehen, nicht für eine Folge im Bevölkerungsschutz."
+        },
+        "erlaeuterung": "Die Risikostufen des FLI sind Fachbewertungen und keine Radarwerte.",
+        "neubewertung_bei": [
+          {
+            "indikator": "bestätigte Infektion eines Menschen in Deutschland"
+          },
+          {
+            "indikator": "gemeldeter Engpass bei Tötung oder Beseitigung"
+          },
+          {
+            "indikator": "neue Risikoeinschätzung des FLI"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Risikoeinschätzung des FLI im Original nicht ausgewertet; Stufen nur aus Agenturberichten.",
+            "Keine amtliche Gesamtzahl der Ausbrüche bis t0; Tierseucheninformationssystem nicht abgefragt.",
+            "Aussage zu Erkrankungen beim Menschen nur indirekt belegt."
+          ],
+          "widersprueche": []
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Tötung des Bestands, Schutzzone (mindestens 3 km) und Überwachungszone (mindestens 10 km)",
+            "stelle": "Landkreis Uckermark",
+            "status": "angeordnet",
+            "stand": "2026-11-12",
+            "quellen": [
+              "Q4"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Landesweite Schutzmaßnahmen für Geflügelhaltungen",
+            "stelle": "Land Schleswig-Holstein",
+            "status": "angeordnet",
+            "stand": "2026-10-26",
+            "quellen": [
+              "Q3"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Für Tiergesundheit zuständige Landesministerien",
+            "auftrag": "Prüfen, ob Personal, Beseitigungskapazität und Arbeitsschutz für mehrere große Ausbrüche zugleich abgestimmt sind.",
+            "anlass": "Erwarteter weiterer Anstieg [Q1]; keine öffentliche Angabe zu Reserven.",
+            "termin": null,
+            "bedingung": "nächste Lagebild-Ausgabe oder erster gemeldeter Engpass",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-10-26",
+          "typ": "Ereignis",
+          "text": "Erste Ausbrüche der Herbstwelle in Haltungen in Schleswig-Holstein, nach Meldung vom 26.10.",
+          "quellen": [
+            "Q3"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-11-06",
+          "typ": "Warnung",
+          "text": "FLI hebt Risikostufen an und erwartet für November weitere Nachweise",
+          "quellen": [
+            "Q1",
+            "Q2"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-11-12",
+          "typ": "Ereignis",
+          "text": "Ausbruch in einem Betrieb mit 39.000 Legehennen im Landkreis Uckermark, nach Meldung vom 12.11.",
+          "quellen": [
+            "Q4"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Gesundheitliche Lage / Epidemie"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Ausbrüche und Zonen in vier Ländern [Q3] sind kein Wirkungsraum für den Bevölkerungsschutz (C08, Abschnitt 3).",
+              "quellen": [
+                "Q3"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Fall beim Menschen bekannt, aber nur indirekt berichtet [Q2]; ein Nullbefund der Surveillance liegt nicht als Primärbeleg vor.",
+              "quellen": [
+                "Q2"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d3": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "D3 Funktion: Bekämpfung im Einzelfall (Tötung, Zonen), Veterinärbehörden der Kreise, laut [Q3, Q4], Stand 20.11.2026; Abgrenzung zu Stufe 4: landesweite Schutzmaßnahmen gelten nur in Schleswig-Holstein und ersetzen die Bekämpfung vor Ort nicht.",
+              "quellen": [
+                "Q3",
+                "Q4"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Einsatz externer Unterstützung belegt.",
+              "quellen": [],
+              "offen_grund": "kein_beleg"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Zielzustand mit Prognose benannt; das FLI erwartet einen weiteren Anstieg [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "KRITIS-Prüfung (Ernährung, Entsorgung, Gesundheit) ohne belegte Beeinträchtigung laut [Q3, Q4], Stand 20.11.2026; Abgrenzung zu Stufe 1: keine verzögerte Leistung belegt.",
+              "quellen": [
+                "Q3",
+                "Q4"
+              ]
+            },
+            "d7": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "FLI und Kreise informieren aktuell und ohne Widerspruch zu Risiko, Ausbrüchen und Maßnahmen [Q1, Q3], Stand 20.11.2026; die fehlende Gesamtzahl ist eine eigene Recherchegrenze. Abgrenzung zu Stufe 1: keine verzögerte Information belegt.",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ]
+            },
+            "d8": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Meldezeitraum 26.10. bis 20.11.2026: Zahl der berichteten Ausbrüche gestiegen [Q3], ohne Wechsel des Lagezustands für die Bevölkerung; Abgrenzung zu Stufe 2: Die höhere Risikoeinschätzung ist kein Umschlag.",
+              "quellen": [
+                "Q2",
+                "Q3"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

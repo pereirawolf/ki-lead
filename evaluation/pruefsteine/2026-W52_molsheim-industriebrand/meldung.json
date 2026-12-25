@@ -1,0 +1,336 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "fe515020-02c9-4c95-8d77-ba206cfb87e0",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-12-25T11:30+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-12-19",
+    "bis": "2026-12-25"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:30+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B07",
+          "fassung": "2.3.0",
+          "bezeichnung": "Industrieunfall / Chemieunfall"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Erfassungstest KW 52/2026 (Prüfstein, kein amtliches Produkt). Auslandslage ohne belegten Deutschlandbezug, als Grenzfall erfasst."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "M",
+      "herausgeber": "t-online (dpa)",
+      "titel": "Feuer in Hochrisikobetrieb bei Straßburg",
+      "veroeffentlicht": "2026-12-19",
+      "url": "https://www.t-online.de/nachrichten/panorama/ungluecke/id_101585610/feuer-in-hochrisikobetrieb-bei-strassburg.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q5"
+      ],
+      "anmerkung": "Angaben der Präfektur nur als Wiedergabe"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "M",
+      "herausgeber": "Euronews",
+      "titel": "Alsace : cinq blessés dans l'incendie d'une usine Safran classée à haut risque",
+      "veroeffentlicht": "2026-12-19",
+      "url": "https://fr.euronews.com/2026/12/19/alsace-cinq-blesses-dans-lincendie-dune-usine-safran-classee-a-haut-risque",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q5"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kategorie": "M",
+      "herausgeber": "La Libre (AFP)",
+      "titel": "Incendie sur un site industriel de Safran, classé Seveso en Alsace",
+      "veroeffentlicht": "2026-12-19",
+      "url": "https://lalibre.be/international/europe/2026/12/19/incendie-en-cours-sur-un-site-industriel-de-safran-classe-seveso-en-alsace-QJDK2MNW3JB3NNGW3XKTUULFNM",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "Le Tribunal du Net",
+      "titel": "Incendie dans une usine Safran classée Seveso en Alsace : les riverains appelés à se confiner",
+      "veroeffentlicht": "2026-12-19",
+      "url": "https://www.letribunaldunet.fr/faits-divers/incendie-safran-molsheim-seveso-confinement.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q5"
+      ],
+      "anmerkung": "Stand vom Vormittag, ohne spätere Aktualisierung"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "A",
+      "herausgeber": "Préfecture du Bas-Rhin",
+      "titel": "Communiqués zum Brand in Molsheim vom 19.12.2026",
+      "veroeffentlicht": "2026-12-19",
+      "url": "https://www.bas-rhin.gouv.fr/",
+      "zugriff": "2026-12-25",
+      "zugang": "nicht_ausgewertet",
+      "anmerkung": "Original nicht gefunden; Inhalt nur über Q1 bis Q4 bekannt"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "DREAL Grand Est (Géorisques)",
+      "titel": "Bericht über die Inspektion vom 26.06.2025, Safran Landing Systems, Molsheim",
+      "url": "https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/c0Ap9Ypp6pFPw9P5mMOcdYglsPIjF9PR",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen; trägt nur die Anlagenklasse"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Brand in Seveso-Betrieb in Molsheim (Elsass) gelöscht, Warnung aufgehoben; keine Auswirkung auf Deutschland bekannt",
+      "eintritt": {
+        "zeit": "2026-12-19",
+        "genauigkeit": "belegt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Molsheim im Département Bas-Rhin (Frankreich), westlich von Straßburg. Beobachtungsraum: angrenzendes Gebiet in Baden-Württemberg. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Molsheim (Frankreich)"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Ein Brand in einem Betrieb der höchsten Seveso-Gefahrenklasse im Elsass war nach rund drei Stunden gelöscht; ein Hinweis auf Folgen in Deutschland liegt nicht vor. Indirekt berichtet, nach Angaben der Präfektur: Das Feuer brach am 19.12.2026 gegen 7:50 Uhr in einem Lager mit Säuren, Ölen, Lösungsmitteln und Farben aus und war am späten Vormittag gelöscht [Q1]. Das Lager umfasste rund 200 m² [Q2]. Die Bevölkerung in Molsheim und im Umkreis von drei Kilometern sollte in Gebäuden bleiben; die Aufforderung wurde um 11:05 Uhr aufgehoben [Q1]. Der Präfekt aktivierte den externen Notfallplan (PPI) [Q4]. Messungen auf dem Gelände und in Molsheim ergaben laut Präfektur keine toxische Belastung des Rauchs; weiträumigere Messungen sollten vorsorglich folgen [Q1]. Rußpartikel gingen nieder [Q3]. Die Zahl der Leichtverletzten wird mit vier [Q1] oder fünf [Q2] angegeben. Die Ursache ist offen [Q1, Q2]. Die französische Umweltbehörde führt den Betrieb in der oberen Seveso-Klasse [Q6].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung im Referenzraum: keine belegt. Weder eine Warnung noch eine Messung oder eine Entwarnung deutscher Stellen wurde gefunden; das ist kein Nachweis, dass keine Wirkung bestand. Folgen am Ereignisort: Angaben zu Löschwasser, Boden und abgelagertem Ruß fehlen. Einschätzung (Koordinierungsstelle): Bei der Entfernung zur Grenze und der kurzen Branddauer ist eine fortbestehende Wirkung in Deutschland nicht erkennbar; bestätigt ist das nicht.",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine belegte Kopplung an kritische Dienstleistungen in Deutschland. In Frankreich war der Bahnverkehr zeitweise gestört [Q3]. Die mögliche Verbindung nach Deutschland ist hier der Informationsweg: Präfektur → deutsche Katastrophenschutzbehörden → Warnung. Ob und wann er genutzt wurde, ist nicht belegt."
+      },
+      "bewertung": {
+        "kernaussage": "Der Brand ist beendet und ohne belegte Folgen für Deutschland. Offen bleibt eine Vorsorgefrage: Wurden die deutschen Katastrophenschutzbehörden an der Grenze rechtzeitig unterrichtet, sodass sie bei anderer Windlage oder längerer Branddauer hätten warnen können?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Ereignis beendet, laut Präfektur keine toxische Belastung am Ort [Q1], keine Wirkung in Deutschland belegt. Abgrenzung zu „erheblich“: weder Betroffene noch ein deutscher Einsatz oder eine Warnung belegt."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Deutschland, ab 25.12.2026",
+          "begruendung": "Das Ereignis war vor t0 abgeschlossen und hatte keine belegte Wirkung im Referenzraum; eine Entwicklung ab t0 ist nicht zu beschreiben."
+        },
+        "erlaeuterung": "Fast alle Achsen bleiben offen, weil Betroffene, Warnraum und Kräfte in Frankreich nicht auf Deutschland übertragen werden (A.1 Nr. 6).",
+        "neubewertung_bei": [
+          {
+            "indikator": "Nachricht einer deutschen Behörde über Rauch, Ruß oder Messwerte auf deutschem Gebiet"
+          },
+          {
+            "indikator": "Mitteilung der französischen Behörden über Löschwasser- oder Bodenbelastung mit Gewässerbezug zum Rhein"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Mitteilungen der Präfektur im Original nicht ausgewertet; alle Angaben zum Ereignis stammen aus Medien.",
+            "Unterrichtung deutscher Stellen nicht belegt; Veröffentlichungen des Regierungspräsidiums Freiburg und des Ortenaukreises nur über die Websuche gesucht.",
+            "Ergebnis der angekündigten weiträumigen Messungen unbekannt."
+          ],
+          "widersprueche": [
+            {
+              "gegenstand": "Zahl der Leichtverletzten",
+              "beschreibung": "Vier nach dpa unter Berufung auf die Präfektur, fünf nach Euronews unter Berufung auf dieselbe Stelle; möglicherweise verschiedene Zeitstände, nicht geklärt.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ]
+            }
+          ]
+        },
+        "abschluss": {
+          "ende": "2026-12-19",
+          "offene_punkte": "Brandursache, Verbleib des Löschwassers, Ergebnis weiterer Messungen, Unterrichtung deutscher Stellen",
+          "nachsorge": "Präfektur Bas-Rhin und französische Umweltbehörde"
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Aufforderung, in Gebäuden zu bleiben (Molsheim und Umkreis)",
+            "stelle": "Präfektur Bas-Rhin",
+            "status": "beendet",
+            "stand": "2026-12-19T11:05+01:00",
+            "quellen": [
+              "Q1"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Externer Notfallplan (PPI) aktiviert",
+            "stelle": "Präfektur Bas-Rhin",
+            "status": "umgesetzt",
+            "stand": "2026-12-19",
+            "quellen": [
+              "Q4"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Innenministerium Baden-Württemberg (Katastrophenschutz)",
+            "auftrag": "Prüfen, ob und wann die grenznahen Katastrophenschutzbehörden über den Brand unterrichtet wurden und ob der vereinbarte Meldeweg funktioniert hat.",
+            "anlass": "Aktivierter Notfallplan in Grenznähe [Q4]; keine Angabe zur Unterrichtung deutscher Stellen gefunden.",
+            "termin": null,
+            "bedingung": "nächster regulärer Austausch mit der Präfektur",
+            "quellen": [
+              "Q4"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-12-19T07:50+01:00",
+          "typ": "Ereignis",
+          "text": "Brand in einem Lager des Betriebs, nach Meldung gegen 7:50 Uhr",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-12-19T11:05+01:00",
+          "typ": "Warnung",
+          "text": "Aufforderung, in Gebäuden zu bleiben, aufgehoben",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Industrieunfall / Chemieunfall"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Wirkungsraum in Deutschland; Warn- und Schadensraum liegen in Frankreich [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Verletzte und zum Verbleib in Gebäuden Aufgeforderte betreffen Frankreich [Q1, Q2] und werden nicht übertragen; für Deutschland gibt es keine Erhebung.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d3": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Geprüfte Funktion: Lagebewertung und Warnung auf deutscher Seite; eine handelnde deutsche Stelle ist nicht belegt. Die Steuerung durch die Präfektur [Q4] betrifft Frankreich.",
+              "quellen": [
+                "Q4"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein deutscher oder anderer grenzüberschreitender Einsatz belegt [Q1, Q3].",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Zielzustand im Referenzraum; die Aufhebung der Warnung betrifft Frankreich [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "KRITIS-Prüfung (Verkehr, Wasser, Gesundheit) ohne Hinweis auf eine Kopplung in Deutschland laut [Q1, Q3], Stand 19.12.2026; Abgrenzung zu Stufe 1: keine Leistung in Deutschland belegt verzögert.",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ]
+            },
+            "d7": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Ob deutsche Stellen unterrichtet waren, ist öffentlich nicht erkennbar; die fehlenden Originaltexte der Präfektur sind eine eigene Recherchegrenze und begründen keine Stufe.",
+              "quellen": [],
+              "offen_grund": "kein_beleg"
+            },
+            "d8": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine deutsche Beobachtungsbasis; der Verlauf in Frankreich steht im Text.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

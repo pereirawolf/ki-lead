@@ -1,0 +1,362 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "e7df8cd0-f251-46ce-87f1-21c53cbdb0e5",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-10-24T13:00+02:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-10-12",
+    "bis": "2026-10-24"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B15",
+          "fassung": "2.6.0",
+          "bezeichnung": "Cyberangriff / IT-Sicherheitsvorfall"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. "
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke auf die Stadtverwaltung: Meldung vom 22.10.2026",
+      "veroeffentlicht": "2026-10-22T19:01+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_auf_stadtverwalt-2861",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke: Stadtverwaltung geschlossen und nur eingeschränkt erreichbar",
+      "veroeffentlicht": "2026-10-12T15:40+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2841/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke: Meldung zum Krisenstab",
+      "veroeffentlicht": "2026-10-13T17:19+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_krisenstab_faehr-2843",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke: Erste Server wieder am Netz",
+      "veroeffentlicht": "2026-10-20T16:45+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_erste_server_sin-2857",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke: Wiederhochfahren der Systeme",
+      "veroeffentlicht": "2026-10-19T17:38+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_wiederhochfahren-2855",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "B",
+      "herausgeber": "Stadt Eichstätt",
+      "titel": "Cyber-Attacke: Meldung vom 14.10.2026",
+      "veroeffentlicht": "2026-10-14T19:03+02:00",
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2845",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Stadtverwaltung Eichstätt nach Erpressungsangriff im Notbetrieb; Großteil der Daten kopiert, Wiederanlauf begonnen",
+      "eintritt": {
+        "zeit": "2026-10-12",
+        "genauigkeit": "belegt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Stadt Eichstätt (Bayern), Leistungen der Stadtverwaltung. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Eichstätt"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Nach einem Erpressungsangriff arbeitet die Stadtverwaltung Eichstätt seit dem 14.10.2026 im Notbetrieb; die Angreifer haben den Großteil der Daten kopiert, der Wiederaufbau läuft. Vorläufige Eigenangaben der Stadt: Der Angriff begann in der Nacht vom 08. auf den 09.10.2026 [Q1]; bekannt wurde er am 12.10., als die Stadt den Großteil ihrer IT vorsorglich abschaltete und das Rathaus schloss [Q2]. Am 13.10. bestätigte sich der Datenabfluss [Q3]. Die Daten liegen auf einem Server im Ausland; veröffentlicht wurden sie bis zum 22.10. nicht. Ob personenbezogene Daten betroffen sind, ist ungeklärt [Q1]. Erste Server gingen am 20.10. wieder ans Netz [Q4]. Dringende Beurkundungen, Ordnungs- und Bauanträge laufen seit dem 14.10. eingeschränkt oder auf Papier; E-Mail fehlt, Parkausweise sind nicht möglich [Q4, Q6]. Die Stadtwerke sind nicht betroffen, das Alten- und Pflegeheim der Stadt war nur per E-Mail nicht erreichbar [Q2].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung: verzögerte und eingeschränkte Verwaltungsleistungen. Beeinträchtigungen von Gesundheit, Unterkunft oder Grundversorgung sind nicht belegt. Risiko: Kriminelle könnten kopierte Daten für Täuschungen nutzen; die Stadt warnt vor gefälschten Rechnungen und Nachrichten in ihrem Namen [Q1, Q3]. Belegte Fälle gibt es nicht. Szenario: Enthalten die Sicherungen unentdeckte Schadsoftware, verlängert sich der Notbetrieb; nach bisheriger Prüfung sind geeignete Sicherungen vorhanden [Q1].",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine beeinträchtigte kritische Dienstleistung: Stadtwerke nicht betroffen, Pflegeheim über andere Wege erreichbar [Q2]. Die Ausstellung dringender Ausweise übernimmt die Verwaltungsgemeinschaft Eichstätt [Q3]. Der Angriff nutzte wahrscheinlich eine Schwachstelle in einer eingesetzten Software [Q1]; ob andere Kommunen mit derselben Software betroffen sind, ist nicht belegt."
+      },
+      "bewertung": {
+        "kernaussage": "Eine Stadtverwaltung ist seit zwölf Tagen nur eingeschränkt arbeitsfähig, die Versorgung der Bevölkerung ist nicht betroffen. Über den Ort hinaus bleibt die Prüffrage: Setzen andere Kommunen dieselbe Software ein, und sind sie gewarnt?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Örtlich begrenzter Ausfall mit Ersatzverfahren, keine Folge für Versorgung oder Notruf belegt [Q2, Q4]. Abgrenzung zu „erheblich“: keine Schutz- oder Versorgungsfunktion ausgefallen."
+        },
+        "tendenz": {
+          "richtung": "Entspannung",
+          "bezug": "Leistungen der Stadtverwaltung Eichstätt, zwei Wochen ab 24.10.2026",
+          "begruendung": "Gestützt auf den belegten Verlauf: erste Leistungen seit dem 14.10., erste Server seit dem 20.10. wieder am Netz [Q4]. Die Folgen des Datenabflusses sind davon nicht erfasst."
+        },
+        "erlaeuterung": "Die Angaben stammen allein von der betroffenen Stadt; eine unabhängige Bestätigung wurde nicht herangezogen.",
+        "neubewertung_bei": [
+          {
+            "indikator": "Veröffentlichung oder nachgewiesener Missbrauch der kopierten Daten"
+          },
+          {
+            "indikator": "Betroffenheit weiterer Kommunen über dieselbe Software"
+          },
+          {
+            "indikator": "Rückschlag beim Einspielen der Sicherungen"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Art und Umfang der betroffenen personenbezogenen Daten ungeklärt.",
+            "Kein Termin für den Normalbetrieb; die Angabe „mindestens bis Ende der Woche“ (19. bis 23.10.) war zu t0 abgelaufen.",
+            "Name der betroffenen Software nicht veröffentlicht."
+          ],
+          "widersprueche": []
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Vorsorgliche Abschaltung der meisten IT-Systeme",
+            "stelle": "Stadt Eichstätt",
+            "status": "umgesetzt",
+            "stand": "2026-10-12",
+            "quellen": [
+              "Q2"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Krisenstab, Notfall-Hotline und Info-Punkt",
+            "stelle": "Stadt Eichstätt",
+            "status": "umgesetzt",
+            "stand": "2026-10-13",
+            "quellen": [
+              "Q3"
+            ]
+          },
+          {
+            "id": "M3",
+            "gegenstand": "Ermittlungen",
+            "stelle": "Bayerisches Landeskriminalamt",
+            "status": "begonnen",
+            "stand": "2026-10-20",
+            "quellen": [
+              "Q4"
+            ]
+          },
+          {
+            "id": "M4",
+            "gegenstand": "Wiederaufbau der Server mit geprüften Sicherungen",
+            "stelle": "Stadt Eichstätt mit beauftragter Sicherheitsfirma",
+            "status": "begonnen",
+            "stand": "2026-10-20",
+            "quellen": [
+              "Q4"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Landesamt für Sicherheit in der Informationstechnik (Bayern) und BSI",
+            "auftrag": "Prüfen, ob die ausgenutzte Schwachstelle weitere Kommunen betrifft und ob Betreiber der Software gewarnt sind.",
+            "anlass": "Wahrscheinlicher Angriffsweg über eingesetzte Software [Q1]; keine öffentliche Angabe zu weiteren Betroffenen.",
+            "termin": null,
+            "bedingung": "nächste Lagebild-Ausgabe",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-10-08",
+          "typ": "Ereignis",
+          "text": "Angriff beginnt in der Nacht vom 08. auf den 09.10., nach Meldung der Stadt vom 22.10.",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-10-12",
+          "typ": "Maßnahme",
+          "text": "Stadt schaltet Großteil der IT ab und schließt das Rathaus",
+          "quellen": [
+            "Q2"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-10-13",
+          "typ": "Wendepunkt",
+          "text": "Abfluss eines Großteils der Daten bestätigt",
+          "quellen": [
+            "Q3"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z4",
+          "zeit": "2026-10-14",
+          "typ": "Wiederherstellung",
+          "text": "Erste Leistungen im Notbetrieb wieder möglich",
+          "quellen": [
+            "Q6"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z5",
+          "zeit": "2026-10-20",
+          "typ": "Wiederherstellung",
+          "text": "Erste Server wieder am Netz",
+          "quellen": [
+            "Q4"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Cyberangriff / IT-Sicherheitsvorfall"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Eingeschränkte Verwaltungsleistungen in der Stadt Eichstätt laut [Q4], Stand 20.10.2026; Abgrenzung zu Stufe 2: keine weitere Gemeinde betroffen.",
+              "quellen": [
+                "Q4"
+              ]
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Ausgefallene Verwaltungsleistungen allein sind keine Direktbetroffenheit; Beeinträchtigung von Gesundheit, Unterkunft oder Grundversorgung nicht belegt [Q2].",
+              "quellen": [
+                "Q2"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d3": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "D3 Funktion: Steuerung von Abschaltung, Notbetrieb und Wiederanlauf, Stadt Eichstätt (Krisenstab), laut [Q3], Stand 13.10.2026; Abgrenzung zu Stufe 4: Landeskriminalamt und LSI ermitteln und unterstützen, steuern aber nicht.",
+              "quellen": [
+                "Q3",
+                "Q4"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Unterstützung durch das LSI und Amtshilfe der Verwaltungsgemeinschaft sind belegt [Q3, Q4], die Herkunftsorte nicht; die Sicherheitsfirma ist beauftragt und zählt nicht.",
+              "quellen": [
+                "Q3",
+                "Q4"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zielzustand Normalbetrieb ohne Termin; die Mindestangabe bis Ende der Woche ab 19.10. [Q5] war zu t0 abgelaufen.",
+              "quellen": [
+                "Q5"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "KRITIS-Prüfung ohne beeinträchtigte kritische Dienstleistung laut [Q2]: Stadtwerke nicht betroffen, Pflegeheim über andere Wege erreichbar; Abgrenzung zu Stufe 1: keine Verzögerung einer Schutz- oder Versorgungsleistung belegt.",
+              "quellen": [
+                "Q2"
+              ]
+            },
+            "d7": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "Ungeklärt sind betroffene Personendaten und Zeitpunkt des Normalbetriebs laut [Q1], Stand 22.10.2026; beides braucht die Stadt für Warnung und Planung. Abgrenzung zu Stufe 3: zu Leistungen und Wiederanlauf informiert die Stadt laufend und widerspruchsfrei.",
+              "quellen": [
+                "Q1",
+                "Q4"
+              ]
+            },
+            "d8": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "Meldezeitraum 12. bis 24.10.2026: Ausfall am 12.10., teilweise Wiederaufnahme am 14.10. und erste Server am 20.10. laut [Q2, Q4, Q6]; Abgrenzung zu Stufe 3: kein erneuter Ausfall.",
+              "quellen": [
+                "Q2",
+                "Q4",
+                "Q6"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

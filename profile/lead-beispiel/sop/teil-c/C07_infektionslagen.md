@@ -12,9 +12,9 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie"]
 art_hinweis: "„Gesundheitliche Lage / Epidemie“ für beide Kurzprofile"
 anschluss: "B11; C09 bei eigenständigen Versorgungsfolgen; C10 bei konkretem Arzneimittel- oder Materialengpass"
 zweck: "Ausführbare Recherchepfade für die in B11 bisher nur angekündigten Vertiefungen."
-version: "1.5.0"
+version: "1.6.0"
 status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
-stand: "18.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "18.12.2026 – IfSG §§ 12, 30 Abs. 1 und IGV-DG § 3 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-09); Verordnung (EU) 2022/2371 Art. 18 bis 20 im amtlichen Text auf EUR-Lex (Stammfassung) am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Einstufungen und ihre Fachgrundlagen siehe B11; Rechercheeinstiege (WHO, ECDC, RKI) fallbezogen prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -83,12 +83,12 @@ bisherige_ids: ["baustein-n11"]
 - **D3:** Ohne Ereignis in Deutschland strukturell mit benannter Fachaufgabe und Stelle (Kodierleitfaden D3), etwa Risikobewertung durch das RKI oder Aufnahme und Behandlung über STAKOB-Zentren und Länder; belegte, bereits umgesetzte Vorsorgemaßnahmen einer Stelle in Deutschland sind beobachtbare Zurechnung (Kodierleitfaden D3, Vorsorge vor einem Akutereignis). Dieselbe Funktion erhält denselben Wert, auch über mehrere Sachverhalte; mit Verdachtsfall oder Kontaktpersonen in Deutschland die tatsächlich steuernde Ebene.
 - **D4:** Nur Unterstützung, die in die Lage im Referenzraum eingesetzt wird; deutsche Hilfe ins Ausland und die Aufnahme ausländischer Patienten zählen nicht.
 - **D5:** Zielzustand benennen: Ausbruchskontrolle, Ende der Beobachtung von Kontaktpersonen und Entlastung der Sonderversorgung sind verschiedene Ziele (B11, Abschnitt 3). Ein ausländischer Beobachtungszeitraum ist kein deutscher D5-Wert (R6); ohne deutsches Bezugsobjekt oder Prognose offen.
-- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario).
+- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario). Ergibt die Prüfung keine Kopplung, gilt auch beim Auslandsprofil Stufe 0 (Kodierleitfaden D6).
 - **D7:** Zuerst die Entscheidungsfrage des Referenzraums benennen; unterschiedliche Datenstände, Raumzuschnitte und Fallkategorien vor der Bewertung abgleichen (A.3). Eine ungeklärte ausländische Detailfrage erhöht D7 nur bei belegter Bedeutung für eine deutsche Expositionsklärung, Vorsorgeentscheidung oder Versorgung. Nicht veröffentlichte Kontaktlisten oder Kapazitätsdaten belegen weder fehlende behördliche Kenntnis noch einen gestörten Meldeweg; eigene Such- und Abrufgrenzen zählen nicht. Tatsächlich entscheidungsrelevante Lücken können eine erhöhte Stufe tragen; eine feste Stufe für Auslandsausbrüche gibt es nicht.
 - **D8:** Geschehen vs. Test- und Meldepraxis unterscheiden.
 - **Tendenz:** nach B11, Abschnitt 3.
 
-**Offenlassen:** Ist-Achsen beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
+**Offenlassen:** Ist-Achsen (außer D6) beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
 
 ### 4. Darstellung
 

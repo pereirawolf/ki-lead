@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Gasversorgungsengpass (angespannte Versorgung, Stufen des Notfallplans Gas, regionale Einschränkungen, Anlagenstörungen)"
 art_vorschlag: ["Gasversorgungsengpass"]
 zweck: "Reproduzierbare Beobachtung der Gasversorgungslage von Frühwarnsignalen bis zu Versorgungseinschränkungen und ihrer Folgen für Wärme, Strom und Industrie."
-version: "2.3.0"
+version: "2.4.0"
 status: "Beispielfassung"
-stand: "17.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "17.12.2026 – Saisonprüfung (Prüfvermerk in Abschnitt 5, EG-2026-W51-03): BNetzA-Lagebewertung vom 16.12.2026, §§ 4 EnSiG und 7 GasSV am Normtext, Kommissionsvorschlag COM(2026) 1150 und Gasreserve-Entwurf über amtliche Dokumentenserver, Planfassung über das Quellenregister; Landesumsetzung offen. Vorher: 21.10.2026 – Teilprüfung: nationale Normen und BNetzA-Lagebewertung direkt eingesehen"
 naechste_pruefung_faellig: "30.09.2027"
@@ -33,7 +33,7 @@ bisherige_ids: ["sop-09"]
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
 | R1 | Welche Stufe des Notfallplans Gas gilt, wie ordnet die BNetzA die Lage ein? | [BNetzA Gasversorgung](https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html); Bundesministerium für Wirtschaft und Energie; je Lagebericht | L/R; D3 | Stufen sind Schwellen des Fachrechts und gelten für das Marktgebiet – nicht automatisch in die Lagebild-Beurteilung oder auf jeden Haushalt übertragen; Stufe mit Datum der Feststellung angeben. |
-| R2 | Welche Flüsse, Speicher- und Verbrauchsdaten sind auffällig? | BNetzA-Lagebericht; AGSI+ (GIE) | L; D8 | Füllstand saisonal einordnen; Füllstand ist Vorsorgeanzeige, kein Versorgungsnachweis. |
+| R2 | Welche Flüsse, Speicher- und Verbrauchsdaten sind auffällig? | BNetzA-Lagebericht; AGSI+ (GIE) | L; D8 | Füllstand saisonal einordnen; er ist Vorsorgeanzeige, kein Versorgungsnachweis. Entnahmeleistung und regionale Verteilung getrennt erfassen: Der Bundesdurchschnitt zeigt weder, wie viel an einem kalten Tag verfügbar ist, noch wo es fehlt. Modellrechnungen von Verbänden sind bedingte Szenarien (P), keine Prognose der Fachbehörde. |
 | R3 | Welche regionalen Netze oder Verbraucher sind eingeschränkt? | Betreibermeldungen (A.3) (Fernleitungs-/Verteilnetz) | L/R; D1/D2 | Nationaler Engpass ≠ gleiche regionale Betroffenheit; Industrieabschaltung ist Steuerungsinstrument, keine Haushaltsbetroffenheit. |
 | R4 | Welche Wärme-, Strom- und Produktionsfolgen sind belegt? | Betreibermeldungen (A.3); BNetzA | R/I; D6 | Gaskraftwerke/KWK koppeln zeitverzögert ins Stromnetz; wirtschaftliche Belastung ≠ Ausfall lebenswichtiger Versorgung. |
 | R5 | Welche Schutzmaßnahmen für geschützte Kunden bestehen? | Lagemeldungen (A.3); Energieaufsicht der Länder | M; D3/D4 | Befugnis, Planung und angeordnete Maßnahme trennen; Ausbleiben von Haushaltsabschaltungen ist keine Entwarnung. |
@@ -46,8 +46,8 @@ bisherige_ids: ["sop-09"]
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 - **D2:** Haushalts- und Wärmeebene ist populationsrelevant, nicht die Marktebene; aus einer Stufenausrufung nicht auf D2 schließen.
-- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen.
-- **D8:** D8 bildet die belegten Änderungen im zurückliegenden Beobachtungszeitraum ab. Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist. Kälteeinbruch, technische Störung und auslaufende Reserven werden als bedingte Risiken bzw. fachliche Prognose in „Risiken & Auswirkungen“ und im Kennsatz `Neubewertung bei:` beschrieben.
+- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen. Vorsorge am Gasmarkt (z. B. gesicherte Abrufrechte des Marktgebietsverantwortlichen): Stützt sich die Kernaussage auf eine staatlich zugelassene oder veranlasste Vorsorge, gilt die zulassende Ebene; die Beschaffung selbst steht im Text. Reservierte Leistung ≠ abgerufene Leistung ≠ zusätzlich gespeichertes Gas.
+- **D8:** D8 bildet die belegten Änderungen im zurückliegenden Beobachtungszeitraum ab. Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist; ändert sich nur der Speicherstand, ist das höchstens Stufe 1 (Kennwert ohne Umschlag, Kodierleitfaden D8). Kälteeinbruch, technische Störung und auslaufende Reserven werden als bedingte Risiken bzw. fachliche Prognose in „Risiken & Auswirkungen“ und im Kennsatz `Neubewertung bei:` beschrieben.
 
 **Beurteilung/Tendenz:** Eine Frühwarnstufe begründet für sich keine erhebliche Lage; maßgeblich sind belegte oder konkret prognostizierte Folgen für die Bevölkerung. Preisentlastung, Speicheranstieg und Verbesserung der Versorgung sind verschiedene Befunde. Stabilität ist keine Entwarnung, aber ein möglicher tatsächlicher Zustand.
 
@@ -68,7 +68,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 ### 5. Ansprechstellen und Pflege
 
-**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
+**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Marktgebietsverantwortlicher · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
 
 **Prüfvermerk 21.10.2026 – Teilprüfung für die Heizperiode 2026/27:** Direkt eingesehen: §§ 16, 16a, 53a EnWG, §§ 1, 3, 4 EnSiG, §§ 1, 7 GasSV sowie die BNetzA-Lagebewertung vom 20.10.2026 (zu diesem Zeitpunkt Frühwarnstufe seit 01.07.2025; Stand der Prüfung, nicht fortgeschrieben – die geltende Stufe wird stets aktuell geprüft, R1). Die Prüffragen und Prüfpunkte dieser SOP sind daran angeglichen.
 

@@ -1,0 +1,99 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_molsheim-industriebrand",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:35Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Brand in einem Seveso-Betrieb in Molsheim (Elsass) am 19.12.2026, Meldung im Nachlauf ohne belegten Deutschlandbezug",
+    "t0": "2026-12-25T11:30",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Industrieunfall / Chemieunfall"
+    ],
+    "sop": [
+      "B07"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.t-online.de/nachrichten/panorama/ungluecke/id_101585610/feuer-in-hochrisikobetrieb-bei-strassburg.html",
+      "herausgeber": "t-online (dpa)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://fr.euronews.com/2026/12/19/alsace-cinq-blesses-dans-lincendie-dune-usine-safran-classee-a-haut-risque",
+      "herausgeber": "Euronews",
+      "abgerufen_utc": "2026-12-24T06:29Z"
+    },
+    {
+      "url": "https://lalibre.be/international/europe/2026/12/19/incendie-en-cours-sur-un-site-industriel-de-safran-classe-seveso-en-alsace-QJDK2MNW3JB3NNGW3XKTUULFNM",
+      "herausgeber": "La Libre (AFP)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.letribunaldunet.fr/faits-divers/incendie-safran-molsheim-seveso-confinement.html",
+      "herausgeber": "Le Tribunal du Net",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.bas-rhin.gouv.fr/",
+      "herausgeber": "Préfecture du Bas-Rhin (nicht ausgewertet)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/c0Ap9Ypp6pFPw9P5mMOcdYglsPIjF9PR",
+      "herausgeber": "DREAL Grand Est (Géorisques)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "Sieben von acht Achsen offen; ob die Lage überhaupt als Sachverhalt aufzunehmen war, regelt das Regelwerk nicht.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar",
+      "befund": "ET-2026-W52-01"
+    },
+    {
+      "beschreibung": "Unterrichtung deutscher Stellen nur als Lücke genannt, ohne Prüffrage in B07.",
+      "stelle": "sachverhalte[0].bewertung.erkenntnislage",
+      "befund": "ET-2026-W52-02"
+    },
+    {
+      "beschreibung": "Mitteilungen der Präfektur nicht im Original ausgewertet; Kernangaben nur aus Medien mit derselben Ursprungsquelle.",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "Aussage zu Entfernung und kurzer Branddauer ohne Beleg und ohne Angaben zu Wind und Ausbreitung.",
+      "stelle": "sachverhalte[0].analyse.risiken_auswirkungen"
+    },
+    {
+      "beschreibung": "E1 setzt einen vereinbarten Meldeweg mit der Präfektur voraus, der nicht belegt ist.",
+      "stelle": "sachverhalte[0].handlungsbedarf.empfehlungen[0]"
+    },
+    {
+      "beschreibung": "D6 = 0 ohne Quelle, die Deutschland ausdrücklich behandelt; Stufe 0 braucht einen Beleg (Grundregel 4).",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d6"
+    },
+    {
+      "beschreibung": "Q5 im Text ohne Klammerverweis; die Referenzprüfung meldet „verzeichnet, aber nicht zitiert“.",
+      "stelle": "quellen[4]"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-01",
+    "ET-2026-W52-02"
+  ]
+}

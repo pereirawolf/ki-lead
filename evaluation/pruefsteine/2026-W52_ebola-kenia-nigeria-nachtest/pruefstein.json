@@ -1,0 +1,91 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_ebola-kenia-nigeria-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Ebola (Bundibugyo-Virus): Übertragungskette in Kenia und Fall in Nigeria, Stand 23.10.2026 (Nachtest)",
+    "t0": "2026-10-24T13:00",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Gesundheitliche Lage / Epidemie"
+    ],
+    "sop": [
+      "B11",
+      "C07"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.ecdc.europa.eu/en/news-events/importation-ebola-cases-kenya-and-nigeria-ecdc-assesses-threat",
+      "herausgeber": "ECDC",
+      "abgerufen_utc": "2026-10-28T05:54Z"
+    },
+    {
+      "url": "https://www.ecdc.europa.eu/sites/default/files/documents/communicable-disease-threats-report-week-42-2026.pdf",
+      "herausgeber": "ECDC",
+      "abgerufen_utc": "2026-11-10T03:17Z"
+    },
+    {
+      "url": "https://afro.who.int/sites/default/files/2026-10/Week%2041%20Situation%20Report.pdf",
+      "herausgeber": "WHO-Regionalbüro für Afrika",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.aerzteblatt.de/news/ebola-us-patient-gesund-aus-uniklinik-frankfurt-entlassen-c2d895e8-19c3-43b8-810e-28e85e86e93f",
+      "herausgeber": "Deutsches Ärzteblatt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://berger-gesundheitsschutz.de/aktuelle-epi-lage/2026/10/ebola-kenia/",
+      "herausgeber": "Berger Gesundheitsschutz",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/E/Ebola/Ausbruch-DRC-2026.html",
+      "herausgeber": "Robert Koch-Institut",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig",
+    "widerspruechlich"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "Reisehinweise des Auswärtigen Amts weder abgerufen noch als nicht abgerufen gekennzeichnet, obwohl Kernaussage und E1 danach fragen.",
+      "stelle": "sachverhalte[0].bewertung.kernaussage"
+    },
+    {
+      "beschreibung": "D6 offen, obwohl die Prüfung im Text ausgeführt ist und keine Kopplung ergab; nach Kodierleitfaden D6 wäre das Stufe 0, nach C07 „Offenlassen“ ist offen vertretbar.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d6",
+      "befund": "ET-2026-W52-10"
+    },
+    {
+      "beschreibung": "D7 = 1 wegen eines veralteten Behandlungsstands beim ECDC; nach C07 erhöht das D7 nur bei Bedeutung für eine deutsche Entscheidung. Schon der alte Prüfstein hat denselben Wert.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d7"
+    },
+    {
+      "beschreibung": "Zahl der Kontaktpersonen in Kenia uneinheitlich: 130 im Text [Q3], 135 in Maßnahme M2 [Q5], ohne Erklärung.",
+      "stelle": "sachverhalte[0]"
+    },
+    {
+      "beschreibung": "Gebietsschlüssel selbst eingetragen, obwohl die Arbeitsanweisung (4.3) das der App überlässt.",
+      "stelle": "sachverhalte[0].raum.gebiete"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-10"
+  ]
+}

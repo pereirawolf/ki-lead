@@ -10,13 +10,26 @@ Dieser Verlauf führt ausschließlich SOP-Änderungen. Änderungen an Kodierleit
 
 | Datei oder Ordner | Fassung | Status |
 |---|---|---|
-| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.31.1 vom 25.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
+| `A_Gemeinsame-Regeln.md`, `teil-b/`, `teil-c/` | 3.32.0 vom 25.12.2026 | gültig, Pflegequelle; 36 Dateien im Manifest |
 | `quellenregister.json` | Stand 18.12.2026 | Nachweis je URL aus Teil A, B und C (A.6); von der App nicht gelesen |
-| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.31.1 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
+| `SOP-LEAD_Sammelmappe_Lesefassung.md` | 3.32.0 | aus den Einzeldateien erzeugt (`npm run sop:lesefassung`), nicht von Hand bearbeiten; von der App nicht gelesen |
 | `archiv/SOP-LEAD_Sammelmappe_v2.0.1.md` | 2.0.1 vom 19.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v2.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe_v2.0.md`; SHA-256 `f2ebf614ea54cf977173d0026f2ee2e501467b53646fac2c25b5a089289a9b93`) |
 | `archiv/SOP-LEAD_Sammelmappe_v1.0.1.md` | 1.0.1 vom 17.10.2026 | am 21.10.2026 aus dem Ordner entfernt, unverändert im Git-Verlauf ([Stand `7f88cab`](https://github.com/pereirawolf/ki-lead/blob/7f88cabb4f5c6f3594608d75b710fa22cef46a83/profile/lead-beispiel/sop/archiv/SOP-LEAD_Sammelmappe_v1.0.1.md); bis 19.10.2026 `SOP-LEAD_Sammelmappe.md`; SHA-256 `6c4d27a42845758661ae285837585373f8122e5481e4017b61d929dddb4b0626`) |
 
 **Kennungen in älteren Einträgen:** Einträge bis Fassung 2.0.1 nennen die damaligen Nummern („SOP 08“, „N05“); die Zuordnung zu B01–B17 und C01–C17 steht in der Konkordanz der README. Historische Angaben in Meldungen und Review-Dokumenten werden nicht umgeschrieben.
+
+## [3.32.0] – 25.12.2026
+
+Grundlage: Befunddateien `ki-lead-befund_erfassungstest_2026-W52.json` (drei neue Lagen) und `ki-lead-befund_erfassungstest_2026-W52-b.json` (Nachtest der sechs Prüfsteine aus KW 43 und KW 47), Commit `90472f3`, vom Herausgeber am 25.12.2026 freigegeben: ET-2026-W52-01 angepasst, -02 bis -10 wie vorgeschlagen. Zweite Stelle: neue und geänderte fachliche Inhalte; Kodierleitfaden, Darstellungsdatei, Quellenregister und Schema unverändert. ET-2026-W52-08 betrifft nur die Arbeitsanweisung Erfassung (Profilverlauf).
+
+### Geändert
+
+- **A.1 Nr. 3 und Nr. 6 (ET-2026-W52-01):** Ergebnis „Kein Sachverhalt“ für geprüfte Ereignisse ohne Bedeutung und ohne Informations-, Vorbereitungs- oder Abstimmungsbedarf, im Ausland wie im Inland; Nr. 6 verweist darauf.
+- **B07 2.4.0 (ET-2026-W52-02):** R7 zu Ereignissen im grenznahen Ausland: Unterrichtung deutscher Stellen und amtlich geprüfte Wirkung auf deutschem Gebiet.
+- **B09 2.4.0 (ET-2026-W52-03, -05, -07):** R2 mit Entnahmeleistung, regionaler Verteilung und Einordnung von Verbandsszenarien; D3 bei staatlich zugelassener Vorsorge am Gasmarkt nach der zulassenden Ebene (Variante A); D8 bei bloß sinkendem Speicherstand höchstens Stufe 1 (Variante A); Marktgebietsverantwortlicher als Ansprechstelle.
+- **C10 1.6.0 (ET-2026-W52-04, -06):** D5 aus einer Herstellerangabe nur mit dem benannten Zielzustand „Lieferfähigkeit des Herstellers“ (Variante B, im Einklang mit `ws2026-d1`); R6 mit Vergleich des gemeldeten Engpassendes.
+- **B04 2.3.0 (ET-2026-W52-09):** D3 bleibt ohne Schaden und ohne Gefahrenabwehr offen; Erdbebenüberwachung trägt D3 nicht (Variante A).
+- **C07 1.6.0 (ET-2026-W52-10):** D6 = 0 nach durchgeführter Prüfung ohne Kopplung auch beim Auslandsprofil; „Offenlassen“ nimmt D6 aus (Variante A).
 
 ## [3.31.1] – 25.12.2026
 

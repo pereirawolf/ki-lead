@@ -9,9 +9,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Industrieunfall / Chemieunfall (Störfall, Gefahrstofffreisetzung, Gefahrguttransport, industrieller Großbrand)"
 art_vorschlag: ["Industrieunfall / Chemieunfall"]
 zweck: "Reproduzierbare Erfassung von Störfällen, Gefahrstofffreisetzungen, industriellen Bränden und Explosionen mit belegter oder fachlich konkret prognostizierter Außenwirkung oder überörtlichem Rettungs-, Schutz- oder Versorgungsbedarf."
-version: "2.3.0"
+version: "2.4.0"
 status: "Beispielfassung"
-stand: "17.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "17.12.2026 – 12. BImSchV § 19 und Anhang VI Teil 1 erneut am Normtext gelesen (EG-2026-W51-01); 22.10.2026 – 12. BImSchV §§ 2, 19 und Anhang VI am Normtext gelesen; übrige Quellen: Teilprüfung 21.10.2026; offene Nachprüfungen siehe A.6/Quellenregister"
 naechste_pruefung_faellig: "31.03.2027"
@@ -49,6 +49,7 @@ Die Einordnungen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-K
 | R4 | Welche Menschen sind exponiert, verletzt oder evakuiert? | Gesundheitsamt; Lagemeldungen (A.3) | R; D2 | Exponierte, Verletzte und Vorsorgeevakuierte getrennt (A.3 Zählregeln). |
 | R5 | Welche Umwelt- und Versorgungsfolgen bestehen? | Umwelt-/Wasserbehörden; Betreibermeldungen (A.3); bei Rhein ggf. internationale Warn- und Alarmpläne (IKSR) | R/I; D6 | Sekundärkontamination (Wasser, Boden, Lebensmittel), Löschwasserrückhaltung und Domino-Effekte eigens belegen; grenzüberschreitende Gewässerfolgen getrennt. |
 | R6 | Welche Schutz- und Entwarnungshinweise gelten? | [Warnportal des Bundes](https://warnung.bund.de/) und herausgebende Behörde; anlassbezogen | M; D5 | Keine eigene toxikologische Handlungsanweisung; Produktionsfreigabe ≠ sichere Umgebung; Warnlage nach A.9.3. |
+| R7 | Bei einem Ereignis im grenznahen Ausland: Welche deutsche Stelle wurde wann und auf welchem Weg unterrichtet, und ist eine Wirkung auf deutschem Gebiet amtlich festgestellt oder ausgeschlossen? | Grenznahe Katastrophenschutzbehörden und Lagezentrum des Landes; GMLZ; Behörde des Ereignisstaats | L/M; D1/D3 | Warnraum, Messwerte und Verletzte im Ausland bleiben Auslandsangaben (A.1 Nr. 6). Keine Meldung deutscher Stellen gefunden ≠ keine Wirkung. Anlagenklasse nach Angabe der dortigen Behörde wiedergeben, nicht nach § 2 12. BImSchV einordnen. |
 
 ### 3. Auswertung: Prüfpunkte
 

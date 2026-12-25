@@ -59,10 +59,10 @@
 
 | Bestandteil | Fassung | Stand | Pflegeverantwortlich | Nächste Prüfung |
 |---|---|---|---|---|
-| SOP-LEAD-Sammelmappe (Ordner `sop/`: Teil A und je SOP bzw. Baustein eine Datei; Übersicht in `README.md`) | 3.31.1 | 25.12.2026 | Herausgeber der Beispielfassung | je SOP und Baustein im Kopf (`naechste_pruefung_faellig`) |
+| SOP-LEAD-Sammelmappe (Ordner `sop/`: Teil A und je SOP bzw. Baustein eine Datei; Übersicht in `README.md`) | 3.32.0 | 25.12.2026 | Herausgeber der Beispielfassung | je SOP und Baustein im Kopf (`naechste_pruefung_faellig`) |
 | Kodierleitfaden LEAD (Beispielfassung) | 2.5.0 | 02.12.2026 | Herausgeber der Beispielfassung | mit jeder Änderung an Achsenregeln, Quellenkategorien oder den Regeln zu Zeitstrahl und Kennung (A.10.2) |
 | Darstellungsdatei `meldung.ui.json` (ohne eigene Fassung; genannt ist die Profilversion ihrer letzten Änderung) | Profilversion 2.12.1 | 25.12.2026 | Herausgeber der Beispielfassung | mit dem Kodierleitfaden |
-| Arbeitsanweisung Erfassung | 2.1.0 | 21.11.2026 | Herausgeber der Beispielfassung | mit jeder Änderung an Teil A oder am Kodierleitfaden |
+| Arbeitsanweisung Erfassung | 2.2.0 | 25.12.2026 | Herausgeber der Beispielfassung | mit jeder Änderung an Teil A oder am Kodierleitfaden |
 | Arbeitsanweisung Verdichtung | 3.1.0 | 14.11.2026 | Herausgeber der Beispielfassung | mit jeder Änderung an Teil A oder am Kodierleitfaden |
 | Arbeitsanweisung Kurzfassung | 2.5.0 | 14.11.2026 | Herausgeber der Beispielfassung | mit jeder Änderung an Teil A |
 | Meldungsschema | `LEAD-Meldung-v2` (Formatfassung 2.0, Entwurf zur fachlichen Abnahme; Kernschema mit den Modulen `lead-bevoelkerungsschutz` 1.0 und `lead-baustein` 1.0, zusammengestellt nach `docs/LEAD-MELDUNG-V2.md`; Meldungen nach `LEAD-Meldung-v1` und `LEAD-Meldung-Land-v1` überführt die App beim Einlesen zur Durchsicht) | 14.11.2026 | Herausgeber der Beispielfassung | nur mit Schemaänderung und Migration (A.10.4) |
@@ -99,13 +99,14 @@
    B12 und B17 haben keine eigene Zeile: Sie sind Folge- bzw. Auffangdach; ihre Bausteine nennt jeweils Abschnitt 1. Die Zuordnung von Folge-SOPs und Bausteinen richtet sich nach dieser Tabelle; Abschnitt 1 der einzelnen SOPs erläutert nur besonders relevante bedingte Anschlüsse und wiederholt die Tabelle nicht.
 
 3. **Anlass ≠ Relevanz:** Ein Befassungsanlass eröffnet die Prüfung, er entscheidet nicht über Relevanz. Es gibt keine automatischen Aufnahmeschwellen. Das gilt für alle Befassungsanlässe in Teil B und Teil C.
+   **Kein Sachverhalt:** Ergibt die Prüfung weder eine Wirkung von Bedeutung für den Bevölkerungsschutz im Referenzraum noch einen Informations-, Vorbereitungs- oder Abstimmungsbedarf (Nr. 1), wird kein Sachverhalt angelegt. Das gilt für Auslandsereignisse ohne belegten Bezug nach Nr. 6 ebenso wie für Ereignisse, die im Inland nur wahrnehmbar waren. Die Kurzantwort nennt das geprüfte Ereignis, den Stand und den Grund.
 4. **Rollenprofil:** Vor der Anwendung wird das Rollenprofil festgelegt.
    - **Übergreifende Redaktion** (in dieser Beispielfassung: die Koordinierungsstelle): bewertet und empfiehlt im zugewiesenen Koordinationsauftrag, ohne Weisungsbefugnis und ohne operative Zuständigkeit. Empfehlungen richten sich an zuständige Stellen.
    - **Zuständige meldende Stelle** (z. B. Lagezentrum eines Landes oder Kreises): dokumentiert zusätzlich eigene angeordnete und umgesetzte Maßnahmen mit Zuständigkeit und Zeitstand.
 
    In beiden Profilen werden Empfehlungen, Entscheidungen und Umsetzung getrennt dargestellt (A.4). Befugnisse ergeben sich aus dem jeweiligen Auftrag und den geltenden Regelungen, nicht aus dieser SOP.
 5. **Sachlichkeit:** Keine Dramatisierung, keine Spekulation über Ursachen, Täter oder Motive, keine Zuschreibungen an Personengruppen. Beobachtete Lage, prognostizierte Entwicklung und Maßnahme sind sprachlich unterscheidbar. Glaubwürdigkeit entsteht über Verifizierbarkeit. Umgang mit Falsch- und Desinformation: A.9.5.
-6. **Auslandsbezug:** Für Auslandsereignisse den konkreten Deutschlandbezug ausweisen: unmittelbare grenzüberschreitende Wirkung, Auswirkungen auf Personen oder Einrichtungen mit Deutschlandbezug, kritische Liefer- oder Verkehrsbeziehungen oder konkret angeforderte bzw. geleistete Hilfe. Diese Gegenstände werden getrennt behandelt, und je Gegenstand wird der bewertete Referenzraum festgehalten. Ausländische Schäden, Fallzahlen oder Mobilisierung werden nicht in deutsche Radarwerte übertragen (Kodierleitfaden D2, D8).
+6. **Auslandsbezug:** Für Auslandsereignisse den konkreten Deutschlandbezug ausweisen: unmittelbare grenzüberschreitende Wirkung, Auswirkungen auf Personen oder Einrichtungen mit Deutschlandbezug, kritische Liefer- oder Verkehrsbeziehungen oder konkret angeforderte bzw. geleistete Hilfe. Diese Gegenstände werden getrennt behandelt, und je Gegenstand wird der bewertete Referenzraum festgehalten. Ist keiner belegt, gilt Nr. 3 („Kein Sachverhalt“). Ausländische Schäden, Fallzahlen oder Mobilisierung werden nicht in deutsche Radarwerte übertragen (Kodierleitfaden D2, D8).
 7. **Aufbau und Bausteine:** Die 17 SOPs in Teil B sind die Einstiege je Ereignisart. Die Bausteine in Teil C sind **keine Ereignisarten**: Sie werden unter einer bestehenden Ereignisart des Katalogs verwendet und vertiefen die Dach-SOP; Abgrenzung und gemeinsame Prüfpunkte der Dach-SOP bleiben maßgeblich. **Status:** Er steht im Kopf jeder Datei und wird nicht für einen ganzen Teil angenommen. Ein Baustein im Status „Inhaltsgerüst“ ergänzt die Dach-SOP nur als Prüfhinweis; bei Widerspruch gilt die Dach-SOP, bis der Baustein fachlich und organisatorisch konkretisiert und freigegeben ist. Wer ein Inhaltsgerüst anwendet, nennt das in der Kurzantwort. Eine „Beispielfassung“ (in dieser Sammelmappe die Dach-SOPs sowie die Bausteine mit diesem Status im Dateikopf) ist ausgearbeitet, aber nicht organisationsspezifisch freigegeben. Für einen Baustein im Status „Beispielfassung“ gilt bis zur Freigabe dieselbe Vorrangregel wie für ein Inhaltsgerüst: Bei Widerspruch geht die Dach-SOP vor; wer eine Beispielfassung anwendet, nennt den Status in der Kurzantwort. Der Vorrang bestimmt das anzuwendende Regelwerk, nicht die Richtigkeit einer Aussage: Ein erkannter fachlicher oder quellenbezogener Widerspruch wird mit Aussage, Gegenbeleg und entscheidungsrelevanter Unsicherheit sichtbar gemacht; unstrittige, tragfähig belegte Lagefolgen bleiben bearbeitbar. Ein fachlich freigegebener Baustein geht der Dach-SOP im Detail vor; die gemeinsamen Kodier-, Quellen- und Referenzraumregeln (A.1 Nr. 6, A.2, A.3, A.6, Kodierleitfaden) gehen auch ihm vor. Widersprüche zwischen Dach-SOP und Baustein werden zur Pflege gemeldet (A.10.2). Prüffragen sind Recherchehinweise, kein auszufüllendes Formular. **Kopfangaben:** `art_zuordnung` nennt Katalogwerte, unter denen der Baustein typischerweise geführt wird; bei Querschnittsbausteinen (C16–C18) nur die Werte, die neben der vorrangigen Ursachen- oder Funktionsart in Betracht kommen. Die Liste ist keine Ausschlussliste; die Bedingungen stehen in `art_hinweis` und im Abschnitt „Zuordnung im Schema“. `anschluss` nennt bedingte Bezüge im Sinne von Nr. 2. Beide Angaben begründen keine automatische Auswahl.
 8. **Ebene und Geltungsraum:** Die SOPs dienen der Lagearbeit auf der Steuerungsebene kommunaler und staatlicher Behördenleitungen (Lagebild nach Nr. 1), nicht der Lagearbeit auf operativer Einsatzebene. Die Beispielfassung ist in ganz Deutschland nutzbar und stützt sich deshalb nur auf Fachgrundlagen (A.6) des Bundes, gemeinsame Grundlagen von Bund und Ländern, Rechtsakte und Agenturen der EU sowie internationale Stellen. Landesrecht und landesspezifische Produkte werden in dieser Beispielfassung nicht als Fachgrundlage (A.6) zitiert; ihre Konkretisierung bleibt landesrechtlichen SOPs vorbehalten. Als Ereignisbeleg einer konkreten Meldung sind Landesprodukte und behördliche Anordnungen zulässig und mit Land, Herausgeber, Fundstelle und Stand zu zitieren (A.3); Begriffe und Rechtsfolgen werden nicht ungeprüft auf andere Länder übertragen. Wo Zuständigkeit, Stufenbegriff oder Anordnungsform nach Landesrecht maßgeblich sind (z. B. Feststellung des Katastrophenfalls, Evakuierungsanordnung, Hochwassermeldestufen, Kampfmittelbeseitigung, Rettungsdienst, Bauaufsicht), gilt: Stelle, Stufe bzw. Anordnung werden mit Land, Fundstelle und Stand wiedergegeben; die landesrechtliche SOP konkretisiert sie. Einsatz- und Betriebsvorschriften (z. B. Feuerwehr-Dienstvorschriften, Technische Regeln, Normen) werden nicht als Fachgrundlage herangezogen; die SOP hält fest, dass die zuständige Stelle nach ihrem Regelwerk bewertet, und übernimmt deren Ergebnis. **Übernahme:** Eine übernehmende Stelle legt vor der Anwendung Auftrag, adressierte Leitung bzw. Stab, Verantwortungsraum, Betrachtungshorizont und Fortschreibungsrhythmus fest; die Werte des Beispielprofils (Nr. 1, Nr. 4) übernimmt sie nur, soweit ihr Auftrag dazu passt. Relevanz bemisst sich am konkreten Entscheidungs-, Schutz-, Versorgungs- oder Abstimmungsbedarf der adressierten Stelle (Nr. 3); ein örtlich begrenztes Ereignis kann dafür erheblich sein, und die zeitkritische Weitergabe nach A.7.3 gilt unabhängig vom Ausgaberhythmus.
 
@@ -519,9 +520,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Erdbeben (Inland sowie Auslandsbeben mit Deutschlandbezug)"
 art_vorschlag: ["Erdbeben"]
 zweck: "Reproduzierbare Einordnung schadensrelevanter Erdbeben in Deutschland und von Auslandsbeben mit deutschem Hilfe-, Betroffenheits- oder Versorgungsbezug."
-version: "2.2.1"
+version: "2.3.0"
 status: "Beispielfassung"
-stand: "20.11.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "Rechercheeinstiege 26.09.2026 teilweise; Ergänzungen 19.10.2026 vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -552,7 +553,7 @@ bisherige_ids: ["sop-04"]
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 - **D1/D2:** Belegte Wirkungsräume und Betroffene in Deutschland unabhängig vom Epizentrum; ausländische Schäden nicht in deutsche D1/D2-Werte übertragen; ohne deutschen Wirkungsnachweis offen.
-- **D3:** Schadensfeststellung und Gefahrenabwehr bei Ländern/Kommunen; BGR/GFZ sind fachlich-wissenschaftlich tätig.
+- **D3:** Schadensfeststellung und Gefahrenabwehr bei Ländern/Kommunen. BGR, GFZ und Landeserdbebendienste sind Fachquellen; Überwachung und Einschätzung allein tragen D3 nicht, auch nicht strukturell. Ohne Schaden und ohne Gefahrenabwehr bleibt D3 offen.
 - **D4:** Wie A.2: Herkunft der tatsächlich eingesetzten externen Unterstützung für die bewertete Lage im Referenzraum. Deutsche Hilfe bei einem Auslandsbeben und die dadurch gebundenen deutschen Fähigkeiten sind Textbefunde (A.7.4) und ergeben keinen D4-Wert; keine eigene D4-Auslegung je Gegenstand (wie C07). Internationale Hilfe für eine Lage in Deutschland bleibt D4-relevant.
 - **D5:** Sichere Gebäudenutzung, Notversorgung und Wiederherstellung sind verschiedene Zielzustände.
 
@@ -752,9 +753,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Industrieunfall / Chemieunfall (Störfall, Gefahrstofffreisetzung, Gefahrguttransport, industrieller Großbrand)"
 art_vorschlag: ["Industrieunfall / Chemieunfall"]
 zweck: "Reproduzierbare Erfassung von Störfällen, Gefahrstofffreisetzungen, industriellen Bränden und Explosionen mit belegter oder fachlich konkret prognostizierter Außenwirkung oder überörtlichem Rettungs-, Schutz- oder Versorgungsbedarf."
-version: "2.3.0"
+version: "2.4.0"
 status: "Beispielfassung"
-stand: "17.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "17.12.2026 – 12. BImSchV § 19 und Anhang VI Teil 1 erneut am Normtext gelesen (EG-2026-W51-01); 22.10.2026 – 12. BImSchV §§ 2, 19 und Anhang VI am Normtext gelesen; übrige Quellen: Teilprüfung 21.10.2026; offene Nachprüfungen siehe A.6/Quellenregister"
 naechste_pruefung_faellig: "31.03.2027"
@@ -792,6 +793,7 @@ Die Einordnungen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-K
 | R4 | Welche Menschen sind exponiert, verletzt oder evakuiert? | Gesundheitsamt; Lagemeldungen (A.3) | R; D2 | Exponierte, Verletzte und Vorsorgeevakuierte getrennt (A.3 Zählregeln). |
 | R5 | Welche Umwelt- und Versorgungsfolgen bestehen? | Umwelt-/Wasserbehörden; Betreibermeldungen (A.3); bei Rhein ggf. internationale Warn- und Alarmpläne (IKSR) | R/I; D6 | Sekundärkontamination (Wasser, Boden, Lebensmittel), Löschwasserrückhaltung und Domino-Effekte eigens belegen; grenzüberschreitende Gewässerfolgen getrennt. |
 | R6 | Welche Schutz- und Entwarnungshinweise gelten? | [Warnportal des Bundes](https://warnung.bund.de/) und herausgebende Behörde; anlassbezogen | M; D5 | Keine eigene toxikologische Handlungsanweisung; Produktionsfreigabe ≠ sichere Umgebung; Warnlage nach A.9.3. |
+| R7 | Bei einem Ereignis im grenznahen Ausland: Welche deutsche Stelle wurde wann und auf welchem Weg unterrichtet, und ist eine Wirkung auf deutschem Gebiet amtlich festgestellt oder ausgeschlossen? | Grenznahe Katastrophenschutzbehörden und Lagezentrum des Landes; GMLZ; Behörde des Ereignisstaats | L/M; D1/D3 | Warnraum, Messwerte und Verletzte im Ausland bleiben Auslandsangaben (A.1 Nr. 6). Keine Meldung deutscher Stellen gefunden ≠ keine Wirkung. Anlagenklasse nach Angabe der dortigen Behörde wiedergeben, nicht nach § 2 12. BImSchV einordnen. |
 
 ### 3. Auswertung: Prüfpunkte
 
@@ -935,9 +937,9 @@ lesegruppe: "Katalog-Einstiege"
 lageart: "Gasversorgungsengpass (angespannte Versorgung, Stufen des Notfallplans Gas, regionale Einschränkungen, Anlagenstörungen)"
 art_vorschlag: ["Gasversorgungsengpass"]
 zweck: "Reproduzierbare Beobachtung der Gasversorgungslage von Frühwarnsignalen bis zu Versorgungseinschränkungen und ihrer Folgen für Wärme, Strom und Industrie."
-version: "2.3.0"
+version: "2.4.0"
 status: "Beispielfassung"
-stand: "17.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "17.12.2026 – Saisonprüfung (Prüfvermerk in Abschnitt 5, EG-2026-W51-03): BNetzA-Lagebewertung vom 16.12.2026, §§ 4 EnSiG und 7 GasSV am Normtext, Kommissionsvorschlag COM(2026) 1150 und Gasreserve-Entwurf über amtliche Dokumentenserver, Planfassung über das Quellenregister; Landesumsetzung offen. Vorher: 21.10.2026 – Teilprüfung: nationale Normen und BNetzA-Lagebewertung direkt eingesehen"
 naechste_pruefung_faellig: "30.09.2027"
@@ -959,7 +961,7 @@ bisherige_ids: ["sop-09"]
 | ID | Leitfrage | Quelle & Aktualität | Prüfen für | Hinweis/Stolperstelle |
 |---|---|---|---|---|
 | R1 | Welche Stufe des Notfallplans Gas gilt, wie ordnet die BNetzA die Lage ein? | [BNetzA Gasversorgung](https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html); Bundesministerium für Wirtschaft und Energie; je Lagebericht | L/R; D3 | Stufen sind Schwellen des Fachrechts und gelten für das Marktgebiet – nicht automatisch in die Lagebild-Beurteilung oder auf jeden Haushalt übertragen; Stufe mit Datum der Feststellung angeben. |
-| R2 | Welche Flüsse, Speicher- und Verbrauchsdaten sind auffällig? | BNetzA-Lagebericht; AGSI+ (GIE) | L; D8 | Füllstand saisonal einordnen; Füllstand ist Vorsorgeanzeige, kein Versorgungsnachweis. |
+| R2 | Welche Flüsse, Speicher- und Verbrauchsdaten sind auffällig? | BNetzA-Lagebericht; AGSI+ (GIE) | L; D8 | Füllstand saisonal einordnen; er ist Vorsorgeanzeige, kein Versorgungsnachweis. Entnahmeleistung und regionale Verteilung getrennt erfassen: Der Bundesdurchschnitt zeigt weder, wie viel an einem kalten Tag verfügbar ist, noch wo es fehlt. Modellrechnungen von Verbänden sind bedingte Szenarien (P), keine Prognose der Fachbehörde. |
 | R3 | Welche regionalen Netze oder Verbraucher sind eingeschränkt? | Betreibermeldungen (A.3) (Fernleitungs-/Verteilnetz) | L/R; D1/D2 | Nationaler Engpass ≠ gleiche regionale Betroffenheit; Industrieabschaltung ist Steuerungsinstrument, keine Haushaltsbetroffenheit. |
 | R4 | Welche Wärme-, Strom- und Produktionsfolgen sind belegt? | Betreibermeldungen (A.3); BNetzA | R/I; D6 | Gaskraftwerke/KWK koppeln zeitverzögert ins Stromnetz; wirtschaftliche Belastung ≠ Ausfall lebenswichtiger Versorgung. |
 | R5 | Welche Schutzmaßnahmen für geschützte Kunden bestehen? | Lagemeldungen (A.3); Energieaufsicht der Länder | M; D3/D4 | Befugnis, Planung und angeordnete Maßnahme trennen; Ausbleiben von Haushaltsabschaltungen ist keine Entwarnung. |
@@ -972,8 +974,8 @@ bisherige_ids: ["sop-09"]
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 - **D2:** Haushalts- und Wärmeebene ist populationsrelevant, nicht die Marktebene; aus einer Stufenausrufung nicht auf D2 schließen.
-- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen.
-- **D8:** D8 bildet die belegten Änderungen im zurückliegenden Beobachtungszeitraum ab. Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist. Kälteeinbruch, technische Störung und auslaufende Reserven werden als bedingte Risiken bzw. fachliche Prognose in „Risiken & Auswirkungen“ und im Kennsatz `Neubewertung bei:` beschrieben.
+- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen. Vorsorge am Gasmarkt (z. B. gesicherte Abrufrechte des Marktgebietsverantwortlichen): Stützt sich die Kernaussage auf eine staatlich zugelassene oder veranlasste Vorsorge, gilt die zulassende Ebene; die Beschaffung selbst steht im Text. Reservierte Leistung ≠ abgerufene Leistung ≠ zusätzlich gespeichertes Gas.
+- **D8:** D8 bildet die belegten Änderungen im zurückliegenden Beobachtungszeitraum ab. Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist; ändert sich nur der Speicherstand, ist das höchstens Stufe 1 (Kennwert ohne Umschlag, Kodierleitfaden D8). Kälteeinbruch, technische Störung und auslaufende Reserven werden als bedingte Risiken bzw. fachliche Prognose in „Risiken & Auswirkungen“ und im Kennsatz `Neubewertung bei:` beschrieben.
 
 **Beurteilung/Tendenz:** Eine Frühwarnstufe begründet für sich keine erhebliche Lage; maßgeblich sind belegte oder konkret prognostizierte Folgen für die Bevölkerung. Preisentlastung, Speicheranstieg und Verbesserung der Versorgung sind verschiedene Befunde. Stabilität ist keine Entwarnung, aber ein möglicher tatsächlicher Zustand.
 
@@ -994,7 +996,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 ### 5. Ansprechstellen und Pflege
 
-**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
+**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Marktgebietsverantwortlicher · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
 
 **Prüfvermerk 21.10.2026 – Teilprüfung für die Heizperiode 2026/27:** Direkt eingesehen: §§ 16, 16a, 53a EnWG, §§ 1, 3, 4 EnSiG, §§ 1, 7 GasSV sowie die BNetzA-Lagebewertung vom 20.10.2026 (zu diesem Zeitpunkt Frühwarnstufe seit 01.07.2025; Stand der Prüfung, nicht fortgeschrieben – die geltende Stufe wird stets aktuell geprüft, R1). Die Prüffragen und Prüfpunkte dieser SOP sind daran angeglichen.
 
@@ -2279,9 +2281,9 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie"]
 art_hinweis: "„Gesundheitliche Lage / Epidemie“ für beide Kurzprofile"
 anschluss: "B11; C09 bei eigenständigen Versorgungsfolgen; C10 bei konkretem Arzneimittel- oder Materialengpass"
 zweck: "Ausführbare Recherchepfade für die in B11 bisher nur angekündigten Vertiefungen."
-version: "1.5.0"
+version: "1.6.0"
 status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
-stand: "18.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "18.12.2026 – IfSG §§ 12, 30 Abs. 1 und IGV-DG § 3 am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister (IG-2026-W51-09); Verordnung (EU) 2022/2371 Art. 18 bis 20 im amtlichen Text auf EUR-Lex (Stammfassung) am 18.12.2026 im Browser gelesen, ohne Prüfsumme; Einstufungen und ihre Fachgrundlagen siehe B11; Rechercheeinstiege (WHO, ECDC, RKI) fallbezogen prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -2350,12 +2352,12 @@ bisherige_ids: ["baustein-n11"]
 - **D3:** Ohne Ereignis in Deutschland strukturell mit benannter Fachaufgabe und Stelle (Kodierleitfaden D3), etwa Risikobewertung durch das RKI oder Aufnahme und Behandlung über STAKOB-Zentren und Länder; belegte, bereits umgesetzte Vorsorgemaßnahmen einer Stelle in Deutschland sind beobachtbare Zurechnung (Kodierleitfaden D3, Vorsorge vor einem Akutereignis). Dieselbe Funktion erhält denselben Wert, auch über mehrere Sachverhalte; mit Verdachtsfall oder Kontaktpersonen in Deutschland die tatsächlich steuernde Ebene.
 - **D4:** Nur Unterstützung, die in die Lage im Referenzraum eingesetzt wird; deutsche Hilfe ins Ausland und die Aufnahme ausländischer Patienten zählen nicht.
 - **D5:** Zielzustand benennen: Ausbruchskontrolle, Ende der Beobachtung von Kontaktpersonen und Entlastung der Sonderversorgung sind verschiedene Ziele (B11, Abschnitt 3). Ein ausländischer Beobachtungszeitraum ist kein deutscher D5-Wert (R6); ohne deutsches Bezugsobjekt oder Prognose offen.
-- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario).
+- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario). Ergibt die Prüfung keine Kopplung, gilt auch beim Auslandsprofil Stufe 0 (Kodierleitfaden D6).
 - **D7:** Zuerst die Entscheidungsfrage des Referenzraums benennen; unterschiedliche Datenstände, Raumzuschnitte und Fallkategorien vor der Bewertung abgleichen (A.3). Eine ungeklärte ausländische Detailfrage erhöht D7 nur bei belegter Bedeutung für eine deutsche Expositionsklärung, Vorsorgeentscheidung oder Versorgung. Nicht veröffentlichte Kontaktlisten oder Kapazitätsdaten belegen weder fehlende behördliche Kenntnis noch einen gestörten Meldeweg; eigene Such- und Abrufgrenzen zählen nicht. Tatsächlich entscheidungsrelevante Lücken können eine erhöhte Stufe tragen; eine feste Stufe für Auslandsausbrüche gibt es nicht.
 - **D8:** Geschehen vs. Test- und Meldepraxis unterscheiden.
 - **Tendenz:** nach B11, Abschnitt 3.
 
-**Offenlassen:** Ist-Achsen beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
+**Offenlassen:** Ist-Achsen (außer D6) beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
 
 ### 4. Darstellung
 
@@ -2605,9 +2607,9 @@ art_zuordnung: ["Gesundheitliche Lage / Epidemie", "KRITIS-Ausfall"]
 art_hinweis: "„KRITIS-Ausfall“ nur nach dem Funktionsdach B12 (A.1 Nr. 2): wenn eine weitere kritische Dienstleistung eigenständig betroffen ist oder eine sektorübergreifende Koordinationsfrage besteht"
 anschluss: "B11, C09; B12 nach dem Funktionsdach (A.1 Nr. 2); C13 bei Transport- und Kühlkettenbezug; C17 nach konkretem Bezug; B17 nur begründet"
 zweck: "Abgrenzung zwischen Herstellerlieferproblem, therapeutischer Ersatzmöglichkeit und tatsächlich ungedeckter Patientenversorgung."
-version: "1.5.0"
+version: "1.6.0"
 status: "Beispielfassung – vor Verwendung organisationsspezifisch konkretisieren und fachlich prüfen"
-stand: "18.12.2026"
+stand: "25.12.2026"
 pflegeverantwortlich: "Herausgeber der Beispielfassung (bei Übernahme: fachlich zuständige Funktion eintragen)"
 quellen_geprueft_am: "18.12.2026 – § 52b Abs. 3a, 3e, § 79 Abs. 5 AMG und § 23 ZSKG am Normtext per Direktabruf gelesen, Prüfsummen im Quellenregister; Verordnung (EU) 2024/1860 Art. 1 Nr. 1 per Webabruf gezielt abgeglichen, ohne Prüfsumme; Verordnung (EU) 2022/123 Art. 2 Buchst. a, b und h im amtlichen Text auf EUR-Lex (Stammfassung) am 18.12.2026 im Browser gelesen, ohne Prüfsumme (IG-2026-W51-12); 17.12.2026 – § 52b Abs. 3c, 3d AMG erneut am Normtext gelesen (EG-2026-W51-10); 22.10.2026 – §§ 52b, 79 AMG am Normtext gelesen; produktbezogene Rechercheeinstiege vor Erstverwendung prüfen (A.6)"
 naechste_pruefung_faellig: "31.03.2027"
@@ -2646,7 +2648,7 @@ Die Stufen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennung
 | R3 | Welche fachlich anerkannten und tatsächlich verfügbaren Alternativen bestehen? | Zuständige Fachbehörden | R/M | Nur fachlich belegt wiedergeben; Absatz „Nutzbarkeit und Alternativen“. |
 | R4 | Welche Einrichtungen oder Patientengruppen können ihren Bedarf nicht decken? | Lagemeldungen (A.3); Gesundheitsbehörden | R; D2 | Bedarfsdeckung nach A.9.1. |
 | R5 | Welche Bestände, Verteilung und Nachlieferung sind belastbar bestätigt? | Betreibermeldungen (A.3) (Hersteller, Großhandel, Apotheken einschließlich Krankenhausapotheken, Blutspendedienste) | M; D5 | Ankündigung ≠ Lieferung; Bestellbarkeit ist keine Lieferzusage. |
-| R6 | Welche Maßnahmen betreffen einen drohenden, welche einen bestehenden Engpass und welche Wiederherstellung ist fachlich prognostiziert? | BfArM bzw. PEI (Maßnahmen nach § 52b Abs. 3d AMG); zuständige Behörden (Gestattungen nach § 79 Abs. 5 AMG) | M; D5 | Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung. |
+| R6 | Welche Maßnahmen betreffen einen drohenden, welche einen bestehenden Engpass und welche Wiederherstellung ist fachlich prognostiziert? | BfArM bzw. PEI (Maßnahmen nach § 52b Abs. 3d AMG); zuständige Behörden (Gestattungen nach § 79 Abs. 5 AMG) | M; D5 | Prognosegeber und Stand nennen; Maßnahme mit Fundstelle, Produkt, Geltung und Befristung. Gemeldetes Engpassende mit früheren Angaben vergleichen: Eine Verschiebung gehört in „Risiken & Auswirkungen“ und `Neubewertung bei:`, sie ist keine Versorgungsdynamik (D8). |
 | R7 | Welche staatlichen oder institutionellen Reserven bestehen für das Produkt, und sind Abruf, Zuteilung und Auslieferung belegt? | Zuständige Bundes- und Landesbehörden; Einrichtungsträger (B) | M; D4/D5 | Vorhanden ≠ abgerufen ≠ zugeteilt ≠ eingetroffen. Dieselbe Reserve nicht in mehreren Lagen als frei führen (A.7.4). Bestandsangaben nur im veröffentlichten oder freigegebenen Umfang. |
 
 **Nutzbarkeit und Alternativen:** Vorhanden, verfügbar, fachlich geeignet und rechtlich nutzbar unterscheiden. Bestände können gesperrt, zurückgerufen, abgelaufen, nicht freigegeben, örtlich unerreichbar oder mangels Zubehör oder Qualifikation nicht einsetzbar sein. Technische und therapeutische Alternativen nur nach zuständiger fachlicher Bewertung beschreiben: Eignung für den konkreten Bedarf, ausreichende Menge, rechtzeitige Bereitstellung, zusätzlicher Personal-, Schulungs- und Logistikaufwand. Eine Alternative kann einen anderen Engpass belasten; Mehrbedarf und Verlagerung in andere Regionen oder Produkte berücksichtigen. Keine eigene Freigabe von Ersatzprodukten, Verlängerung der Haltbarkeit oder Wiederverwendung durch die Redaktion.
@@ -2674,7 +2676,7 @@ Die Stufen dieser Tabelle sind keine Ereignisarten, Radarstufen oder SOP-Kennung
 - **D2:** Nach Kodierleitfaden belegte unmittelbar beeinträchtigte Personen, etwa durch tatsächliche Unterbrechung notwendiger Versorgung; eine Produktmeldung oder eine rechnerische Zahl potenzieller Nutzer genügt nicht. Einrichtungen, Produkte und Personen nicht addieren; die D2-Nullregel gilt unverändert.
 - **D3:** Bewertete Funktion benennen, etwa lokale Versorgung, Distribution, Fachaufsicht oder übergreifende Koordinierung; eine Meldung von BfArM oder PEI belegt nicht automatisch Bundessteuerung der konkreten Versorgung.
 - **D4:** Tatsächlich eingesetzte ereignisbezogene externe Unterstützung; reguläre internationale Lieferungen und ausländischer Herstellungsort zählen nicht.
-- **D5:** Restdauer nach belastbarer Prognose bis zum ausdrücklich benannten Versorgungsziel; Lieferfähigkeit beim Hersteller allein belegt keine wieder gesicherte örtliche Versorgung.
+- **D5:** Restdauer nach belastbarer Prognose bis zum ausdrücklich benannten Versorgungsziel. Eine Herstellerangabe trägt D5 nur mit dem benannten Zielzustand „Lieferfähigkeit des Herstellers“; eine wieder gesicherte örtliche Versorgung belegt sie nicht.
 - **D6:** Konkrete Kopplung an Behandlung, Pflege, Rettungsdienst oder eine andere kritische Leistung belegen; Produktzahl oder formale Engpassfeststellung sind keine Stufen.
 - **D7:** Informationslage der befassten Stellen nach Kodierleitfaden, etwa fehlende oder widersprüchliche Angaben zu nutzbarem Bestand, Reichweite oder Liefertermin; eine fehlende Veröffentlichung ist für sich kein Informationsdefizit (Kodierleitfaden D7).
 - **D8:** Beobachtete Änderung der Versorgungslage im Bezugszeitraum; Datenbankbereinigung, neue Meldungen oder geänderte Erfassung allein sind keine Versorgungsdynamik (Kodierleitfaden D8).
