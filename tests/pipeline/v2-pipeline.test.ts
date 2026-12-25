@@ -15,8 +15,9 @@ import type { Befund, Meldung, Profil } from "../../src/kern/typen";
 import { uuidV7 } from "../../src/kern/uuid";
 import { pruefeGegenSchema } from "../../src/kern/validierung";
 import { APP_FELDER_V2, ausgabeSchemaKi, istV2Profil } from "../../src/pipeline/ausgabeschema";
+import { pfadImEntwurf, type Entwurfsorte } from "../../src/pipeline/entwurfspfade";
 import { BAUSTEIN_REGEL_V2, profilGrundlagen, steuerungsBlock, v2Ausgaberegeln } from "../../src/pipeline/kontext";
-import { fristen, kurzfassungTreue, meldungFuerKurzfassung } from "../../src/pipeline/kurzfassung";
+import { fristen, fristenText, fruehesteFrist, kurzfassungTreue, meldungFuerKurzfassung } from "../../src/pipeline/kurzfassung";
 import { dateiLesen, type Material } from "../../src/pipeline/material";
 import {
   bausteineImMaterial,
@@ -29,6 +30,7 @@ import {
 import { reparaturSystem, stufe2und3 } from "../../src/pipeline/s2s3";
 import type { Kontext } from "../../src/pipeline/stufen";
 import { meldungsAntwort, skriptAnbieter } from "../support/anbieter";
+import { holeWert } from "../../src/kern/pfad";
 import { profilPflicht, repoPfad, V1_PROFIL } from "../support/dateien";
 import { pipelineKontext } from "../support/pipeline";
 import { v2Profil } from "../support/v2profil";
@@ -367,6 +369,23 @@ describe("UP-2026-W45-04: Kennungen, Bezug und Zeitstrahl nach v2 (Abschnitte 3 
     nachbearbeitenV2(roh, k, "m", a, { zufall: zufall() });
     expect(a.befunde.find((b) => b.code === "QUELLE_ID_VORMELDUNG")?.text).toContain("Q1 der Vormeldung steht jetzt unter Q2");
   });
+
+  it("GK-2026-W51-05: gleiche Adresse mit anderem Veröffentlichungstag ist eine andere Quelle, eine andere Uhrzeit desselben Tags nicht", async () => {
+    const vor = vormeldung();
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    const konflikt = (veroeffentlicht: [vorher: string, jetzt: string]) => {
+      vor.quellen[0].veroeffentlicht = veroeffentlicht[0];
+      const roh = kiAusgabe();
+      roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+      roh.quellen[0].veroeffentlicht = veroeffentlicht[1];
+      const a = aus();
+      nachbearbeitenV2(roh, k, "m", a, { zufall: zufall() });
+      return a.befunde.find((b) => b.code === "QUELLE_ID_VORMELDUNG")?.text;
+    };
+    expect(konflikt(["2026-10-13", "2026-10-14"])).toContain(`${vor.quellen[0].id} bezeichnet jetzt eine andere Quelle`);
+    expect(konflikt(["2026-10-14", "2026-10-14T09:30+02:00"])).toBeUndefined();
+    expect(konflikt(["2026-10-14", "2026-10-14"])).toBeUndefined();
+  });
 });
 
 describe("UP-2026-W45-04: Übernahme aus Kennzahlen-Bausteinen (Modul lead-baustein, Entscheidungen vom 03.11.2026)", () => {
@@ -666,6 +685,29 @@ describe("UP-2026-W45-04: Steuerungsblock und Lauf S2/S3 mit v2", () => {
     expect(s).not.toContain("aufgenommen");
   });
 
+  it("GK-2026-W51-02: Verdichtung nennt für den Bezug nur die Art „verdichtung“ (Kodierleitfaden 8.2)", () => {
+    const s = steuerungsBlock({
+      jetzt: "2026-10-14T13:50",
+      t0: "2026-10-14T14:00",
+      stichtag: "2026-10-14",
+      zone: "Europe/Berlin",
+      vormeldungStand: "",
+      vormeldung: false,
+      verdichtung: true,
+      recherche: "nur-material",
+      websucheMax: 0,
+      abrufMax: 0,
+      v2: { kennungenVormeldung: [], naechsteZ: 1, modulBaustein: false },
+    });
+    const bezug = s.split("\n").find((z) => z.startsWith("- Bezug"))!;
+    expect(bezug).toContain("(art „verdichtung“)");
+    expect(s).not.toContain("zusammenfuehrung");
+    // Soll: die Regel im Kodierleitfaden, die der KI im selben Systemauftrag vorliegt
+    expect(readFileSync(repoPfad("profile/lead-beispiel/kodierleitfaden.md"), "utf-8")).toContain(
+      "`art` `verdichtung` für alle eingehenden Sachverhalte bei der Verdichtung",
+    );
+  });
+
   it("ganzer Lauf: KI-Ausgabe nach dem Ausgabeschema wird schemakonform übergeben; Systemauftrag ohne Bedingungen", async () => {
     const m = await bausteinMaterial(SONNEBERG);
     const anbieter = skriptAnbieter([meldungsAntwort(kiAusgabe())]);
@@ -699,6 +741,68 @@ describe("UP-2026-W45-04: Steuerungsblock und Lauf S2/S3 mit v2", () => {
   });
 });
 
+describe("GK-2026-W51-09: Prüfbericht der Reparatur bezieht sich auf den vorgelegten Entwurf", () => {
+  /** Prüfbericht (Pfad und Text je Zeile) und Entwurf aus der Nachricht an die Reparatur */
+  const zerlege = (nachricht: string) => ({
+    befunde: [...nachricht.split("\n\nEntwurf:")[0]!.matchAll(/^- (\S+): (.*)$/gm)].map((m) => ({ pfad: m[1]!, text: m[2]! })),
+    entwurf: JSON.parse(/```json\n([\s\S]*)\n```/.exec(nachricht)![1]!),
+  });
+
+  it("umgeordneter Zeitstrahl, verworfene Bewertungszeile und wiederhergestellte Zeile: Der Pfad zeigt im Entwurf auf die fehlerhafte Zeile", async () => {
+    const vor = vormeldung();
+    const roh = kiAusgabe();
+    roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+    // Vormeldung Z1 (13.10., 21:00) fehlt und wird wiederhergestellt, die Bewertungszeile entfällt, der Rest wird geordnet
+    roh.sachverhalte[0].zeitstrahl = [
+      { id: "Z2", zeit: "2026-10-14T09:00+02:00", typ: "Ereignis", text: "Neun Uhr.", quellen: ["Q8"] },
+      { id: "Z3", zeit: "2026-10-14T08:30+02:00", typ: "Bewertung", text: "Neubewertung.", quellen: [] },
+      { id: "Z4", zeit: "2026-10-14T08:00+02:00", typ: "Meldung", text: "Acht Uhr, unzulässiger Typ.", quellen: ["Q8"] },
+      { id: "Z5", zeit: "2026-10-14T07:00+02:00", typ: "Ereignis", text: "Sieben Uhr.", quellen: ["Q8"] },
+    ];
+    const gut = kopie(roh);
+    gut.sachverhalte[0].zeitstrahl[2].typ = "Ereignis";
+    const anbieter = skriptAnbieter([meldungsAntwort(roh), meldungsAntwort(gut)]);
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    k.anbieter = anbieter;
+    const r = await stufe2und3(k, k.lauf.bestaetigt!);
+    expect(anbieter.anfragen).toHaveLength(2);
+    const { befunde, entwurf } = zerlege(String(anbieter.anfragen[1]!.nachrichten[0]!.content));
+    expect(entwurf).toEqual(roh);
+    expect(befunde.map((b) => b.pfad)).toEqual(["/sachverhalte/0/zeitstrahl/2/typ"]);
+    expect(holeWert(entwurf, befunde[0]!.pfad)).toBe("Meldung");
+    // auch die Bezeichnung im Text zählt wie der Entwurf (dritte Zeile)
+    expect(befunde[0]!.text).toMatch(/ 3 › /);
+    expect(r.schemaBefunde).toEqual([]);
+  });
+
+  it("Bezug: entfernter Eintrag davor verschiebt den Pfad nicht", async () => {
+    const eingang = kopie(json(BEISPIEL_TH));
+    eingang.absender = { stelle: "Landratsamt Sonneberg", ebene: "Kreis", gebiet: { name: "Landkreis Sonneberg" } };
+    const roh = kiAusgabe();
+    roh.sachverhalte[1].bezug = [{ kennung: "DE-TH-20261014-ZZZZ" }, { kennung: "DE-TH-20261014-P5VN", art: "verdichtung" }];
+    const k = await kontextV2(land, [{ id: "e", art: "meldung", name: "e.json", groesse: 1, hash: "e", meldung: eingang }]);
+    const orte: Entwurfsorte = new Map();
+    const d = nachbearbeitenV2(roh, k, "m", { ...aus(), orte }, { zufall: zufall() });
+    expect(d.sachverhalte[1].bezug).toHaveLength(1);
+    expect(pfadImEntwurf(d, "/sachverhalte/1/bezug/0/art", orte)).toBe("/sachverhalte/1/bezug/1/art");
+  });
+
+  it("Stellen, die die App setzt, gehen nicht an die Reparatur; ohne übrigen Befund entfällt der Aufruf", async () => {
+    const vor = vormeldung();
+    vor.sachverhalte[0].zeitstrahl[0].typ = "Meldung"; // Fehler steht in der Zeile der Vormeldung, die die App wiederherstellt
+    const roh = kiAusgabe();
+    roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+    const anbieter = skriptAnbieter([meldungsAntwort(roh)]);
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    k.anbieter = anbieter;
+    const r = await stufe2und3(k, k.lauf.bestaetigt!);
+    expect(anbieter.anfragen).toHaveLength(1);
+    // der Befund bleibt im Ergebnis sichtbar
+    expect(r.schemaBefunde.map((b) => b.pfad)).toEqual(["/sachverhalte/0/zeitstrahl/0/typ"]);
+    expect(k.lauf.ergebnis?.schemakonform).toBe(false);
+  });
+});
+
 describe("UP-2026-W45-04: Management Summary mit v2-Feldern (Fristen und abweichende Bewertungen)", () => {
   it("Fristen aus handlungsbedarf.fristen; Zeitstrahl und Bausteinherkunft gehen nicht an die KI", () => {
     const d = kopie(json(BEISPIEL_TH));
@@ -715,6 +819,25 @@ describe("UP-2026-W45-04: Management Summary mit v2-Feldern (Fristen und abweich
     expect(k.sachverhalte[0].zeitstrahl).toBeUndefined();
     expect(k.sachverhalte[0].module["lead-baustein"]).toBeUndefined();
     expect(k.sachverhalte[0].module["lead-bevoelkerungsschutz"]).toBeDefined();
+  });
+
+  it("GK-2026-W51-01: Fristen der übergreifenden Lage erscheinen im Fristenblock und in „Handlungsrelevant bis“, wortgleiche einmal", () => {
+    const d = kopie(json(BEISPIEL_TH));
+    const frist = d.sachverhalte.flatMap((sv: any) => sv.handlungsbedarf?.fristen ?? [])[0];
+    for (const sv of d.sachverhalte) if (sv.handlungsbedarf) sv.handlungsbedarf.fristen = [];
+    d.uebergreifende_lage = {
+      handlungsbedarf: { fristen: [{ id: "F1", bis: "2026-10-14T18:00+02:00", aufgabe: "Kräfteanforderung bündeln", adressat: "Land", quellen: [] }] },
+    };
+    // Frist nur in der übergreifenden Lage
+    expect(fristen(d, land)).toEqual([
+      { datum: new Date("2026-10-14T16:00:00Z"), text: "14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)", ueberfaellig: false },
+    ]);
+    expect(fristenText(d, land)).toBe("Handlungsrelevant bis: 14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)");
+    expect(fruehesteFrist(d, land)).toBe("Handlungsrelevant bis: 14.10.2026, 18:00 – Kräfteanforderung bündeln (Land)");
+    // mit einer späteren Frist eines Sachverhalts, die auch übergreifend steht: zeitlich geordnet, ohne Dublette
+    d.sachverhalte[0].handlungsbedarf = { ...d.sachverhalte[0].handlungsbedarf, fristen: [frist] };
+    d.uebergreifende_lage.handlungsbedarf.fristen.push(kopie(frist));
+    expect(fristen(d, land).map((f) => f.datum.toISOString())).toEqual(["2026-10-14T16:00:00.000Z", "2026-10-15T10:00:00.000Z"]);
   });
 
   it("abweichende Bewertung aus dem Feld zählt als vermerkt: „kritisch“ in der Kurzfassung ohne Hinweis", () => {

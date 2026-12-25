@@ -17,6 +17,7 @@ import { STANDARD_ANWEISUNG } from "../profil/standardtexte";
 import { aufwandFuer, modellFuer, type Einstellungen } from "./einstellungen";
 import { zerlegeAntwort } from "./json";
 import { istV2 } from "../kern/referenzen";
+import { UEBERGREIFEND } from "../kern/v2darstellung";
 import { zeitDE } from "../kern/baustein";
 import { MODUL_BAUSTEIN } from "../kern/meldung-v2.js";
 import type { StufenEintrag } from "./lauf";
@@ -193,14 +194,16 @@ export function fristen(d: Meldung, profil: Profil): Frist[] {
 /**
  * Fristen bei LEAD-Meldung-v2 aus `handlungsbedarf.fristen` (seit 0.8.0, UP-2026-W45-04): Termin, Aufgabe, Adressat
  * und Bedingung; ein Kalendertag gilt bis zum Tagesende in der Zeitzone des Profils, wie bei „Handlungsrelevant bis:“.
+ * Seit 0.9.19 (GK-2026-W51-01) auch die Fristen der übergreifenden Lage: Dort stehen Fristen, die für mehrere eigene
+ * Sachverhalte gelten (Arbeitsanweisung Verdichtung, Regel 8). Eine wortgleiche Frist erscheint einmal.
  */
 function fristenV2(d: Meldung, profil: Profil): Frist[] {
   const zone = zoneOder(profil.manifest.variablen?.zeitzone);
   const stand = meldestand(d, profil);
   const gesehen = new Set<string>();
   const out: Frist[] = [];
-  for (const sv of sachverhalte(d, profil.ui))
-    for (const f of Array.isArray(sv?.handlungsbedarf?.fristen) ? sv.handlungsbedarf.fristen : []) {
+  for (const traeger of [...sachverhalte(d, profil.ui), d[UEBERGREIFEND]])
+    for (const f of Array.isArray(traeger?.handlungsbedarf?.fristen) ? traeger.handlungsbedarf.fristen : []) {
       const bis = typeof f?.bis === "string" ? f.bis : "";
       const tag = /^(\d{4})-(\d{2})-(\d{2})$/.exec(bis);
       const datum = tag ? (isoLokalZuZeitpunkt(`${bis}T23:59`, zone)?.datum ?? null) : Number.isNaN(Date.parse(bis)) ? null : new Date(Date.parse(bis));

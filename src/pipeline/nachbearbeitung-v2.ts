@@ -19,12 +19,13 @@ import { FASSUNG, LAENDER, mitVersatz, SCHEMA_ID, stehtVor } from "../kern/meldu
 import { holeWert } from "../kern/pfad";
 import { aufloesen } from "../kern/schema";
 import type { Befund, Meldung, Profil } from "../kern/typen";
-import { istEigeneStelle } from "../kern/ui";
+import { istEigeneStelle, landDesProfils } from "../kern/ui";
 import { kontext, nachName, normSchluessel, type GebietVerzeichnis } from "../kern/gebiete";
 import { GEBIETE_KERN, gebieteVermerk } from "./gebieteDaten";
 import { uuidV7 } from "../kern/uuid";
 import { zoneOder } from "../kern/zeit";
 import { APP_VERSION } from "../kern/version";
+import { orteMerken, type Entwurfsorte } from "./entwurfspfade";
 import { fachSops, sopIdsAufloesen } from "./kontext";
 import { absenderFuer, type Material } from "./material";
 import { kodierleitfadenKennung, radarUmhaengen, sopAngabeVergleichen } from "./nachbearbeitung";
@@ -82,7 +83,7 @@ export function absenderV2(material: Material[], p: Profil): Record<string, any>
   const { eigene } = meldungenImMaterial(material, p);
   const vor = eigene[eigene.length - 1];
   if (a.herkunft === "vormeldung" && istObjekt(vor?.absender)) return structuredClone(vor.absender);
-  const name = a.land || variable(p, r.land, "land", "kreis");
+  const name = a.land || landDesProfils(p);
   const ebenen: unknown = aufloesen(p.schema?.properties?.absender, p.schema)?.properties?.ebene?.enum;
   const passt = (e: string) => !!e && (!Array.isArray(ebenen) || ebenen.includes(e));
   const ebene = [variable(p, "absender.ebene"), p.manifest.ebene || "", name === "Bund" ? "Bund" : "Land"].find(passt) || "";
@@ -126,6 +127,8 @@ export interface V2Ausgabe {
   sopHinweise: string[];
   umhaengungen: string[];
   befunde: Befund[];
+  /** Ort der Objekte im Entwurf, für den Prüfbericht der Reparatur (seit 0.9.19, GK-2026-W51-09) */
+  orte?: Entwurfsorte;
 }
 
 export interface V2Optionen {
@@ -205,6 +208,7 @@ export function nachbearbeitenV2(roh: unknown, k: Kontext, modell: string, aus: 
   const zone = zoneOder(p.manifest.variablen?.zeitzone);
   const jetzt = k.jetzt?.() ?? new Date();
   const ki = structuredClone(roh) as Meldung;
+  if (aus.orte) orteMerken(ki, aus.orte);
   const { eigene, fremde } = meldungenImMaterial(k.material, p);
   const vor = eigene[eigene.length - 1];
 
@@ -303,7 +307,7 @@ export function nachbearbeitenV2(roh: unknown, k: Kontext, modell: string, aus: 
   };
 
   // 3. Kennungen, Bezug, Zeitstrahl
-  kennungenUndZeitstrahlV2(d, p, { vor, eigene, fremde, jetzt, zone, zufall: opt.zufall }, aus.befunde);
+  kennungenUndZeitstrahlV2(d, p, { vor, eigene, fremde, jetzt, zone, zufall: opt.zufall, orte: aus.orte }, aus.befunde);
 
   // 4. Kennzahlen-Bausteine
   const bausteine = bausteineImMaterial(k.material);
@@ -329,6 +333,7 @@ interface KennungsUmgebung {
   jetzt: Date;
   zone: string;
   zufall?: () => number;
+  orte?: Entwurfsorte;
 }
 
 const svListe = (m: Meldung | undefined): any[] => (m && Array.isArray(m.sachverhalte) ? m.sachverhalte.filter(istObjekt) : []);
@@ -353,9 +358,13 @@ const zeilenInhalt = (z: any) =>
   ]);
 const zeilenNr = (id: unknown) => Number(/^Z(\d+)$/.exec(String(id ?? ""))?.[1] ?? 0);
 
-/** Quellenidentität: Herausgeber, Titel und Fundstelle (ohne ID, Kategorie, Zugriff, Datenstand, Zugang) */
+/**
+ * Quellenidentität: Herausgeber, Datum (`veroeffentlicht`), Titel und Fundstelle (ohne ID, Kategorie, Zugriff, Datenstand,
+ * Zugang; Kodierleitfaden 8.3, Regel 8). Das Datum zählt als Kalendertag, eine nachgetragene Uhrzeit ändert die Quelle
+ * nicht (seit 0.9.19, GK-2026-W51-05, Entscheidung des Herausgebers vom 25.12.2026).
+ */
 const quellIdentitaet = (q: any) =>
-  [q?.herausgeber, q?.titel, q?.url]
+  [q?.herausgeber, String(q?.veroeffentlicht ?? "").slice(0, 10), q?.titel, q?.url]
     .map((x) =>
       String(x ?? "")
         .replace(/\s+/g, " ")
@@ -447,7 +456,10 @@ export function kennungenUndZeitstrahlV2(d: Meldung, p: Profil, u: KennungsUmgeb
         continue;
       }
       const mid = quelleDer.get(kennung);
-      out.push({ kennung, ...(mid ? { meldung_id: mid } : {}), ...(typeof o.art === "string" && arten.has(o.art) ? { art: o.art } : {}) });
+      const eintrag = { kennung, ...(mid ? { meldung_id: mid } : {}), ...(typeof o.art === "string" && arten.has(o.art) ? { art: o.art } : {}) };
+      const ort = u.orte?.get(o);
+      if (ort) u.orte?.set(eintrag, ort);
+      out.push(eintrag);
     }
     if (out.length) sv.bezug = out;
     else delete sv.bezug;
@@ -569,9 +581,12 @@ export function kennungenUndZeitstrahlV2(d: Meldung, p: Profil, u: KennungsUmgeb
       }
       if (!teile.length) continue;
       const z = { id: `Z${naechste++}`, zeit: t0, typ: "Bewertung", text: teile.join("; "), quellen: [], erstmals_gemeldet: t0 };
+      u.orte?.set(z, null);
       neueZeilen.get(sv)!.push(z);
       bewertung.push(`${z.id} ${z.text}`);
     }
+  // Zeilen der Vormeldung und Bewertungszeilen der App stehen so nicht im Entwurf
+  for (const z of ausVormeldung) u.orte?.set(z, null);
   // Reihenfolge: chronologisch, sonst wie gegeben
   for (const [sv, liste] of neueZeilen) {
     const sortiert = liste

@@ -22,15 +22,16 @@ import {
   type VerbandVerzeichnis,
 } from "../kern/gebiete";
 import { LAENDER } from "../kern/meldung-v2.js";
+import { landDesProfils } from "../kern/ui";
 import { GEBIETE_KERN, gebieteVermerk, gebieteVoll, verbaendeVoll } from "../pipeline/gebieteDaten";
 import type { Profil } from "../kern/typen";
 
 /** Ab so vielen Zeichen sucht die App auch in den Gemeinden (der Teil wird dann einmal geladen) */
 const GEMEINDEN_AB = 3;
 
-/** Gebiet, dessen Einträge zuerst kommen: das Land des Profils (Variable „land“), etwa „16“ für Thüringen */
+/** Gebiet, dessen Einträge zuerst kommen: das Land des Profils wie in der KI-Nachbearbeitung, etwa „16“ für Thüringen */
 export function vorrangDesProfils(profil: Profil): string | undefined {
-  const s = LAENDER[profil.manifest.variablen?.land ?? ""];
+  const s = LAENDER[landDesProfils(profil)];
   return s && /^\d{2}$/.test(s) ? s : undefined;
 }
 

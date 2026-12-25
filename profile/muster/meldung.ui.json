@@ -223,7 +223,7 @@
     "sachverhalte[].kennung": {
       "label": "Kennung",
       "widget": "kennung",
-      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, vier Zeichen). Bei der Fortschreibung bleibt sie unverändert; der Zeitstrahl ordnet seine Zeilen über sie zu."
+      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, sechs Zufallszeichen; bestehende vierstellige bleiben gültig). Bei der Fortschreibung bleibt sie unverändert."
     },
     "sachverhalte[].bezug": {
       "label": "Bezug",
@@ -283,7 +283,7 @@
     "sachverhalte[].analyse.abhaengigkeiten_interdependenzen": {
       "label": "Abhängigkeiten & Interdependenzen",
       "widget": "text_lang",
-      "hinweis": "Worauf wirkt das Ereignis weiter, und was hält die Folgen derzeit auf? Nur belegte Kopplungen: Welche Funktion wirkt über welche Abhängigkeit auf welchen Bereich, und welcher Puffer (Notstrom, Vorräte, Ausweichweg) trägt wie lange? Mögliche Folgeschritte ausdrücklich als „möglich“ kennzeichnen. Die belegten Kopplungen begründen D6 im Lagenradar."
+      "hinweis": "Worauf wirkt das Ereignis weiter, und was hält die Folgen derzeit auf? Nur belegte Kopplungen: Welche Funktion wirkt über welche Abhängigkeit auf welchen Bereich, und welcher Puffer (Notstrom, Vorräte, Ausweichweg) trägt wie lange? Mögliche Folgeschritte ausdrücklich als „möglich“ kennzeichnen."
     },
     "sachverhalte[].bewertung": {
       "label": "Bewertung"
@@ -298,7 +298,7 @@
       "label": "Referenzraum",
       "pflicht": true,
       "widget": "gebietsname",
-      "hinweis": "Für welchen Raum gelten Beurteilung, Tendenz und Lagenradar?"
+      "hinweis": "Für welchen Raum gelten Beurteilung, Tendenz und Lageprofil?"
     },
     "sachverhalte[].bewertung.beurteilung": {
       "label": "Beurteilung"
@@ -332,7 +332,7 @@
     "sachverhalte[].bewertung.erlaeuterung": {
       "label": "Einordnung des Radarbilds",
       "widget": "text_lang",
-      "hinweis": "Warum passt das Lagenradar nicht ohne Weiteres zur Beurteilung, und warum bleiben Achsen offen? Leer lassen, wenn es nichts einzuordnen gibt."
+      "hinweis": "Warum passt das Lageprofil nicht ohne Weiteres zur Beurteilung, und warum bleiben Achsen offen? Leer lassen, wenn es nichts einzuordnen gibt."
     },
     "sachverhalte[].bewertung.aenderung_zur_vormeldung": {
       "label": "Änderung zur Vormeldung",
@@ -403,7 +403,7 @@
     },
     "sachverhalte[].handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",
@@ -431,7 +431,7 @@
     },
     "sachverhalte[].zeitstrahl[].zeit": {
       "label": "Zeit",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].zeitstrahl[].text": {
       "label": "Text"
@@ -803,7 +803,7 @@
     "uebergreifende_lage.kernaussage": {
       "label": "Übergreifende Kernaussage",
       "widget": "text_lang",
-      "hinweis": "Was bedeuten die Sachverhalte zusammen für den Bevölkerungsschutz, was hat sich verändert, und welche Prüf- oder Abstimmungsfrage folgt daraus? Belege als [Qn]."
+      "hinweis": "Was bedeuten die Sachverhalte zusammen für [Aufgabenbereich der Organisation], was hat sich verändert, und welche Prüf- oder Abstimmungsfrage folgt daraus? Belege als [Qn]."
     },
     "uebergreifende_lage.sachverhalte": {
       "label": "Betroffene Sachverhalte",
@@ -850,7 +850,7 @@
     },
     "uebergreifende_lage.handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "uebergreifende_lage.handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",

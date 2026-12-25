@@ -224,7 +224,7 @@
     "sachverhalte[].kennung": {
       "label": "Kennung",
       "widget": "kennung",
-      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, vier Zeichen). Bei der Fortschreibung bleibt sie unverändert; der Zeitstrahl ordnet seine Zeilen über sie zu."
+      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, sechs Zufallszeichen; bestehende vierstellige bleiben gültig). Bei der Fortschreibung bleibt sie unverändert."
     },
     "sachverhalte[].bezug": {
       "label": "Bezug",
@@ -404,7 +404,7 @@
     },
     "sachverhalte[].handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",
@@ -432,7 +432,7 @@
     },
     "sachverhalte[].zeitstrahl[].zeit": {
       "label": "Zeit",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].zeitstrahl[].text": {
       "label": "Text"
@@ -852,7 +852,7 @@
     },
     "uebergreifende_lage.handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "uebergreifende_lage.handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",

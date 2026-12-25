@@ -2,7 +2,7 @@
 
 Meldungsformat `LEAD-Meldung-v2`, Formatfassung 2.0, **Entwurf zur fachlichen Abnahme** vom 01.11.2026. Beschreibung, Grundsätze, Migration und Abwägung: [docs/LEAD-MELDUNG-V2.md](../../docs/LEAD-MELDUNG-V2.md).
 
-Die mitgelieferten Profile arbeiten bis zur Umstellung weiter mit `LEAD-Meldung-v1`. Die App liest v2 seit 0.7.0 (Migration, Referenzprüfung), erfasst und gibt v2 seit 0.7.3 aus (Maske, PDF, Kopiervorlage), erzeugt v2 in der KI-Pipeline seit 0.8.0 und wertet v2-Felder im Redaktionscheck seit 0.8.3 aus.
+Seit App 0.9.0 arbeiten Beispiel-, Landesprofil und Vorlage nach `LEAD-Meldung-v2`; Meldungen nach v1 überführt die App beim Einlesen. Die App liest v2 seit 0.7.0 (Migration, Referenzprüfung), erfasst und gibt v2 seit 0.7.3 aus (Maske, PDF, Kopiervorlage), erzeugt v2 in der KI-Pipeline seit 0.8.0 und wertet v2-Felder im Redaktionscheck seit 0.8.3 aus.
 
 | Datei | Inhalt |
 |---|---|
@@ -25,7 +25,7 @@ Die Schemata in `beispiel/`, `beispiel-land/` und `eingang/` werden erzeugt, nic
 npm run meldung:v2 -- schema formate/lead-meldung-v2/zusammenstellungen/lead-beispiel.json formate/lead-meldung-v2/beispiel/meldung.schema.json
 
 # v1-Meldungen überführen (LEAD-Meldung-v1 und LEAD-Meldung-Land-v1); Hinweise stehen in entstehung.migration.hinweise
-npm run meldung:v2 -- migriere profile/lead-beispiel/beispiele/orkantief-ilka/*.json --ziel privat/v2 --zeitzone Europe/Berlin
+npm run meldung:v2 -- migriere tests/fixtures/lead-beispiel-v1/beispiele/orkantief-ilka/*.json --ziel privat/v2 --zeitzone Europe/Berlin
 
 # v2-Meldungen prüfen: Schema (Prüfebene 1) und Verweise und Konsistenz (Prüfebene 2)
 npm run meldung:v2 -- pruefe privat/v2/*.json --schema formate/lead-meldung-v2/beispiel/meldung.schema.json

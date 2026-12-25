@@ -1,7 +1,7 @@
 // Nachzug der Dokumentation (Dokumentationsprüfung KW 49, DK-2026-W49-03 bis -06): Ist-Aussagen in docs/ gegen den
 // Bestand. Soll unabhängig vom Code: die Befunde DK-2026-W49-03 bis -06 mit der Freigabe des Herausgebers vom 01.12.2026
 // (Dokumentation folgt dem Verhalten); verglichen wird mit Profilen, Datenhüllen, Bausteinformaten und Einstellungsbereichen.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { repoPfad } from "../support/dateien";
 import { HUELLEN } from "../../src/pipeline/material";
@@ -79,5 +79,37 @@ describe("Nachzug der Dokumentation (DK-2026-W49)", () => {
       }
     }
     expect(new Set(gefunden)).toEqual(ausnahmen);
+  });
+});
+
+describe("Nachzug der READMEs auf LEAD-Meldung-v2 (GK-2026-W51)", () => {
+  const lies = (...pfad: string[]) => readFileSync(repoPfad(...pfad), "utf-8");
+
+  it("GK-2026-W51-06: README und Profil-READMEs nennen die Schemakennung des Profils, v1 nur als früheren Stand", () => {
+    const v2 = profile.filter((p) => p.manifest.meldung.schema_id === "LEAD-Meldung-v2");
+    expect(v2.map((p) => p.ordner)).toContain("lead-thueringen");
+    const quellen: [string, string][] = v2
+      .filter((p) => existsSync(repoPfad("profile", p.ordner, "README.md")))
+      .map((p) => [`profile/${p.ordner}/README.md`, lies("profile", p.ordner, "README.md")]);
+    for (const p of v2) {
+      const zeile = lies("README.md")
+        .split("\n")
+        .find((z) => z.startsWith(`- **\`profile/${p.ordner}\``));
+      expect(zeile, p.ordner).toBeTruthy();
+      quellen.push([`README.md, ${p.ordner}`, zeile!]);
+    }
+    for (const [name, text] of quellen)
+      for (const m of text.matchAll(/LEAD-Meldung(?:-Land)?-v1/g)) expect(text.slice(Math.max(0, m.index - 40), m.index), name).toMatch(/\bbis\b/);
+    expect(lies("profile", "lead-thueringen", "README.md")).toContain("Schema `LEAD-Meldung-v2`");
+  });
+
+  it("GK-2026-W51-07: Das Migrationsbeispiel im README des Formats nennt vorhandene Meldungen nach v1", () => {
+    const readme = lies("formate", "lead-meldung-v2", "README.md");
+    const ordner = /-- migriere (\S+)\/\*\.json/.exec(readme)?.[1];
+    expect(ordner).toBeTruthy();
+    const dateien = readdirSync(repoPfad(ordner!)).filter((d) => d.endsWith(".json"));
+    expect(dateien.length).toBeGreaterThan(0);
+    for (const d of dateien) expect(["LEAD-Meldung-v1", "LEAD-Meldung-Land-v1"], d).toContain(JSON.parse(lies(ordner!, d)).schema);
+    expect(readme).not.toContain("bis zur Umstellung");
   });
 });

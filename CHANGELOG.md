@@ -142,6 +142,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.16 | letzter Commit des Pull Requests „Prüfschritt nach KI-Erfassung: Entstehung nach LEAD-Meldung-v2 darstellen; 0.9.16“ |
 | 0.9.17 | letzter Commit des Pull Requests „KI-Vermerk mit Stand der Freigabe in allen Ausgaben, auch beim Kopieren; 0.9.17“ |
 | 0.9.18 | letzter Commit des Pull Requests „Freigegebene Meldung ändern: neue Fassung als Berichtigung oder Fortschreibung; 0.9.18“ |
+| 0.9.19 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 52: Fristen der übergreifenden Lage, Reparaturpfade, Quellenidentität, Gebietssuche; 0.9.19“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -188,6 +189,30 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.19] – 25.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_offen_2026-W52.json` (Sammellauf offener Befunde KW 52/2026, Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: zehn Befunde der Gesamtkonsistenzprüfung KW 51 (GK-2026-W51-01 bis -10; -01 und -05 Variante A, -08 Variante A, -09 Variante B mit Umrechnung der Pfade). Formate und gespeicherte Meldungen bleiben unverändert.
+
+### Behoben
+
+- **Management Summary ohne Fristen der übergreifenden Lage:** Fristen, die für mehrere Sachverhalte gelten, stehen nach der Arbeitsanweisung Verdichtung nur dort und fehlten im Fristenblock und in „Handlungsrelevant bis“. Eine wortgleiche Frist erscheint einmal (GK-2026-W51-01).
+- **Verdichtung, Art des Bezugs:** Der Steuerungsblock erlaubte neben „verdichtung“ auch „zusammenfuehrung“, entgegen Kodierleitfaden 8.2 (GK-2026-W51-02).
+- **Quellen-IDs bei der Fortschreibung:** Eine Quelle mit gleicher Adresse, aber anderem Veröffentlichungstag gilt nach LEAD-Meldung-v2 nicht mehr als dieselbe; die App weist auf den Konflikt hin wie bei v1 (Kodierleitfaden 8.3, Regel 8; GK-2026-W51-05).
+- **Reparatur (S3) nach LEAD-Meldung-v2:** Der Prüfbericht nennt die Pfade im vorgelegten Entwurf der KI. Bisher zeigten sie auf die nachbearbeitete Meldung und bei umgeordnetem Zeitstrahl auf eine andere Zeile. Befunde an Stellen, die allein die App setzt, gehen nicht mehr an die KI; ohne übrigen Befund entfällt der Aufruf. Das Ergebnis zeigt weiterhin alle Schemabefunde (`src/pipeline/entwurfspfade.ts`; GK-2026-W51-09).
+- **Gebietssuche im Landesprofil:** Die Maske zeigt das Land des Profils zuerst, auch wenn es unter der Rolle `land` oder unter `kreis` steht; Maske und KI-Nachbearbeitung nutzen dieselbe Regel (`landDesProfils` in `src/kern/ui.ts`; GK-2026-W51-08).
+
+### Profile
+
+- Beispiel- und Landesprofil 2.12.1, Vorlage 1.5.1, SOP-Sammelmappe 3.31.1 (nur Gültigkeitsstand): Hinweis zur Kennung mit sechs Zufallszeichen (GK-2026-W51-03), „leer = unbekannt“ nicht mehr an Pflichtzeiten (GK-2026-W51-04), Vorlage ohne Verweise auf das Lagenradar (GK-2026-W51-10); gleichlautend in `formate/lead-meldung-v2/beispiel/meldung.ui.json`, soweit betroffen.
+
+### Dokumentation
+
+- README und README des Landesprofils auf LEAD-Meldung-v2 und den Zeitstrahl je Sachverhalt (GK-2026-W51-06); `formate/lead-meldung-v2/README.md` mit Stand seit App 0.9.0 und lauffähigem Migrationsbeispiel (GK-2026-W51-07); Spezifikation 0.9.19, [docs/PROFILFORMAT.md](docs/PROFILFORMAT.md) 1.41, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md), Befundregister.
+
+### Tests
+
+- 18 neu, siehe [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md), Abschnitt „Sammellauf offener Befunde KW 52“.
 
 ## [0.9.18] – 23.12.2026
 

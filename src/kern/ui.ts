@@ -1,7 +1,7 @@
 // Zugriff auf die Darstellungsdatei: Feldeinstellungen, Bezeichnungen, Radare.
 
 import { generischerPfad, holeWert, passtMuster, teilePfad, type Segment } from "./pfad";
-import type { FeldUi, LagebildVerweis, NurWenn, RadarDef, UiKonfig } from "./typen";
+import type { FeldUi, LagebildVerweis, NurWenn, Profil, RadarDef, UiKonfig } from "./typen";
 
 export function feldUi(ui: UiKonfig, generisch: string): FeldUi {
   const direkt = ui.felder[generisch];
@@ -10,6 +10,16 @@ export function feldUi(ui: UiKonfig, generisch: string): FeldUi {
     if (passtMuster(generisch, muster)) return wert;
   }
   return {};
+}
+
+/**
+ * Land der meldenden Stelle aus den Profilvariablen: zuerst der Pfad der Rolle „land“ (v2), dann `land` und `kreis` (v1).
+ * Eine Regel für KI-Nachbearbeitung (Absender, Gebietsschlüssel) und Gebietssuche der Maske (GK-2026-W51-08).
+ */
+export function landDesProfils(p: Pick<Profil, "manifest" | "ui">): string {
+  const v = p.manifest.variablen ?? {};
+  for (const name of [p.ui.rollen.land, "land", "kreis"]) if (name && v[name]) return v[name];
+  return "";
 }
 
 export function radarFuer(ui: UiKonfig, f: FeldUi): RadarDef | undefined {
