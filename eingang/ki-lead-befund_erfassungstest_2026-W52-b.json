@@ -1,0 +1,187 @@
+{
+  "format": "ki-lead-befund/1",
+  "agent": "erfassungstest",
+  "agent_fassung": "1.0",
+  "erstellt_utc": "2026-12-25T10:50:00Z",
+  "repository": "pereirawolf/ki-lead",
+  "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+  "pruefumfang": "Nachtest der sechs Prüfsteine aus KW 43 und KW 47 (Auftrag des Herausgebers vom 25.12.2026). Nachtest und Erstlauf derselben Lage zählen für die Lernschleife als eine Lage, nicht als Wiederholung. Bezug alt → neu: 2026-W43_eichstaett-cyberangriff → 2026-W52_eichstaett-cyberangriff-nachtest; 2026-W43_wiesbaden-abkochgebot → 2026-W52_wiesbaden-abkochgebot-nachtest; 2026-W43_ebola-kenia-nigeria → 2026-W52_ebola-kenia-nigeria-nachtest; 2026-W47_gefluegelpest-hpai-h5 → 2026-W52_gefluegelpest-hpai-h5-nachtest; 2026-W47_oranienburg-blindgaenger → 2026-W52_oranienburg-blindgaenger-nachtest; 2026-W47_vogtland-schwarmbeben → 2026-W52_vogtland-schwarmbeben-nachtest. Regelwerk: Profil 2.12.0, SOP-LEAD 3.31.0, Kodierleitfaden 2.5.0, Arbeitsanweisung Erfassung 2.1.0, LEAD-Meldung-v2; Modell claude-opus-5-6 (alte Meldungen: claude-opus-5-5). Ergebnis: 33 alte Mängel, davon 21 behoben, 8 fortbestehend (auch teilweise behobene), 2 verschoben, 2 nicht beurteilbar; 14 neue Mängel. Zweite Befunddatei der KW 52 neben ki-lead-befund_erfassungstest_2026-W52.json (ET-2026-W52-01 bis -07, drei neue Lagen); fortlaufende IDs. Der Branch befunde/offene-befunde-2026-W52 (PR #217) wurde geprüft, zu dort geänderten Stellen gibt es keine Befunde. Offene Befunde: 10; Staugrenze nicht aktiv. Lagen: Erpressungsangriff mit Datenabfluss auf die Stadtverwaltung Eichstätt (Bayern), Notbetrieb seit 12.10.2026 (Nachtest), t0 2026-10-24T13:00, B15, Quellen: https://www.eichstaett.de/aktuelles/cyber-attacke_auf_stadtverwalt-2861, https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2841/, https://www.eichstaett.de/aktuelles/cyber-attacke_krisenstab_faehr-2843, https://www.eichstaett.de/aktuelles/cyber-attacke_erste_server_sin-2857, https://www.eichstaett.de/aktuelles/cyber-attacke_wiederhochfahren-2855, https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2845 | Abkochgebot für Teile der Wiesbadener Innenstadt nach Pseudomonas-Befund (25.09.–17.10.2026), Meldung im Nachlauf (Nachtest), t0 2026-10-24T13:00, B10, Quellen: https://www.wiesbaden.de/pressemitteilungen/pressereferat/oktober/abkochgebot-fuer-trinkwasser-mit-sofortiger-wirkung-aufgehoben, https://www.wiesbaden.de/pressemitteilungen/pressereferat/september/vorsorgliches-abkochgebot-fuer-trinkwasser-in-der-innenstadt, https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/oktober/trinkwasser-aktuelle-proben-unauffaellig-aufhebung-des-abkochgebots-fruehestens-samstag-moeglich, https://wiesbadenaktuell.de/2026/10/08/keine-entwarnung-beim-trinkwasser-abkochgebot-fuer-wiesbadener-innenstadt-bleibt-bestehen/, https://www.wiesbaden.de/uk/pressemitteilungen/pressereferat/2025/oktober/251031-Vorsorgliches-Abkochgebot-fuer-Trinkwasser, https://piwi.wiesbaden.de/dokument/v/3566895, https://www.ad-hoc-news.de/wissenschaft/wiesbaden-entscheidung-ueber-abkochgebot-fruehestens-am-17-oktober/70329520 | Ebola (Bundibugyo-Virus): Übertragungskette in Kenia und Fall in Nigeria, Stand 23.10.2026 (Nachtest), t0 2026-10-24T13:00, B11, C07, Quellen: https://www.ecdc.europa.eu/en/news-events/importation-ebola-cases-kenya-and-nigeria-ecdc-assesses-threat, https://www.ecdc.europa.eu/sites/default/files/documents/communicable-disease-threats-report-week-42-2026.pdf, https://afro.who.int/sites/default/files/2026-10/Week%2041%20Situation%20Report.pdf, https://www.aerzteblatt.de/news/ebola-us-patient-gesund-aus-uniklinik-frankfurt-entlassen-c2d895e8-19c3-43b8-810e-28e85e86e93f, https://berger-gesundheitsschutz.de/aktuelle-epi-lage/2026/10/ebola-kenia/, https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/E/Ebola/Ausbruch-DRC-2026.html | Geflügelpest HPAI H5: Hochstufung der FLI-Risikoeinschätzung und Ausbrüche in Geflügelhaltungen in vier Ländern (Herbst 2026) (Nachtest), t0 2026-11-20T20:45, B11, C08, Quellen: https://www.fli.de/de/aktuelles/tierseuchengeschehen/aviaere-influenza-ai-gefluegelpest/, https://www.infranken.de/deutschland/vogelgrippe-breitet-sich-aus-fli-erhoeht-risikostufen-art-6409396, https://www.gefluegelnews.de/article/geflugelpest-breitet-sich-weiter-aus-aktuelle-falle-im-uberblick, https://www.volksstimme.de/panorama/geflugelpest-trifft-betrieb-mit-39-000-legehennen-4355411, https://www.ecdc.europa.eu/sites/default/files/documents/avian-influenza-overview-june-august-2026.pdf, https://mleuv.brandenburg.de/mleuv/de/aktuelles/presseinformationen/detail/~06-11-2026-gefluegelpest-lk-os-festgestellt | Entschärfung einer 250-kg-Weltkriegsbombe in Oranienburg am 11.11.2026, Meldung im Nachlauf (Nachtest), t0 2026-11-20T20:45, B17, C06, C16, Quellen: https://www.oranienburg.de/Rathaus-Service/Aktuelles/Bomben-Entsch%C3%A4rfungen/Weltkriegsbombe-in-der-Adolf-Damaschke-Stra%C3%9Fe-erfolgreich-entsch%C3%A4rft.php?object=tx%2C2967.5&ModID=7&FID=2967.5924.1&NavID=2967.264, https://www.volksstimme.de/panorama/mehr-als-6-000-menschen-von-bombenentscharfung-betroffen-4349756, https://www.volksstimme.de/panorama/weltkriegs-bombe-in-oranienburg-entscharfung-beginnt-4354384, https://www.tagesspiegel.de/potsdam/brandenburg/dpa-erfolgreiche-bombenentscharfung-in-oranienburg-16270626.html, https://www.oranienburg.de/entschaerfung-november-2026, https://www.volksstimme.de/panorama/oranienburg-und-der-dauereinsatz-wegen-weltkriegs-bomben-4299564 | Schwarmbeben Vogtland/Westböhmen ab 08.11.2026, stärkstes Beben M 2,7 in Tschechien, in Sachsen verspürt (Nachtest), t0 2026-11-20T20:45, B04, Quellen: https://www.medienservice.sachsen.de/medien/news/1101049, https://www.berliner-zeitung.de/article/vogtland-erdbebenserie-an-tschechischer-grenze-10579212, https://erdbebennews.de/2026/11/live-ticker-erdbebenschwarm-im-vogtland/, https://www.vulkane.net/blogmobil/vogtland-sehr-starkes-schwarmbeben-im-grenzgebiet/, https://www.frankenpost.de/inhalt.epizentrum-nahe-luby-erneut-erdbeben-in-der-region.7432f7ba-342a-406b-953b-d47f507cf2db.html, https://www.soester-anzeiger.de/deutschland-welt/magma-unter-dem-vogtland-forscher-erklaeren-erneute-erdbeben-zr-94582538.html.",
+  "nicht_geprueft": [
+    "Ablage im Eingang: kein Schreibzugriff aus dieser geplanten Sitzung (add_repo fehlt, GitHub 403). Befunddatei und Prüfsteine nur als Dateien übergeben.",
+    "Unbefangenheit eingeschränkt: Die alte Meldung zur Geflügelpest mit ihren Mängeln sowie Kurztexte früherer ET-Befunde waren vor der Erfassung bekannt. Das heutige Regelwerk nennt außerdem in Änderungsverläufen und Kurzbeispielen Lösungen zu diesen Lagen.",
+    "Ursache der Verbesserungen nicht trennbar: Regelwerk, Modell und bei den Lagen aus KW 43 auch das Schema haben sich zugleich geändert; je Lage nur ein Lauf.",
+    "Quellen nach t0 verändert: RKI-Seite zu Ebola nur mit Stand 01.12.2026, ECDC-Ausbruchsseite mit Stand 23.12.2026 (beide inhaltlich nicht verwendet), FLI-Seite fortgeschrieben am 09.12.2026 (nur der Kurztext vom 06.11. verwendet), vulkane.net am 21.11.2026 geändert.",
+    "Nicht ausgewertet: FLI-Risikoeinschätzung im Original, Tierseucheninformationssystem, PDF-Anlagen der Stadt Wiesbaden, Reisehinweise des Auswärtigen Amts, Detailseiten der Stadt Oranienburg (nur Auszüge).",
+    "Abrufzeiten der Quellen sind gerundet (rund 11:38 Uhr Ortszeit), soweit das Abrufwerkzeug keine Zeit der gelesenen Kopie nannte; es fasst Inhalte zusammen.",
+    "In allen sechs Meldungen wurde nach der Erfassung und vor dem Vergleich nur der Zeitstempel entstehung.erstellt berichtigt (12:00 auf 11:41 Uhr); danach erneut validiert.",
+    "Offene Pull Requests nicht über die API abrufbar (403). Vollständige Testreihe (npm test) nicht ausgeführt, nur der Prüfsteintest."
+  ],
+  "befunde": [
+    {
+      "id": "ET-2026-W52-08",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 4.3, `eintritt` (Z. 99)",
+          "ist": "nicht ein später rekonstruierter Ursprung wie der Erstzugriff eines Angreifers"
+        },
+        {
+          "datei": "profile/lead-beispiel/anweisung-erfassung.md",
+          "stelle": "Abschnitt 4.3, `eintritt` (Z. 99)",
+          "ist": "(z. B. „in der Nacht vom 08. auf den 09.10.“)"
+        }
+      ],
+      "beobachtung": "Die Regel aus KP-2026-W44-07 widerspricht ihrem eigenen Beispiel. Maßgeblich ist der Beginn der Wirkung, nicht der Erstzugriff. Das Beispiel „in der Nacht vom 08. auf den 09.10.“ ist aber genau die Angabe der Stadt Eichstätt zum Beginn des Angriffs; die Wirkung (Abschaltung) begann am 12.10.2026. Der alte Prüfstein setzte den 09.10., der Nachtest den 12.10., nach dem Beispiel wäre es der 08.10. Der Mangel aus KW 43 ist damit verschoben, nicht behoben. Neue Erkenntnis gegenüber KP-2026-W44-07: Anwendung der umgesetzten Regel auf den Ausgangsfall.",
+      "belege": [
+        {
+          "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_auf_stadtverwalt-2861",
+          "herausgeber": "Stadt Eichstätt",
+          "titel": "Cyber-Attacke auf Stadtverwaltung",
+          "fassung_oder_stand": "22.10.2026",
+          "abgerufen_utc": "2026-12-25T10:38:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        },
+        {
+          "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2841/",
+          "herausgeber": "Stadt Eichstätt",
+          "titel": "Cyber-Attacke: Stadtverwaltung geschlossen",
+          "fassung_oder_stand": "12.10.2026",
+          "abgerufen_utc": "2026-12-25T10:38:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "Beispiel durch einen Fall ersetzen, in dem Ursprung und Wirkung zusammenfallen, und den Ort für den Ursprung nennen. Ersetzt wird der Satz „Grenzt die Quelle diesen Beginn …“. Abnahme: Für Eichstätt ergibt die Regel genau ein Datum.",
+        "neuer_text": "Grenzt die Quelle diesen Beginn nur auf einen Zeitraum ein (z. B. ein Stromausfall „in der Nacht vom 08. auf den 09.10.“) oder nennen Quellen nacheinander abweichende Zeitpunkte, setzt du `eintritt.zeit` auf den frühesten Tag, den die zuständige Stelle zuletzt noch als möglichen Beginn angibt, ohne Uhrzeit und mit `genauigkeit` „ungefaehr“, und nennst die Spanne und abweichende Angaben mit Quelle in `lage_ereignis`. Liegt der Ursprung vor der Wirkung (etwa der Angriff vor der Abschaltung), steht er mit Quelle in `lage_ereignis` und im Zeitstrahl."
+      },
+      "folgeaenderungen": [
+        "anweisung-erfassung.md: Fassung und Stand",
+        "Gültigkeitsstand Teil A, sop/README.md und profile/lead-beispiel/CHANGELOG.md, Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": "(A) Beginn der Wirkung, bei Eichstätt der 12.10.2026, wie vorgeschlagen. (B) Beginn des Angriffs nach letzter Angabe der betroffenen Stelle, also der 08.10.2026; dann ist der Satz zum Erstzugriff zu streichen. Empfehlung: A, weil die Wirkung die Befassung auslöst und sicher belegt ist, während sich Angaben zum Angriffsbeginn oft ändern.",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante A (Beginn der Wirkung)"
+      }
+    },
+    {
+      "id": "ET-2026-W52-09",
+      "kategorie": "abdeckung",
+      "art": "fachlich",
+      "dringlichkeit": "niedrig",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-b/B04_erdbeben.md",
+          "stelle": "Abschnitt 3, D3 (Z. 45)",
+          "ist": "BGR/GFZ sind fachlich-wissenschaftlich tätig."
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D3, „Ohne Akutereignis“ (Z. 89)",
+          "ist": "Eine **strukturelle Zurechnung** ist zulässig"
+        }
+      ],
+      "beobachtung": "Bei einem verspürten Beben ohne Schaden ist nicht geregelt, ob die Überwachung durch den Landeserdbebendienst D3 trägt. B04 nennt nur BGR und GFZ als fachlich tätig, der Kodierleitfaden lässt die strukturelle Zurechnung einer Fachaufgabe zu. Ergebnis bei gleicher Sachlage: alter Prüfstein D3 offen, Nachtest D3 = 4 (LfULG). Beides ist mit dem Text vereinbar. Einzelfall mit zwei Bearbeitungen; ein Unterschied der Modelle ist möglich, die Regel schließt ihn aber nicht aus.",
+      "belege": [
+        {
+          "url": "https://www.medienservice.sachsen.de/medien/news/1101049",
+          "herausgeber": "Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)",
+          "titel": "Medieninformation zur Bebenserie im Vogtland",
+          "fassung_oder_stand": "09.11.2026",
+          "abgerufen_utc": "2026-12-25T10:38:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "D3-Prüfpunkt in B04 ersetzen (Variante A). Abnahme: Für ein verspürtes Beben ohne Schaden ergibt B04 genau einen D3-Status.",
+        "neuer_text": "- **D3:** Schadensfeststellung und Gefahrenabwehr bei Ländern/Kommunen. BGR, GFZ und Landeserdbebendienste sind Fachquellen; Überwachung und Einschätzung allein tragen D3 nicht, auch nicht strukturell. Ohne Schaden und ohne Gefahrenabwehr bleibt D3 offen."
+      },
+      "folgeaenderungen": [
+        "B04_erdbeben.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": "(A) D3 offen, wie vorgeschlagen. (B) Strukturelle Zurechnung zum Landeserdbebendienst zulassen (D3 = 4). Empfehlung: A, weil eine Fachquelle nach dem Kodierleitfaden nicht automatisch Zurechnungszentrum ist. Zu bedenken: C07 lässt die Risikobewertung des RKI als strukturelle Zurechnung zu; der Unterschied wäre dann gewollt.",
+      "sicherheit": "mittel",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante A (D3 offen)"
+      }
+    },
+    {
+      "id": "ET-2026-W52-10",
+      "kategorie": "konsistenz",
+      "art": "fachlich",
+      "dringlichkeit": "mittel",
+      "fundstellen": [
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 3, „Offenlassen“ (Z. 91)",
+          "ist": "Ist-Achsen beim Auslandsprofil ohne deutschen Betrachtungsgegenstand."
+        },
+        {
+          "datei": "profile/lead-beispiel/sop/teil-c/C07_infektionslagen.md",
+          "stelle": "Abschnitt 3, D6 (Z. 86)",
+          "ist": "nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario)."
+        },
+        {
+          "datei": "profile/lead-beispiel/kodierleitfaden.md",
+          "stelle": "Abschnitt 3, D6, Stufe 0 (Z. 121)",
+          "ist": "nur, wenn die Prüfung durchgeführt wurde und keine Kopplung ergab."
+        }
+      ],
+      "beobachtung": "Bei einem Auslandsausbruch ohne Fall in Deutschland führen zwei Regeln zu verschiedenen Ergebnissen. Nach dem Kodierleitfaden ist die KRITIS-Prüfung immer Pflicht und ergibt ohne Kopplung Stufe 0. C07 lässt die Ist-Achsen ohne deutschen Gegenstand offen. Alter Prüfstein Ebola: D6 = 0; Nachtest: D6 offen, obwohl der Text die Prüfung ohne Kopplung ausweist. Leser können dann nicht erkennen, ob geprüft wurde.",
+      "belege": [
+        {
+          "url": "https://www.ecdc.europa.eu/en/news-events/importation-ebola-cases-kenya-and-nigeria-ecdc-assesses-threat",
+          "herausgeber": "ECDC",
+          "titel": "Importation of Ebola cases to Kenya and Nigeria: ECDC assesses the threat",
+          "fassung_oder_stand": "23.10.2026",
+          "abgerufen_utc": "2026-10-28T05:54:00Z",
+          "pruefweg": "direktabruf",
+          "auszug": ""
+        }
+      ],
+      "aenderungsvorschlag": {
+        "typ": "ersetzen",
+        "beschreibung": "D6-Prüfpunkt in C07 ergänzen und in „Offenlassen“ nach „Ist-Achsen“ die Klammer „(außer D6)“ einfügen. Abnahme: Kodierleitfaden und C07 führen bei durchgeführter Prüfung ohne Kopplung zum selben Wert.",
+        "neuer_text": "- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario). Ergibt die Prüfung keine Kopplung, gilt auch beim Auslandsprofil Stufe 0 (Kodierleitfaden D6)."
+      },
+      "folgeaenderungen": [
+        "C07_infektionslagen.md: version und stand im Dateikopf",
+        "sop/CHANGELOG.md, sop/README.md (Fassungstabelle), Gültigkeitsstand Teil A (Sammelmappe)",
+        "SOP-LEAD_Sammelmappe_Lesefassung.md neu erzeugen (npm run sop:lesefassung)",
+        "profile/lead-beispiel/CHANGELOG.md und Profilversion; lead-thueringen ableiten"
+      ],
+      "entscheidungsfrage": "(A) Stufe 0 nach durchgeführter Prüfung, wie vorgeschlagen. (B) D6 beim Auslandsprofil ohne deutschen Gegenstand immer offen; dann braucht der Kodierleitfaden eine Ausnahme. Empfehlung: A, weil der Kodierleitfaden vorgeht und die Prüfung sichtbar bleibt.",
+      "sicherheit": "hoch",
+      "automatisierbar": null,
+      "pruefung": {
+        "status": "angenommen",
+        "anmerkung": "Herausgeber, 25.12.2026: Variante A (Stufe 0)"
+      }
+    }
+  ],
+  "unauffaellig": [
+    "Nachlauf (Wiesbaden, Oranienburg): Kurzbeispiel im Kodierleitfaden führt zu einheitlich behandelten Achsen und zu „keine Angabe“ bei der Tendenz.",
+    "D8 (Oranienburg, Vogtland): Die Definition des Umschlags war ohne Auslegung anwendbar.",
+    "D4 und D6 (Eichstätt): Herkunftsort und Abgrenzung 0/1 führen zu anderen Werten als im alten Prüfstein; die Abweichung folgt aus den geänderten Regeln.",
+    "B10, Abschnitt 4, C07 (Vorsorge bei Ausbreitung) und C08/R4 führen jetzt auf die damals fehlenden Steuerungsfragen.",
+    "Weitere Beobachtung: ET-2026-W52-01 deckt das Vogtland-Beben nicht ab. Dort besteht ein Deutschlandbezug, es fehlt aber jeder Prüf- oder Abstimmungsbedarf. Bei Freigabe von 01 sollte „kein Sachverhalt“ auch für Inlandswirkung ohne Bedarf gelten.",
+    "Weitere Beobachtung: Regel vorhanden, nicht befolgt – deutsche Sprachfassung (Kodierleitfaden Abschnitt 5, zweimal in Folge bei Wiesbaden) und Gebietsschlüssel (Arbeitsanweisung 4.3, vier von sechs Meldungen). Eine maschinelle Prüfung wäre wirksamer als weiterer Regeltext.",
+    "Weitere Beobachtung: Tendenz bei Tierseuchen – C08 und Kodierleitfaden sagen nicht ausdrücklich, ob sie das Seuchengeschehen oder die Lage der Bevölkerung beschreibt; alter Prüfstein und Nachtest setzen „Verschärfung“ bei „geringfügig“.",
+    "Weitere Beobachtung: D7 bei Recherche in offenen Quellen – Geflügelpest alt 1, neu 0 bei unveränderter Regel; wegen Vorkenntnis des alten Mangels nicht als Befund geführt."
+  ]
+}
