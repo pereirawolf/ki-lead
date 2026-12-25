@@ -368,7 +368,7 @@ export function v2Steuerung(s: Pick<Steuerung, "vormeldung" | "verdichtung" | "b
   );
   if (s.verdichtung || s.vormeldung)
     out.push(
-      `- Bezug (\`bezug\`, Objekte \`{kennung, art}\`): ${s.verdichtung ? "Nenne je Sachverhalt die Kennungen der Sachverhalte aus den Eingangsmeldungen, die in ihn eingehen (art „verdichtung“, bei mehreren Sachverhalten derselben Stelle auch „zusammenfuehrung“). " : ""}${
+      `- Bezug (\`bezug\`, Objekte \`{kennung, art}\`): ${s.verdichtung ? "Nenne je Sachverhalt die Kennungen der Sachverhalte aus den Eingangsmeldungen, die in ihn eingehen (art „verdichtung“). " : ""}${
         s.vormeldung ? "Geht ein neuer Sachverhalt aus einem Sachverhalt der Vormeldung hervor, nennt er dessen Kennung (art „teilung“). " : ""
       }Nur Kennungen, die im Material stehen; die Meldungsfassung (\`meldung_id\`) setzt die App.`,
     );

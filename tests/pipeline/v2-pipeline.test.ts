@@ -666,6 +666,29 @@ describe("UP-2026-W45-04: Steuerungsblock und Lauf S2/S3 mit v2", () => {
     expect(s).not.toContain("aufgenommen");
   });
 
+  it("GK-2026-W51-02: Verdichtung nennt für den Bezug nur die Art „verdichtung“ (Kodierleitfaden 8.2)", () => {
+    const s = steuerungsBlock({
+      jetzt: "2026-10-14T13:50",
+      t0: "2026-10-14T14:00",
+      stichtag: "2026-10-14",
+      zone: "Europe/Berlin",
+      vormeldungStand: "",
+      vormeldung: false,
+      verdichtung: true,
+      recherche: "nur-material",
+      websucheMax: 0,
+      abrufMax: 0,
+      v2: { kennungenVormeldung: [], naechsteZ: 1, modulBaustein: false },
+    });
+    const bezug = s.split("\n").find((z) => z.startsWith("- Bezug"))!;
+    expect(bezug).toContain("(art „verdichtung“)");
+    expect(s).not.toContain("zusammenfuehrung");
+    // Soll: die Regel im Kodierleitfaden, die der KI im selben Systemauftrag vorliegt
+    expect(readFileSync(repoPfad("profile/lead-beispiel/kodierleitfaden.md"), "utf-8")).toContain(
+      "`art` `verdichtung` für alle eingehenden Sachverhalte bei der Verdichtung",
+    );
+  });
+
   it("ganzer Lauf: KI-Ausgabe nach dem Ausgabeschema wird schemakonform übergeben; Systemauftrag ohne Bedingungen", async () => {
     const m = await bausteinMaterial(SONNEBERG);
     const anbieter = skriptAnbieter([meldungsAntwort(kiAusgabe())]);
