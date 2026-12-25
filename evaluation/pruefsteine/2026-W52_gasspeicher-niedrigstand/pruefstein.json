@@ -1,0 +1,99 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_gasspeicher-niedrigstand",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:35Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Gasspeicher ungewöhnlich niedrig gefüllt, zusätzliche Abrufrechte für Januar 2027 (Dezember 2026)",
+    "t0": "2026-12-25T11:30",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Gasversorgungsengpass"
+    ],
+    "sop": [
+      "B09",
+      "C12"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://bundesnetzagentur.de/aktuelle-gasversorgung",
+      "herausgeber": "Bundesnetzagentur",
+      "abgerufen_utc": "2026-12-25T04:53Z"
+    },
+    {
+      "url": "https://tradinghub.eu/en-gb/Home/ArtMID/2528/ArticleID/298/Results-of-Special-Tender-Press-Release",
+      "herausgeber": "Trading Hub Europe GmbH (THE)",
+      "abgerufen_utc": "2026-12-25T02:04Z"
+    },
+    {
+      "url": "https://www.iwr.de/news/deutschlands-gasspeicher-leeren-sich-rasant-trading-hub-europe-startet-kurzfristige-sonderausschreibung-news40261",
+      "herausgeber": "IWR",
+      "abgerufen_utc": "2026-12-25T06:30Z"
+    },
+    {
+      "url": "https://www.t-online.de/finanzen/aktuelles/id_101587512/dgb-vize-gasmangel-koennte-industrie-treffen.html",
+      "herausgeber": "t-online (dpa)",
+      "abgerufen_utc": "2026-12-25T08:24Z"
+    },
+    {
+      "url": "https://energien-speichern.de/ines-gas-szenarien-niedrige-speicherfuellstaende-gefaehrden-versorgungssicherheit-bei-extremer-kaelte/",
+      "herausgeber": "Initiative Energien Speichern e. V. (INES)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261123_DWD.html",
+      "herausgeber": "Bundesnetzagentur (Ausblick des Deutschen Wetterdienstes)",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.stuttgarter-zeitung.de/politik/gasspeicher-ab-diesem-fuellstand-wird-es-kritisch-79835844.html",
+      "herausgeber": "Stuttgarter Zeitung",
+      "abgerufen_utc": "2026-12-24T06:04Z"
+    }
+  ],
+  "einstufung": [
+    "brauchbar"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "D3 = 5 ist nicht eindeutig: staatliche Zustimmung oder Beschaffung durch einen Marktakteur (Stufe 0).",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d3",
+      "befund": "ET-2026-W52-05"
+    },
+    {
+      "beschreibung": "Sinkender Speicherstand als D8 = 1 kodiert; B09 lässt auch 0 zu.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d8",
+      "befund": "ET-2026-W52-07"
+    },
+    {
+      "beschreibung": "Regionale Füllstände nur aus einem Agenturbericht; AGSI+ (in B09/R2 genannt) nicht abgefragt, Entnahmeleistung nicht amtlich belegt.",
+      "stelle": "sachverhalte[0].analyse.risiken_auswirkungen",
+      "befund": "ET-2026-W52-03"
+    },
+    {
+      "beschreibung": "Veröffentlichung eines Verbands steht als Typ „Warnung“; der Typ ist amtlichen Warnungen und Risikoeinschätzungen vorbehalten (Kodierleitfaden 8.3).",
+      "stelle": "sachverhalte[0].zeitstrahl[0]"
+    },
+    {
+      "beschreibung": "Tendenz ohne Angabe, weil keine Richtung eine gleichbleibend stabile Versorgung beschreibt.",
+      "stelle": "sachverhalte[0].bewertung.tendenz"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-03",
+    "ET-2026-W52-05",
+    "ET-2026-W52-07"
+  ]
+}

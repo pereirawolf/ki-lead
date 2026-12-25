@@ -1,0 +1,92 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_versorgungsmangel-mpa",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:35Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Festgestellter Versorgungsmangel bei Arzneimitteln mit Medroxyprogesteronacetat (Dezember 2026)",
+    "t0": "2026-12-25T11:30",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Gesundheitliche Lage / Epidemie"
+    ],
+    "sop": [
+      "B11",
+      "C10"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Zulassung/amInformationen/Lieferengpaesse/Bekanntmachung_79_5_amg_medroxyprogesteron.html?nn=995326",
+      "herausgeber": "Bundesministerium für Gesundheit, veröffentlicht durch das BfArM",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://www.bfarm.de/DE/Arzneimittel/Arzneimittelinformationen/Lieferengpaesse/Massnahmen-des-BfArM/_artikel.html",
+      "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)",
+      "abgerufen_utc": "2026-12-25T00:55Z"
+    },
+    {
+      "url": "https://www.apotheke-adhoc.de/nachrichten/detail/pharmazie/versorgungsmangel-bei-unverzichtbarem-krebsmedikament/",
+      "herausgeber": "APOTHEKE ADHOC",
+      "abgerufen_utc": "2026-12-25T05:43Z"
+    },
+    {
+      "url": "https://medikamio.com/de-de/medikamente/mpa-500-mg-hexal/pil",
+      "herausgeber": "medikamio.com",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    },
+    {
+      "url": "https://anwendungen.pharmnet-bund.de/lieferengpassmeldungen/public/csv",
+      "herausgeber": "BfArM / PharmNet.Bund (nicht ausgewertet)",
+      "abgerufen_utc": "2026-12-25T05:51Z"
+    },
+    {
+      "url": "https://www.bfarm.de/DE/Arzneimittel/_FAQ/Arzneimittelinformationen/Lieferengpaesse/faq-liste.html",
+      "herausgeber": "BfArM",
+      "abgerufen_utc": "2026-12-25T10:25Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "D5 nach C10 offen, nach dem Maßstab des Bewertungsfalls ws2026-d1 wäre eine Stufe zu setzen.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d5",
+      "befund": "ET-2026-W52-04"
+    },
+    {
+      "beschreibung": "Verschobenes Engpassende ohne Regelgrundlage als Risiko dargestellt.",
+      "stelle": "sachverhalte[0].analyse.risiken_auswirkungen",
+      "befund": "ET-2026-W52-06"
+    },
+    {
+      "beschreibung": "Beginn und Ende des Engpasses aus einer privaten Wiedergabe; Register des BfArM nicht im Original ausgewertet. Die früheren Angaben stammen aus einem Suchauszug.",
+      "stelle": "quellen[3]"
+    },
+    {
+      "beschreibung": "Volltext der Bekanntmachung nicht gelesen; Ursache des Engpasses fehlt.",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "D7 = 1 stützt sich auf fehlende öffentliche Angaben zu Beständen; Abgrenzung zur eigenen Recherchegrenze fraglich.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d7"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-04",
+    "ET-2026-W52-06"
+  ]
+}

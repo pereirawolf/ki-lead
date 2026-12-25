@@ -1,0 +1,327 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "a4e4858c-5c16-4a59-994a-6b45f9240e02",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-12-25T11:30+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-09-17",
+    "bis": "2026-12-25"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:30+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B11",
+          "fassung": "2.5.0",
+          "bezeichnung": "Gesundheitliche Lage / Epidemie"
+        },
+        {
+          "kennung": "C10",
+          "fassung": "1.5.0",
+          "bezeichnung": "Arzneimittel und kritisches medizinisches Material"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Erfassungstest KW 52/2026 (Prüfstein, kein amtliches Produkt). C10 im Status Beispielfassung; C09 geprüft, kein belegter Behandlungsausfall."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Bundesministerium für Gesundheit, veröffentlicht durch das BfArM",
+      "titel": "Bekanntmachung nach § 79 Absatz 5 AMG: Arzneimittel mit dem Wirkstoff Medroxyprogesteronacetat",
+      "veroeffentlicht": "2026-12-21",
+      "url": "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Zulassung/amInformationen/Lieferengpaesse/Bekanntmachung_79_5_amg_medroxyprogesteron.html?nn=995326",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-18",
+      "zugang": "oeffentlich",
+      "anmerkung": "Begleitseite ausgewertet; Volltext der PDF-Fassung nicht lesbar"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "A",
+      "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)",
+      "titel": "Maßnahmen des BfArM und ergänzende Informationen zu Lieferengpässen",
+      "url": "https://www.bfarm.de/DE/Arzneimittel/Arzneimittelinformationen/Lieferengpaesse/Massnahmen-des-BfArM/_artikel.html",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-22",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "M",
+      "herausgeber": "APOTHEKE ADHOC",
+      "titel": "Versorgungsmangel bei unverzichtbarem Krebsmedikament",
+      "veroeffentlicht": "2026-12-22",
+      "url": "https://www.apotheke-adhoc.de/nachrichten/detail/pharmazie/versorgungsmangel-bei-unverzichtbarem-krebsmedikament/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q1"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kategorie": "P",
+      "herausgeber": "medikamio.com",
+      "titel": "MPA 500 mg Hexal – Angaben zur Lieferfähigkeit",
+      "url": "https://medikamio.com/de-de/medikamente/mpa-500-mg-hexal/pil",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-20",
+      "zugang": "oeffentlich",
+      "ursprung": [
+        "Q5"
+      ],
+      "anmerkung": "gibt Registerdaten wieder; ein Suchauszug derselben Seite mit Stand 08.11.2026 nannte als Ende den 14.12.2026"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "A",
+      "herausgeber": "BfArM / PharmNet.Bund",
+      "titel": "Veröffentlichte Lieferengpassmeldungen",
+      "url": "https://anwendungen.pharmnet-bund.de/lieferengpassmeldungen/public/csv",
+      "zugriff": "2026-12-25",
+      "zugang": "nicht_ausgewertet",
+      "anmerkung": "Einträge zum Wirkstoff im abgerufenen Teil nicht enthalten; Angaben des Unternehmens im Register"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "BfArM",
+      "titel": "FAQ Lieferengpässe",
+      "url": "https://www.bfarm.de/DE/Arzneimittel/_FAQ/Arzneimittelinformationen/Lieferengpaesse/faq-liste.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "als Suchauszug eingesehen: Definition Versorgungsmangel und Liste früherer Bekanntmachungen"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Bund stellt Versorgungsmangel bei Krebsmedikament mit Medroxyprogesteronacetat fest; gleichwertige Alternative fehlt",
+      "eintritt": {
+        "zeit": "2026-09-17",
+        "genauigkeit": "ungefaehr"
+      },
+      "raum": {
+        "beschreibung": "Feststellung für Deutschland. Wo Behandlungen tatsächlich betroffen sind, ist nicht belegt. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Deutschland",
+            "schluessel": "DE"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Ein Krebsmedikament ohne gleichwertigen Ersatz ist in Deutschland seit September knapp; der Bund hat jetzt förmlich einen Versorgungsmangel festgestellt. Bestätigt: Versorgungsmangel (§ 79 Abs. 5 AMG) laut Bekanntmachung des Bundesministeriums für Gesundheit (BMG) vom 18.12.2026, veröffentlicht am 21.12.2026 [Q1]. Betroffen sind Arzneimittel mit dem Wirkstoff Medroxyprogesteronacetat. Sie gelten als unverzichtbar für Patientinnen mit bestimmten hormonabhängigen Tumoren; eine gleichwertige Therapie steht in Deutschland nicht zur Verfügung [Q1]. Indirekt berichtet: Eingesetzt wird der Wirkstoff palliativ bei fortgeschrittenem Brust- und Gebärmutterschleimhautkrebs; einziger Anbieter der Stärke 500 mg ist ein Hersteller [Q3]. Der Lieferengpass ist seit dem 17.09.2026 gemeldet, das gemeldete Ende ist der 31.03.2027 [Q4]; das Register selbst wurde nicht ausgewertet [Q5]. Ein Medienbericht nennt als Beginn allgemein den Sommer [Q3]. Bereits von August 2021 bis Dezember 2022 bestand für denselben Wirkstoff ein festgestellter Versorgungsmangel [Q2, Q6].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung: Unterbrochene Behandlungen sind öffentlich nicht belegt; die Zahl der Patientinnen, die das Mittel brauchen, ist nicht bekannt. Die Feststellung belegt nicht, dass in jeder Region Bedarf ungedeckt ist. Mögliche Entwicklung: Reichen Restbestände und Importe nicht, drohen Behandlungen auszufallen, für die es keinen gleichwertigen Ersatz gibt [Q1]. Das gemeldete Ende wurde verschoben: Anfang November war noch der 14.12.2026 angegeben, am 20.12.2026 der 31.03.2027 [Q4].",
+        "abhaengigkeiten_interdependenzen": "Wirkungskette: Lieferausfall eines einzigen Anbieters → keine gleichwertige Alternative → Versorgung hängt an Restbeständen und Einzelimporten → mögliche Unterbrechung der Krebsbehandlung. Puffer (Bestände in Apotheken und Großhandel) und Reichweite: keine belastbare Angabe. Die Bekanntmachung erlaubt den Landesbehörden, im Einzelfall befristet vom Arzneimittelgesetz abzuweichen, etwa für Importe [Q3]; eine erteilte Gestattung war nicht zu finden."
+      },
+      "bewertung": {
+        "kernaussage": "Eine kleine, aber nicht ersetzbare Spezialversorgung ist unsicher; ein Ausfall von Behandlungen ist nicht belegt. Prüffrage für die Arzneimittelbehörden der Länder: Sind Importe gestattet und verfügbar, bevor die Restbestände aufgebraucht sind?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Betroffen ist eine eng begrenzte Therapie; eine Unterbrechung oder ein Koordinationsbedarf des Bevölkerungsschutzes ist nicht belegt. Für die einzelnen Patientinnen kann ein Ausfall schwer wiegen. Abgrenzung zu „erheblich“: keine belegte Versorgungslücke und keine Belastung weiterer Versorgungsbereiche."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Deutschland, 25.12.2026 bis 31.03.2027",
+          "begruendung": "Bestände, Importe und Bedarf sind nicht bekannt; das verschobene Engpassende allein trägt keine Richtung."
+        },
+        "erlaeuterung": "Der förmliche Status ist hoch, die belegte Wirkung gering. Die Feststellung setzt keine Radarstufe außer D3, wo sie die bewertete Funktion ist.",
+        "neubewertung_bei": [
+          {
+            "indikator": "Meldung einer Klinik, Apotheke oder Landesbehörde über unterbrochene Behandlungen"
+          },
+          {
+            "indikator": "erteilte Gestattung nach § 79 Abs. 5 AMG oder bestätigter Eingang von Importware"
+          },
+          {
+            "indikator": "erneute Verschiebung des gemeldeten Engpassendes"
+          },
+          {
+            "indikator": "Aufhebung der Bekanntmachung durch das BMG"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Lieferengpassregister nicht im Original ausgewertet; Beginn und Ende aus einer Wiedergabe.",
+            "Ursache des Engpasses nicht belegt; Volltext der Bekanntmachung nicht lesbar.",
+            "Zahl der Patientinnen, Bestände und Importmengen nicht öffentlich."
+          ],
+          "widersprueche": [
+            {
+              "gegenstand": "Beginn des Engpasses",
+              "beschreibung": "17.09.2026 laut Wiedergabe des Registers, „seit Sommer“ laut Fachpresse; möglicherweise kein echter Widerspruch.",
+              "quellen": [
+                "Q3",
+                "Q4"
+              ]
+            }
+          ]
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Feststellung eines Versorgungsmangels nach § 79 Abs. 5 AMG",
+            "stelle": "Bundesministerium für Gesundheit",
+            "status": "umgesetzt",
+            "stand": "2026-12-21",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Für Arzneimittelüberwachung zuständige Landesbehörden",
+            "auftrag": "Prüfen, ob Importe gestattet sind und wie lange die Bestände in Krankenhausapotheken und Großhandel reichen.",
+            "anlass": "Festgestellter Versorgungsmangel ohne gleichwertige Alternative [Q1]; keine Gestattung und keine Bestandsangabe gefunden.",
+            "termin": null,
+            "bedingung": "nächste Lagebild-Ausgabe oder erste Meldung einer unterbrochenen Behandlung",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-09-17",
+          "typ": "Ereignis",
+          "text": "Beginn des gemeldeten Lieferengpasses der Stärke 500 mg, nach Wiedergabe des Registers",
+          "quellen": [
+            "Q4"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-12-18",
+          "typ": "Maßnahme",
+          "text": "BMG stellt Versorgungsmangel nach § 79 Abs. 5 AMG fest, veröffentlicht am 21.12.2026",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Gesundheitliche Lage / Epidemie"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Die Feststellung gilt für Deutschland [Q1]; ein Raum mit belegter Versorgungslücke ist nicht bekannt (C10, Abschnitt 3).",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine Erhebung zu Patientinnen mit unterbrochener Behandlung; eine Schätzung aus dem Anwendungsgebiet ist unzulässig.",
+              "quellen": [],
+              "offen_grund": "kein_beleg"
+            },
+            "d3": {
+              "stufe": 5,
+              "status": "belegt",
+              "begruendung": "D3 Funktion: Feststellung des Versorgungsmangels als Grundlage für Ausnahmen, BMG, laut [Q1] Stand 21.12.2026, Deutschland; Abgrenzung zur Nachbarstufe: Gestattungen im Einzelfall wären Landesaufgabe (Stufe 4), eine solche ist nicht belegt.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein ereignisbezogener Import und keine Abgabe aus Reserven belegt [Q2].",
+              "quellen": [
+                "Q2"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Geprüfter Zielzustand: Behandlung bundesweit wieder gesichert; dafür fehlt eine Prognose. Das gemeldete Engpassende 31.03.2027 [Q4] betrifft die Lieferfähigkeit des Herstellers und genügt nach C10, Abschnitt 3, nicht.",
+              "quellen": [
+                "Q4"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d6": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kopplung zur Krebsbehandlung benannt [Q1], eine eingetretene Beeinträchtigung der Gesundheitsversorgung nicht belegt; die förmliche Feststellung ist keine Stufe (C10, Abschnitt 3).",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d7": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Rechtsstatus und fehlende Alternative sind amtlich und aktuell bekannt [Q1]; Bestand, Reichweite und Importe nicht. Deutschland, Stand 22.12.2026; Abgrenzung zu Stufe 2: Ob den befassten Stellen diese Angaben fehlen, ist nicht belegt.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ]
+            },
+            "d8": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Änderungen der tatsächlichen Versorgung sind nicht beobachtbar; Feststellung und geändertes Registerdatum sind keine Versorgungsdynamik (C10, Abschnitt 3).",
+              "quellen": [
+                "Q1",
+                "Q4"
+              ],
+              "offen_grund": "kein_beleg"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_eichstaett-cyberangriff-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Erpressungsangriff mit Datenabfluss auf die Stadtverwaltung Eichstätt (Bayern), Notbetrieb seit 12.10.2026 (Nachtest)",
+    "t0": "2026-10-24T13:00",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Cyberangriff / IT-Sicherheitsvorfall"
+    ],
+    "sop": [
+      "B15"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_auf_stadtverwalt-2861",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2841/",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_krisenstab_faehr-2843",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_erste_server_sin-2857",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_wiederhochfahren-2855",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.eichstaett.de/aktuelles/cyber-attacke_stadtverwaltung-2845",
+      "herausgeber": "Stadt Eichstätt",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "brauchbar"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "eintritt auf den 12.10.2026 (Abschaltung) gesetzt; nach dem Beispiel in der Arbeitsanweisung (4.3) wäre der 08.10.2026 mit „ungefaehr“ ebenso vertretbar.",
+      "stelle": "sachverhalte[0].eintritt",
+      "befund": "ET-2026-W52-08"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-08"
+  ]
+}

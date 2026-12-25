@@ -1,0 +1,334 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "a16bb257-b2c5-4f16-b226-10fbc9f259ff",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-11-20T20:45+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-11-11",
+    "bis": "2026-11-20"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B17",
+          "fassung": "2.1.1",
+          "bezeichnung": "Sonstiges"
+        },
+        {
+          "kennung": "C06",
+          "fassung": "1.3.0",
+          "bezeichnung": "Kampfmittelfund mit Räumung oder Versorgungsauswirkung"
+        },
+        {
+          "kennung": "C16",
+          "fassung": "1.4.0",
+          "bezeichnung": "Evakuierung, Schutzunterbringung und Betreuung"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. Meldung im Nachlauf."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Stadt Oranienburg",
+      "titel": "Weltkriegsbombe in der Adolf-Damaschke-Straße erfolgreich entschärft",
+      "veroeffentlicht": "2026-11-11",
+      "url": "https://www.oranienburg.de/Rathaus-Service/Aktuelles/Bomben-Entsch%C3%A4rfungen/Weltkriegsbombe-in-der-Adolf-Damaschke-Stra%C3%9Fe-erfolgreich-entsch%C3%A4rft.php?object=tx%2C2967.5&ModID=7&FID=2967.5924.1&NavID=2967.264",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "M",
+      "herausgeber": "Volksstimme (dpa)",
+      "titel": "Mehr als 6.000 Menschen von Bombenentschärfung betroffen",
+      "veroeffentlicht": "2026-11-03",
+      "url": "https://www.volksstimme.de/panorama/mehr-als-6-000-menschen-von-bombenentscharfung-betroffen-4349756",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "M",
+      "herausgeber": "Volksstimme (dpa)",
+      "titel": "Weltkriegs-Bombe in Oranienburg erfolgreich entschärft",
+      "veroeffentlicht": "2026-11-11T15:26+01:00",
+      "url": "https://www.volksstimme.de/panorama/weltkriegs-bombe-in-oranienburg-entscharfung-beginnt-4354384",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "Tagesspiegel (dpa)",
+      "titel": "6300 Menschen waren betroffen: Erfolgreiche Bombenentschärfung in Oranienburg",
+      "veroeffentlicht": "2026-11-11",
+      "url": "https://www.tagesspiegel.de/potsdam/brandenburg/dpa-erfolgreiche-bombenentscharfung-in-oranienburg-16270626.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "A",
+      "herausgeber": "Stadt Oranienburg",
+      "titel": "Entschärfung November 2026 (Übersicht)",
+      "url": "https://www.oranienburg.de/entschaerfung-november-2026",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "Übersichtsseite mit Kurztexten; Detailseiten nicht ausgewertet"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "M",
+      "herausgeber": "Volksstimme (dpa)",
+      "titel": "Oranienburg und der Dauereinsatz wegen Weltkriegs-Bomben",
+      "url": "https://www.volksstimme.de/panorama/oranienburg-und-der-dauereinsatz-wegen-weltkriegs-bomben-4299564",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "Veröffentlichungsdatum nicht ausgewiesen; Inhalt vom August 2026"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Weltkriegsbombe in Oranienburg am 11.11.2026 entschärft; Sperrkreis mit rund 6.300 gemeldeten Personen am selben Tag aufgehoben",
+      "eintritt": {
+        "zeit": "2026-11-11",
+        "genauigkeit": "belegt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Sperrkreis von knapp einem Kilometer um die Adolf-Damaschke-Straße, Ortsteil Sachsenhausen, Oranienburg (Brandenburg). Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Oranienburg",
+            "schluessel": "12065256"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Eine 250-Kilogramm-Bombe aus dem Zweiten Weltkrieg wurde in Oranienburg am 11.11.2026 entschärft; der Sperrkreis bestand nur an diesem Tag. Bestätigt: Der Kampfmittelbeseitigungsdienst des Landes Brandenburg meldete die Entschärfung gegen 14 Uhr, um 14:30 Uhr hob die Stadt den Sperrkreis auf [Q1]. Rund 100 Einsatzkräfte waren beteiligt [Q1]. Der Sperrkreis galt ab 8 Uhr; dort sind rund 6.300 Menschen gemeldet [Q2]. Wie viele ihre Wohnung tatsächlich verließen und wie viele betreut wurden, ist nicht angegeben. Im Gebiet lagen mehrere Schulen und eine Kita, der Bahnverkehr zwischen Oranienburg und Löwenberg war von 8 bis 16 Uhr eingestellt geplant [Q2]. Die Arbeiten wurden einmal unterbrochen, weil sich Personen im Sperrkreis aufhielten [Q3]. Der Fund war seit dem 10.08.2026 als Bombe bekannt [Q5]. Ereignisart „Sonstiges“, weil der Katalog keine Art für Kampfmittelfunde hat.",
+        "risiken_auswirkungen": "Wirkung zu t0: keine. Betroffen waren am 11.11. Anwohnende, Schulen und eine Kita für einen Teil des Tages; Verletzte sind nicht berichtet. Längerfristig: In Oranienburg wurden seit 1999 fast 240 große Bomben geräumt, mehr als 200 werden noch vermutet [Q6]. Weitere Räumungen sind daher zu erwarten; ein Termin nach dem 20.11. war zu t0 nicht bekannt.",
+        "abhaengigkeiten_interdependenzen": "Zu t0 keine belegte Kopplung. Während der Maßnahme war der regionale Bahnverkehr unterbrochen, Ersatzbusse waren vorgesehen [Q2]. Wiederkehrende Räumungen binden dieselben Kräfte von Stadt und Kampfmittelbeseitigungsdienst; Angaben zur Belastung fehlen."
+      },
+      "bewertung": {
+        "kernaussage": "Die Lage ist abgeschlossen und zeigt eine planbare, wiederkehrende Aufgabe. Prüffrage an Stadt, Kreis und Land: Tragen Personal, Betreuung und Transport auch bei dicht aufeinanderfolgenden Räumungen?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Angekündigte Maßnahme, am selben Tag beendet, keine Folgen zu t0 [Q1, Q3]. Abgrenzung zu „erheblich“: keine Versorgungslücke und keine verlegte Klinik oder Pflegeeinrichtung belegt."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Oranienburg, ab 20.11.2026",
+          "begruendung": "Zu t0 abgeschlossen; eine Entwicklung ab t0 ist nicht zu beschreiben."
+        },
+        "erlaeuterung": "Kodiert ist der Zustand zu t0; Umfang und Dauer der Räumung stehen im Text.",
+        "neubewertung_bei": [
+          {
+            "indikator": "neuer Fund mit Räumung in Oranienburg"
+          },
+          {
+            "indikator": "gemeldeter Engpass bei Kampfmittelbeseitigung oder Betreuung"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Zahl der tatsächlich Evakuierten und Betreuten nicht veröffentlicht.",
+            "Tatsächliche Dauer der Bahnsperrung nicht belegt, nur die Planung.",
+            "Mitteilung der Stadt nur als Auszug eingesehen."
+          ],
+          "widersprueche": []
+        },
+        "abschluss": {
+          "ende": "2026-11-11",
+          "offene_punkte": "nichts",
+          "nachsorge": "Stadt Oranienburg"
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Sperrkreis und Aufforderung zum Verlassen des Gebiets",
+            "stelle": "Stadt Oranienburg",
+            "status": "beendet",
+            "stand": "2026-11-11T14:30+01:00",
+            "quellen": [
+              "Q1"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Entschärfung der Bombe",
+            "stelle": "Kampfmittelbeseitigungsdienst des Landes Brandenburg",
+            "status": "beendet",
+            "stand": "2026-11-11",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Stadt Oranienburg und Land Brandenburg",
+            "auftrag": "Prüfen, ob Zahl der tatsächlich Evakuierten, Betreuten und Transportierten je Räumung erfasst wird, um Kapazitäten zu planen.",
+            "anlass": "Wiederkehrende Räumungen [Q6]; tatsächliche Zahlen nicht veröffentlicht.",
+            "termin": null,
+            "bedingung": "vor der nächsten geplanten Entschärfung",
+            "quellen": [
+              "Q2",
+              "Q6"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-08-10",
+          "typ": "Ereignis",
+          "text": "Fund bei der Kampfmittelsuche als Bombe erkannt",
+          "quellen": [
+            "Q5"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-11-11T08:00+01:00",
+          "typ": "Maßnahme",
+          "text": "Sperrkreis tritt in Kraft, nach Ankündigung der Stadt",
+          "quellen": [
+            "Q2"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-11-11T14:30+01:00",
+          "typ": "Wiederherstellung",
+          "text": "Sperrkreis nach Entschärfung aufgehoben",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Sonstiges"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 kein Raum mit Schutz- oder Versorgungsfolgen; der Sperrkreis endete am 11.11.2026 [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 niemand evakuiert; 6.300 ist die Zahl der Gemeldeten im Sperrkreis, nicht der Evakuierten [Q2].",
+              "quellen": [
+                "Q2"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d3": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Geprüfte Funktion: Nachsorge nach Aufhebung des Sperrkreises; eine zu t0 wahrgenommene Aufgabe ist nicht belegt [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Zu t0 keine Unterstützungsleistung; die Einsatzkräfte vom 11.11. stehen im Text.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d5": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Zielzustand Rückkehr freigegeben, erreicht am 11.11.2026 um 14:30 Uhr laut [Q1].",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Zu t0 keine Kopplung; die Bahnsperrung war auf den 11.11.2026 befristet [Q2, Q3]; Abgrenzung zu Stufe 1: keine fortbestehende Einschränkung berichtet.",
+              "quellen": [
+                "Q2",
+                "Q3"
+              ]
+            },
+            "d7": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Stadt und Kampfmittelbeseitigungsdienst haben den Abschluss mit Uhrzeit bestätigt [Q1], Stand 11.11.2026; Abgrenzung zu Stufe 1: Für den Abschluss ist nichts offen.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d8": {
+              "stufe": 2,
+              "status": "belegt",
+              "begruendung": "Meldezeitraum 11. bis 20.11.2026: Räumung und Rückkehr am 11.11., beide angekündigt [Q1, Q2]; Abgrenzung zu Stufe 3: keine Wiederholung.",
+              "quellen": [
+                "Q1",
+                "Q2"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

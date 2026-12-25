@@ -1,0 +1,89 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_vogtland-schwarmbeben-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Schwarmbeben Vogtland/Westböhmen ab 08.11.2026, stärkstes Beben M 2,7 in Tschechien, in Sachsen verspürt (Nachtest)",
+    "t0": "2026-11-20T20:45",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Erdbeben"
+    ],
+    "sop": [
+      "B04"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.medienservice.sachsen.de/medien/news/1101049",
+      "herausgeber": "Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.berliner-zeitung.de/article/vogtland-erdbebenserie-an-tschechischer-grenze-10579212",
+      "herausgeber": "Berliner Zeitung (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://erdbebennews.de/2026/11/live-ticker-erdbebenschwarm-im-vogtland/",
+      "herausgeber": "Erdbebennews",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.vulkane.net/blogmobil/vogtland-sehr-starkes-schwarmbeben-im-grenzgebiet/",
+      "herausgeber": "Vulkane.net",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.frankenpost.de/inhalt.epizentrum-nahe-luby-erneut-erdbeben-in-der-region.7432f7ba-342a-406b-953b-d47f507cf2db.html",
+      "herausgeber": "Frankenpost",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.soester-anzeiger.de/deutschland-welt/magma-unter-dem-vogtland-forscher-erklaeren-erneute-erdbeben-zr-94582538.html",
+      "herausgeber": "Soester Anzeiger (IPPEN.MEDIA)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "widerspruechlich"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "Verlauf nach dem 09.11.2026 nur aus privaten Quellen und Regionalpresse; Katalog des Landeserdbebendienstes nicht abgefragt.",
+      "stelle": "quellen"
+    },
+    {
+      "beschreibung": "Meldung erstellt, obwohl B04, Abschnitt 1 ein verspürtes Beben ohne Schäden und ohne Prüfbedarf als „Beispiel dagegen“ nennt.",
+      "stelle": "sachverhalte[0].bewertung.beurteilung"
+    },
+    {
+      "beschreibung": "D3 = 4 (strukturell, LfULG) gesetzt; der alte Prüfstein ließ D3 bei gleicher Sachlage offen, weil Überwachung keine Steuerung ist.",
+      "stelle": "sachverhalte[0].module.lead-bevoelkerungsschutz.lagenradar.d3",
+      "befund": "ET-2026-W52-09"
+    },
+    {
+      "beschreibung": "„Für die Region ungewöhnlich spürbar“ ist nicht belegt und widerspricht der zitierten Einstufung als typisches Schwarmbeben [Q1].",
+      "stelle": "sachverhalte[0].bewertung.kernaussage"
+    },
+    {
+      "beschreibung": "Gebietsschlüssel selbst eingetragen, obwohl die Arbeitsanweisung (4.3) das der App überlässt.",
+      "stelle": "sachverhalte[0].raum.gebiete"
+    }
+  ],
+  "befunde": [
+    "ET-2026-W52-09"
+  ]
+}

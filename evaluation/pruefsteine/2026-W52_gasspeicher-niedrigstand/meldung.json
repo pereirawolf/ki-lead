@@ -1,0 +1,416 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "1c8b4e9d-ba31-4e74-8632-532aa4fcc07d",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-12-25T11:30+01:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-12-09",
+    "bis": "2026-12-25"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:30+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B09",
+          "fassung": "2.3.0",
+          "bezeichnung": "Gasversorgungsengpass"
+        },
+        {
+          "kennung": "C12",
+          "fassung": "1.3.0",
+          "bezeichnung": "Kraftstoff- und Wärmeversorgung"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Erfassungstest KW 52/2026 (Prüfstein, kein amtliches Produkt). C12 nur für die Wärmefunktion herangezogen; Status Beispielfassung."
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "Bundesnetzagentur",
+      "titel": "Aktuelle Lage der Gasversorgung in Deutschland",
+      "veroeffentlicht": "2026-12-23",
+      "url": "https://bundesnetzagentur.de/aktuelle-gasversorgung",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-23",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "B",
+      "herausgeber": "Trading Hub Europe GmbH (THE)",
+      "titel": "Results of Special Tender / Press Release",
+      "veroeffentlicht": "2026-12-23",
+      "url": "https://tradinghub.eu/en-gb/Home/ArtMID/2528/ArticleID/298/Results-of-Special-Tender-Press-Release",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "M",
+      "herausgeber": "IWR",
+      "titel": "Deutschlands Gasspeicher leeren sich rasant – Trading Hub Europe startet kurzfristige Sonderausschreibung",
+      "url": "https://www.iwr.de/news/deutschlands-gasspeicher-leeren-sich-rasant-trading-hub-europe-startet-kurzfristige-sonderausschreibung-news40261",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-14",
+      "zugang": "oeffentlich",
+      "anmerkung": "gibt Aufteilung der Ausschreibung auf Zonen und Zustimmung von BMWE und BNetzA wieder"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "t-online (dpa)",
+      "titel": "DGB-Vize: Gasmangel könnte Industrie treffen",
+      "veroeffentlicht": "2026-12-21",
+      "url": "https://www.t-online.de/finanzen/aktuelles/id_101587512/dgb-vize-gasmangel-koennte-industrie-treffen.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "Regionale Füllstände Süddeutschland und Aussagen des BNetzA-Präsidenten nur als Wiedergabe"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "P",
+      "herausgeber": "Initiative Energien Speichern e. V. (INES)",
+      "titel": "INES-Gas-Szenarien: Niedrige Speicherfüllstände gefährden Versorgungssicherheit bei extremer Kälte",
+      "veroeffentlicht": "2026-11-10",
+      "url": "https://energien-speichern.de/ines-gas-szenarien-niedrige-speicherfuellstaende-gefaehrden-versorgungssicherheit-bei-extremer-kaelte/",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-11-01",
+      "zugang": "oeffentlich",
+      "anmerkung": "Verband der Speicherbetreiber; Modellrechnung, keine amtliche Prognose"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "Bundesnetzagentur (Ausblick des Deutschen Wetterdienstes)",
+      "titel": "Aktueller Ausblick des Deutschen Wetterdienstes auf den Winter 2026/2027 in Deutschland",
+      "veroeffentlicht": "2026-11-24",
+      "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261123_DWD.html",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q7",
+      "kategorie": "M",
+      "herausgeber": "Stuttgarter Zeitung",
+      "titel": "Gasspeicher: Ab diesem Füllstand wird es kritisch",
+      "veroeffentlicht": "2026-12-09",
+      "url": "https://www.stuttgarter-zeitung.de/politik/gasspeicher-ab-diesem-fuellstand-wird-es-kritisch-79835844.html",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-12-09",
+      "zugang": "oeffentlich"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Gasspeicher ungewöhnlich niedrig gefüllt, Versorgung laut Bundesnetzagentur stabil; zusätzliche Abrufrechte für Ende Januar gesichert",
+      "eintritt": {
+        "zeit": null,
+        "genauigkeit": "unbekannt"
+      },
+      "raum": {
+        "beschreibung": "Beobachtungsraum: deutsches Gasmarktgebiet, besonders Speicher in Süddeutschland. Eine eingeschränkte Versorgung ist in keinem Teilraum belegt. Referenzraum: Bevölkerungsschutz in Deutschland.",
+        "gebiete": [
+          {
+            "name": "Deutschland",
+            "schluessel": "DE"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Die deutschen Gasspeicher sind für die Jahreszeit ungewöhnlich leer, die Versorgung ist nach amtlicher Bewertung aber stabil. Bestätigt: Der Füllstand liegt bei 44,4 Prozent (109,9 TWh) und deutlich unter den Vergleichswerten früherer Jahre; die Bundesnetzagentur (BNetzA) schätzt die Gefahr einer angespannten Versorgung als gering ein (Lagebewertung vom 23.12.2026) [Q1]. Es gilt die Frühwarnstufe des Notfallplans Gas, seit dem 01.07.2025 [Q1]. Vom 15. bis 21.12.2026 kamen 21,6 TWh über Pipelines und 3,3 TWh über deutsche LNG-Terminals; deren Auslastung lag bei 60,3 Prozent [Q1]. Am 09.12.2026 waren die Speicher noch zu 47,4 Prozent gefüllt [Q7]. Indirekt berichtet: Einzelne Speicher in Süddeutschland liegen unter 30 Prozent [Q4]. Trading Hub Europe (THE), das den deutschen Gasmarkt koordiniert, hat am 23.12.2026 zusätzliche Abrufrechte über 21.300 MW für den 18.01. bis 01.02.2027 vergeben; der ausgeschriebene Bedarf wurde vollständig gedeckt [Q2]. BMWE und BNetzA hatten der Ausschreibung zugestimmt; 12.000 von 21.300 MWh/h entfielen auf eine Zone im Süden [Q3].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung: Einschränkungen bei Haushalten, Wärmeversorgung oder geschützten Kunden sind nicht belegt. Prognose der Fachbehörden: Die BNetzA hält einen vergleichsweise niedrigen Füllstand am Winterende für wahrscheinlich [Q1]; der DWD erwartet einen eher milden Winter, einzelne Kältephasen vor allem im Spätwinter bleiben möglich [Q6]. Szenario eines Verbands (INES, Stand 10.11.2026): Nur bei extremer Kälte wie 2010 fehlen im Modell von Januar bis März bis zu 6,6 TWh in einem Monat und an einzelnen Januartagen bis zu 1,7 TWh [Q5]. Mit sinkendem Füllstand nimmt auch die Menge ab, die pro Stunde entnommen werden kann; spürbar wird das laut Medienbericht unter etwa 20 Prozent [Q7]. Einschätzung (Koordinierungsstelle): Für den Bevölkerungsschutz zählt weniger der Bundesdurchschnitt als die Entnahmeleistung im Süden an sehr kalten Tagen; dazu liegt keine amtliche öffentliche Angabe vor.",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine belegte Beeinträchtigung einer kritischen Dienstleistung zu t0 [Q1]. Mögliche Kette (Szenario): lange starke Kälte → hoher Verbrauch bei geringer Entnahmeleistung der südlichen Speicher → regionaler Engpass → Einschränkung nicht geschützter Verbraucher und Gaskraftwerke → Folgen für Strom und Fernwärme. Puffer: Importe, LNG-Terminals und die Abrufrechte von THE vom 18.01. bis 01.02.2027, die an höchstens sieben Tagen genutzt werden können [Q3]. Abrufrechte sind reservierte Leistung, kein zusätzlich eingespeichertes Gas."
+      },
+      "bewertung": {
+        "kernaussage": "Die Gasversorgung ist stabil, der Puffer für eine lange Kältephase aber kleiner als in früheren Jahren. Prüffrage für Länder und Energieaufsicht: Ist für Wärmefunktionen, die sich nicht rechtzeitig ersetzen lassen (Kliniken, Pflege, Fernwärme), geklärt, was bei einem regionalen Engpass im Januar oder Februar trägt?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Keine Einschränkung belegt; die zuständige Behörde stuft die Gefahr als gering ein [Q1]. Eine Frühwarnstufe begründet für sich keine erhebliche Lage (B09, Abschnitt 3). Abgrenzung zu „erheblich“: Folgen für die Bevölkerung sind weder belegt noch von einer Fachbehörde konkret prognostiziert."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Deutschland, 25.12.2026 bis Ende Januar 2027",
+          "begruendung": "Zwei Befunde laufen auseinander: Die Versorgung ist stabil und soll es laut BNetzA bleiben, der Speicherstand sinkt weiter [Q1]. Keine der drei Richtungen beschreibt eine gleichbleibend stabile Versorgung zutreffend."
+        },
+        "erlaeuterung": "Offene Achsen folgen daraus, dass keine Versorgungsfolge eingetreten ist. D3 bezieht sich auf die staatliche Vorsorge, nicht auf den Netzbetrieb.",
+        "neubewertung_bei": [
+          {
+            "indikator": "Ausrufung der Alarm- oder Notfallstufe nach dem Notfallplan Gas"
+          },
+          {
+            "indikator": "Abruf der von THE gesicherten Optionen oder Engpassmeldung eines Fernleitungsnetzbetreibers im Süden"
+          },
+          {
+            "indikator": "DWD-Vorhersage einer mehrtägigen strengen Kälteperiode"
+          },
+          {
+            "indikator": "geänderte Gefahreneinschätzung der BNetzA"
+          }
+        ],
+        "abweichende_bewertungen": [
+          {
+            "stelle": "Initiative Energien Speichern e. V. (Verband)",
+            "stufe": null,
+            "grund": "Sieht die Versorgungssicherheit bei extremer Kälte wegen des niedrigen Füllstands nicht vollständig gewährleistet.",
+            "ursache": "Maßstab: Extremszenario mit Wetterjahr 2010, Datenstand 01.11.2026",
+            "klaerend": "Amtliche Angabe zur Entnahmeleistung der südlichen Speicher bei niedrigem Füllstand",
+            "quellen": [
+              "Q5"
+            ]
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Regionale Speicherstände nur aus einem Agenturbericht; Speicherdaten je Anlage (AGSI+) nicht abgefragt.",
+            "Keine amtliche öffentliche Angabe zur Entnahmeleistung im Süden gefunden.",
+            "INES-Szenarien beruhen auf dem Stand 01.11.2026; Aktualisierung für den 12.01.2027 angekündigt."
+          ],
+          "widersprueche": []
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Zusätzliche Abrufrechte über 21.300 MW für den 18.01. bis 01.02.2027 vertraglich gesichert",
+            "stelle": "Trading Hub Europe GmbH",
+            "status": "umgesetzt",
+            "stand": "2026-12-23",
+            "quellen": [
+              "Q2"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Frühwarnstufe des Notfallplans Gas",
+            "stelle": "Bundesministerium für Wirtschaft und Energie",
+            "status": "umgesetzt",
+            "stand": "2026-12-23",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "Energieaufsicht und Katastrophenschutz der Länder, vorrangig im Süden",
+            "auftrag": "Mit Netz- und Fernwärmebetreibern prüfen, welche Wärmefunktionen von Kliniken, Pflege und Fernwärme bei einem regionalen Gasengpass nicht rechtzeitig ersetzbar sind.",
+            "anlass": "Einzelne Speicher im Süden unter 30 Prozent [Q4]; Reichweite des Puffers bei strenger Kälte nicht öffentlich belegt.",
+            "termin": null,
+            "bedingung": "nächste Lagebild-Ausgabe, spätestens bei Vorhersage einer strengen Kälteperiode",
+            "quellen": [
+              "Q3",
+              "Q4"
+            ]
+          }
+        ],
+        "fristen": [
+          {
+            "id": "F1",
+            "bis": "2027-01-12",
+            "aufgabe": "Bewertung mit den aktualisierten Szenarien und der dann gültigen BNetzA-Lagebewertung abgleichen",
+            "adressat": "Koordinierungsstelle",
+            "grundlage": "Eigene Wiedervorlage; INES kündigt die nächste Aktualisierung für den 12.01.2027 an.",
+            "quellen": [
+              "Q5"
+            ]
+          }
+        ]
+      },
+      "kennzahlen": [
+        {
+          "id": "K1",
+          "gegenstand": "Füllstand der deutschen Gasspeicher",
+          "einheit": "%",
+          "art": "verhaeltnis",
+          "wert": 44.4,
+          "mindestwert": false,
+          "erhebung": "amtlich_gemeldet",
+          "raum": "Deutschland",
+          "datenstand": "2026-12-23",
+          "bezug": {
+            "gegenstand": "Speicherkapazität in Deutschland",
+            "wert": null
+          },
+          "quellen": [
+            "Q1"
+          ]
+        },
+        {
+          "id": "K2",
+          "gegenstand": "Gas in deutschen Speichern",
+          "einheit": "TWh",
+          "art": "bestand",
+          "wert": 109.9,
+          "mindestwert": false,
+          "erhebung": "amtlich_gemeldet",
+          "raum": "Deutschland",
+          "datenstand": "2026-12-23",
+          "quellen": [
+            "Q1"
+          ]
+        },
+        {
+          "id": "K3",
+          "gegenstand": "gesicherte Abrufleistung 18.01.–01.02.2027",
+          "einheit": "MW",
+          "art": "kapazitaet",
+          "wert": 21300,
+          "mindestwert": false,
+          "erhebung": "gezaehlt",
+          "raum": "deutsches Marktgebiet",
+          "datenstand": "2026-12-23",
+          "quellen": [
+            "Q2"
+          ]
+        }
+      ],
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-11-10",
+          "typ": "Warnung",
+          "text": "Speicherverband INES veröffentlicht Szenarien mit Unterdeckung bei extremer Kälte",
+          "quellen": [
+            "Q5"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-12-23",
+          "typ": "Maßnahme",
+          "text": "THE vergibt Abrufrechte über 21.300 MW für den 18.01. bis 01.02.2027",
+          "quellen": [
+            "Q2"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-12-23",
+          "typ": "Ereignis",
+          "text": "BNetzA nennt 44,4 Prozent Füllstand und bewertet die Versorgung als stabil",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Gasversorgungsengpass"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Raum mit eingeschränkter Versorgung; niedrige Speicherstände sind kein Wirkungsraum [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine Personen mit ausgefallener Gas- oder Wärmeversorgung; keine einschlägige Grundgesamtheit [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d3": {
+              "stufe": 5,
+              "status": "belegt",
+              "begruendung": "D3 Vorsorge: Zustimmung zu zusätzlichen Abrufrechten und Überwachung der Versorgungssicherheit, BMWE und BNetzA, laut [Q1, Q3] Stand 23.12.2026; Abgrenzung zur Nachbarstufe: Eine Steuerung durch Länder ist nicht belegt; die Beschaffung selbst führt THE als Marktakteur aus (Stufe 0, wenn der Betrieb bewertet würde).",
+              "quellen": [
+                "Q1",
+                "Q3"
+              ]
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine ereignisbezogene externe Hilfe; Abrufrechte und Importe sind Marktbeschaffung, keine Unterstützungsleistung.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Engpass und damit kein Zielzustand; die BNetzA nennt nur einen wahrscheinlich niedrigen Füllstand am Winterende [Q1].",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d6": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "KRITIS-Prüfung (Gas, Wärme, Strom) ohne belegte Beeinträchtigung laut [Q1], Deutschland, Stand 23.12.2026; Abgrenzung zu Stufe 1: keine Leistung verzögert oder eingeschränkt.",
+              "quellen": [
+                "Q1"
+              ]
+            },
+            "d7": {
+              "stufe": 0,
+              "status": "belegt",
+              "begruendung": "Die zuständige Behörde informiert aktuell und überprüfbar zu Stufe, Speichern und Importen laut [Q1], Stand 23.12.2026; die andere Schlussfolgerung des Verbands [Q5] ist keine Informationslücke (A.7.2). Abgrenzung zu Stufe 1: keine verzögerte amtliche Information erkennbar.",
+              "quellen": [
+                "Q1",
+                "Q5"
+              ]
+            },
+            "d8": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Füllstand vom 09. bis 23.12.2026 von 47,4 auf 44,4 Prozent gesunken laut [Q7, Q1], Deutschland, bei unveränderter Versorgungslage; Abgrenzung zu Stufe 2: kein Umschlag des Lagezustands.",
+              "quellen": [
+                "Q1",
+                "Q7"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

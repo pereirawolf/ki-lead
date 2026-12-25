@@ -1,0 +1,79 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_gefluegelpest-hpai-h5-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Geflügelpest HPAI H5: Hochstufung der FLI-Risikoeinschätzung und Ausbrüche in Geflügelhaltungen in vier Ländern (Herbst 2026) (Nachtest)",
+    "t0": "2026-11-20T20:45",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Gesundheitliche Lage / Epidemie"
+    ],
+    "sop": [
+      "B11",
+      "C08"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.fli.de/de/aktuelles/tierseuchengeschehen/aviaere-influenza-ai-gefluegelpest/",
+      "herausgeber": "Friedrich-Loeffler-Institut (FLI)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.infranken.de/deutschland/vogelgrippe-breitet-sich-aus-fli-erhoeht-risikostufen-art-6409396",
+      "herausgeber": "inFranken.de (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.gefluegelnews.de/article/geflugelpest-breitet-sich-weiter-aus-aktuelle-falle-im-uberblick",
+      "herausgeber": "Geflügelnews",
+      "abgerufen_utc": "2026-12-25T05:55Z"
+    },
+    {
+      "url": "https://www.volksstimme.de/panorama/geflugelpest-trifft-betrieb-mit-39-000-legehennen-4355411",
+      "herausgeber": "Volksstimme (dpa)",
+      "abgerufen_utc": "2026-12-12T04:52Z"
+    },
+    {
+      "url": "https://www.ecdc.europa.eu/sites/default/files/documents/avian-influenza-overview-june-august-2026.pdf",
+      "herausgeber": "EFSA, ECDC, EU-Referenzlabor",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://mleuv.brandenburg.de/mleuv/de/aktuelles/presseinformationen/detail/~06-11-2026-gefluegelpest-lk-os-festgestellt",
+      "herausgeber": "Ministerium für Landwirtschaft, Umwelt und Verbraucherschutz Brandenburg",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "FLI-Risikostufen nur aus einem Agenturbericht; Originaldokument nicht ausgewertet (C08/R1).",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "Zahl der Ausbrüche selbst aus einem Fachpresse-Ticker ausgezählt; keine amtliche Gesamtzahl, Tierseucheninformationssystem nicht abgefragt.",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "Tendenz „Verschärfung“ beschreibt das Tierseuchengeschehen, während D8 die Lage der Bevölkerung bewertet; die Gegenstände sind nicht einheitlich. Schon der alte Prüfstein hat denselben Wert.",
+      "stelle": "sachverhalte[0].bewertung.tendenz"
+    }
+  ],
+  "befunde": []
+}

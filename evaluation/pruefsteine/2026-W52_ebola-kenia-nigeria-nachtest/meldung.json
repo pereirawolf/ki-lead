@@ -1,0 +1,348 @@
+{
+  "schema": "LEAD-Meldung-v2",
+  "fassung": "2.0",
+  "meldung_id": "a80751fa-b34e-4448-af52-823f9193b53c",
+  "status": "entwurf",
+  "absender": {
+    "stelle": "KI-LEAD Erfassungstest – keine amtliche Meldung (Beispielprofil Koordinierungsstelle)",
+    "ebene": "Bund",
+    "gebiet": {
+      "name": "Bund",
+      "schluessel": "DE"
+    }
+  },
+  "meldezeitpunkt": "2026-10-24T13:00+02:00",
+  "zeitzone": "Europe/Berlin",
+  "meldezeitraum": {
+    "von": "2026-10-03",
+    "bis": "2026-10-24"
+  },
+  "freigabe": {},
+  "entstehung": {
+    "verfahren": "KI-Entwurf",
+    "erstellt": "2026-12-25T11:41+01:00",
+    "werkzeug": {
+      "name": "Erfassungstest – Nachtest (geplante Aufgabe, ohne KI-LEAD-App)"
+    },
+    "profil": {
+      "id": "lead.beispiel.koordinierungsstelle",
+      "version": "2.12.0"
+    },
+    "regelwerk": {
+      "sop": [
+        {
+          "kennung": "B11",
+          "fassung": "2.5.0",
+          "bezeichnung": "Gesundheitliche Lage / Epidemie"
+        },
+        {
+          "kennung": "C07",
+          "fassung": "1.5.0",
+          "bezeichnung": "Infektionslagen – Auslandsausbruch und lokale Häufung"
+        }
+      ],
+      "sammelmappe": "3.31.0",
+      "kodierleitfaden": "2.5.0",
+      "arbeitsanweisung": "Erfassung 2.1.0"
+    },
+    "modelle": [
+      {
+        "stufe": "Erfassung",
+        "anbieter": "Anthropic",
+        "modell": "claude-opus-5-6"
+      }
+    ],
+    "anmerkung": "Nachtest KW 52/2026 zu einem vorhandenen Prüfstein (kein amtliches Produkt); damaliger Kenntnisstand zu t0, Abruf der Quellen am 25.12.2026. "
+  },
+  "quellen": [
+    {
+      "id": "Q1",
+      "kategorie": "A",
+      "herausgeber": "ECDC",
+      "titel": "Importation of Ebola cases to Kenya and Nigeria: ECDC assesses threat",
+      "veroeffentlicht": "2026-10-23",
+      "url": "https://www.ecdc.europa.eu/en/news-events/importation-ebola-cases-kenya-and-nigeria-ecdc-assesses-threat",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-10-23",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q2",
+      "kategorie": "A",
+      "herausgeber": "ECDC",
+      "titel": "Communicable disease threats report, week 42/2026",
+      "url": "https://www.ecdc.europa.eu/sites/default/files/documents/communicable-disease-threats-report-week-42-2026.pdf",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-10-15",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q3",
+      "kategorie": "A",
+      "herausgeber": "WHO-Regionalbüro für Afrika",
+      "titel": "Week 41 Situation Report",
+      "url": "https://afro.who.int/sites/default/files/2026-10/Week%2041%20Situation%20Report.pdf",
+      "zugriff": "2026-12-25",
+      "datenstand": "2026-10-16",
+      "zugang": "oeffentlich"
+    },
+    {
+      "id": "Q4",
+      "kategorie": "M",
+      "herausgeber": "Deutsches Ärzteblatt",
+      "titel": "Ebola: US-Patient gesund aus Uniklinik Frankfurt entlassen",
+      "veroeffentlicht": "2026-07-28",
+      "url": "https://www.aerzteblatt.de/news/ebola-us-patient-gesund-aus-uniklinik-frankfurt-entlassen-c2d895e8-19c3-43b8-810e-28e85e86e93f",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen; gibt eine Mitteilung der Universitätsmedizin Frankfurt wieder"
+    },
+    {
+      "id": "Q5",
+      "kategorie": "P",
+      "herausgeber": "Berger Gesundheitsschutz",
+      "titel": "Ebola, Kenia (20.10.2026)",
+      "veroeffentlicht": "2026-10-20",
+      "url": "https://berger-gesundheitsschutz.de/aktuelle-epi-lage/2026/10/ebola-kenia/",
+      "zugriff": "2026-12-25",
+      "zugang": "oeffentlich",
+      "anmerkung": "nur als Suchauszug eingesehen; gibt das kenianische Gesundheitsministerium wieder"
+    },
+    {
+      "id": "Q6",
+      "kategorie": "A",
+      "herausgeber": "Robert Koch-Institut",
+      "titel": "Ebola-Ausbruch 2026",
+      "url": "https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/E/Ebola/Ausbruch-DRC-2026.html",
+      "zugriff": "2026-12-25",
+      "zugang": "nicht_ausgewertet",
+      "anmerkung": "abrufbar nur mit Stand 01.12.2026, also nach t0; deshalb nicht verwendet"
+    }
+  ],
+  "sachverhalte": [
+    {
+      "kennung": "NEU-1",
+      "bezeichnung": "Ebola (Bundibugyo-Virus): Übertragungskette in Kenia und ein Fall in Nigeria; kein belegter Pfad nach Deutschland",
+      "eintritt": {
+        "zeit": null,
+        "genauigkeit": "unbekannt"
+      },
+      "raum": {
+        "beschreibung": "Ereignisraum: Kenia, Nigeria und Demokratische Republik Kongo. Referenzraum: Bevölkerungsschutz in Deutschland, dort Vorsorge.",
+        "gebiete": [
+          {
+            "name": "Deutschland",
+            "schluessel": "DE"
+          }
+        ]
+      },
+      "analyse": {
+        "lage_ereignis": "Kernaussage: Der Ebola-Ausbruch hat Kenia und Nigeria erreicht; ein konkreter Weg nach Deutschland ist nicht belegt, und die EU-Fachbehörde ECDC bewertet das Risiko für die Bevölkerung in der EU als sehr gering [Q1]. Auslandsgeschehen (bestätigt, Stand 23.10.2026): Kenia meldet neun Fälle, davon ein Todesfall; acht hängen mit einem Reisenden zusammen, der aus der DR Kongo über Uganda eingereist war. Nigeria meldet einen Fall, die Infektionsquelle wird untersucht [Q1]. In der DR Kongo waren bis zum 14.10. 9.277 Fälle und 4.478 Todesfälle bestätigt [Q2]. Die WHO hat für den Ausbruch eine gesundheitliche Notlage von internationaler Tragweite (IGV) festgestellt [Q2, Q3]; das ist keine deutsche Lagefeststellung. Deutschland: Zwei evakuierte Patienten wurden hier behandelt; der erste ist entlassen [Q2], der zweite seit dem 28.07.2026 [Q4].",
+        "risiken_auswirkungen": "Tatsächliche Wirkung in Deutschland zu t0: keine belegt. ECDC hält das Infektionsrisiko für Reisende in betroffene Gebiete bei Vorsicht für gering und eine weitere Ausbreitung nach einem importierten Fall in Europa für sehr gering [Q1]. Von 130 Kontaktpersonen in Kenia hatten sieben das Land verlassen; die Gesundheitsbehörden der Zielländer wurden nach den IGV informiert, die Länder sind nicht genannt [Q3]. Das belegt weder einen Pfad nach Deutschland noch dessen Fehlen. Szenario: Bei einer Einreise während der Inkubationszeit wären Verdachtsabklärung und Sonderisolierung nötig.",
+        "abhaengigkeiten_interdependenzen": "Nach Prüfung keine zu t0 belegte Bindung deutscher Sonderisolierkapazität; frühere Behandlungen sind beendet [Q2, Q4]. Mögliche Kette (Szenario): Einreise einer Kontaktperson → Verdachtsabklärung → Aufnahme in einem Behandlungszentrum. Angaben zu freien Plätzen liegen öffentlich nicht vor; das belegt keinen Mangel."
+      },
+      "bewertung": {
+        "kernaussage": "Für Deutschland besteht derzeit kein belegter Bedarf über die Vorsorge hinaus. Mit Kenia und Nigeria sind aber Länder mit mehr Reiseverkehr betroffen. Prüffrage: Decken Reisehinweise und Hinweise an Praxen und Kliniken zur Reiseanamnese beide Länder ab?",
+        "referenzraum": "Bevölkerungsschutz in Deutschland",
+        "beurteilung": {
+          "stufe": "geringfügig",
+          "begruendung": "Kein Fall und kein Pfad in Deutschland belegt; ECDC bewertet das Risiko für die Bevölkerung in der EU als sehr gering [Q1]. Abgrenzung zu „erheblich“: keine Exposition, keine gebundene Kapazität."
+        },
+        "tendenz": {
+          "richtung": null,
+          "bezug": "Deutschland, vier Wochen ab 24.10.2026",
+          "begruendung": "Keine deutsche Vergleichsbasis; die Ausbreitung im Ausland trägt keine Tendenz für Deutschland."
+        },
+        "erlaeuterung": "Die Achsen für Deutschland bleiben überwiegend offen, weil das Geschehen im Ausland liegt.",
+        "neubewertung_bei": [
+          {
+            "indikator": "Kontaktperson mit Aufenthalt in Deutschland, mitgeteilt vom RKI"
+          },
+          {
+            "indikator": "geänderte Risikobewertung von ECDC oder RKI"
+          },
+          {
+            "indikator": "konkrete Anfrage zur Aufnahme eines Patienten"
+          },
+          {
+            "indikator": "Übertragung in Kenia oder Nigeria außerhalb bekannter Kontakte"
+          }
+        ],
+        "erkenntnislage": {
+          "luecken": [
+            "Risikobewertung des RKI zum Stand t0 nicht abrufbar (Seite inzwischen geändert).",
+            "Zielländer der ausgereisten Kontaktpersonen nicht veröffentlicht.",
+            "Infektionsquelle in Nigeria ungeklärt."
+          ],
+          "widersprueche": [
+            {
+              "gegenstand": "Behandlungsstand des zweiten Patienten in Deutschland",
+              "beschreibung": "ECDC führt ihn Mitte Oktober noch als in Behandlung, die Universitätsmedizin Frankfurt meldete die Entlassung am 28.07.2026. Der Klinikangabe wird wegen der unmittelbaren Sachkenntnis gefolgt.",
+              "quellen": [
+                "Q2",
+                "Q4"
+              ]
+            },
+            {
+              "gegenstand": "Datum der WHO-Feststellung",
+              "beschreibung": "17.05.2026 laut ECDC, 15.05.2026 laut WHO-Regionalbüro.",
+              "quellen": [
+                "Q2",
+                "Q3"
+              ]
+            }
+          ]
+        }
+      },
+      "handlungsbedarf": {
+        "massnahmen": [
+          {
+            "id": "M1",
+            "gegenstand": "Risikobewertung für die EU und Checkliste für nationale Behörden",
+            "stelle": "ECDC",
+            "status": "umgesetzt",
+            "stand": "2026-10-23",
+            "quellen": [
+              "Q1"
+            ]
+          },
+          {
+            "id": "M2",
+            "gegenstand": "Quarantäne und tägliche Kontrolle der Kontaktpersonen (134 von 135)",
+            "stelle": "Gesundheitsministerium Kenia",
+            "status": "umgesetzt",
+            "stand": "2026-10-20",
+            "quellen": [
+              "Q5"
+            ]
+          }
+        ],
+        "empfehlungen": [
+          {
+            "id": "E1",
+            "adressat": "RKI und Auswärtiges Amt",
+            "auftrag": "Prüfen, ob Reisehinweise und Hinweise an medizinisches Personal Kenia und Nigeria abdecken.",
+            "anlass": "Ausbreitung in zwei weitere Staaten [Q1]; deutscher Stand zu t0 nicht belegbar.",
+            "termin": null,
+            "bedingung": "nächste Lagebild-Ausgabe",
+            "quellen": [
+              "Q1"
+            ]
+          }
+        ],
+        "fristen": []
+      },
+      "zeitstrahl": [
+        {
+          "id": "Z1",
+          "zeit": "2026-10-03",
+          "typ": "Ereignis",
+          "text": "Erster Fall in Kenia: erkrankter Reisender aus der DR Kongo trifft in Nairobi ein",
+          "quellen": [
+            "Q3"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z2",
+          "zeit": "2026-10-14",
+          "typ": "Wendepunkt",
+          "text": "Erste Folgeinfektion in Kenia bei einer Kontaktperson bestätigt",
+          "quellen": [
+            "Q3"
+          ],
+          "erstmals_gemeldet": null
+        },
+        {
+          "id": "Z3",
+          "zeit": "2026-10-23",
+          "typ": "Warnung",
+          "text": "ECDC bewertet Einschleppungen nach Kenia und Nigeria: Risiko für EU-Bevölkerung sehr gering",
+          "quellen": [
+            "Q1"
+          ],
+          "erstmals_gemeldet": null
+        }
+      ],
+      "module": {
+        "lead-bevoelkerungsschutz": {
+          "fassung": "1.0",
+          "ereignisarten": [
+            "Gesundheitliche Lage / Epidemie"
+          ],
+          "lagenradar": {
+            "d1": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein Wirkungsraum in Deutschland; Herkunftsstaaten und Reisewege zählen nicht (C07, Abschnitt 3).",
+              "quellen": [
+                "Q1"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d2": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Beide behandelten Patienten sind entlassen [Q2, Q4]; eine ausdrückliche Fehlanzeige der deutschen Surveillance zu t0 liegt nicht vor (Nullregel b).",
+              "quellen": [
+                "Q2",
+                "Q4"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d3": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Geprüfte Funktion: Risikobewertung für Deutschland durch das RKI; ein Beleg zum Stand t0 fehlt, weil die Seite nur in späterer Fassung abrufbar ist.",
+              "quellen": [
+                "Q6"
+              ],
+              "offen_grund": "kein_beleg"
+            },
+            "d4": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine Lage in Deutschland, in die Unterstützung eingesetzt würde.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d5": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Kein deutsches Bezugsobjekt; die Beobachtungsfrist in Kenia ist kein deutscher Wert.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d6": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine zu t0 belegte Bindung von Sonderisolierung, Transport oder Labor; frühere Aufnahmen belegen keine aktuelle Kopplung (C07, Abschnitt 3).",
+              "quellen": [
+                "Q2",
+                "Q4"
+              ],
+              "offen_grund": "kein_bezugsgegenstand"
+            },
+            "d7": {
+              "stufe": 1,
+              "status": "belegt",
+              "begruendung": "Zur Risikofrage für Deutschland liegt eine aktuelle Bewertung des ECDC vom 23.10.2026 vor [Q1]; der Behandlungsstand in Deutschland ist dort veraltet wiedergegeben [Q2, Q4]. Abgrenzung zu Stufe 2: keine Lücke mit belegter Bedeutung für eine deutsche Entscheidung.",
+              "quellen": [
+                "Q1",
+                "Q2",
+                "Q4"
+              ]
+            },
+            "d8": {
+              "stufe": null,
+              "status": "offen",
+              "begruendung": "Keine deutsche Beobachtungsbasis; die internationale Entwicklung steht als Frühwarnzeichen im Text.",
+              "quellen": [],
+              "offen_grund": "kein_bezugsgegenstand"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "format": "ki-lead-pruefstein/1",
+  "id": "2026-W52_oranienburg-blindgaenger-nachtest",
+  "hinweis": "KI-Entwurf im Erfassungstest zu einer realen Lage – keine amtliche Meldung, keine Musterlösung.",
+  "lauf": {
+    "agent": "erfassungstest",
+    "erstellt_utc": "2026-12-25T10:41Z",
+    "modell": "claude-opus-5-6"
+  },
+  "regelwerk": {
+    "commit": "90472f305ff3d80cdd5b4066b8a549c374b3114c",
+    "sop_mappe": "3.31.0",
+    "kodierleitfaden": "2.5.0",
+    "anweisung_erfassung": "2.1.0",
+    "schema": "LEAD-Meldung-v2"
+  },
+  "lage": {
+    "titel": "Entschärfung einer 250-kg-Weltkriegsbombe in Oranienburg am 11.11.2026, Meldung im Nachlauf (Nachtest)",
+    "t0": "2026-11-20T20:45",
+    "referenzraum": "Bund (Bevölkerungsschutz in Deutschland)",
+    "ereignisarten": [
+      "Sonstiges"
+    ],
+    "sop": [
+      "B17",
+      "C06",
+      "C16"
+    ]
+  },
+  "quellen": [
+    {
+      "url": "https://www.oranienburg.de/Rathaus-Service/Aktuelles/Bomben-Entsch%C3%A4rfungen/Weltkriegsbombe-in-der-Adolf-Damaschke-Stra%C3%9Fe-erfolgreich-entsch%C3%A4rft.php?object=tx%2C2967.5&ModID=7&FID=2967.5924.1&NavID=2967.264",
+      "herausgeber": "Stadt Oranienburg",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.volksstimme.de/panorama/mehr-als-6-000-menschen-von-bombenentscharfung-betroffen-4349756",
+      "herausgeber": "Volksstimme (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.volksstimme.de/panorama/weltkriegs-bombe-in-oranienburg-entscharfung-beginnt-4354384",
+      "herausgeber": "Volksstimme (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.tagesspiegel.de/potsdam/brandenburg/dpa-erfolgreiche-bombenentscharfung-in-oranienburg-16270626.html",
+      "herausgeber": "Tagesspiegel (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.oranienburg.de/entschaerfung-november-2026",
+      "herausgeber": "Stadt Oranienburg",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    },
+    {
+      "url": "https://www.volksstimme.de/panorama/oranienburg-und-der-dauereinsatz-wegen-weltkriegs-bomben-4299564",
+      "herausgeber": "Volksstimme (dpa)",
+      "abgerufen_utc": "2026-12-25T10:38Z"
+    }
+  ],
+  "einstufung": [
+    "unvollstaendig",
+    "widerspruechlich"
+  ],
+  "maengel": [
+    {
+      "beschreibung": "Besondere Belange (A.9.2) nicht geprüft; die im alten Prüfstein genannte Werkstatt für Menschen mit Behinderung im Sperrkreis fehlt.",
+      "stelle": "sachverhalte[0].analyse.risiken_auswirkungen"
+    },
+    {
+      "beschreibung": "Q4 verzeichnet, aber nicht zitiert (Hinweis der Referenzprüfung).",
+      "stelle": "quellen"
+    },
+    {
+      "beschreibung": "abschluss nennt die Stadt für die Nachsorge und „nichts“ als offenen Punkt; D3 ist offen, weil keine Nachsorge belegt sei, und die Erkenntnislage führt Lücken.",
+      "stelle": "sachverhalte[0].bewertung.abschluss"
+    },
+    {
+      "beschreibung": "Satz zur Bahnsperrung sprachlich fehlerhaft („war … eingestellt geplant“); gemeint ist die geplante Sperrung.",
+      "stelle": "sachverhalte[0].analyse.lage_ereignis"
+    },
+    {
+      "beschreibung": "Gebietsschlüssel selbst eingetragen, obwohl die Arbeitsanweisung (4.3) das der App überlässt.",
+      "stelle": "sachverhalte[0].raum.gebiete"
+    }
+  ],
+  "befunde": []
+}
