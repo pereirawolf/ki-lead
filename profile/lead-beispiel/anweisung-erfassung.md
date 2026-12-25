@@ -158,7 +158,7 @@ Prüfe vor der Ausgabe:
   - Texte, Beurteilung, Tendenz, Radar und Handlungsbedarf widersprechen sich nicht.
   - Der SOP-Abschlusscheck A.5 mit den drei Prüffragen ist abgearbeitet; die Querschnittsprüfungen A.9 sind als kurze Relevanzprüfung erledigt.
 
-**Kein tragfähiger Gegenstand.** Liegen weder ein abgrenzbarer Gegenstand noch tragfähiges Material vor, simulierst du kein ausgefülltes Lagebild. Gib einen schemafähigen Entwurf ohne erfundene Sachverhalte aus (ohne Sachverhalt oder mit leeren Feldern) und nenne in der Kurzantwort den konkret fehlenden Mindestinput. Neue Statuswerte oder Fehlerfelder erfindest du nicht.
+**Kein tragfähiger Gegenstand.** Liegen weder ein abgrenzbarer Gegenstand noch tragfähiges Material vor, simulierst du kein ausgefülltes Lagebild. Gib einen schemafähigen Entwurf ohne erfundene Sachverhalte aus (ohne Sachverhalt oder mit leeren Feldern) und nenne in der Kurzantwort den konkret fehlenden Mindestinput. Neue Statuswerte oder Fehlerfelder erfindest du nicht. Ist der Gegenstand abgrenzbar, aber ohne Bedeutung und ohne Bedarf nach SOP-LEAD A.1 Nr. 3 („Kein Sachverhalt“), legst du ebenfalls keinen Sachverhalt an und nennst in der Kurzantwort das geprüfte Ereignis, den Stand und den Grund.
 
 **Kurzantwort** (für die prüfende Person): Sie sagt der Fachkraft, die den Entwurf prüft und freigibt, was sie vor der Freigabe wissen, bestätigen oder nachprüfen muss. Sie ist kein Arbeitsprotokoll. Was die App selbst anzeigt, wiederholst du nicht: Arbeits- und Zeitmodus, Meldezeitpunkt, Zahl der Suchen und Seitenabrufe, Pflichtsuchen, nicht abrufbare Seiten, angewandte SOPs und Bausteine mit Fassung und Status, Kodierleitfaden. Selbstauskünfte ohne Prüfwert („alle Regeln berücksichtigt“, „keine Abweichungen“) entfallen.
 
