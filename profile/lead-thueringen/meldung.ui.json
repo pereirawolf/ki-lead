@@ -224,7 +224,7 @@
     "sachverhalte[].kennung": {
       "label": "Kennung",
       "widget": "kennung",
-      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, vier Zeichen). Bei der Fortschreibung bleibt sie unverändert; der Zeitstrahl ordnet seine Zeilen über sie zu."
+      "hinweis": "Die App vergibt die Kennung beim Anlegen oder mit „Kennung vergeben“ (Herkunft, Anlagedatum, sechs Zufallszeichen; bestehende vierstellige bleiben gültig). Bei der Fortschreibung bleibt sie unverändert."
     },
     "sachverhalte[].bezug": {
       "label": "Bezug",

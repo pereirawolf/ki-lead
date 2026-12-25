@@ -5,6 +5,7 @@
 // „Auftrag“, und die Darstellungsdatei der Vorlage im Format stimmt in den gemeinsamen Feldern mit dem Beispielprofil überein.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { zufallslaengeFuer } from "../../src/kern/kennung";
 import { feldUi, wertBezeichnung } from "../../src/kern/ui";
 import type { UiKonfig } from "../../src/kern/typen";
 import { repoPfad } from "../support/dateien";
@@ -81,5 +82,13 @@ describe("Maske „Ereignisse und Sachverhalte“: Beschriftungen und Leitfragen
     const beispiel: UiKonfig = lies("profile/lead-beispiel/meldung.ui.json");
     expect(vorlage.felder).toEqual(beispiel.felder);
     expect(vorlage.werte).toEqual(beispiel.werte);
+  });
+
+  it.each(PROFILE)("GK-2026-W51-03: %s: Hinweis zur Kennung nennt die Länge, die die App nach LEAD-Meldung-v2 vergibt", (ordner) => {
+    const ui: UiKonfig = lies(`${ordner}/meldung.ui.json`);
+    const hinweis = feldUi(ui, "sachverhalte[].kennung").hinweis ?? "";
+    expect(zufallslaengeFuer("LEAD-Meldung-v2")).toBe(6);
+    expect(hinweis).toContain("sechs Zufallszeichen");
+    expect(hinweis).not.toMatch(/vier Zeichen|Zeitstrahl/);
   });
 });
