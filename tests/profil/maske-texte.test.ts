@@ -4,6 +4,7 @@
 // Kodierleitfaden oder SOP (der verbindliche Verweis steht einmal in der Einleitung des Schritts), Empfehlungen heißen nicht
 // „Auftrag“, und die Darstellungsdatei der Vorlage im Format stimmt in den gemeinsamen Feldern mit dem Beispielprofil überein.
 import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import { zufallslaengeFuer } from "../../src/kern/kennung";
 import { feldUi, wertBezeichnung } from "../../src/kern/ui";
@@ -90,5 +91,18 @@ describe("Maske „Ereignisse und Sachverhalte“: Beschriftungen und Leitfragen
     expect(zufallslaengeFuer("LEAD-Meldung-v2")).toBe(6);
     expect(hinweis).toContain("sechs Zufallszeichen");
     expect(hinweis).not.toMatch(/vier Zeichen|Zeitstrahl/);
+  });
+
+  it.each(PROFILE)("GK-2026-W51-04: %s: „leer = unbekannt“ nur an Feldern, die das Schema leer zulässt", (ordner) => {
+    const ui: UiKonfig = lies(`${ordner}/meldung.ui.json`);
+    const schema = lies(`${ordner}/meldung.schema.json`);
+    const ajv = new Ajv2020({ strict: false, validateFormats: false });
+    const felder = pfade(schema).filter(([p]) => /leer = unbekannt/.test(feldUi(ui, p).hinweis ?? ""));
+    expect(felder.length).toBeGreaterThan(5);
+    const unzulaessig = felder.filter(([, k]) => {
+      const pruefe = ajv.compile({ ...k, $defs: schema.$defs });
+      return !pruefe(null) && !pruefe("");
+    });
+    expect(unzulaessig.map(([p]) => p)).toEqual([]);
   });
 });

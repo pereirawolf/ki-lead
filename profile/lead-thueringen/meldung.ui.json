@@ -404,7 +404,7 @@
     },
     "sachverhalte[].handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",
@@ -432,7 +432,7 @@
     },
     "sachverhalte[].zeitstrahl[].zeit": {
       "label": "Zeit",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "sachverhalte[].zeitstrahl[].text": {
       "label": "Text"
@@ -852,7 +852,7 @@
     },
     "uebergreifende_lage.handlungsbedarf.fristen[].bis": {
       "label": "bis",
-      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist; leer = unbekannt."
+      "hinweis": "Tag, Uhrzeit nur, wenn sie belegt ist."
     },
     "uebergreifende_lage.handlungsbedarf.erlaeuterung": {
       "label": "Zusammenhang",
