@@ -15,6 +15,7 @@ import type { Befund, Meldung, Profil } from "../kern/typen";
 import { pruefeGegenSchema, type SchemaBefund } from "../kern/validierung";
 import { gueltigerZeitpunkt } from "../kern/zeit";
 import { aufwandFuer, modellFuer, type Einstellungen } from "./einstellungen";
+import { befundeImEntwurf, type Entwurfsorte } from "./entwurfspfade";
 import { zerlegeAntwort, type Zerlegung } from "./json";
 import {
   anweisungErfassungErsetzt,
@@ -473,11 +474,14 @@ export async function stufe2und3(k: Kontext, bestaetigt: S1Vorschlag, optionen: 
     sopHinweise: string[];
     umhaengungen: string[];
     zeitstrahlBefunde: Befund[];
+    /** Schemabefunde mit Pfaden im Entwurf der KI, für die Reparatur (seit 0.9.19, GK-2026-W51-09) */
+    reparaturBefunde: SchemaBefund[];
   }
   // Gebietsverzeichnis mit Gemeinden für die Schlüssel der Gebiete (seit 0.9.8); ohne es gilt der Kern
   const gebiete = v2 ? await gebieteVoll().catch(() => undefined) : undefined;
   const bewerten = async (z: Zerlegung, modell: string, eintrag: StufenEintrag): Promise<Stand> => {
-    const s: Stand = { z, modell, schemaBefunde: [], korrekturen: [], sopHinweise: [], umhaengungen: [], zeitstrahlBefunde: [] };
+    const s: Stand = { z, modell, schemaBefunde: [], korrekturen: [], sopHinweise: [], umhaengungen: [], zeitstrahlBefunde: [], reparaturBefunde: [] };
+    const orte: Entwurfsorte = new Map();
     if (z.json !== undefined) {
       try {
         s.meldung = v2
@@ -490,6 +494,7 @@ export async function stufe2und3(k: Kontext, bestaetigt: S1Vorschlag, optionen: 
                 sopHinweise: s.sopHinweise,
                 umhaengungen: s.umhaengungen,
                 befunde: s.zeitstrahlBefunde,
+                orte,
               },
               { gebiete },
             )
@@ -502,13 +507,14 @@ export async function stufe2und3(k: Kontext, bestaetigt: S1Vorschlag, optionen: 
     } else {
       s.schemaBefunde = [{ pfad: "", keyword: "json", text: z.fehler || "Kein JSON." }];
     }
+    s.reparaturBefunde = v2 && s.meldung ? befundeImEntwurf(s.meldung, s.schemaBefunde, orte, p.ui) : s.schemaBefunde;
     eintrag.befunde = s.schemaBefunde.map((b) => b.text);
     await k.aktualisiert(k.lauf);
     return s;
   };
   let stand = await bewerten(z, modell, letzterEintrag);
   const reparaturHinweise: string[] = [];
-  for (let runde = 0; runde < (optionen.ohneS3 ? 0 : MAX_REPARATUREN) && stand.schemaBefunde.length; runde++) {
+  for (let runde = 0; runde < (optionen.ohneS3 ? 0 : MAX_REPARATUREN) && stand.reparaturBefunde.length; runde++) {
     if (stand.z.json === undefined && /unvollständig/.test(stand.z.fehler || "")) break; // weiterhin abgeschnitten: Reparatur hilft nicht
 
     const entwurf = stand.z.json !== undefined ? JSON.stringify(stand.z.json, null, 1) : stand.z.jsonText || "";
@@ -520,7 +526,7 @@ export async function stufe2und3(k: Kontext, bestaetigt: S1Vorschlag, optionen: 
       nachrichten: [
         {
           role: "user",
-          content: `Prüfbericht der App (${stand.schemaBefunde.length} Befund${stand.schemaBefunde.length === 1 ? "" : "e"}):\n${stand.schemaBefunde
+          content: `Prüfbericht der App (${stand.reparaturBefunde.length} Befund${stand.reparaturBefunde.length === 1 ? "" : "e"}):\n${stand.reparaturBefunde
             .slice(0, 80)
             .map((b) => `- ${b.pfad || "(gesamt)"}: ${b.text}`)
             .join("\n")}\n\nEntwurf:\n\`\`\`json\n${entwurf}\n\`\`\``,

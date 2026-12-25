@@ -15,6 +15,7 @@ import type { Befund, Meldung, Profil } from "../../src/kern/typen";
 import { uuidV7 } from "../../src/kern/uuid";
 import { pruefeGegenSchema } from "../../src/kern/validierung";
 import { APP_FELDER_V2, ausgabeSchemaKi, istV2Profil } from "../../src/pipeline/ausgabeschema";
+import { pfadImEntwurf, type Entwurfsorte } from "../../src/pipeline/entwurfspfade";
 import { BAUSTEIN_REGEL_V2, profilGrundlagen, steuerungsBlock, v2Ausgaberegeln } from "../../src/pipeline/kontext";
 import { fristen, fristenText, fruehesteFrist, kurzfassungTreue, meldungFuerKurzfassung } from "../../src/pipeline/kurzfassung";
 import { dateiLesen, type Material } from "../../src/pipeline/material";
@@ -29,6 +30,7 @@ import {
 import { reparaturSystem, stufe2und3 } from "../../src/pipeline/s2s3";
 import type { Kontext } from "../../src/pipeline/stufen";
 import { meldungsAntwort, skriptAnbieter } from "../support/anbieter";
+import { holeWert } from "../../src/kern/pfad";
 import { profilPflicht, repoPfad, V1_PROFIL } from "../support/dateien";
 import { pipelineKontext } from "../support/pipeline";
 import { v2Profil } from "../support/v2profil";
@@ -736,6 +738,68 @@ describe("UP-2026-W45-04: Steuerungsblock und Lauf S2/S3 mit v2", () => {
     expect(anbieter.anfragen[1]!.system[0]!.text).toContain("Ausgabeschema der KI");
     expect(String(anbieter.anfragen[1]!.nachrichten[0]!.content)).toContain("sachverhalte/0/bewertung/beurteilung/stufe");
     expect(r.schemaBefunde).toEqual([]);
+  });
+});
+
+describe("GK-2026-W51-09: Prüfbericht der Reparatur bezieht sich auf den vorgelegten Entwurf", () => {
+  /** Prüfbericht (Pfad und Text je Zeile) und Entwurf aus der Nachricht an die Reparatur */
+  const zerlege = (nachricht: string) => ({
+    befunde: [...nachricht.split("\n\nEntwurf:")[0]!.matchAll(/^- (\S+): (.*)$/gm)].map((m) => ({ pfad: m[1]!, text: m[2]! })),
+    entwurf: JSON.parse(/```json\n([\s\S]*)\n```/.exec(nachricht)![1]!),
+  });
+
+  it("umgeordneter Zeitstrahl, verworfene Bewertungszeile und wiederhergestellte Zeile: Der Pfad zeigt im Entwurf auf die fehlerhafte Zeile", async () => {
+    const vor = vormeldung();
+    const roh = kiAusgabe();
+    roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+    // Vormeldung Z1 (13.10., 21:00) fehlt und wird wiederhergestellt, die Bewertungszeile entfällt, der Rest wird geordnet
+    roh.sachverhalte[0].zeitstrahl = [
+      { id: "Z2", zeit: "2026-10-14T09:00+02:00", typ: "Ereignis", text: "Neun Uhr.", quellen: ["Q8"] },
+      { id: "Z3", zeit: "2026-10-14T08:30+02:00", typ: "Bewertung", text: "Neubewertung.", quellen: [] },
+      { id: "Z4", zeit: "2026-10-14T08:00+02:00", typ: "Meldung", text: "Acht Uhr, unzulässiger Typ.", quellen: ["Q8"] },
+      { id: "Z5", zeit: "2026-10-14T07:00+02:00", typ: "Ereignis", text: "Sieben Uhr.", quellen: ["Q8"] },
+    ];
+    const gut = kopie(roh);
+    gut.sachverhalte[0].zeitstrahl[2].typ = "Ereignis";
+    const anbieter = skriptAnbieter([meldungsAntwort(roh), meldungsAntwort(gut)]);
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    k.anbieter = anbieter;
+    const r = await stufe2und3(k, k.lauf.bestaetigt!);
+    expect(anbieter.anfragen).toHaveLength(2);
+    const { befunde, entwurf } = zerlege(String(anbieter.anfragen[1]!.nachrichten[0]!.content));
+    expect(entwurf).toEqual(roh);
+    expect(befunde.map((b) => b.pfad)).toEqual(["/sachverhalte/0/zeitstrahl/2/typ"]);
+    expect(holeWert(entwurf, befunde[0]!.pfad)).toBe("Meldung");
+    // auch die Bezeichnung im Text zählt wie der Entwurf (dritte Zeile)
+    expect(befunde[0]!.text).toMatch(/ 3 › /);
+    expect(r.schemaBefunde).toEqual([]);
+  });
+
+  it("Bezug: entfernter Eintrag davor verschiebt den Pfad nicht", async () => {
+    const eingang = kopie(json(BEISPIEL_TH));
+    eingang.absender = { stelle: "Landratsamt Sonneberg", ebene: "Kreis", gebiet: { name: "Landkreis Sonneberg" } };
+    const roh = kiAusgabe();
+    roh.sachverhalte[1].bezug = [{ kennung: "DE-TH-20261014-ZZZZ" }, { kennung: "DE-TH-20261014-P5VN", art: "verdichtung" }];
+    const k = await kontextV2(land, [{ id: "e", art: "meldung", name: "e.json", groesse: 1, hash: "e", meldung: eingang }]);
+    const orte: Entwurfsorte = new Map();
+    const d = nachbearbeitenV2(roh, k, "m", { ...aus(), orte }, { zufall: zufall() });
+    expect(d.sachverhalte[1].bezug).toHaveLength(1);
+    expect(pfadImEntwurf(d, "/sachverhalte/1/bezug/0/art", orte)).toBe("/sachverhalte/1/bezug/1/art");
+  });
+
+  it("Stellen, die die App setzt, gehen nicht an die Reparatur; ohne übrigen Befund entfällt der Aufruf", async () => {
+    const vor = vormeldung();
+    vor.sachverhalte[0].zeitstrahl[0].typ = "Meldung"; // Fehler steht in der Zeile der Vormeldung, die die App wiederherstellt
+    const roh = kiAusgabe();
+    roh.sachverhalte.forEach((sv: any, i: number) => (sv.kennung = vor.sachverhalte[i].kennung));
+    const anbieter = skriptAnbieter([meldungsAntwort(roh)]);
+    const k = await kontextV2(land, [{ id: "v", art: "meldung", name: "vor.json", groesse: 1, hash: "v", meldung: vor }]);
+    k.anbieter = anbieter;
+    const r = await stufe2und3(k, k.lauf.bestaetigt!);
+    expect(anbieter.anfragen).toHaveLength(1);
+    // der Befund bleibt im Ergebnis sichtbar
+    expect(r.schemaBefunde.map((b) => b.pfad)).toEqual(["/sachverhalte/0/zeitstrahl/0/typ"]);
+    expect(k.lauf.ergebnis?.schemakonform).toBe(false);
   });
 });
 
