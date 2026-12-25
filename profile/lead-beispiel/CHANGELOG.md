@@ -8,6 +8,15 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.12.1 – 25.12.2026
+
+Grundlage: Befunddatei `ki-lead-befund_offen_2026-W52.json` (Sammellauf offener Befunde KW 52/2026, Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: GK-2026-W51-03 und -04. Dritte Stelle: berichtigte Feldhinweise; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.
+
+- **Darstellungsdatei, Kennung:** Der Hinweis nennt sechs Zufallszeichen (bestehende vierstellige bleiben gültig) statt vier; der Satz zur Zuordnung der Zeitstrahlzeilen über die Kennung entfällt, weil der Zeitstrahl im Sachverhalt steht (GK-2026-W51-03).
+- **Darstellungsdatei, Pflichtzeiten:** „leer = unbekannt“ entfällt an der Zeit einer Zeitstrahlzeile und am Termin „bis“ einer Frist, auch in der übergreifenden Lage; das Schema verlangt dort eine Angabe (GK-2026-W51-04).
+- **SOP-Sammelmappe 3.31.1:** nur Gültigkeitsstand in Teil A (Darstellungsdatei 2.12.1).
+- Arbeitsanweisungen geprüft (Erfassung 2.1.0, Verdichtung 3.1.0, Kurzfassung 2.5.0): kein Anpassungsbedarf (Teil A nur im Gültigkeitsstand geändert, die Feldhinweise wiederholen sie nicht). Kodierleitfaden, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.12.0 – 18.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json` (Konsolidierung von sechs externen KI-Gutachten zu den Inhaltsgerüsten der SOP-Sammelmappe, Commit `749b610`), vom Herausgeber am 18.12.2026 freigegeben: 17 Befunde umgesetzt, 3 abgelehnt, 3 zurückgestellt. Zweite Stelle: neue fachliche Inhalte und Statuswechsel in der Sammelmappe; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.

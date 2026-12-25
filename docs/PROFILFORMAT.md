@@ -1,6 +1,6 @@
 # Profilformat `lead-profil/1`
 
-Beschreibung Fassung 1.40 vom 01.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Beschreibung Fassung 1.41 vom 25.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Ein Profilpaket beschreibt die Meldesystematik einer Organisation oder Ebene. Es ist ein Ordner oder eine ZIP-Datei mit der Endung `.leadprofil`. Alle Dateien sind Text (JSON oder Markdown).
 
@@ -329,3 +329,4 @@ Das Format bleibt `lead-profil/1`; alle Ergänzungen sind optional und rückwär
 | 1.38 | 21.11.2026 | Darstellungsdatei: `reihenfolge` für die Unterfelder eines Objekts, Links auf Dateien des Pakets in der `einleitung` eines Schritts, einschränkender Zusatz am Ende eines `label` klein wie der Pflichtzusatz. Ältere Pakete laden unverändert (App 0.9.10) |
 | 1.39 | 22.11.2026 | Darstellungsdatei: `verweis` (Auswahl aus einer Liste mit Nummern, Belege aus dem Quellenverzeichnis) und `nummern` (Zählbereich); die App vergibt Nummern nach dem Muster des Feldes `id`. Ältere Pakete laden unverändert (App 0.9.11) |
 | 1.40 | 01.12.2026 | Darstellungsdatei: `nur_wenn` (Anzeige eines Feldes, einer Gruppe oder eines Moduls nach einem Wert der Meldung, etwa der Absenderebene; vorhandene Werte bleiben mit Hinweis sichtbar; KL-2026-W46-02). Ältere Pakete laden unverändert (App 0.9.13) |
+| 1.41 | 25.12.2026 | Beschreibung berichtigt: Länge des Zufallsteils einer Kennung bei LEAD-Meldung-v2 (GK-2026-W51-03); Vorrang des Landes in der Gebietssuche nach der Rolle `land`, sonst `land` oder `kreis` (GK-2026-W51-08). Format unverändert, ältere Pakete laden unverändert (App 0.9.19) |

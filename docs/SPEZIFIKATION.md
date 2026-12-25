@@ -1,6 +1,6 @@
 # KI-LEAD – Spezifikation des Forschungsdemonstrators
 
-Fassung 0.9.18 vom 23.12.2026, Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“, Änderungen der App in [CHANGELOG.md](../CHANGELOG.md)
+Fassung 0.9.19 vom 25.12.2026, Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“, Änderungen der App in [CHANGELOG.md](../CHANGELOG.md)
 
 Lizenzen: Code unter EUPL-1.2 ([LICENSE](../LICENSE)); Beispielprofile, Evaluationsmaterial und Dokumentation unter CC BY 4.0, maschinenlesbare Dateien und die Vorlagen zusätzlich unter CC0 1.0, mit den Ausnahmen in [LICENSE-CONTENT](../LICENSE-CONTENT). Begleitende Aufsätze außerhalb des Repositorys: CC BY-NC-ND 4.0.
 
@@ -81,7 +81,7 @@ lead-beispiel.leadprofil/
   "format": "lead-profil/1",
   "id": "lead.beispiel.koordinierungsstelle",
   "name": "LEAD-Beispiel – Koordinierungsstelle",
-  "version": "2.12.0",
+  "version": "2.12.1",
   "ebene": "Bund",
   "referenzraum": "Bevölkerungsschutz in Deutschland",
   "variablen": {
@@ -554,6 +554,7 @@ Fassungen der Spezifikation. Die Fassung folgt der App-Version, für die sie gil
 | 0.9.15 | 22.12.2026 | Abschnitt 5.4: Nachfolgemodelle von Anthropic und OpenAI wählbar, Kennzeichnung abgekündigter Modelle, Listenpreise vom 22.12.2026; offener Punkt 15: Ablösung von Mistral Medium 3.5 (Freigabe des Herausgebers vom 22.12.2026) |
 | 0.9.17 | 23.12.2026 | Sichtbarer KI-Vermerk mit Stand der Freigabe am Anfang der Ausgaben, auch beim Kopieren; Zahl der KI-Entwürfe im Lagebild; Marke am Sachverhalt; „Meldungstext zum Kopieren“ statt „Feldauszug“; Hinweis der Migration auf unbekannte Verfahren (Abschnitte 5.1 und 6; EG-2026-W52-01 bis -07, Freigabe des Herausgebers vom 23.12.2026) |
 | 0.9.18 | 23.12.2026 | Freigegebene Meldung: Die erste Änderung legt nach Rückfrage eine neue Fassung an (Berichtigung oder Fortschreibung), eine nur eingetragene Freigabe entfällt bei inhaltlicher Änderung (Abschnitt 5.1; EG-2026-W52-11, Entscheidung des Herausgebers vom 23.12.2026) |
+| 0.9.19 | 25.12.2026 | Sammellauf offener Befunde KW 52: Management Summary mit den Fristen der übergreifenden Lage (GK-2026-W51-01), Prüfbericht der Reparatur mit Pfaden im vorgelegten Entwurf (Abschnitt 5.1, S3; GK-2026-W51-09), Länge neuer Kennungen (Abschnitt 5.1; GK-2026-W51-03) (Freigabe des Herausgebers vom 25.12.2026) |
 | 0.9.14 | 07.12.2026 | Abschnitt 5.2: Fassungen und aktueller Stand im Lagebild mit Kettenbefunden (KL-2026-W49-01), Gemeindeverbände in der Gebietssuche (KL-2026-W49-02); Abschnitt 5.1: Management Summary als letzter Schritt, KI-Chip „KI aktiv“ (OB-2026-W49-05), Beispiele Dateiname und Kopfzeile (OB-2026-W49-11); Abschnitt 5.1, S0: Thessa-Fassungen 0.3/0.2/0.1, Abschnitt 5.4: Musterfassung v2 (OB-2026-W49-07) |
 | 0.9.13 | 01.12.2026 | Abschnitt 5.2: Bedingung `nur_wenn` blendet leere Felder, Gruppen und Module nach einem Wert der Meldung aus (Profilformat 1.40, KL-2026-W46-02); Zeitfelder: Kontrollzeile nach dem gespeicherten Versatz, ungültige Kalendertage, „-00:00“ (KL-2026-W47-01, -02, OB-2026-W48-03) |
 | 0.9.0 | 14.11.2026 | Profile nach LEAD-Meldung-v2 (Abschnitte 4.2, 4.3, 5.2): Beispiel- und Landesprofil 2.0.0, Vorlage 1.0.0; Beschriftung der Übersichten nach dem Objekt; Kopf neuer v2-Meldungen; Forschungsfunktionen mit v2 (UP-2026-W45-06, Teil Profile; KL-2026-W45-03, -04) |

@@ -1684,3 +1684,22 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 23.12.2026 (EG-2026
 | Tippen geht nach der Rückfrage an derselben Stelle weiter; Escape | Berichtigen …, Escape … | `tests/browser/neue-fassung.spec.ts` (neu) |
 
 Mitgeführt: `tests/ui/eingabehilfen.test.ts` (Beispielmeldung als Entwurf ohne Zeichnung, Soll unverändert), `tests/pipeline/v2-pipeline.test.ts` (Importpfad `uuidV7`), `tests/format/lead-design.test.ts` (Kopfkommentar Grunddesign 1.15).
+
+## Sammellauf offener Befunde KW 52 (0.9.19)
+
+Soll unabhängig vom Code: Freigabe des Herausgebers vom 25.12.2026 (GK-2026-W51-01 bis -10); Kodierleitfaden 8.2 und 8.3, Arbeitsanweisung Verdichtung Regel 8, Schema `LEAD-Meldung-v2`.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Fristen der übergreifenden Lage im Fristenblock und in „Handlungsrelevant bis“, wortgleiche einmal | GK-2026-W51-01: … | `tests/pipeline/v2-pipeline.test.ts` |
+| Steuerungsblock der Verdichtung nennt nur die Art „verdichtung“ | GK-2026-W51-02: … | `tests/pipeline/v2-pipeline.test.ts` |
+| Hinweis zur Kennung nennt sechs Zufallszeichen (je Darstellungsdatei nach v2) | GK-2026-W51-03: … (4) | `tests/profil/maske-texte.test.ts` |
+| „leer = unbekannt“ nur, wo das Schema null oder leer zulässt | GK-2026-W51-04: … (4) | `tests/profil/maske-texte.test.ts` |
+| Anderer Veröffentlichungstag ist eine andere Quelle, andere Uhrzeit nicht | GK-2026-W51-05: … | `tests/pipeline/v2-pipeline.test.ts` |
+| READMEs nennen die Schemakennung des Profils, v1 nur als früheren Stand | GK-2026-W51-06: … | `tests/dokumente/doku-nachzug.test.ts` |
+| Migrationsbeispiel nennt vorhandene Meldungen nach v1 | GK-2026-W51-07: … | `tests/dokumente/doku-nachzug.test.ts` |
+| Vorrang der Gebietssuche je mitgeliefertem Profil; „Neustadt“ im Landesprofil zuerst in Thüringen | GK-2026-W51-08: … | `tests/ui/gebiet-feld.test.ts` |
+| Pfad im Prüfbericht zeigt im vorgelegten Entwurf auf die fehlerhafte Zeile; Bezug nach entferntem Eintrag; Stellen der App ohne Reparaturaufruf | GK-2026-W51-09: Prüfbericht der Reparatur … (3) | `tests/pipeline/v2-pipeline.test.ts` |
+| Profil ohne Lagenradar nennt es in keinem Feldtext | GK-2026-W51-10: … | `tests/profil/maske-texte.test.ts` |
+
+Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.12.1 und 1.5.1).
