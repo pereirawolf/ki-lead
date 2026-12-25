@@ -83,12 +83,12 @@ bisherige_ids: ["baustein-n11"]
 - **D3:** Ohne Ereignis in Deutschland strukturell mit benannter Fachaufgabe und Stelle (Kodierleitfaden D3), etwa Risikobewertung durch das RKI oder Aufnahme und Behandlung über STAKOB-Zentren und Länder; belegte, bereits umgesetzte Vorsorgemaßnahmen einer Stelle in Deutschland sind beobachtbare Zurechnung (Kodierleitfaden D3, Vorsorge vor einem Akutereignis). Dieselbe Funktion erhält denselben Wert, auch über mehrere Sachverhalte; mit Verdachtsfall oder Kontaktpersonen in Deutschland die tatsächlich steuernde Ebene.
 - **D4:** Nur Unterstützung, die in die Lage im Referenzraum eingesetzt wird; deutsche Hilfe ins Ausland und die Aufnahme ausländischer Patienten zählen nicht.
 - **D5:** Zielzustand benennen: Ausbruchskontrolle, Ende der Beobachtung von Kontaktpersonen und Entlastung der Sonderversorgung sind verschiedene Ziele (B11, Abschnitt 3). Ein ausländischer Beobachtungszeitraum ist kein deutscher D5-Wert (R6); ohne deutsches Bezugsobjekt oder Prognose offen.
-- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario).
+- **D6:** Bindung von Sonderisolierbetten, Spezialtransport oder Labor nur mit Beleg zu t0; frühere Aufnahmen belegen keine aktuelle Bindung (Szenario). Ergibt die Prüfung keine Kopplung, gilt auch beim Auslandsprofil Stufe 0 (Kodierleitfaden D6).
 - **D7:** Zuerst die Entscheidungsfrage des Referenzraums benennen; unterschiedliche Datenstände, Raumzuschnitte und Fallkategorien vor der Bewertung abgleichen (A.3). Eine ungeklärte ausländische Detailfrage erhöht D7 nur bei belegter Bedeutung für eine deutsche Expositionsklärung, Vorsorgeentscheidung oder Versorgung. Nicht veröffentlichte Kontaktlisten oder Kapazitätsdaten belegen weder fehlende behördliche Kenntnis noch einen gestörten Meldeweg; eigene Such- und Abrufgrenzen zählen nicht. Tatsächlich entscheidungsrelevante Lücken können eine erhöhte Stufe tragen; eine feste Stufe für Auslandsausbrüche gibt es nicht.
 - **D8:** Geschehen vs. Test- und Meldepraxis unterscheiden.
 - **Tendenz:** nach B11, Abschnitt 3.
 
-**Offenlassen:** Ist-Achsen beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
+**Offenlassen:** Ist-Achsen (außer D6) beim Auslandsprofil ohne deutschen Betrachtungsgegenstand.
 
 ### 4. Darstellung
 
