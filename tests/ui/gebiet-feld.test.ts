@@ -7,9 +7,12 @@ import React from "react";
 import { act } from "react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { mitWert, type Segment } from "../../src/kern/pfad";
+import { suche } from "../../src/kern/gebiete";
+import { gebieteVoll } from "../../src/pipeline/gebieteDaten";
 import { Feld } from "../../src/ui/Feld";
+import { vorrangDesProfils } from "../../src/ui/GebietSuche";
 import { aushaengen, bisWahr, einhaengen, eingeben, reactUmgebung, setzen } from "../support/dom";
-import { repoPfad } from "../support/dateien";
+import { profilPflicht, repoPfad } from "../support/dateien";
 import { v2Profil } from "../support/v2profil";
 
 beforeAll(reactUmgebung);
@@ -92,5 +95,18 @@ describe("Gebietssuche", () => {
     await tasten(feld, "ArrowDown");
     await tasten(feld, "Enter");
     expect(aufrufe.at(-1)).toEqual([["sachverhalte", 0, "bewertung", "referenzraum"], "Saale-Holzland-Kreis"]);
+  });
+
+  it("GK-2026-W51-08: Vorrang hat das Land des Profils, auch wenn es unter der Rolle oder „kreis“ steht", async () => {
+    expect(vorrangDesProfils(await profilPflicht("lead-thueringen"))).toBe("16");
+    expect(vorrangDesProfils(await profilPflicht("lead-justiz"))).toBe("16");
+    // Bund und Vorlage ohne Land: kein Vorrang
+    expect(vorrangDesProfils(await profilPflicht("lead-beispiel"))).toBeUndefined();
+    expect(vorrangDesProfils(await profilPflicht("muster"))).toBeUndefined();
+    // „Neustadt“ gibt es in vielen Ländern; im Landesprofil steht Thüringen vorn
+    const v = await gebieteVoll();
+    const land = (vorrang?: string) => suche(v, "Neustadt", { vorrang }).map((e) => e.schluessel.slice(0, 2));
+    expect(land("16")[0]).toBe("16");
+    expect(new Set(land()).size).toBeGreaterThan(1);
   });
 });

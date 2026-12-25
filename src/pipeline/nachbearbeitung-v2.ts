@@ -19,7 +19,7 @@ import { FASSUNG, LAENDER, mitVersatz, SCHEMA_ID, stehtVor } from "../kern/meldu
 import { holeWert } from "../kern/pfad";
 import { aufloesen } from "../kern/schema";
 import type { Befund, Meldung, Profil } from "../kern/typen";
-import { istEigeneStelle } from "../kern/ui";
+import { istEigeneStelle, landDesProfils } from "../kern/ui";
 import { kontext, nachName, normSchluessel, type GebietVerzeichnis } from "../kern/gebiete";
 import { GEBIETE_KERN, gebieteVermerk } from "./gebieteDaten";
 import { uuidV7 } from "../kern/uuid";
@@ -83,7 +83,7 @@ export function absenderV2(material: Material[], p: Profil): Record<string, any>
   const { eigene } = meldungenImMaterial(material, p);
   const vor = eigene[eigene.length - 1];
   if (a.herkunft === "vormeldung" && istObjekt(vor?.absender)) return structuredClone(vor.absender);
-  const name = a.land || variable(p, r.land, "land", "kreis");
+  const name = a.land || landDesProfils(p);
   const ebenen: unknown = aufloesen(p.schema?.properties?.absender, p.schema)?.properties?.ebene?.enum;
   const passt = (e: string) => !!e && (!Array.isArray(ebenen) || ebenen.includes(e));
   const ebene = [variable(p, "absender.ebene"), p.manifest.ebene || "", name === "Bund" ? "Bund" : "Land"].find(passt) || "";
