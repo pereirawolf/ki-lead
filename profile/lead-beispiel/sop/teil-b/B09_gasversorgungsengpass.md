@@ -46,7 +46,7 @@ bisherige_ids: ["sop-09"]
 Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 - **D2:** Haushalts- und Wärmeebene ist populationsrelevant, nicht die Marktebene; aus einer Stufenausrufung nicht auf D2 schließen.
-- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen.
+- **D3:** Bewertete Funktion und tatsächlich handelnde Stelle benennen: Netzbetrieb/Systemverantwortung, hoheitliche Lastverteilung oder zivile Schutz- und Versorgungsfolge. Krisenstufe, höchste beteiligte Behörde und Quellenherausgeber bestimmen D3 nicht automatisch. Die Tätigkeit der BNetzA als Bundeslastverteiler setzt die einschlägige Aktivierung und ihren Aufgabenbereich voraus; Netzbetreibermaßnahmen und Aufgaben der Länder getrennt nachweisen. Vorsorge am Gasmarkt (z. B. gesicherte Abrufrechte des Marktgebietsverantwortlichen): Stützt sich die Kernaussage auf eine staatlich zugelassene oder veranlasste Vorsorge, gilt die zulassende Ebene; die Beschaffung selbst steht im Text. Reservierte Leistung ≠ abgerufene Leistung ≠ zusätzlich gespeichertes Gas.
 - **D8:** D8 bildet die belegten Änderungen im zurückliegenden Beobachtungszeitraum ab. Ein belegt stabiler Verlauf ergibt D8 = 0, auch wenn die Versorgung angespannt ist. Kälteeinbruch, technische Störung und auslaufende Reserven werden als bedingte Risiken bzw. fachliche Prognose in „Risiken & Auswirkungen“ und im Kennsatz `Neubewertung bei:` beschrieben.
 
 **Beurteilung/Tendenz:** Eine Frühwarnstufe begründet für sich keine erhebliche Lage; maßgeblich sind belegte oder konkret prognostizierte Folgen für die Bevölkerung. Preisentlastung, Speicheranstieg und Verbesserung der Versorgung sind verschiedene Befunde. Stabilität ist keine Entwarnung, aber ein möglicher tatsächlicher Zustand.
@@ -68,7 +68,7 @@ Alle acht Achsen nach Teil A.2 prüfen; hier besonders:
 
 ### 5. Ansprechstellen und Pflege
 
-**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
+**Ansprechstellen:** BNetzA · Bundesministerium für Wirtschaft und Energie · Marktgebietsverantwortlicher · Fernleitungs- und Verteilnetzbetreiber · Fernwärmebetreiber · Energieaufsicht und Katastrophenschutz der Länder
 
 **Prüfvermerk 21.10.2026 – Teilprüfung für die Heizperiode 2026/27:** Direkt eingesehen: §§ 16, 16a, 53a EnWG, §§ 1, 3, 4 EnSiG, §§ 1, 7 GasSV sowie die BNetzA-Lagebewertung vom 20.10.2026 (zu diesem Zeitpunkt Frühwarnstufe seit 01.07.2025; Stand der Prüfung, nicht fortgeschrieben – die geltende Stufe wird stets aktuell geprüft, R1). Die Prüffragen und Prüfpunkte dieser SOP sind daran angeglichen.
 
