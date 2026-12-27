@@ -24,6 +24,13 @@ afterEach(async () => {
 const materialNamen = () => [...document.querySelectorAll(".material-name")].map((e) => e.textContent);
 const aktivesProfil = () => document.querySelector(".kopf-rechts")?.getAttribute("data-profil");
 
+/** Der Absender steht seit 0.9.20 als Text mit „Ändern“ im Schritt; erst danach gibt es das Textfeld */
+async function absenderOeffnen() {
+  const knopf = () => document.querySelector<HTMLButtonElement>('button[aria-label="Absender ändern"]');
+  await bisWahr(() => expect(knopf()).toBeTruthy());
+  await klick(knopf()!);
+}
+
 /** Lässt ausstehende Effekte und Speicherzugriffe auslaufen, bevor etwas als „nicht passiert“ gilt */
 async function ruhe() {
   for (let i = 0; i < 5; i++) await takt();
@@ -130,6 +137,7 @@ describe("Zwischenstand je Profil", () => {
     await appMitUebergabe();
     const profilA = aktivesProfil();
     const textfeld = () => document.querySelector('.schritt-inhalt input[type="text"]') as HTMLInputElement;
+    await absenderOeffnen();
     await bisWahr(() => expect(textfeld()).toBeTruthy());
     await eingeben(textfeld(), "Entwurf nur für A");
 
@@ -141,6 +149,7 @@ describe("Zwischenstand je Profil", () => {
     await ruhe();
     expect(JSON.stringify(speicher.werte.get("entwurf:profil-b") ?? {})).not.toContain("Entwurf nur für A");
     await klick("Erfassung");
+    await absenderOeffnen();
     await bisWahr(() => expect(textfeld()).toBeTruthy());
     expect(textfeld().value).not.toBe("Entwurf nur für A");
 
@@ -148,6 +157,7 @@ describe("Zwischenstand je Profil", () => {
     await klick("Profil A aktivieren");
     await bisWahr(() => expect(aktivesProfil()).toBe(profilA));
     await klick("Erfassung");
+    await absenderOeffnen();
     await bisWahr(() => expect(textfeld().value).toBe("Entwurf nur für A"));
   });
 });
@@ -161,6 +171,7 @@ describe("Zwischenstand beim Aushängen (seit 0.7.23)", () => {
       const { default: App } = await import("../../src/App");
       await einhaengen(React.createElement(App));
       const textfeld = () => document.querySelector('.schritt-inhalt input[type="text"]') as HTMLInputElement;
+      await absenderOeffnen();
       await bisWahr(() => expect(textfeld()).toBeTruthy());
       await eingeben(textfeld(), "Entwurf vor dem Aushängen");
       // Aushängen vor Ablauf der Speicherverzögerung: die Änderung ist danach gespeichert

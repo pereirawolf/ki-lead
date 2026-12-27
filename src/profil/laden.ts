@@ -1,5 +1,6 @@
 // Laden und Prüfen eines Profilpakets aus einer Dateisammlung (Pfad → Text).
 
+import { liegtIn } from "../kern/bloecke";
 import { einleitungsZiele } from "../kern/einleitung";
 import { feldhilfenFehler } from "../kern/feldhilfen";
 import { nummerPraefix } from "../kern/nummern";
@@ -72,6 +73,31 @@ function nurWennForm(b: unknown): boolean {
   return istText(o.feld) && !!o.feld && !String(o.feld).includes("[") && einfach(o.gleich ?? o.nicht_gleich);
 }
 
+/** Unterfelder von `feld`, die kein Block nennt, obwohl Blöcke andere Unterfelder davon nennen */
+function ohneBlock(schema: any, feld: string, inBloecken: string[]): string[] {
+  if (inBloecken.some((b) => liegtIn(feld, b)) || !inBloecken.some((b) => liegtIn(b, feld))) return [];
+  const kinder = Object.keys(aufloesen(unterSchema(schema, teilePfad(feld)), schema)?.properties ?? {});
+  return kinder.flatMap((k) => {
+    const pfad = `${feld}.${k}`;
+    return inBloecken.some((b) => liegtIn(b, pfad) || liegtIn(pfad, b)) ? ohneBlock(schema, pfad, inBloecken) : [pfad];
+  });
+}
+
+/** Form eines Blocks in einem Schritt (seit Profilformat 1.42) */
+function blockForm(b: unknown): boolean {
+  if (!istObjekt(b)) return false;
+  const o = b as Record<string, unknown>;
+  const pfade = (v: unknown) => textListe(v) && v.length > 0 && v.every((p) => !!p && !p.includes("["));
+  return (
+    istText(o.titel) &&
+    !!o.titel &&
+    pfade(o.felder) &&
+    (o.art === "uebersicht" || o.art === "bedarf") &&
+    (o.zweck === undefined || istText(o.zweck)) &&
+    (o.anzeige === undefined || pfade(o.anzeige))
+  );
+}
+
 /**
  * Strukturprüfung der Darstellungsdatei: Was die App zum Arbeiten braucht, muss vorhanden und richtig
  * typisiert sein. Fehler verhindern die Aktivierung des Profils, statt die Oberfläche später abstürzen zu lassen.
@@ -89,6 +115,10 @@ export function pruefeUiStruktur(ui: any, befunde: Befund[]): boolean {
       if (!istObjekt(s) || !istText(s.id) || !istText(s.titel) || !textListe(s.felder))
         fehler(`Schritt ${i + 1} braucht „id“, „titel“ (Text) und „felder“ (Liste von Feldnamen).`);
       else if (s.einleitung !== undefined && !istText(s.einleitung)) fehler(`Schritt „${s.titel}“: „einleitung“ muss Text sein.`);
+      else if (s.bloecke !== undefined && !(Array.isArray(s.bloecke) && s.bloecke.every(blockForm)))
+        fehler(
+          `Schritt „${s.titel}“: „bloecke“ braucht je Block „titel“ (Text), „felder“ (Liste von Pfaden ohne Listenelemente) und „art“ („uebersicht“ oder „bedarf“); „zweck“ ist Text, „anzeige“ eine Liste von Pfaden.`,
+        );
     });
   if (!istObjekt(ui.felder)) fehler("„felder“ fehlt oder ist kein Objekt.");
   else
@@ -336,6 +366,19 @@ export function pruefeUiGegenSchema(ui: UiKonfig, schema: any, befunde: Befund[]
     for (const f of s.felder) {
       if (!unterSchema(schema, teilePfad(f)))
         befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Schritt „${s.titel}“ nennt das unbekannte Feld „${f}“.` });
+    }
+    // Blöcke (seit Profilformat 1.42): bekannte Felder dieses Schritts, und kein Unterfeld fällt durch die Einteilung
+    const inBloecken = (s.bloecke ?? []).flatMap((b) => b.felder);
+    for (const f of new Set([...inBloecken, ...(s.bloecke ?? []).flatMap((b) => b.anzeige ?? [])]))
+      if (!unterSchema(schema, teilePfad(f)) || !s.felder.some((g) => liegtIn(f, g)))
+        befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Schritt „${s.titel}“: Ein Block nennt „${f}“, kein Feld dieses Schritts.` });
+    for (const f of s.felder) {
+      const fehlend = ohneBlock(schema, f, inBloecken);
+      if (fehlend.length)
+        befunde.push({
+          stufe: "warnung",
+          text: `Darstellungsdatei: Schritt „${s.titel}“: In keinem Block und daher nicht in der Maske: ${fehlend.join(", ")}.`,
+        });
     }
   }
   const r = ui.rollen;

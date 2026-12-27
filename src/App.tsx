@@ -4,6 +4,7 @@ import { eingebauteProfile } from "./profil/eingebaut";
 import { leererWert } from "./kern/schema";
 import { jetztLokal } from "./kern/ausgabe";
 import { holeWert, setzeWert } from "./kern/pfad";
+import { kennungFuerNeu } from "./ui/Feld";
 import { v2KopfSetzen } from "./kern/referenzen";
 import type { Meldung, Profil, ProfilEintrag } from "./kern/typen";
 import { aktivesProfilLesen, dateiAnbieten, aktivesProfilSetzen, profileLaden, profilLoeschen, profilSpeichern, profilArchivieren } from "./speicher/speicher";
@@ -74,6 +75,8 @@ function neueMeldung(p: Profil): Meldung {
   const liste = d[r.sachverhalte];
   if (Array.isArray(liste) && liste.length === 0) {
     const el = leererWert(p.schema.properties?.[r.sachverhalte]?.items, p.schema);
+    // Kennung wie bei „hinzufügen“ schon beim Anlegen (seit 0.9.20; bis dahin fehlte sie nur dem ersten Sachverhalt)
+    if (r.sv_kennung && el && typeof el === "object") setzeWert(el as Record<string, any>, r.sv_kennung, kennungFuerNeu(p, d));
     d[r.sachverhalte] = [el];
   }
   return d;

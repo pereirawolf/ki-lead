@@ -1,6 +1,6 @@
 # Grunddesign der App-Familie
 
-Fassung 1.16 vom 24.12.2026 · Heiko Pereira Wolf · Lizenz CC BY 4.0 (siehe [Lizenz](#lizenz))
+Fassung 1.17 vom 27.12.2026 · Heiko Pereira Wolf · Lizenz CC BY 4.0 (siehe [Lizenz](#lizenz))
 
 Diese Beschreibung legt das gemeinsame Grunddesign der Apps **KI-LEAD**, **KRITIS-LEAD** und **Thessa** fest. Es geht um Rahmen, Navigation, Seitenaufbau, Bedienmuster, Farbrollen, Schrift und Zugänglichkeit. Referenzumsetzung ist KI-LEAD. Jede Regel nennt ihre Fundstelle dort, Tests halten Beschreibung und Code im Gleichlauf.
 
@@ -72,10 +72,10 @@ Unter 860 px steht die Leiste waagerecht über der Arbeitsfläche, unter 640 px 
 │ Kennsatz                           │
 │ [Aktion]  [Aktion]                 │
 │ Profil: Name 1.0 · Profile         │
-│ ① Schritt 1  ② Schritt 2  ③ Sch…░ │  Leiste waagerecht, Verlauf am Rand   LD-A03
-│ ━━━━━━━━━━━━───────────────────── │
+│  ❶    ②    ③    ④    ⑤    ⑥        │  alle Schritte sichtbar               LD-A03
 │ ┌────────────────────────────────┐ │
-│ │ Schritt 1                      │ │
+│ │ Schritt 1 von 6                │ │
+│ │ Titel des Schritts             │ │
 │ │ …                              │ │
 │ │ [Zurück: Titel] [■ Weiter: …]  │ │
 │ └────────────────────────────────┘ │
@@ -131,7 +131,7 @@ Die SVG-Fassungen ([breit](wireframe-breit.svg), [schmal](wireframe-schmal.svg))
 |---|---|---|---|
 | <a id="ld-a01"></a>**LD-A01** | MUSS | Jeder Bereich beginnt mit einem Seitenkopf: Überschrift h1 mit dem Bereichsnamen, Kennsatz in einem Satz und rechts den Aktionen des Bereichs. Die Startseite einer App aus mehreren Seiten (LD-N01) kann statt des Bereichsnamens den Gegenstand der App als h1 nennen; ihre Aktionen können als Einstiege unter dem Seitenkopf stehen, je Einstieg ein Knopf. Arbeitet die App mit Profilen, steht darunter die Profilzeile mit Name und Fassung des aktiven Profils und einem Verweis auf „Profile“. | `src/ui/Meldung.tsx`, `src/ui/Lagebild.tsx`, `src/ui/ProfilZeile.tsx` |
 | <a id="ld-a02"></a>**LD-A02** | SOLL | Die Kennsätze der Bereiche sind parallel gebaut (<Tätigkeit> nach <Methode>, gegebenenfalls mit Zusatz), etwa „Erfassung einer Meldung nach LEAD-Systematik“. | `CHANGELOG.md` |
-| <a id="ld-a03"></a>**LD-A03** | MUSS | Mehrteilige Bereiche haben einen Arbeitsbereich aus Leiste (15 rem, links, mitlaufend) und Arbeitsfläche. Bis zum Umbruch „breit“ steht die Leiste waagerecht über dem Inhalt, ist scrollbar, zeigt am Rand einen Verlauf, solange dort weitere Abschnitte liegen, und rückt den aktiven Abschnitt ins Bild. | `src/styles/basis.css`, `src/ui/leiste.ts` |
+| <a id="ld-a03"></a>**LD-A03** | MUSS | Mehrteilige Bereiche haben einen Arbeitsbereich aus Leiste (15 rem, links, mitlaufend) und Arbeitsfläche. Bis zum Umbruch „breit“ steht die Leiste waagerecht über dem Inhalt. Eine nummerierte Schrittfolge (LD-A04) zeigt dort alle Schritte nebeneinander ohne Scrollen, den Titel unter der Nummer; bis zum Umbruch „mittel“ nur die Nummern, der Titel bleibt im zugänglichen Namen, und über der Überschrift steht „Schritt n von m“. Eine Bereichsleiste ohne Nummern ist scrollbar, zeigt am Rand einen Verlauf, solange dort weitere Abschnitte liegen, und rückt den aktiven Abschnitt ins Bild. | `src/styles/basis.css`, `src/ui/leiste.ts` |
 | <a id="ld-a04"></a>**LD-A04** | MUSS | Schrittfolgen sind nummeriert. Ein Schritt mit angezeigtem Befund trägt einen Punkt an der Nummer, die Zahl steht im zugänglichen Namen. Der Punkt ist die einzige Markierung: Rand und Ziffer der Nummer färben sich nicht. Schritte werden nicht nach ihrer Position als „erledigt“ gekennzeichnet; auch Haken oder „vollständig“ je Schritt gibt es nicht. | `src/ui/Meldung.tsx`, `src/styles/basis.css` |
 | <a id="ld-a05"></a>**LD-A05** | MUSS | Die Arbeitsfläche ist eine Karte mit Überschrift h2 als Fokusziel, optional einer Einleitung und den Inhalten. In Schrittfolgen (LD-A04) stehen am Ende „Zurück: <Titel>“ links (leiser Knopf) und „Weiter: <Titel>“ rechts (Hauptknopf); Bereiche ohne Reihenfolge haben keine Blätterknöpfe. | `src/ui/Meldung.tsx`, `src/styles/basis.css` |
 | <a id="ld-a06"></a>**LD-A06** | SOLL | Gleichrangige Ansichten eines Ergebnisses stehen als Reiterleiste über dem Inhalt statt in einer seitlichen Leiste (KI-LEAD: Auswertung). | `src/ui/Lagebild.tsx` |
@@ -175,6 +175,7 @@ Die SVG-Fassungen ([breit](wireframe-breit.svg), [schmal](wireframe-schmal.svg))
 | <a id="ld-e02"></a>**LD-E02** | MUSS | Eine fehlende Pflichtangabe erscheint am Feld erst, wenn es bearbeitet und verlassen wurde, nach dem Besuch des Prüfschritts oder bei einer geöffneten Datei; andere Befunde sofort. Ein Feld mit Befund trägt aria-invalid. | `src/ui/feldBefunde.ts`, `src/ui/HilfeFeld.tsx` |
 | <a id="ld-e03"></a>**LD-E03** | SOLL | Listen gleichartiger Einträge lassen sich je Eintrag ein- und aufklappen; der Kopf zeigt Bezeichnung und Befundzahl, der Knopf trägt aria-expanded. | `src/ui/Feld.tsx` |
 | <a id="ld-e04"></a>**LD-E04** | MUSS | Befunde zu Eingaben in einem Formular haben die Stufen Fehler, Warnung und Hinweis und führen per Sprung zum betroffenen Feld in seinem Schritt. Eine App verwendet keine anderen Stufen, muss aber nicht alle drei führen; die Oberfläche kann eine Stufe sprechend benennen (etwa „Hinweise zur Stimmigkeit“ für Warnungen), wenn der zugängliche Name die Stufe nennt. Für die Prüfung eines geladenen Datenstands außerhalb eines Formulars gilt die Regel nicht. | `src/ui/Pruefen.tsx` |
+| <a id="ld-e05"></a>**LD-E05** | SOLL | Vorbelegte Angaben stehen als Text mit „Ändern“ statt als offene Eingabefelder; freiwillige Angaben stehen unter „Nur bei Bedarf“ als eine Zeile mit ihrem Zweck und öffnen sich auf Wunsch. Zugeklappt nennt die Zeile die eingetragenen Werte und die Zahl der Felder mit Befund, nichts Eingetragenes ist unsichtbar. Fehlt eine Pflichtangabe, ist sie von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet sie. Der Knopf trägt aria-expanded. Ab etwa 41 rem Inhaltsbreite stehen zwei Zeilen nebeneinander, aufgeklappt über die ganze Breite. | `src/ui/Block.tsx`, `src/kern/bloecke.ts` |
 
 ### Rückmeldung
 
@@ -244,3 +245,4 @@ Die Token-Dateien sind **erzeugt**. `npm run design:tokens` liest Farbrollen, Si
 | 1.14 | 23.12.2026 | LD-M04 präzisiert (Entscheidung des Herausgebers vom 23.12.2026, EG-2026-W52-08): Der sichtbare KI-Vermerk steht als Text am Anfang des Inhalts, nennt „KI-Entwurf“ und den Stand der Freigabe, bleibt beim Kopieren und Exportieren erhalten und nennt in einer Zusammenstellung die Zahl der KI-Entwürfe; kein „geprüft“, kein Symbol. Referenzumsetzung KI-LEAD 0.9.17. Kennungen, Zahl der Regeln und Tokens unverändert |
 | 1.15 | 23.12.2026 | LD-B04 ergänzt: Eine Rückfrage kann mehrere Wege anbieten, jeder mit eigenem Verb; der übliche ist der Hauptknopf (Anlass: „Berichtigen“ und „Fortschreiben“ einer freigegebenen Meldung, Entscheidung des Herausgebers vom 23.12.2026, EG-2026-W52-11). Referenzumsetzung KI-LEAD 0.9.18 (`waehlen` in `src/ui/bestaetigung.ts`). Kennungen, Zahl der Regeln und Tokens unverändert |
 | 1.16 | 24.12.2026 | Unterseiten geregelt, nach dem Abgleich mit KRITIS-LEAD ([kritis-lead#54](https://github.com/pereirawolf/kritis-lead/pull/54), Vorschlag V7; Entscheidung des Herausgebers vom 24.12.2026, KL-2026-W50-01): LD-N01 – eine Unterseite, die nur über eine Seite der Hauptnavigation erreicht wird, steht nicht selbst in ihr, markiert ist die übergeordnete Seite; eine eigenständige Hilfsseite ohne Hauptnavigation ist keine Unterseite; LD-N07 – eine Unterseite heißt im Titel wie in ihrer h1. Referenzumsetzung unverändert (KI-LEAD hat keine Unterseiten; die Reparaturseite ist eine eigenständige Hilfsseite). Kennungen, Zahl der Regeln und Tokens unverändert |
+| 1.17 | 27.12.2026 | Aufgeräumte Erfassung (Entscheidungen des Herausgebers vom 27.12.2026): LD-A03 – eine nummerierte Schrittfolge zeigt bis zum Umbruch „breit“ alle Schritte ohne Scrollen, unter „mittel“ nur die Nummern mit „Schritt n von m“ über der Überschrift; Bereichsleisten scrollen weiter. Neue SOLL-Regel LD-E05: Vorbelegtes als Text mit „Ändern“, Freiwilliges als Zeile mit Zweck unter „Nur bei Bedarf“. Referenzumsetzung KI-LEAD 0.9.20. Übrige Regeln, Kennungen und Tokens unverändert; der Abgleich mit den Schwester-Apps steht aus |

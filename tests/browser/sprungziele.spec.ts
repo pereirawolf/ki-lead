@@ -50,8 +50,9 @@ for (const breite of [
     await netzVorbereiten(page, () => "haengen");
     await oeffnen(page);
     const ziel = ".meldung .arbeitsbereich";
+    // Der erste Schritt passt seit 0.9.20 auf einen Bildschirm; das lange Ende prüfen die folgenden Schritte
     // Seit 0.9.0 (LEAD-Meldung-v2) mit dem Schritt „Übergreifende Lage“ zwischen Sachverhalten und Quellen
-    await weiterOben(page, /^Weiter: Ereignisse und Sachverhalte/, "Ereignisse und Sachverhalte", ziel);
+    await weiterOben(page, /^Weiter: Ereignisse und Sachverhalte/, "Ereignisse und Sachverhalte", ziel, { langerSchritt: false });
     await weiterOben(page, /^Weiter: Übergreifende Lage/, "Übergreifende Lage", ziel);
     await weiterOben(page, /^Weiter: Quellen und Referenzen/, "Quellen und Referenzen", ziel, { langerSchritt: false });
     await weiterOben(page, /^Zurück: Übergreifende Lage/, "Übergreifende Lage", ziel, { langerSchritt: false });

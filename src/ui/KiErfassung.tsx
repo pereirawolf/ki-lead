@@ -405,7 +405,7 @@ function Erfassung({
       )}
 
       <div className="arbeitsbereich" ref={arbeitsbereichRef}>
-        <nav className="schritte" aria-label="Stufen">
+        <nav className="schritte schrittfolge" aria-label="Stufen">
           {/* Auf schmalen Bildschirmen waagerecht scrollbar; ohne Bedienelemente daher selbst fokussierbar (seit 0.6.5, TP-2026-W44-22) */}
           <ol tabIndex={0}>
             {PHASEN.map((p, i) => (

@@ -2,7 +2,7 @@
 // mitten im Text; danach stehen Fokus und Schreibmarke an derselben Stelle, und kein Zeichen geht verloren.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { downloadText, netzVorbereiten, oeffnen } from "./hilfen";
+import { absenderOeffnen, downloadText, netzVorbereiten, oeffnen } from "./hilfen";
 
 const DATEI = "profile/lead-beispiel/beispiele/orkantief-ilka/LEAD-Meldung_TH_2026-10-14T10-30_FIKTIV_Orkantief-Ilka.json";
 const ALT = JSON.parse(readFileSync(DATEI, "utf-8"));
@@ -14,6 +14,8 @@ async function freigegebeneOeffnen(page: Page) {
   await page
     .locator('.werkzeugleiste input[type="file"]')
     .setInputFiles({ name: "freigegeben.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(daten)) });
+  await expect(page.getByText("freigegeben.json geladen")).toBeVisible();
+  await absenderOeffnen(page);
   const feld = page.getByLabel("Meldende Stelle", { exact: true });
   await expect(feld).toHaveValue(ALT.absender.stelle);
   await feld.focus();

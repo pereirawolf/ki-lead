@@ -48,14 +48,18 @@ export function befundeJeFeld(schema: PfadBefund[], pflicht: PfadBefund[], ui: U
   return out;
 }
 
+/** Fehlende Einträge einer Liste („mindestens 1 Eintrag erforderlich – oder – Fehlanzeige: …“) sind wie eine leere Pflichtangabe */
+const LEERE_LISTE = /^mindestens \d+ Eintr(ag|äge) erforderlich/;
+
 /**
  * Befunde, die die Felder anzeigen: Felder, deren Befunde nur „Pflichtangabe fehlt“ lauten (seit 0.9.7 auch „noch nicht
- * bewertet“ am Radar), nur wenn `zeigen` sie freigibt (bearbeitet, Prüfschritt besucht, geladene Meldung); alle anderen
+ * bewertet“ am Radar, seit 0.9.20 auch fehlende Einträge einer Liste), nur wenn `zeigen` sie freigibt (bearbeitet, Prüfschritt besucht, geladene Meldung); alle anderen
  * Befunde unverändert (UX-2026-W44-05)
  */
 export function sichtbareBefunde(befunde: Map<string, string[]>, zeigen: (schluessel: string) => boolean): Map<string, string[]> {
   const out = new Map<string, string[]>();
-  for (const [k, texte] of befunde) if (zeigen(k) || texte.some((t) => t !== FEHLT && !t.startsWith(RADAR_UNBEWERTET))) out.set(k, texte);
+  for (const [k, texte] of befunde)
+    if (zeigen(k) || texte.some((t) => t !== FEHLT && !t.startsWith(RADAR_UNBEWERTET) && !LEERE_LISTE.test(t))) out.set(k, texte);
   return out;
 }
 

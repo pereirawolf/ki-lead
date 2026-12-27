@@ -38,6 +38,8 @@ export interface FeldProps {
   setze: (segs: Segment[], wert: unknown) => void;
   /** Für Statusfarben: Beurteilung des umgebenden Listenelements */
   ebene?: number;
+  /** Gruppe oder Liste ohne eigenen Rahmen und Namen, weil der umgebende Block beides trägt (seit 0.9.20) */
+  ohneRahmen?: boolean;
 }
 
 /** Name mit übergeordneter Gruppe, wenn die Bezeichnung allein mehrdeutig ist (z. B. „Meldezeitraum, von“) */
@@ -269,6 +271,13 @@ function FeldInhalt(props: FeldProps) {
         </MeldungWurzelKontext.Provider>
       );
     if (!f.label && !verschachtelt) return <div className="gruppe-ohne-rahmen">{inhalt}</div>;
+    if (props.ohneRahmen)
+      return (
+        <div className={klasse.replace("gruppe", "gruppe-ohne-rahmen")}>
+          <Hinweis text={f.hinweis} />
+          <div className="gruppe-inhalt">{inhalt}</div>
+        </div>
+      );
     return (
       <fieldset className={klasse}>
         <legend>
@@ -570,7 +579,7 @@ function KennungenEingabe({
   );
 }
 
-function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
+function ListenFeld({ profil, knoten, segs, wert, setze, ohneRahmen }: FeldProps) {
   const k = aufloesen(knoten, profil.schema);
   const gen = generischerPfad(segs);
   const f = feldUi(profil.ui, gen);
@@ -658,7 +667,7 @@ function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
   const nummern = !!nummerPraefix(k.items, profil.schema);
   const liste_ = (
     <div className="liste" ref={listeRef}>
-      {liste.length === 0 && <p className="leer">Noch kein {elementName} erfasst.</p>}
+      {liste.length === 0 && <p className="leer">Noch keine Einträge.</p>}
       {liste.map((el, i) => {
         const titel = elementTitel(profil, segs, el);
         const beurteilung = istSachverhalte && r.sv_beurteilung ? String(holeWert(el, r.sv_beurteilung) || "") : "";
@@ -727,6 +736,13 @@ function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
   // Die Sachverhaltsliste steht unter der Überschrift ihres Schritts; jede andere Liste trägt ihre Bezeichnung als
   // Gruppenüberschrift (seit 0.6.14, Issue #114, A2), auch wenn sie leer ist.
   if (istSachverhalte) return liste_;
+  if (ohneRahmen)
+    return (
+      <div className="gruppe-ohne-rahmen">
+        <Hinweis text={f.hinweis} />
+        <div className="gruppe-inhalt">{liste_}</div>
+      </div>
+    );
   return (
     <fieldset className="gruppe gruppe-liste">
       <legend>

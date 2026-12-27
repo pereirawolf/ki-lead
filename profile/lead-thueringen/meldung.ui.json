@@ -10,7 +10,7 @@
   "schritte": [
     {
       "id": "meta",
-      "titel": "Meldungsmetadaten",
+      "titel": "Absender und Zeitpunkt",
       "felder": [
         "absender",
         "meldezeitpunkt",
@@ -18,17 +18,83 @@
         "meldezeitraum",
         "berichtsraum",
         "meldung_id",
-        "beziehungen",
-        "fehlanzeige"
+        "beziehungen"
+      ],
+      "einleitung": "Vorbelegte Angaben prüfen; alles Weitere nur bei Bedarf.",
+      "bloecke": [
+        {
+          "titel": "Absender",
+          "art": "uebersicht",
+          "felder": [
+            "absender.stelle",
+            "absender.ebene",
+            "absender.gebiet"
+          ]
+        },
+        {
+          "titel": "Meldezeitpunkt (t0)",
+          "art": "uebersicht",
+          "felder": [
+            "meldezeitpunkt"
+          ]
+        },
+        {
+          "titel": "Meldezeitraum",
+          "art": "bedarf",
+          "zweck": "Welchen Zeitraum deckt die Meldung ab?",
+          "felder": [
+            "meldezeitraum"
+          ]
+        },
+        {
+          "titel": "Berichtsraum",
+          "art": "bedarf",
+          "zweck": "Wenn er vom Gebiet der Stelle abweicht",
+          "felder": [
+            "berichtsraum"
+          ]
+        },
+        {
+          "titel": "Bezug zu einer früheren Meldung",
+          "art": "bedarf",
+          "zweck": "Bei einer Fortschreibung oder Berichtigung",
+          "felder": [
+            "beziehungen"
+          ]
+        },
+        {
+          "titel": "Technische Angaben",
+          "art": "bedarf",
+          "zweck": "Zeitzone und Kennungen",
+          "felder": [
+            "zeitzone",
+            "absender.stelle_id",
+            "meldung_id"
+          ],
+          "anzeige": [
+            "zeitzone"
+          ]
+        }
       ]
     },
     {
       "id": "sachverhalte",
       "titel": "Ereignisse und Sachverhalte",
       "felder": [
-        "sachverhalte"
+        "sachverhalte",
+        "fehlanzeige"
       ],
-      "einleitung": "Je Ereignis oder Sachverhalt ein Eintrag. Maßgeblich für die Kodierung ist der [Kodierleitfaden des Profils](kodierleitfaden.md)."
+      "einleitung": "Je Ereignis oder Sachverhalt ein Eintrag. Maßgeblich für die Kodierung ist der [Kodierleitfaden des Profils](kodierleitfaden.md).",
+      "bloecke": [
+        {
+          "titel": "Fehlanzeige",
+          "art": "bedarf",
+          "zweck": "Nur wenn es nichts zu melden gibt",
+          "felder": [
+            "fehlanzeige"
+          ]
+        }
+      ]
     },
     {
       "id": "uebergreifend",
@@ -127,7 +193,8 @@
       "hinweis": "Alle Uhrzeiten und Kalendertage dieser Meldung gelten in dieser Zone."
     },
     "meldezeitraum": {
-      "label": "Meldezeitraum"
+      "label": "Meldezeitraum",
+      "layout": "zeile"
     },
     "meldezeitraum.von": {
       "label": "von",

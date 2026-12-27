@@ -2,6 +2,13 @@
 
 Profil-ID `muster.einsatzstelle` (bis 0.4.0 „Musterprofil – Einsatzstelle (leer)“). Inhalte unter CC0 1.0 und CC BY 4.0 nach Wahl, siehe `LICENSE-CONTENT`, Nr. 2c; die Vorlage darf ohne Namensnennung übernommen werden. Versionierung wie im Beispielprofil beschrieben (Semantic Versioning, Prüfsumme je Stand). Bei Übernahme `herausgeber` und `lizenz` in `profil.json` selbst setzen.
 
+## 1.6.0 – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert.
+
+- **Darstellungsdatei, Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Blöcke nach Profilformat 1.42. Absender und Meldezeitpunkt stehen vorbelegt als Text mit „Ändern“; Meldezeitraum, Berichtsraum, Bezug zu einer früheren Meldung und Technische Angaben (Zeitzone, Stellenkennung, Kennung der Fassung) öffnen sich bei Bedarf.
+- **Darstellungsdatei, Fehlanzeige:** steht im Schritt „Ereignisse und Sachverhalte“ unter der Liste statt in Schritt 1.
+
 ## 1.5.1 – 25.12.2026
 
 Grundlage: Befunddatei `ki-lead-befund_offen_2026-W52.json` (Sammellauf offener Befunde KW 52/2026, Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: GK-2026-W51-03, -04 und -10. Dritte Stelle: berichtigte Feldhinweise.

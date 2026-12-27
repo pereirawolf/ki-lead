@@ -143,6 +143,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.17 | letzter Commit des Pull Requests „KI-Vermerk mit Stand der Freigabe in allen Ausgaben, auch beim Kopieren; 0.9.17“ |
 | 0.9.18 | letzter Commit des Pull Requests „Freigegebene Meldung ändern: neue Fassung als Berichtigung oder Fortschreibung; 0.9.18“ |
 | 0.9.19 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 52: Fristen der übergreifenden Lage, Reparaturpfade, Quellenidentität, Gebietssuche; 0.9.19“ |
+| 0.9.20 | letzter Commit des Pull Requests „Erfassung aufgeräumt, erster Teil: Absender und Zeitpunkt, Schrittleiste, Beispielmeldung; 0.9.20“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -191,6 +192,38 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.20] – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung, erster von drei Teilen. Meldungsformat, Ausgaben und gespeicherte Meldungen bleiben unverändert.
+
+### Geändert
+
+- **Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Vorbelegtes steht als Text mit „Ändern“, Freiwilliges als Zeile mit Zweck unter „Nur bei Bedarf“. Statt 20 offener Eingabefelder zeigt eine neue Meldung keines; der Schritt passt auf eine Bildschirmhöhe (390 px breit: rund 700 statt 3340 px). Die Einteilung steht in der Darstellungsdatei (`bloecke`, Profilformat 1.42; `src/kern/bloecke.ts`, `src/ui/Block.tsx`).
+- **Fehlanzeige** steht im Schritt „Ereignisse und Sachverhalte“ unter der Liste.
+- **Schrittleiste** unter 860 px: alle Schritte ohne Scrollen, unter 640 px nur die Nummern mit „Schritt n von m“ über der Überschrift; ebenso die Stufenleiste der KI-Erfassung (Grunddesign 1.17, LD-A03).
+
+### Neu
+
+- **„Beispiel ansehen“** in der Erfassung öffnet eine fiktive Meldung des Profils; eine begonnene Meldung wird erst nach Rückfrage ersetzt.
+
+### Behoben
+
+- Der erste Sachverhalt einer neuen Meldung hatte keine Kennung, obwohl der Hinweis sie zusagt; der Prüfschritt meldete sie als fehlend. Wechselt das Gebiet der Stelle, erhalten noch leere Sachverhalte eine passende neue Kennung.
+- Der Befundpunkt am Schritt „Quellen und Referenzen“ erschien schon vor der ersten Eingabe.
+- „Noch keine Einträge.“ statt „Noch kein Quelle erfasst.“
+
+### Profile
+
+- Beispiel- und Landesprofil 2.14.0, Vorlage 1.6.0, SOP-Sammelmappe 3.32.1 (nur Gültigkeitsstand); gleichlautend in `formate/lead-meldung-v2/beispiel/meldung.ui.json`. Das Profil „Lagebild Justiz“ bleibt unverändert.
+
+### Dokumentation
+
+- Grunddesign 1.17 (LD-A03, neu LD-E05), Spezifikation 0.9.20, [docs/PROFILFORMAT.md](docs/PROFILFORMAT.md) 1.42, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- Neu `tests/ui/bloecke.test.ts` (14), `tests/browser/erfassung-aufgeraeumt.spec.ts` (12).
 
 ## [0.9.19] – 25.12.2026
 
