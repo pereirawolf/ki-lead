@@ -17,7 +17,9 @@ const PORT = 4173;
 const chromiumPfad = process.env.PLAYWRIGHT_CHROMIUM_PFAD;
 const chromium = { ...devices["Desktop Chrome"], ...(chromiumPfad ? { launchOptions: { executablePath: chromiumPfad } } : {}) };
 const PWA = /pwa.*\.spec\.ts$/;
-const vorschau = `npx vite preview --port ${PORT} --strictPort`;
+// Ohne die Sperre gegen einen zweiten Vorschau-Server (seit Vite 8.4): Im CI-Container gilt der beendete Server des vorigen
+// Testlaufs noch als aktiv, der nächste Lauf startete nicht. Einen belegten Port meldet weiterhin --strictPort.
+const vorschau = `npx vite preview --port ${PORT} --strictPort --bypass-lock`;
 
 export default defineConfig({
   testDir: "tests/browser",

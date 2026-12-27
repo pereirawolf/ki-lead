@@ -36,15 +36,17 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: vorhanden ? `npx vite preview --port ${PORT} --strictPort` : `npx vite build && npx vite preview --port ${PORT} --strictPort`,
+      command: vorhanden
+        ? `npx vite preview --port ${PORT} --strictPort --bypass-lock`
+        : `npx vite build && npx vite preview --port ${PORT} --strictPort --bypass-lock`,
       url: `http://localhost:${PORT}/`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },
     {
       command: vorhanden
-        ? `npx vite preview --outDir dist-betrieb --port ${PORT_BETRIEB} --strictPort`
-        : `KI_LEAD_BETRIEB=betrieb/probe-mistral-eu.json npx vite build --outDir dist-betrieb && npx vite preview --outDir dist-betrieb --port ${PORT_BETRIEB} --strictPort`,
+        ? `npx vite preview --outDir dist-betrieb --port ${PORT_BETRIEB} --strictPort --bypass-lock`
+        : `KI_LEAD_BETRIEB=betrieb/probe-mistral-eu.json npx vite build --outDir dist-betrieb && npx vite preview --outDir dist-betrieb --port ${PORT_BETRIEB} --strictPort --bypass-lock`,
       url: `http://localhost:${PORT_BETRIEB}/`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
