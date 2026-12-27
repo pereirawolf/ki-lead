@@ -37,7 +37,7 @@ export const ROLLEN = {
   "fokus-abstand": "zweiter, heller Ring um den Fokus, damit er auf farbigen Flächen sichtbar bleibt",
   "auswahl-text": "Text auf der zarten Aktionsfläche (gewählte Optionen)",
   "lese-farbe": "Lesebereiche der Profilansicht: Text, Rand und Fokus",
-  "lese-flaeche": "Lesebereiche der Profilansicht: Fläche",
+  "lese-flaeche": "Lesebereiche der Profilansicht und aufgeklappte Bereiche: Fläche",
   "header-hintergrund": "Kopfleiste",
   "header-text": "Text der Kopfleiste",
   amt: "Aktionsfarbe: Hauptknopf, aktiver Schritt, Rand der Knöpfe, KI-Statusanzeige",

@@ -1,6 +1,6 @@
 // Aufgeräumte Erfassung im echten Browser (seit 0.9.20, Grunddesign LD-A03, LD-E05 und LD-E06): Handy, iPad hoch und quer,
 // Computer. Soll nach Entscheidung des Herausgebers vom 27.12.2026: Schritt 1 ohne langes Scrollen, alle Schritte sichtbar.
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { absenderOeffnen, allesAufklappen, bereich, netzVorbereiten, oeffnen } from "./hilfen";
 
@@ -57,11 +57,35 @@ for (const g of GROESSEN) {
       expect(flaeche.height).toBeLessThanOrEqual(g.hoehe);
       const x = await page.locator(".bloecke-bedarf .block").evaluateAll((b) => b.map((e) => Math.round(e.getBoundingClientRect().left)));
       expect(new Set(x).size).toBe(g.spalten);
-      // Aufgeklappt nimmt ein Block die ganze Breite ein
+      // Aufgeklappt nimmt ein Block die ganze Breite ein; sein Kasten ragt etwas darüber hinaus, bleibt aber in der Karte (LD-E07)
       await page.getByRole("button", { name: /^Meldezeitraum/ }).click();
       const offen = (await page.locator(".block.offen").boundingBox())!;
       const rahmen = (await page.locator(".bloecke-bedarf").boundingBox())!;
-      expect(Math.abs(offen.width - rahmen.width)).toBeLessThan(2);
+      expect(offen.width).toBeGreaterThanOrEqual(rahmen.width);
+      expect(offen.x).toBeGreaterThan(flaeche.x + 2);
+      expect(offen.x + offen.width).toBeLessThan(flaeche.x + flaeche.width - 2);
+    });
+
+    test("LD-E07: aufgeklappte Bereiche sind einzelne Kästen mit eigener Fläche (seit 0.9.23)", async ({ page }) => {
+      const farbe = (l: Locator) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
+      await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+      const abschnitte = page.locator(".element .block-abschnitt");
+      const titel = abschnitte.nth(1).locator(".block-titel").first();
+      const vorher = (await titel.boundingBox())!.x;
+      for (const i of [0, 1]) await abschnitte.nth(i).locator(".block-zeile").first().click();
+      const [a, b] = [(await abschnitte.nth(0).boundingBox())!, (await abschnitte.nth(1).boundingBox())!];
+      expect(b.y - (a.y + a.height)).toBeGreaterThanOrEqual(8);
+      // Beim Aufklappen verschiebt sich der Text nicht seitlich (nur um die Rahmenbreite)
+      expect(Math.abs((await titel.boundingBox())!.x - vorher)).toBeLessThanOrEqual(1.5);
+      const karte = await farbe(page.locator(".element").first());
+      const kasten = await farbe(abschnitte.nth(1));
+      expect(kasten).not.toBe(karte);
+      expect(await farbe(abschnitte.nth(0))).toBe(kasten);
+      expect(await farbe(abschnitte.nth(2))).toBe("rgba(0, 0, 0, 0)");
+      // Bereich im Bereich: wieder die Arbeitsfläche
+      const innen = abschnitte.nth(1).locator(".block-bedarf");
+      await innen.first().locator(".block-zeile").click();
+      expect(await farbe(innen.first())).toBe(karte);
     });
 
     test("alle Blöcke offen: axe-core ohne Befund", async ({ page }) => {
