@@ -138,6 +138,20 @@ test.describe("Rückmeldung zu PR #219", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
+  test("Zugeklappte Abschnitte schneiden die Zahl weiterer Angaben auf dem Handy nicht ab (Rückmeldung zu PR #220)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "Beispiel öffnen" }).click();
+    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+    const zeile = page.locator(".element .block-zeile", { hasText: "Lage und Auswirkungen" }).first();
+    const rest = zeile.locator(".block-rest");
+    await expect(rest).toHaveText("2 weitere Angaben");
+    await rest.scrollIntoViewIfNeeded();
+    expect(await rest.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === "inline")).toBe(true);
+    const [text, zahl, kasten] = [await zeile.locator(".block-weitere").boundingBox(), await rest.boundingBox(), await zeile.boundingBox()];
+    expect(zahl!.y).toBeGreaterThanOrEqual(text!.y + text!.height - 1);
+    expect(zahl!.y + zahl!.height).toBeLessThanOrEqual(kasten!.y + kasten!.height + 0.5);
+  });
+
   for (const prozent of [100, 150, 175, 200]) {
     test(`Schrittnummern überlappen bei ${prozent} % Schriftgröße nicht`, async ({ page }) => {
       for (const breite of [390, 820]) {

@@ -114,13 +114,13 @@ Seit Fassung 1.42 (App 0.9.20) kann ein Schritt seine Felder in **Blöcke** fass
 | `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `abschnitt` (seit Fassung 1.43): Teil eines Eintrags mit eigener Überschrift, auch mit Pflichtangaben; `bedarf`: freiwillige Angaben als eine Zeile, die sich auf Wunsch öffnet |
 | `felder` | Felder aus `felder` des Schritts oder Unterfelder davon als Pfad ohne Listenelemente (`absender.stelle`) |
 | `zweck` | `abschnitt` und `bedarf`: kurzer Text in der Zeile, solange der Block leer ist |
-| `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks |
+| `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks. Sind sie leer, nennt die Zeile die erste andere ausgefüllte Angabe mit ihrem Namen; ein Abschnitt zählt weitere („2 weitere Angaben“). Vorgaben des Schemas zählen nicht |
 
 Felder ohne Block zeigt die Maske wie bisher; ein Block steht davor, wenn sein Feld in `felder` des Schritts vor ihnen steht, sonst danach. Die Überschrift „Nur bei Bedarf“ erscheint nur in Schritten mit einem Block `uebersicht`. Nennen Blöcke nur einen Teil der Unterfelder eines Objekts, warnt die App beim Laden vor den übrigen, weil sie sonst nicht in der Maske stünden. Ein Block mit fehlender Pflichtangabe (`uebersicht`) ist von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet ihn. Schema, JSON und Ausgaben bleiben unverändert.
 
 Seit Fassung 1.43 (App 0.9.21) kann auch ein Objekt oder Listenelement `bloecke` tragen, etwa `felder["sachverhalte[]"].bloecke`; die Pfade gelten dann ab diesem Objekt (`analyse`, `module.<name>.lagenradar`). Die Maske zeigt darin die Felder ohne Block, dann Übersicht, Abschnitte und Bedarf. Blöcke lassen sich schachteln: Das Objekt in einem Abschnitt kann eigene Blöcke haben. `nur_wenn` einer Gruppe gilt auch, wenn ein Block nur ihre Unterfelder nennt.
 
-Nennt ein Schritt in `felder` sowohl `fehlanzeige` als auch die Liste der Rolle `sachverhalte`, stellt die Maske die Eingangsfrage „Gibt es etwas zu melden?“ und zeigt danach nur das Gewählte.
+Nennt ein Schritt in `felder` sowohl `fehlanzeige` als auch die Liste der Rolle `sachverhalte`, stellt die Maske die Eingangsfrage „Gibt es etwas zu melden?“ und zeigt danach nur das Gewählte. Das gilt auch, wenn ein Block des Schritts eines der beiden Felder nennt (Beispielprofil 2.14.0): Die Maske zeigt es dann ohne Block.
 
 ### `felder`
 

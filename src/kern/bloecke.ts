@@ -5,9 +5,9 @@
 
 import { elementTitel } from "./listen";
 import { generischerPfad, holeWert, teilePfad, type Segment } from "./pfad";
-import { aufloesen, enumWerte, unterSchema } from "./schema";
+import { aufloesen, enumWerte, leererWert, unterSchema } from "./schema";
 import type { Meldung, Profil, Schritt, SchrittBlock, UiKonfig } from "./typen";
-import { alsText, feldUi, istLeererWert, nurWennAnzeige, radarFuer, radarWerte, wertBezeichnung } from "./ui";
+import { alsText, bezeichnung, feldUi, istLeererWert, nurWennAnzeige, radarFuer, radarWerte, wertBezeichnung } from "./ui";
 import { kontrolltext, wanduhrAusWert, zeitartImSchema, zeitzonenBezeichnung, zoneOder } from "./zeit";
 
 /** Höchstlänge eines einzelnen Werts in der Zeile eines Blocks */
@@ -114,12 +114,35 @@ function wertText(profil: Profil, segs: Segment[], wert: unknown, zone: string):
   return kuerzen(enumWerte(k) ? wertBezeichnung(profil.ui, wert) : text);
 }
 
-/** Werte des Blocks für seine Zeile, ohne Leeres und ohne Wiederholungen (Ebene „Bund“, Gebiet „Bund“) */
-export function blockWerte(profil: Profil, block: SchrittBlock, meldung: Meldung, basis: Segment[] = []): string[] {
-  const zone = zoneOder(typeof meldung?.zeitzone === "string" && meldung.zeitzone ? meldung.zeitzone : profil.manifest.variablen?.zeitzone);
-  const texte = (block.anzeige ?? block.felder).map((f) => {
-    const segs = blockPfad(basis, f);
-    return wertText(profil, segs, holeWert(meldung, segs), zone);
-  });
-  return [...new Set(texte.filter(Boolean))];
+/** Ausgefüllte Angaben unter `segs`, einzeln; was noch der Vorgabe eines neuen Eintrags entspricht, zählt nicht */
+function angaben(profil: Profil, segs: Segment[], wert: unknown): Segment[][] {
+  if (istLeererWert(wert)) return [];
+  const pfad = generischerPfad(segs);
+  const einzeln = !istObjekt(wert) || "von" in wert || "bis" in wert || !!feldUi(profil.ui, pfad).widget;
+  if (!einzeln) return Object.keys(wert).flatMap((k) => angaben(profil, [...segs, k], wert[k]));
+  return JSON.stringify(wert) === JSON.stringify(leererWert(unterSchema(profil.schema, segs), profil.schema)) ? [] : [segs];
 }
+
+/**
+ * Werte des Blocks für seine Zeile, ohne Leeres und ohne Wiederholungen (Ebene „Bund“, Gebiet „Bund“). Nennt `anzeige` nur einen Teil der
+ * Felder, verschweigt die Zeile den Rest nicht (LD-E06, Rückmeldung zu #220): Ist davon nichts ausgefüllt, steht die erste
+ * andere Angabe mit ihrem Namen da; `weitere` zählt bei einem Abschnitt die übrigen.
+ */
+export function blockInhalt(profil: Profil, block: SchrittBlock, meldung: Meldung, basis: Segment[] = []): { werte: string[]; weitere: number } {
+  const zone = zoneOder(typeof meldung?.zeitzone === "string" && meldung.zeitzone ? meldung.zeitzone : profil.manifest.variablen?.zeitzone);
+  const text = (segs: Segment[]) => wertText(profil, segs, holeWert(meldung, segs), zone);
+  const werte = [...new Set((block.anzeige ?? block.felder).map((f) => text(blockPfad(basis, f))).filter(Boolean))];
+  if (!block.anzeige || block.art === "uebersicht") return { werte, weitere: 0 };
+  const gezeigt = block.anzeige.map((f) => generischerPfad(blockPfad(basis, f)));
+  const weitere = block.felder
+    .flatMap((f) => angaben(profil, blockPfad(basis, f), holeWert(meldung, blockPfad(basis, f))))
+    .filter((segs) => !gezeigt.some((g) => liegtIn(generischerPfad(segs), g)));
+  if (!werte.length && weitere.length) {
+    const segs = weitere.shift()!;
+    werte.push(`${bezeichnung(profil.ui, generischerPfad(segs))}: ${text(segs)}`);
+  }
+  return { werte, weitere: block.art === "abschnitt" ? weitere.length : 0 };
+}
+
+export const blockWerte = (profil: Profil, block: SchrittBlock, meldung: Meldung, basis: Segment[] = []): string[] =>
+  blockInhalt(profil, block, meldung, basis).werte;

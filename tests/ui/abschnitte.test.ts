@@ -3,8 +3,11 @@
 // 27.12.2026): Eingangsfrage „Gibt es etwas zu melden?“, Sachverhalt in Abschnitten, kurze Frage statt langer Hinweise.
 import React, { act, useState } from "react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { neueFehlanzeige, schrittEntbehrlich } from "../../src/kern/fehlanzeige";
+import { fehlanzeigeNachziehen, neueFehlanzeige, schrittEntbehrlich } from "../../src/kern/fehlanzeige";
+import { ausfuellHinweise, pflichtHinweise } from "../../src/kern/kennsaetze";
+import { neuerSachverhalt } from "../../src/kern/neuerSachverhalt";
 import { mitWert } from "../../src/kern/pfad";
+import { unterSchema } from "../../src/kern/schema";
 import type { Befund, Meldung, Profil } from "../../src/kern/typen";
 import { pruefeGegenSchema } from "../../src/kern/validierung";
 import { pruefeUiGegenSchema, pruefeUiStruktur } from "../../src/profil/laden";
@@ -173,6 +176,163 @@ describe("Sachverhalt in Abschnitten", () => {
     const f = p.ui.felder["sachverhalte[].analyse.lage_ereignis"]!;
     expect(f.hinweis).toBe("Was ist geschehen, und was davon ist bestätigt?");
     expect(f.schreibhilfe).toMatch(/^Mit der Kernaussage beginnen, .*Quellen und Referenzen“\.$/);
+  });
+});
+
+// Externe Rückmeldung zu Pull Request #220 vom 27.12.2026, freigegeben vom Herausgeber am selben Tag
+describe("Rückmeldung zu PR #220", () => {
+  const neuer = () => neuerSachverhalt(p, unterSchema(p.schema, ["sachverhalte", 0]), undefined) as any;
+  /** Meldung ohne Inhalt mit einem neuen Sachverhalt */
+  const leere = (sv: any = neuer()) => {
+    const m = entwurf();
+    m.sachverhalte = [sv];
+    m.quellen = [];
+    delete m.uebergreifende_lage;
+    return m;
+  };
+  const feld = (pfad: string) => document.querySelector(`[data-feld="${pfad}"] :is(input, textarea)`) as HTMLInputElement;
+
+  it("01: eine von Hand gesetzte oder geladene Kennung entfällt nur nach Rückfrage, die sie nennt; Abbrechen erhält sie", async () => {
+    const m = leere({ ...neuer(), kennung: "DE-20261014-K7QM2X" });
+    await maske(m);
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    const frage = dialogAntwort(false);
+    await waehle("Nein, Fehlanzeige");
+    expect(frage).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(frage.mock.calls[0])).toContain("DE-20261014-K7QM2X");
+    expect(stand).toEqual(m);
+    expect(wahl("Ja").checked).toBe(true);
+    dialogAntwort(true);
+    await waehle("Nein, Fehlanzeige");
+    expect(stand.sachverhalte).toEqual([]);
+  });
+
+  it("01: die unberührte Kennung der App erlaubt den direkten Wechsel", async () => {
+    await maske(leere());
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    const frage = dialogAntwort(false);
+    await waehle("Nein, Fehlanzeige");
+    expect(frage).not.toHaveBeenCalled();
+    expect(stand.fehlanzeige).toBeTruthy();
+  });
+
+  it("02: liegt die Fehlanzeige im Profil noch in einem Block, entscheidet trotzdem die Eingangsfrage", async () => {
+    // Aufbau des Beispielprofils 2.14.0
+    const schritt = p.ui.schritte.find((s) => s.id === "sachverhalte")!;
+    p = {
+      ...p,
+      ui: {
+        ...p.ui,
+        schritte: p.ui.schritte.map((s) =>
+          s === schritt ? { ...s, bloecke: [{ titel: "Fehlanzeige", art: "bedarf", zweck: "Nur wenn es nichts zu melden gibt", felder: ["fehlanzeige"] }] } : s,
+        ),
+      },
+    };
+    const sv = { ...neuer(), bezeichnung: "Feuer" };
+    await maske(leere(sv));
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    expect(block("Fehlanzeige")).toBeUndefined();
+    expect(feld("fehlanzeige/umfang")).toBeNull();
+    const frage = dialogAntwort(true);
+    await waehle("Nein, Fehlanzeige");
+    expect(frage).toHaveBeenCalledTimes(1);
+    expect(feld("fehlanzeige/umfang").value).toBe(stand.fehlanzeige.umfang);
+    expect(document.querySelectorAll("section.element")).toHaveLength(0);
+    // geladen mit beidem: beides bleibt zugänglich
+    await aushaengen();
+    await maske({ ...leere(sv), fehlanzeige: { umfang: "Bund", zeitraum: { von: "2026-10-13", bis: "2026-10-14" }, erklaerung: "x" } } as Meldung);
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    expect(feld("fehlanzeige/umfang").value).toBe("Bund");
+    expect(document.querySelectorAll("section.element")).toHaveLength(1);
+  });
+
+  it("03: eine Fehlanzeige verlangt keinen Sachverhalt; ohne beides bleibt der Hinweis", () => {
+    const m = leere();
+    m.sachverhalte = [];
+    const kein = /Es ist kein .* erfasst/;
+    expect(pflichtHinweise(m, p.ui).some((b) => kein.test(b.text))).toBe(true);
+    m.fehlanzeige = { umfang: "alle Länder", zeitraum: { von: "2026-10-13", bis: "2026-10-14" }, erklaerung: "Abfrage" };
+    expect(pflichtHinweise(m, p.ui)).toEqual([]);
+    delete m.fehlanzeige.zeitraum.von; // unvollständig: Das nennt die Schemaprüfung
+    expect(
+      pruefeGegenSchema(p.schema, { ...m, status: "zur_freigabe" }, p.ui)
+        .map((b) => b.text)
+        .join(),
+    ).toContain("Geprüfter Zeitraum");
+  });
+
+  it("H2: leere Grundlage und leerer Umfang sind ein Ausfüllhinweis, keine Schemaabweichung", () => {
+    const m = leere();
+    m.sachverhalte = [];
+    m.fehlanzeige = { umfang: "alle Länder", zeitraum: { von: "2026-10-13", bis: "2026-10-14" }, erklaerung: "  " };
+    const texte = () => ausfuellHinweise(m, p.ui).filter((b) => b.pfad?.startsWith("fehlanzeige"));
+    expect(texte()).toEqual([{ stufe: "hinweis", pfad: "fehlanzeige.erklaerung", text: "Fehlanzeige: Grundlage ist leer." }]);
+    expect(pruefeGegenSchema(p.schema, { ...m, status: "zur_freigabe" }, p.ui)).toEqual([]);
+    m.fehlanzeige.erklaerung = "Abfrage";
+    expect(texte()).toEqual([]);
+    m.fehlanzeige.umfang = "";
+    expect(texte()).toHaveLength(1);
+  });
+
+  it("04: ein allein eingetragenes Risiko steht in der zugeklappten Zeile, nach dem Leeren wieder die Frage", async () => {
+    for (const ordner of ["lead-beispiel", "lead-thueringen"]) {
+      p = await profilPflicht(ordner);
+      await maske(leere());
+      await zuSchritt(/Ereignisse und Sachverhalte/);
+      const leer = block("Lage und Auswirkungen").querySelector(".block-zeile")!.textContent;
+      const eintragen = async (text: string) => {
+        await oeffne("Lage und Auswirkungen");
+        await oeffne("Risiken & Auswirkungen");
+        await eingeben(document.querySelector('[data-feld="sachverhalte/0/analyse/risiken_auswirkungen"] textarea') as HTMLTextAreaElement, text);
+        await oeffne("Lage und Auswirkungen");
+        return block("Lage und Auswirkungen").querySelector(".block-zeile")!.textContent;
+      };
+      expect(await eintragen("Ausfall von 3 Pumpen"), ordner).toContain("Risiken & Auswirkungen: Ausfall von 3 Pumpen");
+      expect(await eintragen(""), ordner).toBe(leer);
+      await aushaengen();
+    }
+  });
+
+  it("04: neben den gezeigten Werten zählt die Zeile weitere Angaben; Vorgaben eines neuen Sachverhalts zählen nicht", async () => {
+    const sv = neuer();
+    sv.analyse = { lage_ereignis: "Deich gebrochen", risiken_auswirkungen: "Ausfall von 3 Pumpen", abhaengigkeiten_interdependenzen: "Strom" };
+    sv.bekannt_seit = "2026-10-14";
+    await maske(leere(sv));
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    expect(block("Lage und Auswirkungen").textContent).toContain("Deich gebrochen2 weitere Angaben");
+    expect(block("Grunddaten").textContent).toContain("Bekannt seit: Mi, 14.10.2026");
+    expect(block("Bewertung").textContent).toContain("Was bedeutet das für den Referenzraum?");
+    expect(document.querySelector(".element")!.textContent).not.toContain("1 weitere Angabe");
+  });
+
+  it("H1: Umfang und Zeitraum der Fehlanzeige folgen dem Meldekopf, bis sie jemand bearbeitet", async () => {
+    const m = leere();
+    m.absender.gebiet = { name: "Bund", schluessel: "DE" };
+    delete m.berichtsraum;
+    m.meldezeitraum = { von: "2026-10-13", bis: "2026-10-14" };
+    m.sachverhalte = [];
+    m.fehlanzeige = neueFehlanzeige(p, m);
+    await maske(m);
+    const gebiet = async (name: string) => {
+      const auswahl = document.querySelector('[data-feld="absender/gebiet/name"] select') as HTMLSelectElement;
+      await act(async () => {
+        auswahl.value = name;
+        auswahl.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    await klick(knopf("Absender ändern"));
+    await gebiet("Hessen");
+    expect(stand.fehlanzeige).toMatchObject({ umfang: "Hessen", zeitraum: { von: "2026-10-13", bis: "2026-10-14" } });
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    await eingeben(feld("fehlanzeige/umfang"), "alle Kreise in Hessen");
+    await zuSchritt(/Absender und Zeitpunkt/);
+    await klick(knopf("Absender ändern"));
+    await gebiet("Bayern");
+    expect(stand.fehlanzeige.umfang).toBe("alle Kreise in Hessen");
+    expect(fehlanzeigeNachziehen(stand, mitWert(stand, ["meldezeitraum", "bis"], "2026-10-15"), p).fehlanzeige.zeitraum).toEqual({
+      von: "2026-10-13",
+      bis: "2026-10-15",
+    });
   });
 });
 

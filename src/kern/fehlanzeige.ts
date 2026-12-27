@@ -2,9 +2,10 @@
 // LEAD-Meldung-v2 lässt eine Fehlanzeige nur ohne Sachverhalte und ohne übergreifende Lage zu. Die Maske fragt deshalb zuerst
 // und setzt beides passend; was dabei entfiele, nennt sie vorher.
 
-import { holeWert } from "./pfad";
+import { liegtIn } from "./bloecke";
+import { holeWert, mitWert } from "./pfad";
 import { aufloesen, leererWert } from "./schema";
-import type { Meldung, Profil, Schritt } from "./typen";
+import type { Meldung, Profil, Schritt, SchrittBlock } from "./typen";
 import { istLeererWert } from "./ui";
 import { UEBERGREIFEND } from "./v2darstellung";
 
@@ -13,6 +14,15 @@ export const FEHLANZEIGE = "fehlanzeige";
 /** Trägt der Schritt Sachverhalte und Fehlanzeige und kennt das Schema beide? Dann stellt die Maske die Eingangsfrage. */
 export function mitEingangsfrage(profil: Profil, schritt: Schritt): boolean {
   return schritt.felder.includes(FEHLANZEIGE) && schritt.felder.includes(profil.ui.rollen.sachverhalte) && !!profil.schema.properties?.[FEHLANZEIGE];
+}
+
+/**
+ * Blöcke des Schritts ohne die Felder, über die die Eingangsfrage entscheidet: Ein Profil, das die Fehlanzeige noch in einen
+ * Block legt (Beispielprofil 2.14.0), führte sonst an der Frage vorbei. Die Maske zeigt diese Felder dann ohne Block.
+ */
+export function bloeckeOhneEingangsfrage(profil: Profil, bloecke: SchrittBlock[] = []): SchrittBlock[] {
+  const frei = (f: string) => !liegtIn(f, FEHLANZEIGE) && !liegtIn(f, profil.ui.rollen.sachverhalte);
+  return bloecke.map((b) => ({ ...b, felder: b.felder.filter(frei), anzeige: b.anzeige?.filter(frei) })).filter((b) => b.felder.length);
 }
 
 export const istFehlanzeige = (m: Meldung): boolean => holeWert(m, FEHLANZEIGE) !== undefined && holeWert(m, FEHLANZEIGE) !== null;
@@ -26,6 +36,21 @@ export function neueFehlanzeige(profil: Profil, m: Meldung): Record<string, any>
   const zeitraum = holeWert(m, "meldezeitraum");
   for (const k of ["von", "bis"]) if (zeitraum?.[k]) f.zeitraum = { ...f.zeitraum, [k]: zeitraum[k] };
   return f;
+}
+
+/**
+ * Ändern sich Gebiet, Berichtsraum oder Meldezeitraum, folgen Umfang und Zeitraum der Fehlanzeige, solange sie noch der
+ * Vorbelegung entsprechen; Bearbeitetes bleibt (Entscheidung des Herausgebers vom 27.12.2026).
+ */
+export function fehlanzeigeNachziehen(vorher: Meldung, m: Meldung, profil: Profil): Meldung {
+  if (!istFehlanzeige(vorher) || !istFehlanzeige(m)) return m;
+  const [alt, neu] = [neueFehlanzeige(profil, vorher), neueFehlanzeige(profil, m)];
+  return ["umfang", "zeitraum.von", "zeitraum.bis"].reduce((n: Meldung, feld) => {
+    const pfad = `${FEHLANZEIGE}.${feld}`;
+    const vorgabe = holeWert(alt, feld);
+    const unberuehrt = holeWert(vorher, pfad) === vorgabe && holeWert(m, pfad) === vorgabe;
+    return unberuehrt && holeWert(neu, feld) !== vorgabe ? mitWert(n, pfad.split("."), holeWert(neu, feld)) : n;
+  }, m);
 }
 
 /** Hat jemand an der Fehlanzeige gearbeitet, über die Vorbelegung hinaus? */

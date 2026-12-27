@@ -2,7 +2,7 @@
 // Angaben oder ihrem Zweck, aufgeklappt die Felder. Vorbelegtes wird so bestätigt statt ausgefüllt.
 
 import { useContext, useEffect, useId, useState, type ReactNode } from "react";
-import { blockAnzeige, blockPfad, blockWerte, gebieteImBlock, pflichtFehlt, sichtbareBloecke } from "../kern/bloecke";
+import { blockAnzeige, blockInhalt, blockPfad, gebieteImBlock, pflichtFehlt, sichtbareBloecke } from "../kern/bloecke";
 import { generischerPfad, holeWert, type Segment } from "../kern/pfad";
 import { unterSchema } from "../kern/schema";
 import type { Meldung, Profil, SchrittBlock } from "../kern/typen";
@@ -68,7 +68,7 @@ function Block({ profil, block, meldung, setze, basis = [] }: Props) {
   }, [istZiel]);
   const offen = auf || istZiel;
 
-  const werte = blockWerte(profil, block, meldung, basis);
+  const { werte, weitere } = blockInhalt(profil, block, meldung, basis);
   const uebersicht = block.art === "uebersicht";
   // Aufgeklappt steht der Widerspruch am Feld selbst
   const befund = (
@@ -125,7 +125,10 @@ function Block({ profil, block, meldung, setze, basis = [] }: Props) {
               <strong className="block-titel" id={`${id}-titel`}>
                 {block.titel}
               </strong>
-              {(werte.length > 0 || zweck) && <span className="block-weitere">{werte.length ? werte.join(" · ") : zweck}</span>}
+              {(werte.length > 0 || zweck) && (
+                <span className={weitere ? "block-weitere mit-rest" : "block-weitere"}>{werte.length ? werte.join(" · ") : zweck}</span>
+              )}
+              {weitere > 0 && <span className="block-rest">{weitere === 1 ? "1 weitere Angabe" : `${weitere} weitere Angaben`}</span>}
               {befund}
             </span>
           </button>

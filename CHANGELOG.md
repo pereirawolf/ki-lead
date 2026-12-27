@@ -207,11 +207,20 @@ Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufger�
 ### Neu
 
 - **Eingangsfrage „Gibt es etwas zu melden?“** statt der Zeile „Fehlanzeige“. „Nein, Fehlanzeige“ belegt Umfang und Zeitraum vor; was dabei entfiele, nennt die App vorher.
+- **Fehlanzeige:** Umfang und Zeitraum folgen Gebiet, Berichtsraum und Meldezeitraum, solange sie niemand bearbeitet hat. Leere Grundlage oder leerer Umfang erscheinen im Prüfschritt als Ausfüllhinweis; ausgeben lässt sich die Meldung trotzdem.
 - **Profilformat 1.43:** `bloecke` auch an Objekten und Listenelementen, Art `abschnitt`, `schreibhilfe` (`src/kern/bloecke.ts`, `src/ui/Block.tsx`, `src/profil/laden.ts`).
 
 ### Behoben
 
 - Bei 200 % Schriftgröße lief die Erfassung auf dem Handy quer aus dem Bild (Knöpfe am Sachverhalt, lange Wörter und Dateinamen).
+- Der Prüfschritt verlangt bei einer Fehlanzeige keinen Sachverhalt mehr (Rückmeldung zu #220, 03).
+- Unter der Überschrift „Erfassung“ steht beim Zwischenstand nur noch der Zeitpunkt. Der Zusatz „angelegt mit Profilversion …, bitte prüfen“ entfällt: Er nannte nicht, was zu prüfen ist, und erschien auch bei unverändertem Schema. Abweichungen vom Schema nennt der Prüfschritt.
+
+### Nach externer Rückmeldung zu #220 ergänzt (Freigabe des Herausgebers vom 27.12.2026)
+
+- **Kennungen (01):** Eine von Hand gesetzte, geladene oder wiederhergestellte Kennung entfällt beim Wechsel zur Fehlanzeige nur nach Rückfrage, die sie nennt.
+- **Ältere Profile (02):** Liegt die Fehlanzeige noch in einem Block (Beispielprofil 2.14.0), entscheidet trotzdem die Eingangsfrage.
+- **Zugeklappte Abschnitte (04, LD-E06):** Nennt die Zeile nur einen Teil der Felder, steht darunter die Zahl weiterer Angaben; ist sonst nichts ausgefüllt, etwa nur ein Risiko, steht diese Angabe selbst da.
 
 ### Profile
 
@@ -223,7 +232,7 @@ Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufger�
 
 ### Tests
 
-- Neu `tests/ui/abschnitte.test.ts` (12) und fünf Fälle in `tests/browser/erfassung-aufgeraeumt.spec.ts`: vier Bildschirmgrößen mit axe-core, 200 % Schriftgröße.
+- Neu `tests/ui/abschnitte.test.ts` (20), ein Fall zum Zwischenstand in `tests/ui/bloecke.test.ts` und sechs Fälle in `tests/browser/erfassung-aufgeraeumt.spec.ts`: vier Bildschirmgrößen mit axe-core, 200 % Schriftgröße, Zahl weiterer Angaben.
 
 ## [0.9.20] – 27.12.2026
 

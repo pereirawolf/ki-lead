@@ -293,7 +293,8 @@ textarea {
 }
 
 .block-uebersicht .block-titel,
-.block-weitere {
+.block-weitere,
+.block-rest {
   font-size: 0.88rem;
   color: var(--tinte-leise);
 }
@@ -324,6 +325,12 @@ textarea {
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
+}
+
+/* Die Zahl weiterer Angaben steht in der dritten Zeile und wird nie abgeschnitten */
+.block-abschnitt > .block-ueberschrift .block-weitere.mit-rest {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .schreibhilfe {

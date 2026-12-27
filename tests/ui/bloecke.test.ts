@@ -54,6 +54,19 @@ const zuSchritt = async (name: RegExp) => {
 const block = (titel: string) => [...document.querySelectorAll<HTMLElement>(".block")].find((b) => b.querySelector(".block-titel")?.textContent === titel)!;
 const eingaben = () => document.querySelectorAll(".meldung .schritt-inhalt :is(input, select, textarea)").length;
 
+describe("Zwischenstand", () => {
+  it("nennt nur den Zeitpunkt, auch wenn das Profil seither eine neue Fassung hat (seit 0.9.21)", async () => {
+    const m = ilkaMeldungV2("Bund");
+    m.status = "entwurf";
+    m.absender.stelle = "Prüfstelle Nord";
+    db.werte.set(`entwurf:${p.manifest.id}`, { gespeichertAm: "2026-12-26T10:00:00.000Z", daten: m, profilVersion: "2.12.0" });
+    await neueApp();
+    await bisWahr(() => expect(block("Absender").textContent).toContain("Prüfstelle Nord"));
+    const zeile = document.querySelector(".zwischenstand")!.textContent!;
+    expect(zeile).toMatch(/^Zwischenstand automatisch gesichert: 26\.12\.2026, [\d:]+$/);
+  });
+});
+
 describe("Schritt „Absender und Zeitpunkt“", () => {
   it("neue Meldung: keine Eingabefelder, vorbelegte Werte als Text, Freiwilliges mit seinem Zweck", async () => {
     await neueApp();

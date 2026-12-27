@@ -1737,5 +1737,11 @@ Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 21.11. und 27.12.
 | `bloecke` am Objekt beim Laden geprüft, kein Unterfeld fällt durch die Einteilung | Profilformat 1.43 (2) | `tests/ui/abschnitte.test.ts` (neu) |
 | Vier Bildschirmgrößen: Schritt 2 als Überblick, ohne Überlauf, axe-core zugeklappt, ganz geöffnet und als Fehlanzeige | Schritt 2: Überblick … (4) | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
 | 200 % Schriftgröße am Handy ohne Überlauf | Schritt 2 läuft bei 200 % … | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| Rückmeldung zu PR #220, 01: gesetzte und geladene Kennungen entfallen nur nach Rückfrage, die unberührte der App ohne | Rückmeldung zu PR #220 › 01 … (2) | `tests/ui/abschnitte.test.ts` |
+| 02: Fehlanzeige im Block eines Profils folgt der Eingangsfrage, Datei mit beidem bleibt zugänglich | Rückmeldung zu PR #220 › 02 … | `tests/ui/abschnitte.test.ts` |
+| 03: Fehlanzeige ohne Forderung nach einem Sachverhalt, Meldung ohne beides mit Hinweis | Rückmeldung zu PR #220 › 03 … | `tests/ui/abschnitte.test.ts` |
+| 04: zugeklappt nichts verschwiegen, auch im Landesprofil; Vorgaben zählen nicht; Zahl auf dem Handy nicht abgeschnitten | Rückmeldung zu PR #220 › 04 … (2), Zugeklappte Abschnitte … | `tests/ui/abschnitte.test.ts`, `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| Fehlanzeige: Vorbelegung folgt dem Meldekopf bis zur Bearbeitung; leere Grundlage als Ausfüllhinweis | Rückmeldung zu PR #220 › H1 …, H2 … | `tests/ui/abschnitte.test.ts` |
+| Zwischenstand ohne Hinweis auf eine andere Profilversion | Zwischenstand › … | `tests/ui/bloecke.test.ts` |
 
 Mitgeführt, weil die Felder eines Sachverhalts jetzt in Abschnitten stehen (Soll unverändert; `allesAufklappen` in `tests/support/dom.ts` und `tests/browser/hilfen.ts`): `tests/ui/erfassung.test.ts`, `gebiet-feld.test.ts`, `gebietsverbaende.test.ts`, `kennung-maske.test.ts`, `maske-v2.test.ts`, `nummern-verweise.test.ts`, `nur-wenn.test.ts`, `tests/browser/eingabehilfen.spec.ts`, `sprungziele.spec.ts`, `ux-2026-w44.spec.ts`. Mit geändertem Soll: `tests/ui/maske-reihenfolge.test.ts` (Reihenfolge der Abschnitte statt der Gruppen), `tests/ui/bloecke.test.ts` (Fehlanzeige als Eingangsfrage), `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.15.0 und 1.7.0).
