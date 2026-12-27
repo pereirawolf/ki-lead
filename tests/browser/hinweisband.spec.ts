@@ -190,3 +190,59 @@ for (const ansicht of ["Erfassung", "KI-Erfassung", "Einstellungen"] as const) {
     expect(oben - kopf).toBeLessThan(24);
   });
 }
+
+// Seit 0.9.22 (Grunddesign 1.19, LD-R01; Rückmeldung zu PR #220, 05): Ein Kopfbereich über 40 % der Fensterhöhe verdeckte das
+// Formular. Er scrollt dann mit; Eingaben sind mit Maus und Tastatur erreichbar und nach dem Fokussieren zu sehen.
+for (const g of [
+  { name: "200 % Schrift, 390 × 740", breite: 390, hoehe: 740, prozent: 200 },
+  { name: "200 % Schrift, 390 × 844", breite: 390, hoehe: 844, prozent: 200 },
+  { name: "400 % Zoom, 320 × 256", breite: 320, hoehe: 256, prozent: 100 },
+]) {
+  test(`LD-R01: Kopfbereich scrollt mit, Formular bedienbar (${g.name})`, async ({ page }) => {
+    await page.setViewportSize({ width: g.breite, height: g.hoehe });
+    await oeffnen(page);
+    await page.addStyleTag({ content: `html { font-size: ${g.prozent}% !important; }` });
+    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+    await page.locator(".eingangsfrage").getByText("Nein, Fehlanzeige", { exact: true }).click();
+    const umfang = page.locator('[data-feld="fehlanzeige/umfang"]').locator("input, textarea");
+    await expect(umfang).toBeVisible();
+    const unverdeckt = () =>
+      page.evaluate(() => {
+        const e = document.activeElement!;
+        const r = e.getBoundingClientRect();
+        const y = Math.max(r.top, 0) + Math.min(r.height, 20) / 2;
+        const oben = document.elementFromPoint(r.left + r.width / 2, y);
+        return !!oben && (e === oben || e.contains(oben) || !!oben.closest("label")?.contains(e));
+      });
+    await umfang.focus();
+    for (let i = 0; i < 5; i++) {
+      expect(await unverdeckt(), `Tabstopp ${i}`).toBe(true);
+      await page.keyboard.press("Tab");
+    }
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await page.waitForTimeout(300);
+    const kopf = (await page.locator(".kopfbereich").boundingBox())!;
+    expect(kopf.y + kopf.height).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(g.breite);
+  });
+}
+
+test("LD-R01: bei üblicher Schrift bleibt der Kopfbereich stehen, auch nach einem Wechsel der Größe", async ({ page }) => {
+  await oeffnen(page);
+  const mitscrollend = () => page.locator(".kopfbereich").evaluate((k) => getComputedStyle(k).position !== "sticky");
+  for (const [breite, hoehe] of [
+    [375, 553],
+    [390, 664],
+    [844, 340],
+    [820, 1180],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await expect.poll(mitscrollend, `${breite} × ${hoehe}`).toBe(false);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stil = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await expect.poll(mitscrollend).toBe(true);
+  await stil.evaluate((s) => (s as HTMLElement).remove());
+  await expect.poll(mitscrollend).toBe(false);
+});

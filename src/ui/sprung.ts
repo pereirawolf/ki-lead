@@ -5,7 +5,7 @@
 // setzt den Fokus auf dessen Überschrift, wenn der auslösende Knopf verschwindet oder an anderer Stelle steht.
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { KOPFBEREICH } from "./kopfHoehe";
+import { KOPFBEREICH, MITSCROLLEND } from "./kopfHoehe";
 
 export interface SprungOptionen {
   /**
@@ -22,10 +22,10 @@ const ABSTAND = 12;
 /** Mit `nurWennNoetig` bleibt die Ansicht stehen, wenn der Anfang des Ziels im oberen Anteil des Fensters steht */
 const OBERER_ANTEIL = 0.4;
 
-/** Höhe des mitlaufenden Kopfbereichs der App (ein- oder zweizeilig je nach Breite; seit 0.7.15 mit Hinweisband) */
+/** Höhe des mitlaufenden Kopfbereichs der App (ein- oder zweizeilig je nach Breite; seit 0.7.15 mit Hinweisband); 0, wenn er mitscrollt */
 export function kopfHoehe(): number {
   const kopf = document.querySelector<HTMLElement>(KOPFBEREICH);
-  return kopf ? kopf.getBoundingClientRect().height : 0;
+  return kopf && !kopf.classList.contains(MITSCROLLEND) ? kopf.getBoundingClientRect().height : 0;
 }
 
 /** Sprünge in einer verborgenen Ansicht (KI-Erfassung im Hintergrund), nachgeholt beim Zeigen der Ansicht */

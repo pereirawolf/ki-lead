@@ -1745,3 +1745,13 @@ Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 21.11. und 27.12.
 | Zwischenstand ohne Hinweis auf eine andere Profilversion | Zwischenstand › … | `tests/ui/bloecke.test.ts` |
 
 Mitgeführt, weil die Felder eines Sachverhalts jetzt in Abschnitten stehen (Soll unverändert; `allesAufklappen` in `tests/support/dom.ts` und `tests/browser/hilfen.ts`): `tests/ui/erfassung.test.ts`, `gebiet-feld.test.ts`, `gebietsverbaende.test.ts`, `kennung-maske.test.ts`, `maske-v2.test.ts`, `nummern-verweise.test.ts`, `nur-wenn.test.ts`, `tests/browser/eingabehilfen.spec.ts`, `sprungziele.spec.ts`, `ux-2026-w44.spec.ts`. Mit geändertem Soll: `tests/ui/maske-reihenfolge.test.ts` (Reihenfolge der Abschnitte statt der Gruppen), `tests/ui/bloecke.test.ts` (Fehlanzeige als Eingangsfrage), `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.15.0 und 1.7.0).
+
+## Kopfbereich bei großer Schrift und starkem Zoom (0.9.22)
+
+Soll unabhängig vom Code: Entscheidung des Herausgebers vom 27.12.2026 zu Befund 05 der Rückmeldung zu PR #220; Grunddesign 1.19 (LD-R01, LD-R04).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Grenze bei 40 % der Fensterhöhe | scrolltMit … | `tests/ui/kopfkompakt.test.ts` |
+| Bei 200 % Schrift und 400 % Zoom mit Maus und Tastatur bedienbar, kein Überlauf | LD-R01: Kopfbereich scrollt mit … (3) | `tests/browser/hinweisband.spec.ts` |
+| Übliche Größen: Kopfbereich bleibt stehen, Wechsel in beide Richtungen | LD-R01: bei üblicher Schrift … | `tests/browser/hinweisband.spec.ts` |

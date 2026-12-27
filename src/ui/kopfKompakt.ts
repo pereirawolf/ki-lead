@@ -8,7 +8,7 @@
 // die Schwelle liegt zusätzlich so hoch, dass auch eine an das Seitenende geklemmte Position über AUS bleibt.
 
 import { useEffect } from "react";
-import { KOPFBEREICH } from "./kopfHoehe";
+import { KOMPAKT, KOPFBEREICH, MITSCROLLEND } from "./kopfHoehe";
 
 /** Kompakt ab dieser Scrollhöhe (px), mindestens aber eine volle Bandhöhe über AUS */
 export const EIN_MIN = 96;
@@ -16,8 +16,6 @@ export const EIN_MIN = 96;
 export const AUS = 8;
 /** So lange (ms) bleibt Scroll-Anchoring nach einem Wechsel aus; länger als der Übergang in basis.css (0,18 s) */
 const ANCHORING_PAUSE = 400;
-/** Klasse am Kopfbereich im kompakten Zustand */
-export const KOMPAKT = "kompakt";
 
 /** Neuer Zustand aus Scrollhöhe, bisherigem Zustand und Höhe des vollen Hinweisbands (rein, für Tests) */
 export function kompaktNach(scrollY: number, kompakt: boolean, bandVoll: number): boolean {
@@ -41,7 +39,8 @@ export function useKopfKompakt(): void {
     const pruefen = () => {
       geplant = 0;
       if (!kompakt && band) bandVoll = band.getBoundingClientRect().height;
-      const neu = kompaktNach(window.scrollY, kompakt, bandVoll);
+      // Scrollt der Kopf mit dem Inhalt (seit 0.9.22), ist er aus dem Bild; schrumpfte er dort, ruckte der Inhalt
+      const neu = !bereich.classList.contains(MITSCROLLEND) && kompaktNach(window.scrollY, kompakt, bandVoll);
       if (neu === kompakt) return;
       kompakt = neu;
       // Scroll-Anchoring für diesen Wechsel aus, bis der Übergang (0,18 s) sicher vorbei ist: Der Inhalt rückt mit dem
