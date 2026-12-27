@@ -206,17 +206,20 @@ for (const g of [
     await page.locator(".eingangsfrage").getByText("Nein, Fehlanzeige", { exact: true }).click();
     const umfang = page.locator('[data-feld="fehlanzeige/umfang"]').locator("input, textarea");
     await expect(umfang).toBeVisible();
-    const unverdeckt = () =>
+    // Leer, wenn das fokussierte Element zu sehen ist, sonst Lage und verdeckendes Element (Diagnose für WebKit in der CI)
+    const verdeckt = () =>
       page.evaluate(() => {
         const e = document.activeElement!;
+        if (e === document.body) return "";
         const r = e.getBoundingClientRect();
-        const y = Math.max(r.top, 0) + Math.min(r.height, 20) / 2;
-        const oben = document.elementFromPoint(r.left + r.width / 2, y);
-        return !!oben && (e === oben || e.contains(oben) || !!oben.closest("label")?.contains(e));
+        const oben = document.elementFromPoint(r.left + r.width / 2, Math.max(r.top, 0) + Math.min(r.height, 20) / 2);
+        if (oben && (e === oben || e.contains(oben) || oben.closest("label")?.contains(e))) return "";
+        return `${e.tagName} bei ${Math.round(r.top)} bis ${Math.round(r.bottom)} von ${window.innerHeight} px, darüber ${oben?.tagName}.${oben?.className}`;
       });
-    await umfang.focus();
+    await umfang.click();
     for (let i = 0; i < 5; i++) {
-      expect(await unverdeckt(), `Tabstopp ${i}`).toBe(true);
+      // WebKit rückt das fokussierte Element erst mit dem nächsten Bild in die Ansicht
+      await expect.poll(verdeckt, `Tabstopp ${i}`).toBe("");
       await page.keyboard.press("Tab");
     }
     await page.evaluate(() => window.scrollTo(0, 1500));
