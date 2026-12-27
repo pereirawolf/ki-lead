@@ -77,6 +77,11 @@ a {
   z-index: 10;
 }
 
+/* Mehr als 40 % der Fensterhöhe (sehr große Schrift, starker Zoom; seit 0.9.22, LD-R01): scrollt mit dem Inhalt */
+.kopfbereich.mitscrollend {
+  position: static;
+}
+
 .marke {
   display: flex;
   align-items: baseline;

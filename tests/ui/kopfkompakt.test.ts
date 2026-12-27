@@ -5,6 +5,7 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import React from "react";
 import { aushaengen, einhaengen, reactUmgebung, takt } from "../support/dom";
+import { scrolltMit } from "../../src/ui/kopfHoehe";
 import { AUS, EIN_MIN, kompaktNach, useKopfKompakt } from "../../src/ui/kopfKompakt";
 
 describe("kompaktNach", () => {
@@ -30,6 +31,14 @@ describe("kompaktNach", () => {
       // nach dem Schrumpfen um höchstens die Bandhöhe bleibt die Position über AUS
       expect(schwelle - band, String(band)).toBeGreaterThan(AUS);
     }
+  });
+});
+
+describe("scrolltMit (seit 0.9.22, Grunddesign 1.19, LD-R01)", () => {
+  it("erst über 40 % der Fensterhöhe; ohne gemessene Fensterhöhe bleibt der Kopf stehen", () => {
+    expect(scrolltMit(320, 800)).toBe(false);
+    expect(scrolltMit(321, 800)).toBe(true);
+    expect(scrolltMit(300, 0)).toBe(false);
   });
 });
 

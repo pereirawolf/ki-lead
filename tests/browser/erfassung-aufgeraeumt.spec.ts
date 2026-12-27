@@ -132,8 +132,7 @@ test.describe("Rückmeldung zu PR #219", () => {
   test("Schritt 2 läuft bei 200 % Schriftgröße auf dem Handy nicht quer aus dem Bild (seit 0.9.21)", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    // Klick ohne Maus: Der Kopfbereich nimmt bei dieser Größe viel Platz ein
-    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).evaluate((k: HTMLElement) => k.click());
+    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
     await expect(page.locator(".element .block-abschnitt")).toHaveCount(6);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });

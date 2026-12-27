@@ -145,6 +145,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.19 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 52: Fristen der übergreifenden Lage, Reparaturpfade, Quellenidentität, Gebietssuche; 0.9.19“ |
 | 0.9.20 | letzter Commit des Pull Requests „Erfassung aufgeräumt, erster Teil: Absender und Zeitpunkt, Schrittleiste, Beispielmeldung; 0.9.20“ |
 | 0.9.21 | letzter Commit des Pull Requests „Erfassung aufgeräumt, zweiter Teil: Eingangsfrage und Abschnitte je Sachverhalt; 0.9.21“ |
+| 0.9.22 | letzter Commit des Pull Requests „Kopfbereich scrollt bei sehr großer Schrift und starkem Zoom mit; 0.9.22“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -193,6 +194,22 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.22] – 27.12.2026
+
+Grundlage: externe Rückmeldung zu #220, Befund 05, und Entscheidung des Herausgebers vom 27.12.2026. Baut auf 0.9.21 auf.
+
+### Behoben
+
+- **Kopfbereich bei sehr großer Schrift oder starkem Zoom:** Nähme der mitlaufende Kopfbereich auch schmal mehr als 40 % der Fensterhöhe ein, scrollt er mit dem Inhalt, statt das Formular zu verdecken. Bei 200 % Schriftgröße war er auf dem Handy (390 px breit) 806 px hoch, bei 400 % Zoom am Computer (320 × 256 px) 280 px. Bei üblicher Schrift bleibt er stehen (`src/ui/kopfHoehe.ts`).
+
+### Dokumentation
+
+- Grunddesign 1.19 (LD-R01, LD-R04), Spezifikation 0.9.22, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- Fünf Fälle in `tests/ui/kopfkompakt.test.ts` und `tests/browser/hinweisband.spec.ts`: Mausklick und Tastaturfokus bei 200 % und bei 400 % Zoom, übliche Größen unverändert. Der Test zu 200 % Schriftgröße in `tests/browser/erfassung-aufgeraeumt.spec.ts` klickt jetzt mit der Maus.
 
 ## [0.9.21] – 27.12.2026
 
