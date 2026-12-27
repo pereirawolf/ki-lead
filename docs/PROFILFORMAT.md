@@ -1,6 +1,6 @@
 # Profilformat `lead-profil/1`
 
-Beschreibung Fassung 1.41 vom 25.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Beschreibung Fassung 1.42 vom 27.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Ein Profilpaket beschreibt die Meldesystematik einer Organisation oder Ebene. Es ist ein Ordner oder eine ZIP-Datei mit der Endung `.leadprofil`. Alle Dateien sind Text (JSON oder Markdown).
 
@@ -98,6 +98,25 @@ Felder werden mit Punktpfaden angesprochen. `[]` steht für ein beliebiges Liste
 ### `schritte`
 
 Die Reihenfolge der Bearbeitungsschritte. Jeder Schritt nennt die Felder der obersten Ebene, die er zeigt. Der Schritt mit `"pruefung": true` enthält Prüfung und Ausgabe. Optional `einleitung`: ein kurzer Text unter der Überschrift des Schritts. Seit Fassung 1.38 darf er Links in Markdown-Form auf Dateien des Pakets tragen, etwa `[Kodierleitfaden des Profils](kodierleitfaden.md)`; die Maske öffnet die Datei unter der Einleitung, ohne die Erfassung zu verlassen. Ein Ziel außerhalb des Pakets bleibt Text und ergibt beim Laden eine Warnung.
+
+Seit Fassung 1.42 (App 0.9.20) kann ein Schritt seine Felder in **Blöcke** fassen, damit die Maske nur zeigt, was gebraucht wird:
+
+```json
+"bloecke": [
+  { "titel": "Absender", "art": "uebersicht", "felder": ["absender.stelle", "absender.ebene", "absender.gebiet"] },
+  { "titel": "Meldezeitraum", "art": "bedarf", "zweck": "Welchen Zeitraum deckt die Meldung ab?", "felder": ["meldezeitraum"] }
+]
+```
+
+| Angabe | Bedeutung |
+|---|---|
+| `titel` | Name des Blocks |
+| `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `bedarf`: freiwillige Angaben als eine Zeile, die sich auf Wunsch öffnet |
+| `felder` | Felder aus `felder` des Schritts oder Unterfelder davon als Pfad ohne Listenelemente (`absender.stelle`) |
+| `zweck` | nur `bedarf`: kurzer Text in der Zeile, solange der Block leer ist |
+| `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks |
+
+Felder ohne Block zeigt die Maske wie bisher; ein Block steht davor, wenn sein Feld in `felder` des Schritts vor ihnen steht, sonst danach. Die Überschrift „Nur bei Bedarf“ erscheint nur in Schritten mit einem Block `uebersicht`. Nennen Blöcke nur einen Teil der Unterfelder eines Objekts, warnt die App beim Laden vor den übrigen, weil sie sonst nicht in der Maske stünden. Ein Block mit fehlender Pflichtangabe (`uebersicht`) ist von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet ihn. Schema, JSON und Ausgaben bleiben unverändert.
 
 ### `felder`
 
@@ -330,3 +349,4 @@ Das Format bleibt `lead-profil/1`; alle Ergänzungen sind optional und rückwär
 | 1.39 | 22.11.2026 | Darstellungsdatei: `verweis` (Auswahl aus einer Liste mit Nummern, Belege aus dem Quellenverzeichnis) und `nummern` (Zählbereich); die App vergibt Nummern nach dem Muster des Feldes `id`. Ältere Pakete laden unverändert (App 0.9.11) |
 | 1.40 | 01.12.2026 | Darstellungsdatei: `nur_wenn` (Anzeige eines Feldes, einer Gruppe oder eines Moduls nach einem Wert der Meldung, etwa der Absenderebene; vorhandene Werte bleiben mit Hinweis sichtbar; KL-2026-W46-02). Ältere Pakete laden unverändert (App 0.9.13) |
 | 1.41 | 25.12.2026 | Beschreibung berichtigt: Länge des Zufallsteils einer Kennung bei LEAD-Meldung-v2 (GK-2026-W51-03); Vorrang des Landes in der Gebietssuche nach der Rolle `land`, sonst `land` oder `kreis` (GK-2026-W51-08). Format unverändert, ältere Pakete laden unverändert (App 0.9.19) |
+| 1.42 | 27.12.2026 | Darstellungsdatei: `bloecke` in einem Schritt (vorbelegte Angaben als Text mit „Ändern“, freiwillige als Zeile mit Zweck). Ältere Pakete laden unverändert (App 0.9.20) |

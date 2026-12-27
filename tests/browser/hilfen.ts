@@ -70,6 +70,11 @@ export async function oeffnen(page: Page): Promise<void> {
   await expect(page.locator(".kopf-ki")).toBeVisible();
 }
 
+/** Absender im ersten Schritt zum Ändern öffnen (seit 0.9.20 zugeklappt als Text) */
+export async function absenderOeffnen(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Absender ändern" }).click();
+}
+
 /** Hauptbereich über die Navigation wählen */
 export async function bereich(page: Page, name: "Erfassung" | "KI-Erfassung" | "Auswertung" | "Profile" | "Einstellungen"): Promise<void> {
   await page.getByRole("button", { name, exact: true }).click();

@@ -8,6 +8,15 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.14.0 – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung. Zweite Stelle: geänderte Darstellungsdatei; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.
+
+- **Darstellungsdatei, Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Blöcke nach Profilformat 1.42. Absender und Meldezeitpunkt stehen vorbelegt als Text mit „Ändern“; Meldezeitraum, Berichtsraum, Bezug zu einer früheren Meldung und Technische Angaben (Zeitzone, Stellenkennung, Kennung der Fassung) öffnen sich bei Bedarf.
+- **Darstellungsdatei, Fehlanzeige:** steht im Schritt „Ereignisse und Sachverhalte“ über der Liste statt in Schritt 1.
+- **SOP-Sammelmappe 3.32.1:** nur Gültigkeitsstand in Teil A (Darstellungsdatei 2.14.0).
+- Arbeitsanweisungen geprüft (Erfassung 2.2.0, Verdichtung 3.1.0, Kurzfassung 2.5.0): kein Anpassungsbedarf, sie nennen keine Schritte der Maske. Kodierleitfaden, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.13.0 – 25.12.2026
 
 Grundlage: Erfassungstest KW 52 mit Nachtest, Befunddateien `ki-lead-befund_erfassungstest_2026-W52.json` und `ki-lead-befund_erfassungstest_2026-W52-b.json` (Commit `90472f3`), vom Herausgeber am 25.12.2026 freigegeben: zehn Befunde umgesetzt, ET-2026-W52-01 angepasst. Zweite Stelle: geänderte Regeln; Schema und Darstellungsdatei unverändert, bestehende Meldungen bleiben gültig.

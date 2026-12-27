@@ -46,7 +46,10 @@ async function zeige(start: any) {
     });
   };
   await einhaengen(React.createElement(Huelle));
+  await absenderOeffnen();
 }
+/** Der Absender steht seit 0.9.20 als Text mit „Ändern“ im Schritt */
+const absenderOeffnen = () => klick(document.querySelector<HTMLButtonElement>('button[aria-label="Absender ändern"]')!);
 const schritt = (name: RegExp) => klick([...document.querySelectorAll<HTMLButtonElement>("nav.schritte button")].find((b) => name.test(b.textContent || ""))!);
 const stelle = () => {
   const label = [...document.querySelectorAll("label")].find((l) => l.textContent?.trim().startsWith("Meldende Stelle"))!;
@@ -140,7 +143,8 @@ describe("EG-2026-W52-11: freigegebene Meldung ändern", () => {
     expect(downloads[2]!.inhalt).toBe(downloads[1]!.inhalt);
 
     const vorher = frage.mock.calls.length;
-    await schritt(/Meldungsmetadaten/);
+    await schritt(/Absender und Zeitpunkt/);
+    await absenderOeffnen();
     await eingeben(stelle(), "Neue Stelle");
     await bisWahr(() => expect(stand.absender.stelle).toBe("Neue Stelle"));
     expect(frage.mock.calls.length).toBe(vorher + 1);

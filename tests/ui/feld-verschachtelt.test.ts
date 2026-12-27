@@ -53,7 +53,7 @@ describe("I114-A2: verschachtelte Objekte und Listen in der Erfassungsmaske", ()
       { ersatz: [{ art: "Umschaltung", status: "" }], codes: [] },
     );
     expect(legenden()).toContain("codes");
-    expect(document.body.textContent).toContain("Noch kein Eintrag erfasst.");
+    expect(document.body.textContent).toContain("Noch keine Einträge.");
     expect(titel()).toEqual(["Eintrag 1ohne Bezeichnung"]);
   });
 });

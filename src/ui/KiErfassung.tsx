@@ -405,7 +405,7 @@ function Erfassung({
       )}
 
       <div className="arbeitsbereich" ref={arbeitsbereichRef}>
-        <nav className="schritte" aria-label="Stufen">
+        <nav className="schritte schrittfolge" aria-label="Stufen">
           {/* Auf schmalen Bildschirmen waagerecht scrollbar; ohne Bedienelemente daher selbst fokussierbar (seit 0.6.5, TP-2026-W44-22) */}
           <ol tabIndex={0}>
             {PHASEN.map((p, i) => (
@@ -423,6 +423,10 @@ function Erfassung({
         </nav>
 
         <section className="schritt-inhalt" ref={inhaltRef}>
+          {/* Nur auf schmalen Bildschirmen sichtbar, wie in der Erfassung (LD-A03) */}
+          <p className="schritt-stand">
+            Schritt {Math.max(aktivIndex, 0) + 1} von {PHASEN.length}
+          </p>
           {ablauf.phase === "auftrag" && (
             <Auftragsformular
               rahmen={rahmen}

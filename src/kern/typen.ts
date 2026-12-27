@@ -138,6 +138,23 @@ export interface Schritt {
   felder: string[];
   einleitung?: string;
   pruefung?: boolean;
+  /**
+   * Blöcke (seit Profilformat 1.42, App 0.9.20): fassen Felder des Schritts zu einer Zeile zusammen, die sich zum Ändern
+   * oder Ergänzen öffnet. Felder ohne Block zeigt die Maske wie bisher; die Reihenfolge folgt „felder“.
+   */
+  bloecke?: SchrittBlock[];
+}
+
+export interface SchrittBlock {
+  titel: string;
+  /** Felder des Schritts oder Unterfelder davon, ohne Listenpfade („absender.stelle“) */
+  felder: string[];
+  /** „uebersicht“: vorbelegte Angaben als Text mit „Ändern“; „bedarf“: freiwillige Angaben hinter einer Zeile */
+  art: "uebersicht" | "bedarf";
+  /** Zweck in wenigen Wörtern; steht in der Zeile, solange der Block leer ist (nur „bedarf“) */
+  zweck?: string;
+  /** Felder, deren Werte die Zeile nennt; ohne Angabe alle Felder des Blocks */
+  anzeige?: string[];
 }
 
 /**

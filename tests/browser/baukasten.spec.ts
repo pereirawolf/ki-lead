@@ -2,7 +2,8 @@
 // Zwischen „Kurztext mit Beleg“ und „Vorschau“ stand eine Lücke von rund 260 px. Ursache war `flex: 1 1 20rem` an
 // `.quellen-lagemeldung`: In einer Zeile (`.quellen-reihe`) ist das eine Breite, direkt im Baukasten (Spalte) die Höhe.
 // Geprüft wird jedes Feld direkt im Baukasten: Es endet mit seinem Eingabefeld, die Vorschau folgt mit dem Abstand
-// des Baukastens. Breit und 390 px.
+// des Baukastens. Breit und 390 px. Seit 0.9.20 hat schon der erste Sachverhalt eine Kennung, deshalb steht davor auch
+// die Auswahl „Sachverhalt“; gemessen wird der Abstand zum jeweils nächsten Element (beim Kurztext die Vorschau).
 import { expect, test } from "@playwright/test";
 import { netzVorbereiten, oeffnen, v1BeispielVerwenden } from "./hilfen";
 
@@ -23,18 +24,18 @@ for (const breite of [
       [...document.querySelectorAll(".quellen-baukasten > .quellen-lagemeldung")].map((feld) => {
         const rahmen = feld.getBoundingClientRect();
         const eingabe = feld.querySelector("input, select")!.getBoundingClientRect();
-        const vorschau = feld.parentElement!.querySelector(".quellen-vorschau")!.getBoundingClientRect();
+        const danach = feld.nextElementSibling!.getBoundingClientRect();
         return {
           titel: feld.querySelector(".quellen-reihe-titel")?.textContent ?? "",
           ueberstand: Math.round(rahmen.bottom - eingabe.bottom),
-          abstandVorschau: Math.round(vorschau.top - eingabe.bottom),
+          abstandDanach: Math.round(danach.top - eingabe.bottom),
         };
       }),
     );
     expect(felder.map((f) => f.titel)).toContain("Kurztext mit Beleg");
     for (const f of felder) {
       expect(f.ueberstand, `Raum unter dem Eingabefeld „${f.titel}“`).toBeLessThanOrEqual(2);
-      expect(f.abstandVorschau, `Abstand „${f.titel}“ bis zur Vorschau`).toBeLessThan(40);
+      expect(f.abstandDanach, `Abstand „${f.titel}“ bis zum nächsten Element`).toBeLessThan(40);
     }
   });
 }

@@ -1,6 +1,6 @@
 # KI-LEAD – Spezifikation des Forschungsdemonstrators
 
-Fassung 0.9.19 vom 25.12.2026, Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“, Änderungen der App in [CHANGELOG.md](../CHANGELOG.md)
+Fassung 0.9.20 vom 27.12.2026, Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“, Änderungen der App in [CHANGELOG.md](../CHANGELOG.md)
 
 Lizenzen: Code unter EUPL-1.2 ([LICENSE](../LICENSE)); Beispielprofile, Evaluationsmaterial und Dokumentation unter CC BY 4.0, maschinenlesbare Dateien und die Vorlagen zusätzlich unter CC0 1.0, mit den Ausnahmen in [LICENSE-CONTENT](../LICENSE-CONTENT). Begleitende Aufsätze außerhalb des Repositorys: CC BY-NC-ND 4.0.
 
@@ -81,7 +81,7 @@ lead-beispiel.leadprofil/
   "format": "lead-profil/1",
   "id": "lead.beispiel.koordinierungsstelle",
   "name": "LEAD-Beispiel – Koordinierungsstelle",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "ebene": "Bund",
   "referenzraum": "Bevölkerungsschutz in Deutschland",
   "variablen": {
@@ -127,7 +127,7 @@ Die App leitet Ereignisartenkatalog, Länderliste und zulässige Werte direkt au
 ```json
 {
   "format": "lead-ui/1",
-  "schritte": [ { "id": "meta", "titel": "Meldungsmetadaten", "felder": ["absender", "meldezeitpunkt", "zeitzone", "meldezeitraum", "…"] }, "…" ],
+  "schritte": [ { "id": "meta", "titel": "Absender und Zeitpunkt", "felder": ["absender", "meldezeitpunkt", "zeitzone", "meldezeitraum", "…"], "bloecke": ["…"] }, "…" ],
   "felder": {
     "sachverhalte[].module.lead-bevoelkerungsschutz.ereignisarten": { "label": "Ereignisart(en)", "pflicht": true },
     "sachverhalte[].bewertung.beurteilung.stufe": { "label": "Stufe", "widget": "radio" },
@@ -213,6 +213,8 @@ Die App zerlegt jede Datei aus `sop.dateien` an ihren Ankern (`<a id="teil-a">`,
 **Seitentitel und Kopfleiste (seit 0.7.18, Grunddesign 1.8, LD-R02, LD-N07, LD-N08):** Der Seitentitel lautet „<Ansicht> – KI-LEAD“ mit den Namen der Hauptnavigation und folgt jedem Wechsel der Ansicht; vor dem Start der App steht „KI-LEAD“. Die Kopfleiste zeigt links „KI-LEAD“ mit dem Zusatz „Lagemeldungen mit KI-Unterstützung“ (unter 860 px ausgeblendet), daneben die Hauptnavigation (Einträge mindestens 44 px hoch, beim Überfahren auf zarter Fläche) und rechts den KI-Chip. Bis 0.7.17 lautete der Titel immer „KI-LEAD“ und der Zusatz „Demonstrator“.
 
 **Schrittleiste (seit 0.6.20, UX-2026-W44-06; seit 0.7.21 Grunddesign 1.9, LD-A04):** Ein Schritt mit angezeigtem Befund trägt einen Punkt in „kritisch“ an der Nummer; die Zahl steht im zugänglichen Namen („, 1 Feld mit Befund“). Der Punkt ist die einzige Markierung: Rand und Ziffer der Nummer bleiben wie bei Schritten ohne Befund (bis 0.7.20 in „kritisch“). Schritte werden weder nach ihrer Position als „erledigt“ noch mit einem Haken als „vollständig“ gekennzeichnet. Seit 0.8.1 (KP-2026-W46-01, LD-A03) läuft die Leiste auf breiten Bildschirmen unter dem Kopfbereich mit, in Erfassung, KI-Erfassung und Einstellungen; bis 0.8.0 rollte sie mit der Seite aus dem Bild, weil ihr Element `nav` nur so hoch war wie die Liste.
+
+**Aufgeräumte Erfassung (seit 0.9.20, Grunddesign 1.17, LD-A03, LD-E05):** Der erste Schritt „Absender und Zeitpunkt“ zeigt Absender und Meldezeitpunkt vorbelegt als Text mit „Ändern“; Meldezeitraum, Berichtsraum, Bezug zu einer früheren Meldung und Technische Angaben stehen als Zeilen unter „Nur bei Bedarf“. Zugeklappt nennt jede Zeile ihre Werte und die Zahl der Felder mit Befund. Die Einteilung steht in der Darstellungsdatei (`bloecke`, Profilformat 1.42; `src/kern/bloecke.ts`, `src/ui/Block.tsx`). Passen Name und amtlicher Schlüssel eines Gebiets nicht zusammen, steht der Widerspruch auch in der zugeklappten Zeile. Die Fehlanzeige steht im Schritt „Ereignisse und Sachverhalte“ über der Liste. Unter 860 px zeigen Schrittleiste und Stufenleiste der KI-Erfassung alle Schritte ohne Scrollen, unter 640 px nur die Nummern mit „Schritt n von m“ über der Überschrift; bei großer Schrift bricht die Leiste um. „Beispiel öffnen“ lädt eine Beispielmeldung des Profils, bevorzugt die der eigenen Stelle. Ohne Rückfrage geschieht das nur bei einer neu angelegten, unveränderten Meldung; wiederhergestellte und geöffnete Meldungen fragen immer nach. Der erste Sachverhalt einer neuen Meldung erhält seine Kennung beim Anlegen; wechselt danach das Gebiet der Stelle, erhalten noch leere Sachverhalte eine neue, sofern die App die bisherige in dieser Sitzung selbst vergeben hat. Von Hand gesetzte, geladene und wiederhergestellte Kennungen bleiben. Fehlende Einträge einer Liste (Quellen) gelten als fehlende Pflichtangabe und erscheinen erst nach dem Prüfschritt; bei einer geöffneten Datei stehen alle Pflichtbefunde sofort da (LD-E02).
 
 **Fehlerkästen (seit 0.8.1, KP-2026-W46-02, LD-M01):** Kästen, die je nach Ergebnis Erfolg, Information oder Fehler zeigen (Statuskasten der Erfassung nach „Meldung öffnen“, Prüfbericht beim Profilimport, Verbindungstests der Einstellungen), tragen bei einem Fehler die Rolle `alert`, sonst `status`; bis 0.8.0 immer `status`.
 
@@ -555,6 +557,7 @@ Fassungen der Spezifikation. Die Fassung folgt der App-Version, für die sie gil
 | 0.9.17 | 23.12.2026 | Sichtbarer KI-Vermerk mit Stand der Freigabe am Anfang der Ausgaben, auch beim Kopieren; Zahl der KI-Entwürfe im Lagebild; Marke am Sachverhalt; „Meldungstext zum Kopieren“ statt „Feldauszug“; Hinweis der Migration auf unbekannte Verfahren (Abschnitte 5.1 und 6; EG-2026-W52-01 bis -07, Freigabe des Herausgebers vom 23.12.2026) |
 | 0.9.18 | 23.12.2026 | Freigegebene Meldung: Die erste Änderung legt nach Rückfrage eine neue Fassung an (Berichtigung oder Fortschreibung), eine nur eingetragene Freigabe entfällt bei inhaltlicher Änderung (Abschnitt 5.1; EG-2026-W52-11, Entscheidung des Herausgebers vom 23.12.2026) |
 | 0.9.19 | 25.12.2026 | Sammellauf offener Befunde KW 52: Management Summary mit den Fristen der übergreifenden Lage (GK-2026-W51-01), Prüfbericht der Reparatur mit Pfaden im vorgelegten Entwurf (Abschnitt 5.1, S3; GK-2026-W51-09), Länge neuer Kennungen (Abschnitt 5.1; GK-2026-W51-03) (Freigabe des Herausgebers vom 25.12.2026) |
+| 0.9.20 | 27.12.2026 | Aufgeräumte Erfassung: Blöcke im ersten Schritt, Schrittleiste ohne Scrollen, Beispielmeldung, Kennung des ersten Sachverhalts (Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung) |
 | 0.9.14 | 07.12.2026 | Abschnitt 5.2: Fassungen und aktueller Stand im Lagebild mit Kettenbefunden (KL-2026-W49-01), Gemeindeverbände in der Gebietssuche (KL-2026-W49-02); Abschnitt 5.1: Management Summary als letzter Schritt, KI-Chip „KI aktiv“ (OB-2026-W49-05), Beispiele Dateiname und Kopfzeile (OB-2026-W49-11); Abschnitt 5.1, S0: Thessa-Fassungen 0.3/0.2/0.1, Abschnitt 5.4: Musterfassung v2 (OB-2026-W49-07) |
 | 0.9.13 | 01.12.2026 | Abschnitt 5.2: Bedingung `nur_wenn` blendet leere Felder, Gruppen und Module nach einem Wert der Meldung aus (Profilformat 1.40, KL-2026-W46-02); Zeitfelder: Kontrollzeile nach dem gespeicherten Versatz, ungültige Kalendertage, „-00:00“ (KL-2026-W47-01, -02, OB-2026-W48-03) |
 | 0.9.0 | 14.11.2026 | Profile nach LEAD-Meldung-v2 (Abschnitte 4.2, 4.3, 5.2): Beispiel- und Landesprofil 2.0.0, Vorlage 1.0.0; Beschriftung der Übersichten nach dem Objekt; Kopf neuer v2-Meldungen; Forschungsfunktionen mit v2 (UP-2026-W45-06, Teil Profile; KL-2026-W45-03, -04) |

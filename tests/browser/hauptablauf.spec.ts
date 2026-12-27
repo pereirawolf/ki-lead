@@ -1,12 +1,13 @@
 // Hauptablauf im echten Browser: Meldung als Datei sichern und wieder öffnen, Schritt Management Summary, Lagebild mit Beispiel und
 // Redaktionscheck, KI-Erfassung S1 mit simuliertem Anbieter bis zur Bestätigung.
 import { expect, test } from "@playwright/test";
-import { bereich, downloadText, netzVorbereiten, oeffnen, S1_VORSCHLAG, SCHLUESSEL, schluesselSetzen } from "./hilfen";
+import { absenderOeffnen, bereich, downloadText, netzVorbereiten, oeffnen, S1_VORSCHLAG, SCHLUESSEL, schluesselSetzen } from "./hilfen";
 
 test("Meldung: Entwurf als JSON speichern und die heruntergeladene Datei wieder öffnen", async ({ page }) => {
   const netz = await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
   // Seit 0.9.0 (Beispielprofil 2.0.0, LEAD-Meldung-v2): Feld „Meldende Stelle“ im Absender
+  await absenderOeffnen(page);
   await page.getByLabel("Meldende Stelle", { exact: true }).fill("Teststelle Browser");
   await page.getByRole("button", { name: /Prüfen und Exportieren/ }).click();
 
@@ -20,12 +21,14 @@ test("Meldung: Entwurf als JSON speichern und die heruntergeladene Datei wieder 
   await page.getByRole("button", { name: "Neue Meldung" }).click();
   // Rückfrage im eigenen Dialog der App (seit 0.6.5, TP-2026-W44-20; bis 0.6.4 window.confirm)
   await page.getByRole("dialog").getByRole("button", { name: "Neu beginnen" }).click();
-  await page.getByRole("button", { name: /Meldungsmetadaten/ }).click();
+  await page.getByRole("button", { name: /Absender und Zeitpunkt/ }).click();
   // Neue Meldung: Vorgabe des Profils statt der eigenen Eingabe
+  await absenderOeffnen(page);
   await expect(page.getByLabel("Meldende Stelle", { exact: true })).not.toHaveValue("Teststelle Browser");
 
   // Dieselbe Datei, die der Browser heruntergeladen hat
   await page.locator('.werkzeugleiste input[type="file"]').setInputFiles((await download.path())!);
+  await absenderOeffnen(page);
   await expect(page.getByLabel("Meldende Stelle", { exact: true })).toHaveValue("Teststelle Browser");
   expect(netz.ki).toHaveLength(0);
   expect(netz.fremd).toEqual([]);

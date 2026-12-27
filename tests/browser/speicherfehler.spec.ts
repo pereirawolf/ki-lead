@@ -1,7 +1,7 @@
 // Voller Gerätespeicher im echten Browser: IndexedDB lehnt das Schreiben des Zwischenstands ab. Die App meldet das
 // sichtbar, arbeitet weiter und verliert die Eingabe im Fenster nicht.
 import { expect, test } from "@playwright/test";
-import { netzVorbereiten, oeffnen } from "./hilfen";
+import { absenderOeffnen, netzVorbereiten, oeffnen } from "./hilfen";
 
 test("Schreibfehler beim Zwischenstand wird gemeldet, die Eingabe bleibt", async ({ page }) => {
   await page.addInitScript(() => {
@@ -13,6 +13,7 @@ test("Schreibfehler beim Zwischenstand wird gemeldet, die Eingabe bleibt", async
   });
   await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
+  await absenderOeffnen(page);
   await page.getByLabel("Meldende Stelle", { exact: true }).fill("Stelle trotz vollem Speicher");
 
   const fehler = page.getByRole("alert").filter({ hasText: "Der Zwischenstand konnte nicht im Gerät gespeichert werden" });

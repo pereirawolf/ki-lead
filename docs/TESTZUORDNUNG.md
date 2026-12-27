@@ -1703,3 +1703,24 @@ Soll unabhängig vom Code: Freigabe des Herausgebers vom 25.12.2026 (GK-2026-W51
 | Profil ohne Lagenradar nennt es in keinem Feldtext | GK-2026-W51-10: … | `tests/profil/maske-texte.test.ts` |
 
 Mitgeführt mit geändertem Soll: `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.12.1 und 1.5.1).
+
+## Aufgeräumte Erfassung, erster Teil (0.9.20)
+
+Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung; Grunddesign 1.17 (LD-A03, LD-E05), Profilformat 1.42.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Neue Meldung: Schritt 1 ohne offene Eingabefelder, Werte als Text, Zweck je Zeile | Schritt „Absender und Zeitpunkt“ › neue Meldung … | `tests/ui/bloecke.test.ts` (neu) |
+| „Ändern“, Rückkehr zur Zeile, Werte statt Zweck, fehlende Pflichtangabe offen, Sprung öffnet | Schritt „Absender und Zeitpunkt“ (4) | `tests/ui/bloecke.test.ts` (neu) |
+| Kennung des ersten Sachverhalts, folgt dem Gebiet nur ohne Inhalt; kein Befundpunkt vor der ersten Eingabe; Beispielmeldung mit Rückfrage | Neue Meldung (3) | `tests/ui/bloecke.test.ts` (neu) |
+| Fehlanzeige im Schritt der Sachverhalte, über der Liste | Fehlanzeige › … | `tests/ui/bloecke.test.ts` (neu) |
+| `bloecke` beim Laden geprüft, kein Feld fällt durch die Einteilung | Profilformat 1.42 (5) | `tests/ui/bloecke.test.ts` (neu) |
+| Vier Bildschirmgrößen: alle Schritte sichtbar, kein Überlauf, Schritt 1 höchstens eine Bildschirmhöhe, axe-core mit offenen Blöcken | Handy, iPad hoch, iPad quer, Computer (je 3) | `tests/browser/erfassung-aufgeraeumt.spec.ts` (neu) |
+| Rückmeldung zu PR #219, 01: jede begonnene, wiederhergestellte oder geladene Meldung fragt vor dem Beispiel nach, auch nach Ansichtswechsel und Neuladen | Rückmeldung zu PR #219 › 01 … (2), 01 … | `tests/ui/bloecke.test.ts`, `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| 02: von Hand gesetzte und geladene Kennungen bleiben beim Gebietswechsel | Rückmeldung zu PR #219 › 02 … (2) | `tests/ui/bloecke.test.ts` |
+| 03: Widerspruch zwischen Gebiet und Schlüssel in der zugeklappten Zeile, passender Schlüssel ohne Hinweis | Rückmeldung zu PR #219 › 03 … | `tests/ui/bloecke.test.ts` |
+| 04: geöffneter Entwurf mit denselben Befundzahlen wie vor dem Speichern | Rückmeldung zu PR #219 › 04 … | `tests/ui/bloecke.test.ts` |
+| 05: „Schritt n von m“ in der KI-Erfassung, nur schmal | Rückmeldung zu PR #219 › 05 … | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| Fehlanzeige am Handy ohne Scrollen; Schrittnummern bei 100 bis 200 % Schrift ohne Überlappung | Rückmeldung zu PR #219 (5) | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+
+Mitgeführt, weil der Absender jetzt erst nach „Ändern“ Eingabefelder hat (Soll unverändert): `tests/ui/app.test.ts`, `tests/ui/neue-fassung.test.ts`, `tests/browser/hauptablauf.spec.ts`, `neue-fassung.spec.ts`, `speicherfehler.spec.ts`, `wiederherstellung.spec.ts`. `hinweisband.spec.ts` und `sprungziele.spec.ts` prüfen das Scrollen ab Schritt 2, weil Schritt 1 auf einen Bildschirm passt; `baukasten.spec.ts` misst zum nächsten Element, weil der erste Sachverhalt jetzt eine Kennung hat. Mit geändertem Soll: `tests/ui/feld-verschachtelt.test.ts` („Noch keine Einträge.“), `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.14.0 und 1.6.0).

@@ -136,6 +136,8 @@ test("Schrittleiste der Erfassung und Lagenradar stehen unter dem Kopfbereich (g
   // Erst scrollen, wenn die Maske steht: Vorher ist die Seite in WebKit mitunter noch zu kurz, scrollTo bleibt bei 0 und
   // der Kopf wird nie kompakt (CI zu PR #175, 14.11.2026). Das Scrollen wiederholt sich deshalb, bis der Kopf kompakt ist.
   await expect(page.locator(".meldung .schritte ol")).toBeVisible();
+  // Seit 0.9.20 ist erst der zweite Schritt länger als das Fenster
+  await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
   await expect
     .poll(async () => {
       await page.evaluate(() => window.scrollTo(0, 400));
@@ -158,6 +160,8 @@ for (const ansicht of ["Erfassung", "KI-Erfassung", "Einstellungen"] as const) {
     await page.setViewportSize({ width: 1280, height: 420 });
     await oeffnen(page);
     if (ansicht !== "Erfassung") await bereich(page, ansicht);
+    // Seit 0.9.20 ist erst der zweite Schritt der Erfassung deutlich länger als das Fenster
+    else await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
     const bereichSel = ".arbeitsbereich:visible";
     const liste = page.locator(`${bereichSel} > .schritte ol`).first();
     await expect(liste).toBeVisible();

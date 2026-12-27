@@ -143,6 +143,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.17 | letzter Commit des Pull Requests „KI-Vermerk mit Stand der Freigabe in allen Ausgaben, auch beim Kopieren; 0.9.17“ |
 | 0.9.18 | letzter Commit des Pull Requests „Freigegebene Meldung ändern: neue Fassung als Berichtigung oder Fortschreibung; 0.9.18“ |
 | 0.9.19 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 52: Fristen der übergreifenden Lage, Reparaturpfade, Quellenidentität, Gebietssuche; 0.9.19“ |
+| 0.9.20 | letzter Commit des Pull Requests „Erfassung aufgeräumt, erster Teil: Absender und Zeitpunkt, Schrittleiste, Beispielmeldung; 0.9.20“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -153,6 +154,8 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - **DOMPurify 3.5.1** (über jsPDF 4.2.1; GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j, Umgehung von `SAFE_FOR_TEMPLATES`): nur `package-lock.json`, mit `npm audit fix`; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) nachgezogen. Die App ruft DOMPurify nicht selbst auf. Der Audit-Schritt in `pages.yml` brach seit Veröffentlichung der Meldung jeden Lauf ab. `npm audit --omit=dev` meldet danach nichts mehr.
 - **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
 - `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
+
+- Eine geöffnete Datei ohne ausgefüllten Sachverhalt zeigte ihre Pflichtbefunde erst nach dem Prüfschritt (LD-E02).
 
 ### Profile
 
@@ -191,6 +194,39 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.20] – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung, erster von drei Teilen. Meldungsformat, Ausgaben und gespeicherte Meldungen bleiben unverändert.
+
+### Geändert
+
+- **Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Vorbelegtes steht als Text mit „Ändern“, Freiwilliges als Zeile mit Zweck unter „Nur bei Bedarf“. Statt 20 offener Eingabefelder zeigt eine neue Meldung keines; der Schritt passt auf eine Bildschirmhöhe (390 px breit: rund 700 statt 3340 px). Die Einteilung steht in der Darstellungsdatei (`bloecke`, Profilformat 1.42; `src/kern/bloecke.ts`, `src/ui/Block.tsx`).
+- **Fehlanzeige** steht im Schritt „Ereignisse und Sachverhalte“ über der Liste.
+- **Schrittleiste** unter 860 px: alle Schritte ohne Scrollen, unter 640 px nur die Nummern mit „Schritt n von m“ über der Überschrift; ebenso die Stufenleiste der KI-Erfassung (Grunddesign 1.17, LD-A03). Bei großer Schrift bricht sie um.
+
+### Neu
+
+- **„Beispiel öffnen“** in der Erfassung lädt eine fiktive Meldung des Profils. Jede begonnene, wiederhergestellte oder geöffnete Meldung wird erst nach Rückfrage ersetzt.
+- Passen Gebiet und amtlicher Schlüssel nicht zusammen, steht das schon in der zugeklappten Zeile.
+
+### Behoben
+
+- Der erste Sachverhalt einer neuen Meldung hatte keine Kennung, obwohl der Hinweis sie zusagt; der Prüfschritt meldete sie als fehlend. Wechselt das Gebiet der Stelle, erhalten noch leere Sachverhalte eine passende neue Kennung; von Hand gesetzte und geladene Kennungen bleiben.
+- Der Befundpunkt am Schritt „Quellen und Referenzen“ erschien schon vor der ersten Eingabe.
+- „Noch keine Einträge.“ statt „Noch kein Quelle erfasst.“
+
+### Profile
+
+- Beispiel- und Landesprofil 2.14.0, Vorlage 1.6.0, SOP-Sammelmappe 3.32.1 (nur Gültigkeitsstand); gleichlautend in `formate/lead-meldung-v2/beispiel/meldung.ui.json`. Das Profil „Lagebild Justiz“ bleibt unverändert.
+
+### Dokumentation
+
+- Grunddesign 1.17 (LD-A03, neu LD-E05), Spezifikation 0.9.20, [docs/PROFILFORMAT.md](docs/PROFILFORMAT.md) 1.42, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- Neu `tests/ui/bloecke.test.ts` (20), `tests/browser/erfassung-aufgeraeumt.spec.ts` (19), darin die Fälle aus der Rückmeldung einer externen KI-Prüfung zu diesem Pull Request.
 
 ## [0.9.19] – 25.12.2026
 

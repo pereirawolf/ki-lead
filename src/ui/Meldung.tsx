@@ -10,11 +10,14 @@ import { pruefeGegenSchema } from "../kern/validierung";
 import { pflichtHinweise } from "../kern/kennsaetze";
 import { quellenHinweise } from "../kern/quellen";
 import { nurWennAnzeige } from "../kern/ui";
+import { loseFelder, ordneBloecke, sichtbareBloecke } from "../kern/bloecke";
+import { beispielMeldung } from "../lagebild/lagebild";
 import { istAnders, istFreigegeben, istGezeichnet, istInhalt, neueFassung, ohneFreigabe, type FassungsArt } from "../kern/neuefassung";
 import { istV2 } from "../kern/referenzen";
-import type { Meldung as MeldungTyp, Profil, Schritt } from "../kern/typen";
+import type { Meldung as MeldungTyp, Profil, Schritt, SchrittBlock } from "../kern/typen";
 import { Einleitung } from "./Einleitung";
-import { Feld } from "./Feld";
+import { automatischeKennungenVergessen, Feld, istAutomatischVergeben, kennungFuerNeu } from "./Feld";
+import { Block } from "./Block";
 import { MeldungWurzelKontext } from "./meldungWurzel";
 import { MeldungZoneKontext } from "./meldungZone";
 import { Pruefen } from "./Pruefen";
@@ -26,6 +29,7 @@ import { scrollVerhalten } from "./bewegung";
 import { bestaetigen, waehlen } from "./bestaetigung";
 import { springeZu, useSprung, zumSeitenanfang } from "./sprung";
 import { useAktivImBild } from "./leiste";
+import type { Herkunft } from "./app/useZwischenstand";
 import { ProfilZeile } from "./ProfilZeile";
 
 /** Kennung des Schritts, den die App für die Management Summary anfügt */
@@ -58,14 +62,45 @@ interface Props {
   ki?: KiZugang;
   /** Dokumentnummer der App (neue Meldung, geöffnete Datei, Übernahme, Profilwechsel); verwirft den Verlauf der Eingabehilfen */
   dokument?: number;
+  /** Woher die Meldung stammt (seit 0.9.20); aus einer Datei zeigt die Maske ihre Pflichtbefunde sofort (LD-E02) */
+  herkunft?: Herkunft;
+  /** Neu angelegt und unverändert: „Beispiel öffnen“ fragt dann nicht nach. Ohne Angabe wird gefragt. */
+  unberuehrt?: boolean;
+}
+
+/** Prüft Sachverhalte auf den Leerwert; die Kennung zählt nicht, weil die App sie schon beim Anlegen vergibt (seit 0.9.20) */
+function leererSachverhalt(profil: Profil): (el: unknown) => boolean {
+  const { sachverhalte, sv_kennung } = profil.ui.rollen;
+  const ohneKennung = (el: unknown) => JSON.stringify(sv_kennung && el && typeof el === "object" ? mitWert(el, teilePfad(sv_kennung), "") : el);
+  const leer = ohneKennung(leererWert(unterSchema(profil.schema, [...teilePfad(sachverhalte), 0]), profil.schema));
+  return (el) => ohneKennung(el) === leer;
 }
 
 /** Ob die Meldung schon Inhalt trägt: ein Element der Sachverhaltsliste weicht vom Leerwert ab (geöffnet, übernommen) */
 function hatInhalt(meldung: MeldungTyp, profil: Profil): boolean {
   const liste = holeWert(meldung, profil.ui.rollen.sachverhalte);
   if (!Array.isArray(liste)) return false;
-  const leer = JSON.stringify(leererWert(unterSchema(profil.schema, [...teilePfad(profil.ui.rollen.sachverhalte), 0]), profil.schema));
-  return liste.some((el) => JSON.stringify(el) !== leer);
+  const istLeer = leererSachverhalt(profil);
+  return liste.some((el) => !istLeer(el));
+}
+
+/**
+ * Wechselt das Gebiet der meldenden Stelle, passt die Herkunft in der Kennung noch leerer Sachverhalte nicht mehr; sie
+ * erhalten eine neue (seit 0.9.20). Das gilt nur für Kennungen, die die App selbst vergeben hat; von Hand gesetzte und
+ * geladene bleiben, ebenso jede Kennung eines Sachverhalts mit Inhalt: Sie können schon weitergegeben sein.
+ */
+function kennungenNachziehen(vorher: MeldungTyp, m: MeldungTyp, profil: Profil): MeldungTyp {
+  const r = profil.ui.rollen;
+  const liste = holeWert(m, r.sachverhalte);
+  if (!r.land || !r.sv_kennung || !Array.isArray(liste) || holeWert(vorher, r.land) === holeWert(m, r.land)) return m;
+  const istLeer = leererSachverhalt(profil);
+  return liste.reduce(
+    (n: MeldungTyp, el, i) =>
+      istLeer(el) && istAutomatischVergeben(holeWert(el, r.sv_kennung!))
+        ? mitWert(n, [...teilePfad(r.sachverhalte), i, ...teilePfad(r.sv_kennung!)], kennungFuerNeu(profil, n))
+        : n,
+    m,
+  );
 }
 
 /** Zahl der Felder mit Befund in den Feldern eines Schritts */
@@ -73,7 +108,7 @@ function befundeImSchritt(befunde: Map<string, string[]>, felder: string[]): num
   return felder.reduce((n, f) => n + befundeUnter(befunde, feldSchluessel(f)), 0);
 }
 
-export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwischenstand, ki, dokument = 0 }: Props) {
+export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwischenstand, ki, dokument = 0, herkunft = "neu", unberuehrt = false }: Props) {
   const ui = profil.ui;
   const schritte = useMemo(() => meldungsSchritte(ui, meldung), [ui, meldung]);
   const [schritt, setSchritt] = useState(0);
@@ -132,7 +167,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
       return;
     }
     const entfernen = anders && istInhalt(segs, profil) && istGezeichnet(alt, profil);
-    uebernehmen(mitWert(entfernen ? ohneFreigabe(alt, profil) : alt, segs, wert));
+    uebernehmen(kennungenNachziehen(alt, mitWert(entfernen ? ohneFreigabe(alt, profil) : alt, segs, wert), profil));
     if (entfernen)
       setMeldungen({ art: "hinweis", zeilen: ["Der Inhalt wurde geändert. Die eingetragene Freigabe ist entfernt und muss neu gezeichnet werden."] });
   };
@@ -195,7 +230,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
     [dok],
   );
 
-  const oeffnen = async (datei: File) => {
+  const oeffnen = async (datei: { name: string; text: () => Promise<string> }, vorspann: string[] = []) => {
     let roh: unknown;
     try {
       roh = JSON.parse(await datei.text());
@@ -232,11 +267,13 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
     }
     const quellen = quellenHinweise(d, ui).filter((b) => b.stufe === "warnung");
     stand.current = d;
+    if (!ersetzen) automatischeKennungenVergessen();
+    setAlleZeigen(true);
     if (ersetzen) ersetzen(d);
     else setMeldung(d);
     setSchritt(0);
     sprung(statusZeigen);
-    const zeilen = [`${datei.name} geladen (Schema: ${mig.herkunft}, Status: ${holeWert(d, ui.rollen.status_feld)}).`, ...mig.hinweise];
+    const zeilen = [...vorspann, `${datei.name} geladen (Schema: ${mig.herkunft}, Status: ${holeWert(d, ui.rollen.status_feld)}).`, ...mig.hinweise];
     const pruefschritt = ui.schritte.find((s) => s.pruefung) ?? ui.schritte[ui.schritte.length - 1];
     if (schema.length) zeilen.push(`Schemaprüfung: ${schema.length} Abweichung(en) – Einzelheiten im Schritt „${pruefschritt?.titel ?? ""}“.`);
     else zeilen.push("Schemaprüfung ohne Befund.");
@@ -260,10 +297,10 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
   const alleBefunde = useMemo(() => befundeJeFeld(schemaBefunde, pflicht, ui), [schemaBefunde, pflicht, ui]);
   // Fehlende Pflichtangaben erst nach Bearbeiten des Feldes, nach dem Prüfschritt oder bei geladener Meldung (UX-2026-W44-05)
   const [beruehrt, setBeruehrt] = useState<ReadonlySet<string>>(() => new Set());
-  const [alleZeigen, setAlleZeigen] = useState(() => hatInhalt(meldung, profil));
+  const [alleZeigen, setAlleZeigen] = useState(() => herkunft === "datei" || hatInhalt(meldung, profil));
   useLayoutEffect(() => {
     setBeruehrt(new Set());
-    setAlleZeigen(hatInhalt(stand.current, profil));
+    setAlleZeigen(herkunft === "datei" || hatInhalt(stand.current, profil));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dok]);
   if (aktuell.pruefung && !alleZeigen) setAlleZeigen(true);
@@ -307,6 +344,20 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
     document.getElementById("schritt-titel")?.focus();
   }, [sprungNr]);
 
+  // Beispielmeldung des Profils zum Ausprobieren (seit 0.9.20); eine begonnene Meldung wird erst nach Rückfrage ersetzt
+  const beispiel = useMemo(() => beispielMeldung(profil), [profil]);
+  const beispielOeffnen = async () => {
+    if (!beispiel) return;
+    if (
+      !unberuehrt &&
+      !(await bestaetigen("Beispielmeldung öffnen? Der aktuelle Stand wird verworfen, sofern er nicht gespeichert ist.", { ja: "Beispiel öffnen" }))
+    )
+      return;
+    await oeffnen({ name: beispiel.datei.name, text: async () => beispiel.datei.text }, [
+      `Beispiel: ${beispiel.titel}.${beispiel.hinweis ? ` ${beispiel.hinweis}` : ""}`,
+    ]);
+  };
+
   const anzahlSv = (holeWert(meldung, ui.rollen.sachverhalte) || []).length;
   // Hinzufügen oder Entfernen von Sachverhalten verschiebt die Pfade: Verlauf der Eingabehilfen dieser Liste verwerfen
   const vorherSv = useRef(anzahlSv);
@@ -314,6 +365,23 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
     if (vorherSv.current !== anzahlSv) eingabehilfeVerlauf.verwerfen(`${teilePfad(ui.rollen.sachverhalte).join(".")}.`);
     vorherSv.current = anzahlSv;
   }, [anzahlSv, ui.rollen.sachverhalte]);
+
+  // Blöcke stehen vor oder nach den Feldern ohne Block, je nach Reihenfolge in „felder“ des Schritts
+  const { vor, nach } = ordneBloecke(aktuell, sichtbareBloecke(ui, aktuell, meldung));
+  const mitUebersicht = !!aktuell.bloecke?.some((b) => b.art === "uebersicht");
+  const bloeckeZeigen = (liste: SchrittBlock[]) =>
+    (["uebersicht", "bedarf"] as const).map((art) => {
+      const bloecke = liste.filter((b) => b.art === art);
+      if (!bloecke.length) return null;
+      return (
+        <div key={art} className={`bloecke bloecke-${art}`}>
+          {art === "bedarf" && mitUebersicht && <h3>Nur bei Bedarf</h3>}
+          {bloecke.map((b) => (
+            <Block key={`${dok}:${aktuell.id}:${b.titel}:${verworfen}`} profil={profil} block={b} meldung={meldung} setze={setze} />
+          ))}
+        </div>
+      );
+    });
 
   return (
     <FeldBefundeKontext.Provider value={feldBefunde}>
@@ -329,6 +397,11 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
               <button type="button" className="knopf" onClick={() => dateiRef.current?.click()}>
                 Meldung öffnen
               </button>
+              {beispiel && (
+                <button type="button" className="knopf leise" title={beispiel.titel} onClick={() => void beispielOeffnen()}>
+                  Beispiel öffnen
+                </button>
+              )}
               <button
                 type="button"
                 className="knopf leise"
@@ -376,7 +449,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
           )}
 
           <div className="arbeitsbereich" ref={arbeitsbereichRef}>
-            <nav className="schritte" aria-label="Schritte">
+            <nav className="schritte schrittfolge" aria-label="Schritte">
               <ol>
                 {schritte.map((s, i) => {
                   // Zustand aus den Befunden statt aus der Position (seit 0.6.20, UX-2026-W44-06; bis 0.6.19 „erledigt“ vor dem aktiven)
@@ -408,6 +481,10 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
             </nav>
 
             <section className="schritt-inhalt" aria-labelledby="schritt-titel" onBlur={feldVerlassen}>
+              {/* Nur auf schmalen Bildschirmen sichtbar: Dort nennt die Schrittleiste bloß die Nummern */}
+              <p className="schritt-stand">
+                Schritt {Math.min(schritt, schritte.length - 1) + 1} von {schritte.length}
+              </p>
               <h2 id="schritt-titel" ref={titelRef} tabIndex={-1}>
                 {aktuell.titel}
               </h2>
@@ -415,7 +492,8 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
               {aktuell.pruefung && <Pruefen profil={profil} meldung={meldung} teil="pruefung" befunde={{ schema: schemaBefunde, pflicht }} zumFeld={zumFeld} />}
               <MeldungZoneKontext.Provider value={typeof meldung?.zeitzone === "string" && meldung.zeitzone ? meldung.zeitzone : undefined}>
                 <MeldungWurzelKontext.Provider value={meldung}>
-                  {aktuell.felder.map((feld) => {
+                  {bloeckeZeigen(vor)}
+                  {loseFelder(aktuell).map((feld) => {
                     const segs = teilePfad(feld);
                     return (
                       <Feld
@@ -428,6 +506,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
                       />
                     );
                   })}
+                  {bloeckeZeigen(nach)}
                 </MeldungWurzelKontext.Provider>
               </MeldungZoneKontext.Provider>
               {aktuell.pruefung && <Pruefen profil={profil} meldung={meldung} teil="ausgabe" ausgegeben={ausgegeben} />}

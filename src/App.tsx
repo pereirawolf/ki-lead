@@ -4,6 +4,7 @@ import { eingebauteProfile } from "./profil/eingebaut";
 import { leererWert } from "./kern/schema";
 import { jetztLokal } from "./kern/ausgabe";
 import { holeWert, setzeWert } from "./kern/pfad";
+import { automatischeKennungenVergessen, kennungFuerNeu } from "./ui/Feld";
 import { v2KopfSetzen } from "./kern/referenzen";
 import type { Meldung, Profil, ProfilEintrag } from "./kern/typen";
 import { aktivesProfilLesen, dateiAnbieten, aktivesProfilSetzen, profileLaden, profilLoeschen, profilSpeichern, profilArchivieren } from "./speicher/speicher";
@@ -37,7 +38,7 @@ import { useFarbschema } from "./ui/app/useFarbschema";
 import { useKopfHoehe } from "./ui/kopfHoehe";
 import { useKopfKompakt } from "./ui/kopfKompakt";
 import { HINWEIS_KENNUNG, HINWEIS_TEXT, HINWEIS_TRENNER } from "./ui/hinweisband";
-import { useZwischenstand } from "./ui/app/useZwischenstand";
+import { useZwischenstand, type Herkunft } from "./ui/app/useZwischenstand";
 import { useKiUebergabe } from "./ui/app/useKiUebergabe";
 import { adresseLesen, adresseText, seitentitel, type Ansicht, type LagebildReiter } from "./ui/app/adresse";
 import { bestaetigen } from "./ui/bestaetigung";
@@ -74,6 +75,8 @@ function neueMeldung(p: Profil): Meldung {
   const liste = d[r.sachverhalte];
   if (Array.isArray(liste) && liste.length === 0) {
     const el = leererWert(p.schema.properties?.[r.sachverhalte]?.items, p.schema);
+    // Kennung wie bei „hinzufügen“ schon beim Anlegen (seit 0.9.20; bis dahin fehlte sie nur dem ersten Sachverhalt)
+    if (r.sv_kennung && el && typeof el === "object") setzeWert(el as Record<string, any>, r.sv_kennung, kennungFuerNeu(p, d));
     d[r.sachverhalte] = [el];
   }
   return d;
@@ -198,7 +201,13 @@ export default function App() {
   // Kopfbereich: Höhe als --kopf-hoehe für stehende Leisten, kompakt beim Scrollen (seit 0.7.16, Grunddesign 1.6)
   useKopfHoehe();
   useKopfKompakt();
-  const { meldung, setMeldung, dokumentNr, neuesDokument, gesichert } = useZwischenstand(profil, profile, neueMeldung, setSpeicherFehler, speicherProblem);
+  const { meldung, setMeldung, dokumentNr, dokumentErsetzen, herkunft, unberuehrt, gesichert } = useZwischenstand(
+    profil,
+    profile,
+    neueMeldung,
+    setSpeicherFehler,
+    speicherProblem,
+  );
   const ki = useKiUebergabe(profil, () => zeigeAnsicht("ki", { ziel: ".ki .arbeitsbereich", fokus: ".ki .schritt-inhalt h2" }));
 
   useEffect(() => {
@@ -231,9 +240,9 @@ export default function App() {
   };
 
   /** Meldung in der Maske durch eine andere ersetzen; die Management Summary der alten Meldung wird geleert. */
-  const meldungErsetzen = (m: Meldung) => {
-    setMeldung(m);
-    neuesDokument();
+  const meldungErsetzen = (m: Meldung, woher: Herkunft = "datei") => {
+    if (woher === "datei") automatischeKennungenVergessen();
+    dokumentErsetzen(m, woher);
     if (profil) void kurzfassungLeeren(profil.manifest.id);
   };
 
@@ -477,7 +486,7 @@ export default function App() {
             <Fehlergrenze
               schluessel={profil.hash}
               sichern={() => dateiAnbieten(JSON.stringify(meldung, null, 2) + "\n", sicherungsName(profil.manifest.variablen?.zeitzone), "application/json")}
-              zuruecksetzen={() => meldungErsetzen(neueMeldung(profil))}
+              zuruecksetzen={() => meldungErsetzen(neueMeldung(profil), "neu")}
               zuruecksetzenText="Neue Meldung beginnen"
             >
               <MeldungAnsicht
@@ -485,8 +494,10 @@ export default function App() {
                 profil={profil}
                 meldung={meldung}
                 setMeldung={setMeldung}
-                neu={() => meldungErsetzen(neueMeldung(profil))}
+                neu={() => meldungErsetzen(neueMeldung(profil), "neu")}
                 ersetzen={meldungErsetzen}
+                herkunft={herkunft}
+                unberuehrt={unberuehrt}
                 zwischenstand={gesichert}
                 dokument={dokumentNr}
               />

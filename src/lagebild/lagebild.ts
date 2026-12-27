@@ -2,6 +2,7 @@
 // Rekursives Prinzip: Die Meldungen nachgeordneter oder lateraler Stellen ergeben das eigene Lagebild.
 // Alles Organisationsspezifische kommt aus Schema, Darstellungsdatei (Rollen, Kennsätze) und Kontakten.
 
+import { istEigeneStelle } from "../kern/ui";
 import { migriere } from "../kern/migration";
 import { pruefeGegenSchema, type SchemaBefund } from "../kern/validierung";
 import { holeWert, teilePfad } from "../kern/pfad";
@@ -258,6 +259,28 @@ export function beispielDateien(profil: Profil, ordner: string): LagebildDatei[]
     .filter((p) => p.startsWith(praefix) && p.toLowerCase().endsWith(".json"))
     .sort()
     .map((p) => ({ name: p.slice(praefix.length), text: profil.dateien[p] ?? "", importiertAm: jetzt }));
+}
+
+/**
+ * Eine Beispielmeldung für die Erfassung (seit 0.9.20): aus dem ersten Beispiel des Profils die Meldung der eigenen
+ * Stelle, sonst die erste mit Sachverhalten. Ohne Beispiel undefined, die Erfassung bietet dann keins an.
+ */
+export function beispielMeldung(profil: Profil): { datei: LagebildDatei; titel: string; hinweis?: string } | undefined {
+  const r = profil.ui.rollen;
+  for (const b of profil.manifest.beispiele ?? []) {
+    const meldungen = beispielDateien(profil, b.ordner).flatMap((datei) => {
+      try {
+        const daten = JSON.parse(datei.text);
+        return Array.isArray(daten?.[r.sachverhalte]) && daten[r.sachverhalte].length ? [{ datei, daten }] : [];
+      } catch {
+        return [];
+      }
+    });
+    const eigene = meldungen.find((m) => r.meldende_stelle && istEigeneStelle(holeWert(m.daten, r.meldende_stelle), profil.manifest));
+    const wahl = eigene ?? meldungen[0];
+    if (wahl) return { datei: wahl.datei, titel: b.titel, hinweis: b.hinweis };
+  }
+  return undefined;
 }
 
 const text = (v: unknown) => (v === null || v === undefined ? "" : String(v));

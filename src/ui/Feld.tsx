@@ -38,6 +38,8 @@ export interface FeldProps {
   setze: (segs: Segment[], wert: unknown) => void;
   /** Für Statusfarben: Beurteilung des umgebenden Listenelements */
   ebene?: number;
+  /** Gruppe oder Liste ohne eigenen Rahmen und Namen, weil der umgebende Block beides trägt (seit 0.9.20) */
+  ohneRahmen?: boolean;
 }
 
 /** Name mit übergeordneter Gruppe, wenn die Bezeichnung allein mehrdeutig ist (z. B. „Meldezeitraum, von“) */
@@ -269,6 +271,13 @@ function FeldInhalt(props: FeldProps) {
         </MeldungWurzelKontext.Provider>
       );
     if (!f.label && !verschachtelt) return <div className="gruppe-ohne-rahmen">{inhalt}</div>;
+    if (props.ohneRahmen)
+      return (
+        <div className={klasse.replace("gruppe", "gruppe-ohne-rahmen")}>
+          <Hinweis text={f.hinweis} />
+          <div className="gruppe-inhalt">{inhalt}</div>
+        </div>
+      );
     return (
       <fieldset className={klasse}>
         <legend>
@@ -519,6 +528,15 @@ function EingabehilfenFuer({
 }
 
 /**
+ * Kennungen, die die App in dieser Sitzung selbst vergeben hat (seit 0.9.20). Nur sie darf die App beim Wechsel des Gebiets
+ * ersetzen; eine von Hand gesetzte, geladene oder wiederhergestellte Kennung bleibt, im Zweifel auch eine eigene.
+ */
+const automatischVergeben = new Set<string>();
+export const istAutomatischVergeben = (kennung: unknown): boolean => typeof kennung === "string" && automatischVergeben.has(kennung);
+/** Beim Öffnen einer Datei: Ihre Kennungen gelten als geladen, auch wenn die App sie in dieser Sitzung vergeben hat */
+export const automatischeKennungenVergessen = (): void => automatischVergeben.clear();
+
+/**
  * Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone. Nach
  * LEAD-Meldung-v2 mit sechs Zufallszeichen wie in der KI-Erfassung und gegen alle v2-Kennungen der Meldung geprüft
  * (seit 0.9.14, OB-2026-W49-01); bestehende Kennungen bleiben unverändert.
@@ -529,7 +547,9 @@ export function kennungFuerNeu(profil: Profil, meldung: Record<string, any> | un
   const heute = jetztLokal(zoneOder(profil.manifest.variablen?.zeitzone), new Date());
   const laenge = zufallslaengeFuer(profil.manifest.meldung?.schema_id);
   const vergeben = laenge === 4 ? kennungenDerMeldung(meldung, profil.ui) : kennungenDerMeldungV2(meldung, profil.ui);
-  return neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
+  const kennung = neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
+  automatischVergeben.add(kennung);
+  return kennung;
 }
 
 /** Eingabe einer Liste von Kennungen als eine Zeile; übernommen wird beim Verlassen des Felds */
@@ -570,7 +590,7 @@ function KennungenEingabe({
   );
 }
 
-function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
+function ListenFeld({ profil, knoten, segs, wert, setze, ohneRahmen }: FeldProps) {
   const k = aufloesen(knoten, profil.schema);
   const gen = generischerPfad(segs);
   const f = feldUi(profil.ui, gen);
@@ -658,7 +678,7 @@ function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
   const nummern = !!nummerPraefix(k.items, profil.schema);
   const liste_ = (
     <div className="liste" ref={listeRef}>
-      {liste.length === 0 && <p className="leer">Noch kein {elementName} erfasst.</p>}
+      {liste.length === 0 && <p className="leer">Noch keine Einträge.</p>}
       {liste.map((el, i) => {
         const titel = elementTitel(profil, segs, el);
         const beurteilung = istSachverhalte && r.sv_beurteilung ? String(holeWert(el, r.sv_beurteilung) || "") : "";
@@ -727,6 +747,13 @@ function ListenFeld({ profil, knoten, segs, wert, setze }: FeldProps) {
   // Die Sachverhaltsliste steht unter der Überschrift ihres Schritts; jede andere Liste trägt ihre Bezeichnung als
   // Gruppenüberschrift (seit 0.6.14, Issue #114, A2), auch wenn sie leer ist.
   if (istSachverhalte) return liste_;
+  if (ohneRahmen)
+    return (
+      <div className="gruppe-ohne-rahmen">
+        <Hinweis text={f.hinweis} />
+        <div className="gruppe-inhalt">{liste_}</div>
+      </div>
+    );
   return (
     <fieldset className="gruppe gruppe-liste">
       <legend>
