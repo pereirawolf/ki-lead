@@ -59,6 +59,20 @@ describe("SOP-Fassungen: Planung", () => {
     expect(hinweise).toEqual(["sop/p/1.1.0: besteht bereits auf x000000 statt c000000; unverändert gelassen"]);
   });
 
+  it("Fassungen vor der ältesten gesicherten bleiben ohne Tag, Lücken danach und neue Fassungen erhalten einen (seit 28.12.2026)", () => {
+    const { neu, hinweise } = plane({
+      profil: "p",
+      staende: [stand("a", "1.0"), stand("b", "1.1.0"), stand("c", "2.0.0"), stand("d", "2.1.0"), stand("e", "2.2.0"), stand("f", "2.3.0")],
+      vorhanden: new Map([
+        ["sop/p/2.0.0", "c".padEnd(40, "0")],
+        ["sop/p/2.2.0", "e".padEnd(40, "0")],
+      ]),
+      imVerlauf: ["2.3.0", "2.2.0", "2.1.0", "2.0.0", "1.1.0", "1.0"],
+    });
+    expect(neu.map((n) => n.tag)).toEqual(["sop/p/2.1.0", "sop/p/2.3.0"]);
+    expect(hinweise).toEqual(["2 Fassungen vor der ältesten gesicherten (sop/p/2.0.0) ohne Tag: 1.0, 1.1.0"]);
+  });
+
   it("Hinweise: Änderung am Ordner ohne neue Fassung, Rückkehr zu einer Fassung, Fassungen ohne eigenen Stand", () => {
     const { neu, hinweise } = plane({
       profil: "p",

@@ -7,6 +7,9 @@
 //   node scripts/sop-fassungen.mjs --probelauf  zeigt nur, welche Tags angelegt würden
 //
 // Der Lauf geht immer die ganze Geschichte durch und ergänzt nur, was fehlt; bestehende Tags bleiben unverändert.
+// Fassungen vor der ältesten gesicherten bleiben ohne Tag (seit 28.12.2026): GitHub weist dem Token des Workflows Tags auf
+// ältere Stände ab, deren Workflow-Dateien abweichen; der Versuch ließ jeden Lauf scheitern, obwohl die neue Fassung
+// gesichert war. Ihr Stand bleibt im Git-Verlauf.
 // Ohne neue Fassung entsteht also kein Tag. Hinweise (Änderung am Ordner ohne neue Fassung, abweichender bestehender
 // Tag, Fassungen ohne eigenen Stand auf main) gehen mit der Übersicht in GITHUB_STEP_SUMMARY, sonst auf stderr.
 // Aufruf in der CI: .github/workflows/sop-fassungen.yml. Tests: tests/ci/sop-fassungen.test.ts.
@@ -43,8 +46,11 @@ export function plane({ profil, staende, vorhanden, imVerlauf }) {
   const neu = [];
   const hinweise = [];
   const gesehen = new Set();
+  // Ältester gesicherter Stand; ohne Tags (neues Profil) zählt jede Fassung
+  const ab = staende.findIndex((s) => s.fassung && vorhanden.has(tagName(profil, s.fassung)));
+  const aeltere = [];
   let vorher = null;
-  for (const stand of staende) {
+  for (const [i, stand] of staende.entries()) {
     if (!stand.fassung) {
       vorher = null;
       continue;
@@ -70,8 +76,13 @@ export function plane({ profil, staende, vorhanden, imVerlauf }) {
         hinweise.push(`${tag}: besteht bereits auf ${bestehend.slice(0, 7)} statt ${stand.commit.slice(0, 7)}; unverändert gelassen`);
       continue;
     }
-    neu.push({ tag, ...stand });
+    if (i < ab) aeltere.push(stand.fassung);
+    else neu.push({ tag, ...stand });
   }
+  if (aeltere.length)
+    hinweise.push(
+      `${aeltere.length} ${aeltere.length === 1 ? "Fassung" : "Fassungen"} vor der ältesten gesicherten (${tagName(profil, staende[ab].fassung)}) ohne Tag: ${aeltere.join(", ")}`,
+    );
   const ohneStand = imVerlauf.filter((f) => !gesehen.has(f));
   if (ohneStand.length) hinweise.push(`Ohne eigenen Stand auf main, daher ohne Tag: ${ohneStand.map((f) => tagName(profil, f)).join(", ")}`);
   return { neu, hinweise };
