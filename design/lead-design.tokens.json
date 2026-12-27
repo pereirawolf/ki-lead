@@ -188,7 +188,7 @@
     "lese-flaeche": {
       "$type": "color",
       "$value": "#EAF0F2",
-      "$description": "Lesebereiche der Profilansicht: Fläche",
+      "$description": "Lesebereiche der Profilansicht und aufgeklappte Bereiche: Fläche",
       "$extensions": {
         "de.pereirawolf.lead-design": {
           "modi": {

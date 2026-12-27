@@ -245,8 +245,35 @@ textarea {
   border-top: 1px solid var(--linie);
 }
 
+/* Aufgeklappt ein eigener Kasten (seit 0.9.23, Grunddesign LD-E07): Fläche und Rahmen, Abstand zu den Nachbarn, damit
+   mehrere offene Bereiche keine durchgehende Fläche bilden. Der Kasten ragt um seinen Innenabstand über die Zeilen
+   hinaus; so bleiben Zeichen und Text beim Aufklappen an ihrer Stelle und die Felder behalten ihre Breite. */
 .block.offen {
+  --kasten-innen: 0.75rem;
   grid-column: 1 / -1;
+  margin: 0.5rem calc(-1 * var(--kasten-innen));
+  padding-inline: var(--kasten-innen);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-mittel);
+  background: var(--lese-flaeche);
+}
+
+/* „linie-zart“ wäre auf der Fläche des Kastens kaum zu sehen */
+.block.offen .gruppe {
+  border-color: var(--linie);
+}
+
+/* Bereich in einem Bereich (Bedarfsangaben eines Abschnitts): wieder auf der Arbeitsfläche, abgesetzt vom äußeren Kasten */
+.block.offen .block.offen {
+  margin-inline: calc(-0.5 * var(--kasten-innen));
+  background: var(--flaeche);
+}
+
+/* Schmal hat die Karte weniger Rand (basis.css) */
+@media (max-width: 860px) {
+  .block.offen {
+    --kasten-innen: 0.5rem;
+  }
 }
 
 .block-kopf {

@@ -1756,3 +1756,14 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 27.12.2026 zu Befun
 | Grenze bei 40 % der Fensterhöhe | scrolltMit … | `tests/ui/kopfkompakt.test.ts` |
 | Bei 200 % Schrift und 400 % Zoom mit Maus und Tastatur bedienbar, kein Überlauf | LD-R01: Kopfbereich scrollt mit … (3) | `tests/browser/hinweisband.spec.ts` |
 | Übliche Größen: Kopfbereich bleibt stehen, Wechsel in beide Richtungen | LD-R01: bei üblicher Schrift … | `tests/browser/hinweisband.spec.ts` |
+
+## Aufgeklappte Bereiche als Kästen (0.9.23)
+
+Soll unabhängig vom Code: Vorgabe des Herausgebers vom 28.12.2026 (andere Hintergrundfarbe für aufgeklappte Bereiche, mehrere offene bleiben einzelne Kästen); Grunddesign 1.20 (LD-E07).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Vier Bildschirmgrößen: eigene Fläche, Abstand zwischen offenen Bereichen, Bereich im Bereich abgesetzt, Text bleibt an seiner Stelle | LD-E07: aufgeklappte Bereiche … (4) | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| Text, Link, Eingaberand, Fokus und Signalfarben auf der Fläche der Kästen lesbar, jedes Schema | … Kontraste eingehalten (je Schema; Paare in `KONTRASTPAARE` ergänzt) | `tests/darstellung/farbschemas.test.ts` |
+
+Mit geändertem Soll: „Schritt 1 ist höchstens eine Bildschirmhöhe lang …“ (ein offener Block nimmt mindestens die ganze Breite der Zeilen ein und bleibt in der Karte, statt genau so breit zu sein).

@@ -141,6 +141,17 @@ export const KONTRASTPAARE: [string, string, number][] = [
   ["fokus", "papier", 3],
   ["header-text", "header-hintergrund", 4.5],
   ["lese-farbe", "lese-flaeche", 4.5],
+  // Aufgeklappte Bereiche der Erfassung stehen auf „lese-flaeche“ (seit 0.9.23, Grunddesign LD-E07)
+  ["tinte", "lese-flaeche", 4.5],
+  ["tinte-leise", "lese-flaeche", 4.5],
+  ["link", "lese-flaeche", 4.5],
+  ["amt-tief", "lese-flaeche", 4.5],
+  ["eingabe-rand", "lese-flaeche", 3],
+  ["fokus", "lese-flaeche", 3],
+  ["kritisch", "lese-flaeche", 4.5],
+  ["erheblich", "lese-flaeche", 4.5],
+  ["gering", "lese-flaeche", 4.5],
+  ["ok", "lese-flaeche", 4.5],
   // Signalfarben als Text und Kontur auf den Arbeitsflächen (Profilfarben dürfen sie nicht unlesbar machen)
   ["kritisch", "flaeche", 4.5],
   ["erheblich", "flaeche", 4.5],

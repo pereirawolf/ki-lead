@@ -146,6 +146,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.20 | letzter Commit des Pull Requests „Erfassung aufgeräumt, erster Teil: Absender und Zeitpunkt, Schrittleiste, Beispielmeldung; 0.9.20“ |
 | 0.9.21 | letzter Commit des Pull Requests „Erfassung aufgeräumt, zweiter Teil: Eingangsfrage und Abschnitte je Sachverhalt; 0.9.21“ |
 | 0.9.22 | letzter Commit des Pull Requests „Kopfbereich scrollt bei sehr großer Schrift und starkem Zoom mit; 0.9.22“ |
+| 0.9.23 | letzter Commit des Pull Requests „Aufgeklappte Bereiche der Erfassung als einzelne Kästen; 0.9.23“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -195,6 +196,23 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.23] – 28.12.2026
+
+Grundlage: Vorgabe des Herausgebers vom 28.12.2026. Meldungsformat, Profile und Ausgaben bleiben unverändert.
+
+### Geändert
+
+- **Aufgeklappte Bereiche der Erfassung als Kästen:** Bereiche mit Plus und die vorbelegten Angaben mit „Ändern“ stehen aufgeklappt auf einer eigenen Fläche (`lese-flaeche`) mit neutralem Rahmen. Mehrere offene Bereiche bleiben durch Abstand einzelne Kästen; ein Bereich in einem Bereich steht wieder auf der hellen Arbeitsfläche. Text und Felder behalten Lage und Breite (`src/styles/formular.css`).
+- Kontrastprüfung der Farbschemata und Profilfarben um Text, Link, Eingaberand, Fokus und Signalfarben auf `lese-flaeche` erweitert (`src/darstellung/thema.ts`). Alle 22 Schemata des Katalogs bestehen sie; ein Profil, das diese Farbe so ändert, dass Text darauf schlecht lesbar wird, erhält die übliche Warnung.
+
+### Dokumentation
+
+- Grunddesign 1.20 mit neuer SOLL-Regel LD-E07, Spezifikation 0.9.23, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- Vier Fälle in `tests/browser/erfassung-aufgeraeumt.spec.ts` (Handy, iPad hoch und quer, Computer); der Fall zur Breite eines offenen Blocks angepasst.
 
 ## [0.9.22] – 27.12.2026
 
