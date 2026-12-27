@@ -139,7 +139,7 @@ Werkzeuge für Build, Tests und Formatierung. Sie gelangen nicht in die App; ihr
 | Paket | Version | Lizenz | Zweck |
 |---|---|---|---|
 | `@axe-core/playwright` | 4.14.0 | MPL-2.0 | Browsertests: automatische Prüfung der Barrierefreiheit mit axe-core (seit 0.6.5; MPL-2.0 wie axe-core, nur im Test, nicht ausgeliefert) |
-| `@capacitor/cli` | 8.6.0 | MIT | native Projekte erzeugen und abgleichen |
+| `@capacitor/cli` | 8.7.2 | MIT | native Projekte erzeugen und abgleichen |
 | `@playwright/test` | 1.64.1 | Apache-2.0 | Browsertests |
 | `@types/js-yaml` | 4.0.9 | MIT | Typdefinitionen |
 | `@types/node` | 26.6.6 | MIT | Typdefinitionen |
@@ -156,7 +156,7 @@ Werkzeuge für Build, Tests und Formatierung. Sie gelangen nicht in die App; ihr
 | `prettier` | 3.9.10 | MIT | Formatierung |
 | `typescript` | 6.0.2 | Apache-2.0 | TypeScript-API für typescript-eslint (Alias auf `@typescript/typescript6`, seit 0.6.2; vorher TypeScript 7.0.2 direkt) |
 | `typescript-eslint` | 8.72.1 | MIT | Linting mit Typinformationen (seit 0.6.2) |
-| `vite` | 8.3.5 | MIT | Build, Lizenzdatei im Build |
+| `vite` | 8.4.6 | MIT | Build, Lizenzdatei im Build |
 | `vitest` | 5.1.0 | MIT | Tests |
 
 Gradle, das Android-Gradle-Plugin und Xcode sind ebenfalls nur Werkzeuge. Dasselbe gilt für `reuse` 6.3.0 (GPL-3.0-or-later, Python, kein npm-Paket): Die CI installiert es mit `pipx` und prüft damit die maschinenlesbare Lizenzzuordnung in `REUSE.toml` (seit Issue #89).
