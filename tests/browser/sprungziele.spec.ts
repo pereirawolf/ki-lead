@@ -3,7 +3,7 @@
 // Seitenende; der Fokus liegt auf der neuen Überschrift. Breit (Schrittleiste links, mitlaufend) und 390 px
 // (Schrittleiste waagerecht über dem Inhalt). Dazu der Wechsel der Ansicht über die Hauptnavigation.
 import { expect, test, type Page } from "@playwright/test";
-import { bereich, netzVorbereiten, oeffnen } from "./hilfen";
+import { allesAufklappen, bereich, netzVorbereiten, oeffnen } from "./hilfen";
 
 /** Abstand des Elements vom unteren Rand des Kopfs der App (Pixel; negativ: unter dem Kopf verdeckt) */
 async function abstandZumKopf(page: Page, selektor: string): Promise<number> {
@@ -50,13 +50,16 @@ for (const breite of [
     await netzVorbereiten(page, () => "haengen");
     await oeffnen(page);
     const ziel = ".meldung .arbeitsbereich";
-    // Der erste Schritt passt seit 0.9.20 auf einen Bildschirm; das lange Ende prüfen die folgenden Schritte
-    // Seit 0.9.0 (LEAD-Meldung-v2) mit dem Schritt „Übergreifende Lage“ zwischen Sachverhalten und Quellen
+    // Schritt 1 passt seit 0.9.20 auf einen Bildschirm; das lange Ende hat Schritt 2 mit geöffneten Abschnitten (seit 0.9.21)
     await weiterOben(page, /^Weiter: Ereignisse und Sachverhalte/, "Ereignisse und Sachverhalte", ziel, { langerSchritt: false });
+    // Mit zwei Sachverhalten gehört die Übergreifende Lage zum Weg; sonst überspringen „Weiter“ und „Zurück“ sie
+    await page.getByRole("button", { name: /Sachverhalt hinzufügen/ }).click();
+    await allesAufklappen(page);
     await weiterOben(page, /^Weiter: Übergreifende Lage/, "Übergreifende Lage", ziel);
     await weiterOben(page, /^Weiter: Quellen und Referenzen/, "Quellen und Referenzen", ziel, { langerSchritt: false });
     await weiterOben(page, /^Zurück: Übergreifende Lage/, "Übergreifende Lage", ziel, { langerSchritt: false });
     await weiterOben(page, /^Zurück: Ereignisse und Sachverhalte/, "Ereignisse und Sachverhalte", ziel, { langerSchritt: false });
+    await allesAufklappen(page);
     await weiterOben(page, /^Weiter: Übergreifende Lage/, "Übergreifende Lage", ziel);
     await weiterOben(page, /^Weiter: Quellen und Referenzen/, "Quellen und Referenzen", ziel, { langerSchritt: false });
     await weiterOben(page, /^Weiter: Prüfen und Exportieren/, "Prüfen und Exportieren", ziel, { langerSchritt: false });

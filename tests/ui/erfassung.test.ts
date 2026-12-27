@@ -5,7 +5,7 @@ import React from "react";
 import { act } from "react";
 import { profil, profilPflicht, V1_PROFIL } from "../support/dateien";
 import { ilkaDatei } from "../support/fixtures";
-import { aushaengen, bisWahr, einhaengen, eingeben, klick, knopf, reactUmgebung } from "../support/dom";
+import { allesAufklappen, aushaengen, bisWahr, einhaengen, eingeben, klick, knopf, reactUmgebung } from "../support/dom";
 import { speicherLeeren, type SpeicherZustand } from "../support/speicher";
 
 const speicher = vi.hoisted(() => ({ werte: new Map<string, any>() }) as SpeicherZustand);
@@ -213,8 +213,9 @@ describe("Erfassungsmaske", () => {
       const meldung = { sachverhalte: [{ bewertung: { beurteilung: { stufe } } }] };
       await einhaengen(React.createElement(MeldungAnsicht, { profil: p, meldung, setMeldung: () => {}, neu: () => {} }));
       await zuSchritt(/^2?Ereignisse und Sachverhalte/);
+      await allesAufklappen();
     };
-    const gewaehlt = () => document.querySelector(".segmente .segment.an") as HTMLElement;
+    const gewaehlt = () => document.querySelector(".element .segmente .segment.an") as HTMLElement;
     const element = () => document.querySelector("section.element") as HTMLElement;
 
     await zeigen(muster, "kritisch");

@@ -2,16 +2,15 @@
 
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { aufloesen, enumWerte, leererWert, typen } from "../kern/schema";
-import { generischerPfad, teilePfad, type Segment } from "../kern/pfad";
+import { generischerPfad, type Segment } from "../kern/pfad";
 import { alsText, feldUi, bezeichnung, istAusgeblendet, nurWennAnzeige, nurWennText, ordneFelder, radarFuer, wertBezeichnung } from "../kern/ui";
 import { holeWert } from "../kern/pfad";
 import type { Profil } from "../kern/typen";
 import { RadarFeld } from "./Radar";
 import { QuellenFeld } from "./QuellenFeld";
 import { ZeitstrahlFeld } from "./ZeitstrahlFeld";
-import { jetztLokal } from "../kern/ausgabe";
-import { kennungenDerMeldung, kennungenDerMeldungV2, neueKennung, zufallslaengeFuer } from "../kern/kennung";
-import { alleZeitzonen, NAHE_ZEITZONEN, zeitartImSchema, zeitzonenBezeichnung, zoneOder } from "../kern/zeit";
+import { kennungFuerNeu, neuerSachverhalt } from "../kern/neuerSachverhalt";
+import { alleZeitzonen, NAHE_ZEITZONEN, zeitartImSchema, zeitzonenBezeichnung } from "../kern/zeit";
 import { MeldungWurzelKontext } from "./meldungWurzel";
 import { MeldungZoneKontext } from "./meldungZone";
 import { DatumZeit } from "./DatumZeit";
@@ -19,6 +18,8 @@ import { Eingabehilfen } from "./Eingabehilfen";
 import { EingabehilfeKontext } from "./eingabehilfeKontext";
 import { hilfeFuer, textfeldRelativ } from "../kern/feldhilfen";
 import { Beschriftung } from "./Beschriftung";
+import { Bloecke } from "./Block";
+import { loseFelder } from "../kern/bloecke";
 import { FeldFehler, HilfeFeld, type HilfeFeldEingabe } from "./HilfeFeld";
 import { befundeUnter, feldSchluessel, FeldBefundeKontext } from "./feldBefunde";
 import { rangBeurteilung, signalTendenz } from "../lagebild/lagebild";
@@ -55,6 +56,18 @@ function Hinweis({ text, id, feld }: { text?: string; id?: string; feld?: boolea
     <p className={feld ? "hinweis feld-hilfe" : "hinweis"} id={id}>
       {text}
     </p>
+  ) : null;
+}
+
+/** Ausführliche Hinweise zum Aufklappen; die kurze Frage steht davor als „hinweis“ (seit 0.9.21, Profilformat 1.43) */
+function Schreibhilfe({ text, name }: { text?: string; name: string }) {
+  return text ? (
+    <details className="schreibhilfe">
+      <summary>
+        Mehr dazu<span className="sr-only">: {name}</span>
+      </summary>
+      <p className="hinweis">{text}</p>
+    </details>
   ) : null;
 }
 
@@ -256,9 +269,15 @@ function FeldInhalt(props: FeldProps) {
       if (i > 0) kinder.unshift(...kinder.splice(i, 1));
     }
     const klasse = f.layout === "zeile" ? "gruppe gruppe-zeile" : f.layout === "spalten" ? "gruppe gruppe-spalten" : "gruppe";
-    const inhalt = kinder.map((key) => (
-      <Feld key={key} profil={profil} knoten={k.properties[key]} segs={[...segs, key]} wert={wert?.[key]} setze={setze} ebene={(props.ebene ?? 0) + 1} />
-    ));
+    // Blöcke des Objekts (seit 0.9.21, Profilformat 1.43): offen stehen die übrigen Unterfelder, darunter die Blöcke
+    const inhalt = (
+      <>
+        {loseFelder(kinder, f.bloecke).map((key) => (
+          <Feld key={key} profil={profil} knoten={k.properties[key]} segs={[...segs, key]} wert={wert?.[key]} setze={setze} ebene={(props.ebene ?? 0) + 1} />
+        ))}
+        {f.bloecke && <Bloecke profil={profil} bloecke={f.bloecke} basis={segs} meldung={wurzel ?? {}} setze={setze} />}
+      </>
+    );
     // Ohne „label“ ohne Rahmen – außer verschachtelt in einem anderen Objekt (seit 0.6.14, Issue #114, A2): Dort trägt
     // die Gruppe den Feldnamen, damit gleichnamige Felder (etwa „wert“, „einheit“ zweier Messwerte) unterscheidbar bleiben.
     // Listenelemente und Objekte der obersten Ebene bleiben ohne Rahmen.
@@ -275,6 +294,7 @@ function FeldInhalt(props: FeldProps) {
       return (
         <div className={klasse.replace("gruppe", "gruppe-ohne-rahmen")}>
           <Hinweis text={f.hinweis} />
+          <Schreibhilfe text={f.schreibhilfe} name={label} />
           <div className="gruppe-inhalt">{inhalt}</div>
         </div>
       );
@@ -284,6 +304,7 @@ function FeldInhalt(props: FeldProps) {
           <Beschriftung text={label} />
         </legend>
         <Hinweis text={f.hinweis} />
+        <Schreibhilfe text={f.schreibhilfe} name={label} />
         <div className="gruppe-inhalt">{inhalt}</div>
       </fieldset>
     );
@@ -477,7 +498,12 @@ function FeldInhalt(props: FeldProps) {
       hilfe={f.hinweis}
       pflicht={pflicht}
       fehler={fehler}
-      nach={eingabehilfe && widget === "text_lang" && <EingabehilfenFuer profil={profil} gen={gen} segs={segs} label={label} textId={id} wert={text} />}
+      nach={
+        <>
+          <Schreibhilfe text={f.schreibhilfe} name={label} />
+          {eingabehilfe && widget === "text_lang" && <EingabehilfenFuer profil={profil} gen={gen} segs={segs} label={label} textId={id} wert={text} />}
+        </>
+      }
     >
       {(a) =>
         widget === "text_lang" ? (
@@ -525,31 +551,6 @@ function EingabehilfenFuer({
   const hilfe = feld ? hilfeFuer(profil.ui, feld.rel) : undefined;
   if (!hilfe) return null;
   return <Eingabehilfen profil={profil} segs={segs} label={label} textId={textId} hilfe={hilfe} wert={wert} />;
-}
-
-/**
- * Kennungen, die die App in dieser Sitzung selbst vergeben hat (seit 0.9.20). Nur sie darf die App beim Wechsel des Gebiets
- * ersetzen; eine von Hand gesetzte, geladene oder wiederhergestellte Kennung bleibt, im Zweifel auch eine eigene.
- */
-const automatischVergeben = new Set<string>();
-export const istAutomatischVergeben = (kennung: unknown): boolean => typeof kennung === "string" && automatischVergeben.has(kennung);
-/** Beim Öffnen einer Datei: Ihre Kennungen gelten als geladen, auch wenn die App sie in dieser Sitzung vergeben hat */
-export const automatischeKennungenVergessen = (): void => automatischVergeben.clear();
-
-/**
- * Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone. Nach
- * LEAD-Meldung-v2 mit sechs Zufallszeichen wie in der KI-Erfassung und gegen alle v2-Kennungen der Meldung geprüft
- * (seit 0.9.14, OB-2026-W49-01); bestehende Kennungen bleiben unverändert.
- */
-export function kennungFuerNeu(profil: Profil, meldung: Record<string, any> | undefined): string {
-  const r = profil.ui.rollen;
-  const herkunft = meldung && r.land ? holeWert(meldung, r.land) : profil.manifest.variablen?.[r.land || "land"];
-  const heute = jetztLokal(zoneOder(profil.manifest.variablen?.zeitzone), new Date());
-  const laenge = zufallslaengeFuer(profil.manifest.meldung?.schema_id);
-  const vergeben = laenge === 4 ? kennungenDerMeldung(meldung, profil.ui) : kennungenDerMeldungV2(meldung, profil.ui);
-  const kennung = neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
-  automatischVergeben.add(kennung);
-  return kennung;
 }
 
 /** Eingabe einer Liste von Kennungen als eine Zeile; übernommen wird beim Verlassen des Felds */
@@ -639,14 +640,8 @@ function ListenFeld({ profil, knoten, segs, wert, setze, ohneRahmen }: FeldProps
   const kx = useContext(EingabehilfeKontext);
   const wurzel = useContext(MeldungWurzelKontext);
   const hinzufuegen = () => {
-    const neu = leererWert(k.items, profil.schema);
     // Neuer Sachverhalt erhält sofort eine Kennung (seit 0.6.9)
-    if (istSachverhalte && r.sv_kennung && neu && typeof neu === "object") {
-      const pfad = teilePfad(r.sv_kennung);
-      let ziel: any = neu;
-      for (const seg of pfad.slice(0, -1)) ziel = ziel[seg] && typeof ziel[seg] === "object" ? ziel[seg] : (ziel[seg] = {});
-      ziel[pfad[pfad.length - 1]!] = kennungFuerNeu(profil, kx?.aktuell());
-    }
+    const neu = istSachverhalte ? neuerSachverhalt(profil, k.items, kx?.aktuell()) : leererWert(k.items, profil.schema);
     // Nummer des neuen Eintrags (seit 0.9.11): nach dem Muster des Feldes `id`, in der Liste oder in der ganzen Meldung
     const praefix = nummerPraefix(k.items, profil.schema);
     if (praefix && neu && typeof neu === "object" && !nummerVon(neu)) {
@@ -751,6 +746,7 @@ function ListenFeld({ profil, knoten, segs, wert, setze, ohneRahmen }: FeldProps
     return (
       <div className="gruppe-ohne-rahmen">
         <Hinweis text={f.hinweis} />
+        <Schreibhilfe text={f.schreibhilfe} name={bezeichnung(profil.ui, gen)} />
         <div className="gruppe-inhalt">{liste_}</div>
       </div>
     );
@@ -760,6 +756,7 @@ function ListenFeld({ profil, knoten, segs, wert, setze, ohneRahmen }: FeldProps
         <Beschriftung text={bezeichnung(profil.ui, gen)} />
       </legend>
       <Hinweis text={f.hinweis} />
+      <Schreibhilfe text={f.schreibhilfe} name={bezeichnung(profil.ui, gen)} />
       <div className="gruppe-inhalt">{liste_}</div>
     </fieldset>
   );

@@ -15,7 +15,7 @@ import { teilePfad, type Segment } from "../../src/kern/pfad";
 import { pruefeUiGegenSchema, pruefeUiStruktur } from "../../src/profil/laden";
 import { Feld } from "../../src/ui/Feld";
 import type { Befund } from "../../src/kern/typen";
-import { aushaengen, einhaengen, klick, knopf, reactUmgebung, setzen } from "../support/dom";
+import { allesAufklappen, aushaengen, einhaengen, klick, knopf, reactUmgebung, setzen } from "../support/dom";
 import { profil, profilPflicht } from "../support/dateien";
 
 beforeAll(reactUmgebung);
@@ -61,6 +61,7 @@ async function maske(name = "lead-beispiel") {
   await einhaengen(React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert: meldung(), setze }));
   // Bei mehreren Sachverhalten sind sie eingeklappt (UX-2026-W44-08): den ersten aufklappen
   await klick(document.querySelector<HTMLButtonElement>('button[aria-label="Ereignis/Sachverhalt 1 aufklappen"]')!);
+  await allesAufklappen();
   return { p, aufrufe };
 }
 const feld = (schluessel: string) => document.querySelector(`[data-feld="${schluessel}"]`)!;

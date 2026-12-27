@@ -9,15 +9,19 @@ import { migriere } from "../kern/migration";
 import { pruefeGegenSchema } from "../kern/validierung";
 import { pflichtHinweise } from "../kern/kennsaetze";
 import { quellenHinweise } from "../kern/quellen";
-import { nurWennAnzeige } from "../kern/ui";
-import { loseFelder, ordneBloecke, sichtbareBloecke } from "../kern/bloecke";
+import { istLeererWert, nurWennAnzeige } from "../kern/ui";
+import { loseFelder, ordneBloecke } from "../kern/bloecke";
+import { FEHLANZEIGE, fehlanzeigeBearbeitet, istFehlanzeige, mitEingangsfrage, neueFehlanzeige, schrittEntbehrlich } from "../kern/fehlanzeige";
+import { UEBERGREIFEND } from "../kern/v2darstellung";
 import { beispielMeldung } from "../lagebild/lagebild";
 import { istAnders, istFreigegeben, istGezeichnet, istInhalt, neueFassung, ohneFreigabe, type FassungsArt } from "../kern/neuefassung";
 import { istV2 } from "../kern/referenzen";
 import type { Meldung as MeldungTyp, Profil, Schritt, SchrittBlock } from "../kern/typen";
 import { Einleitung } from "./Einleitung";
-import { automatischeKennungenVergessen, Feld, istAutomatischVergeben, kennungFuerNeu } from "./Feld";
-import { Block } from "./Block";
+import { automatischeKennungenVergessen, istAutomatischVergeben, kennungFuerNeu, neuerSachverhalt } from "../kern/neuerSachverhalt";
+import { Feld } from "./Feld";
+import { Bloecke } from "./Block";
+import { Eingangsfrage } from "./Eingangsfrage";
 import { MeldungWurzelKontext } from "./meldungWurzel";
 import { MeldungZoneKontext } from "./meldungZone";
 import { Pruefen } from "./Pruefen";
@@ -67,6 +71,8 @@ interface Props {
   /** Neu angelegt und unverändert: „Beispiel öffnen“ fragt dann nicht nach. Ohne Angabe wird gefragt. */
   unberuehrt?: boolean;
 }
+
+const FEHLANZEIGE_FRAGE = "Eine Fehlanzeige steht ohne Sachverhalte. Die erfassten Sachverhalte und die übergreifende Lage werden entfernt.";
 
 /** Prüft Sachverhalte auf den Leerwert; die Kennung zählt nicht, weil die App sie schon beim Anlegen vergibt (seit 0.9.20) */
 function leererSachverhalt(profil: Profil): (el: unknown) => boolean {
@@ -367,21 +373,49 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
   }, [anzahlSv, ui.rollen.sachverhalte]);
 
   // Blöcke stehen vor oder nach den Feldern ohne Block, je nach Reihenfolge in „felder“ des Schritts
-  const { vor, nach } = ordneBloecke(aktuell, sichtbareBloecke(ui, aktuell, meldung));
-  const mitUebersicht = !!aktuell.bloecke?.some((b) => b.art === "uebersicht");
-  const bloeckeZeigen = (liste: SchrittBlock[]) =>
-    (["uebersicht", "bedarf"] as const).map((art) => {
-      const bloecke = liste.filter((b) => b.art === art);
-      if (!bloecke.length) return null;
-      return (
-        <div key={art} className={`bloecke bloecke-${art}`}>
-          {art === "bedarf" && mitUebersicht && <h3>Nur bei Bedarf</h3>}
-          {bloecke.map((b) => (
-            <Block key={`${dok}:${aktuell.id}:${b.titel}:${verworfen}`} profil={profil} block={b} meldung={meldung} setze={setze} />
-          ))}
-        </div>
-      );
-    });
+  const { vor, nach } = ordneBloecke(aktuell, aktuell.bloecke ?? []);
+  const bloeckeZeigen = (liste: SchrittBlock[]) => (
+    <Bloecke
+      key={`${aktuell.id}:${verworfen}`}
+      profil={profil}
+      bloecke={liste}
+      meldung={meldung}
+      setze={setze}
+      ueberschrift={aktuell.bloecke?.some((b) => b.art === "uebersicht")}
+    />
+  );
+
+  // Eingangsfrage und die davon abhängigen Felder: ohne Fehlanzeige die Sachverhalte, mit ihr nur sie. Enthält eine geladene
+  // Datei beides, bleibt beides sichtbar; der Prüfschritt nennt den Widerspruch.
+  const frage = mitEingangsfrage(profil, aktuell);
+  const fehlanzeige = istFehlanzeige(meldung);
+  const zeigeFeld = (feld: string) => !frage || (feld === FEHLANZEIGE ? fehlanzeige : feld === ui.rollen.sachverhalte ? !fehlanzeige || anzahlSv > 0 : true);
+  const zurFehlanzeige = async () => {
+    const m = stand.current;
+    const lage = !istLeererWert(holeWert(m, UEBERGREIFEND));
+    if ((hatInhalt(m, profil) || lage) && !(await bestaetigen(FEHLANZEIGE_FRAGE, { ja: "Sachverhalte entfernen" }))) return;
+    setze(teilePfad(ui.rollen.sachverhalte), []);
+    if (holeWert(m, UEBERGREIFEND) !== undefined) setze([UEBERGREIFEND], undefined);
+    setze([FEHLANZEIGE], neueFehlanzeige(profil, m));
+  };
+  const zuSachverhalten = async () => {
+    const m = stand.current;
+    if (
+      fehlanzeigeBearbeitet(profil, m) &&
+      !(await bestaetigen("Die Angaben zur Fehlanzeige entfernen und Sachverhalte erfassen?", { ja: "Fehlanzeige entfernen" }))
+    )
+      return;
+    setze([FEHLANZEIGE], undefined);
+    if (!anzahlSv)
+      setze(teilePfad(ui.rollen.sachverhalte), [neuerSachverhalt(profil, unterSchema(profil.schema, [...teilePfad(ui.rollen.sachverhalte), 0]), m)]);
+  };
+
+  /** Nächster Schritt in Leserichtung; einen Schritt, den diese Meldung nicht braucht, überspringen „Weiter“ und „Zurück“ */
+  const nachbar = (richtung: 1 | -1): number | undefined => {
+    for (let i = schritt + richtung; i >= 0 && i < schritte.length; i += richtung) if (!schrittEntbehrlich(profil, schritte[i]!, meldung)) return i;
+    return undefined;
+  };
+  const [davor, danach] = [nachbar(-1), nachbar(1)];
 
   return (
     <FeldBefundeKontext.Provider value={feldBefunde}>
@@ -493,35 +527,39 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
               <MeldungZoneKontext.Provider value={typeof meldung?.zeitzone === "string" && meldung.zeitzone ? meldung.zeitzone : undefined}>
                 <MeldungWurzelKontext.Provider value={meldung}>
                   {bloeckeZeigen(vor)}
-                  {loseFelder(aktuell).map((feld) => {
-                    const segs = teilePfad(feld);
-                    return (
-                      <Feld
-                        key={`${feld}:${verworfen}`}
-                        profil={profil}
-                        knoten={unterSchema(profil.schema, segs)}
-                        segs={segs}
-                        wert={holeWert(meldung, segs)}
-                        setze={setze}
-                      />
-                    );
-                  })}
+                  {frage && <Eingangsfrage fehlanzeige={fehlanzeige} zurFehlanzeige={zurFehlanzeige} zuSachverhalten={zuSachverhalten} />}
+                  {loseFelder(aktuell.felder, aktuell.bloecke)
+                    .filter(zeigeFeld)
+                    .map((feld) => {
+                      const segs = teilePfad(feld);
+                      return (
+                        <Feld
+                          key={`${feld}:${verworfen}`}
+                          profil={profil}
+                          knoten={unterSchema(profil.schema, segs)}
+                          segs={segs}
+                          wert={holeWert(meldung, segs)}
+                          setze={setze}
+                          ohneRahmen={feld === FEHLANZEIGE}
+                        />
+                      );
+                    })}
                   {bloeckeZeigen(nach)}
                 </MeldungWurzelKontext.Provider>
               </MeldungZoneKontext.Provider>
               {aktuell.pruefung && <Pruefen profil={profil} meldung={meldung} teil="ausgabe" ausgegeben={ausgegeben} />}
               {aktuell.kurzfassung && <KurzfassungKasten profil={profil} meldung={meldung} ki={ki} eigenerSchritt />}
               <div className="schritt-nav">
-                {schritt > 0 ? (
-                  <button type="button" className="knopf leise" onClick={() => schrittBlaettern(schritt - 1)}>
-                    Zurück: {schritte[schritt - 1]?.titel}
+                {davor !== undefined ? (
+                  <button type="button" className="knopf leise" onClick={() => schrittBlaettern(davor)}>
+                    Zurück: {schritte[davor]?.titel}
                   </button>
                 ) : (
                   <span />
                 )}
-                {schritt < schritte.length - 1 && (
-                  <button type="button" className="knopf primaer" onClick={() => schrittBlaettern(schritt + 1)}>
-                    Weiter: {schritte[schritt + 1]?.titel}
+                {danach !== undefined && (
+                  <button type="button" className="knopf primaer" onClick={() => schrittBlaettern(danach)}>
+                    Weiter: {schritte[danach]?.titel}
                   </button>
                 )}
               </div>

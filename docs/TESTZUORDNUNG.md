@@ -1724,3 +1724,18 @@ Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 27.12.2026 zur au
 | Fehlanzeige am Handy ohne Scrollen; Schrittnummern bei 100 bis 200 % Schrift ohne Überlappung | Rückmeldung zu PR #219 (5) | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
 
 Mitgeführt, weil der Absender jetzt erst nach „Ändern“ Eingabefelder hat (Soll unverändert): `tests/ui/app.test.ts`, `tests/ui/neue-fassung.test.ts`, `tests/browser/hauptablauf.spec.ts`, `neue-fassung.spec.ts`, `speicherfehler.spec.ts`, `wiederherstellung.spec.ts`. `hinweisband.spec.ts` und `sprungziele.spec.ts` prüfen das Scrollen ab Schritt 2, weil Schritt 1 auf einen Bildschirm passt; `baukasten.spec.ts` misst zum nächsten Element, weil der erste Sachverhalt jetzt eine Kennung hat. Mit geändertem Soll: `tests/ui/feld-verschachtelt.test.ts` („Noch keine Einträge.“), `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.14.0 und 1.6.0).
+
+## Aufgeräumte Erfassung, zweiter Teil (0.9.21)
+
+Soll unabhängig vom Code: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufgeräumten Erfassung; Grunddesign 1.18 (LD-E06), Profilformat 1.43; LEAD-Meldung-v2 (Fehlanzeige nur ohne Sachverhalte und ohne übergreifende Lage).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Eingangsfrage: Fehlanzeige vorbelegt und schemagültig, Rückfrage vor jedem Verlust, Abbrechen ändert nichts, zurück zu „Ja“ mit Kennung, Datei mit beidem, freigegebene Meldung wird neue Fassung | Eingangsfrage „Gibt es etwas zu melden?“ (5) | `tests/ui/abschnitte.test.ts` (neu) |
+| Sachverhalt: nur die Bezeichnung offen, sechs Abschnitte mit Inhalt, Eingabe am richtigen Pfad, Sprung öffnet Abschnitt und Block, kurze Frage und „Mehr dazu“ | Sachverhalt in Abschnitten (4) | `tests/ui/abschnitte.test.ts` (neu) |
+| Übergreifende Lage bei weniger als zwei Sachverhalten übersprungen, über die Leiste erreichbar | Übergreifende Lage › … | `tests/ui/abschnitte.test.ts` (neu) |
+| `bloecke` am Objekt beim Laden geprüft, kein Unterfeld fällt durch die Einteilung | Profilformat 1.43 (2) | `tests/ui/abschnitte.test.ts` (neu) |
+| Vier Bildschirmgrößen: Schritt 2 als Überblick, ohne Überlauf, axe-core zugeklappt, ganz geöffnet und als Fehlanzeige | Schritt 2: Überblick … (4) | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+| 200 % Schriftgröße am Handy ohne Überlauf | Schritt 2 läuft bei 200 % … | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+
+Mitgeführt, weil die Felder eines Sachverhalts jetzt in Abschnitten stehen (Soll unverändert; `allesAufklappen` in `tests/support/dom.ts` und `tests/browser/hilfen.ts`): `tests/ui/erfassung.test.ts`, `gebiet-feld.test.ts`, `gebietsverbaende.test.ts`, `kennung-maske.test.ts`, `maske-v2.test.ts`, `nummern-verweise.test.ts`, `nur-wenn.test.ts`, `tests/browser/eingabehilfen.spec.ts`, `sprungziele.spec.ts`, `ux-2026-w44.spec.ts`. Mit geändertem Soll: `tests/ui/maske-reihenfolge.test.ts` (Reihenfolge der Abschnitte statt der Gruppen), `tests/ui/bloecke.test.ts` (Fehlanzeige als Eingangsfrage), `tests/profil/v2-umstellung.test.ts` (Profilversionen 2.15.0 und 1.7.0).

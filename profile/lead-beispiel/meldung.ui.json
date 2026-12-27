@@ -66,15 +66,7 @@
         "fehlanzeige",
         "sachverhalte"
       ],
-      "einleitung": "Je Ereignis oder Sachverhalt ein Eintrag. Maßgeblich für die Kodierung ist der [Kodierleitfaden des Profils](kodierleitfaden.md).",
-      "bloecke": [
-        {
-          "titel": "Fehlanzeige",
-          "art": "bedarf",
-          "zweck": "Nur wenn es nichts zu melden gibt",
-          "felder": ["fehlanzeige"]
-        }
-      ]
+      "einleitung": "Je Ereignis oder Sachverhalt ein Eintrag. Maßgeblich für die Kodierung ist der [Kodierleitfaden des Profils](kodierleitfaden.md)."
     },
     {
       "id": "uebergreifend",
@@ -147,7 +139,8 @@
       "hinweis": "Amtlicher Schlüssel aus dem Gemeindeverzeichnis: Land 2-stellig (16), Kreis 5-stellig (16072), Gemeinde 8-stellig (16072018); Staaten nach ISO 3166-1 (DE, CZ). Wird bei der Auswahl eines Vorschlags gesetzt; leer lassen, wenn das Gebiet keiner Verwaltungseinheit entspricht."
     },
     "berichtsraum": {
-      "label": "Berichtsraum (optional)"
+      "label": "Berichtsraum (optional)",
+      "reihenfolge": ["gebiete", "beschreibung"]
     },
     "berichtsraum.beschreibung": {
       "label": "Nähere Eingrenzung",
@@ -157,7 +150,8 @@
       "label": "Gebiete",
       "element_label": "Gebiet",
       "hinzufuegen": "Gebiet hinzufügen",
-      "hinweis": "Namen tippen und einen Vorschlag aus dem amtlichen Gemeindeverzeichnis wählen; der Schlüssel wird gesetzt. Räume ohne Verwaltungsgrenze (Flussabschnitt, Netzgebiet) besser unter „Nähere Eingrenzung“ beschreiben."
+      "hinweis": "Namen tippen und einen Vorschlag aus dem amtlichen Gemeindeverzeichnis wählen; der Schlüssel wird gesetzt.",
+      "schreibhilfe": "Räume ohne Verwaltungsgrenze (Flussabschnitt, Netzgebiet) besser unter „Nähere Eingrenzung“ beschreiben."
     },
     "berichtsraum.gebiete[]": {
       "widget": "gebiet"
@@ -185,7 +179,7 @@
     },
     "fehlanzeige": {
       "label": "Fehlanzeige",
-      "hinweis": "Nur wenn es nichts zu melden gibt, dann ohne Ereignis/Sachverhalt. Die Angaben zeigen, dass geprüft wurde und nichts vorlag."
+      "hinweis": "Die Angaben zeigen, dass geprüft wurde und nichts vorlag."
     },
     "fehlanzeige.erklaerung": {
       "label": "Grundlage",
@@ -265,6 +259,55 @@
         "handlungsbedarf",
         "kennzahlen",
         "zeitstrahl"
+      ],
+      "bloecke": [
+        {
+          "titel": "Grunddaten",
+          "art": "abschnitt",
+          "zweck": "Wann und wo?",
+          "felder": ["eintritt", "bekannt_seit", "raum"],
+          "anzeige": ["eintritt.zeit", "raum.gebiete", "raum.beschreibung"]
+        },
+        {
+          "titel": "Lage und Auswirkungen",
+          "art": "abschnitt",
+          "zweck": "Was ist bekannt, was kann folgen?",
+          "felder": ["analyse"],
+          "anzeige": ["analyse.lage_ereignis"]
+        },
+        {
+          "titel": "Ereignisart und Lagenradar",
+          "art": "abschnitt",
+          "zweck": "Wie ist das Ereignis einzustufen?",
+          "felder": ["module.lead-bevoelkerungsschutz.ereignisarten", "module.lead-bevoelkerungsschutz.lagenradar"]
+        },
+        {
+          "titel": "Bewertung",
+          "art": "abschnitt",
+          "zweck": "Was bedeutet das für den Referenzraum?",
+          "felder": ["bewertung"],
+          "anzeige": ["bewertung.beurteilung.stufe", "bewertung.tendenz.richtung", "bewertung.kernaussage"]
+        },
+        {
+          "titel": "Maßnahmen und Empfehlungen",
+          "art": "abschnitt",
+          "zweck": "Was wird getan, was wäre hilfreich?",
+          "felder": ["handlungsbedarf"],
+          "anzeige": ["handlungsbedarf.massnahmen", "handlungsbedarf.empfehlungen", "handlungsbedarf.fristen", "handlungsbedarf.erlaeuterung"]
+        },
+        {
+          "titel": "Kennzahlen und Zeitstrahl",
+          "art": "abschnitt",
+          "zweck": "Welche Zahlen und Zeitpunkte sind belegt?",
+          "felder": ["kennzahlen", "zeitstrahl"]
+        },
+        {
+          "titel": "Technische Angaben",
+          "art": "bedarf",
+          "zweck": "Kennung und Bezug zu früheren Sachverhalten",
+          "felder": ["kennung", "bezug", "module.lead-bevoelkerungsschutz.fassung", "module.lead-baustein"],
+          "anzeige": ["kennung", "bezug"]
+        }
       ]
     },
     "sachverhalte[].kennung": {
@@ -298,7 +341,8 @@
     },
     "sachverhalte[].raum": {
       "label": "Raum",
-      "hinweis": "Wo wirkt das Ereignis?"
+      "hinweis": "Wo wirkt das Ereignis?",
+      "reihenfolge": ["gebiete", "beschreibung"]
     },
     "sachverhalte[].raum.beschreibung": {
       "label": "Nähere Eingrenzung",
@@ -308,32 +352,88 @@
       "label": "Gebiete",
       "element_label": "Gebiet",
       "hinzufuegen": "Gebiet hinzufügen",
-      "hinweis": "Namen tippen und einen Vorschlag aus dem amtlichen Gemeindeverzeichnis wählen; der Schlüssel wird gesetzt. Räume ohne Verwaltungsgrenze (Flussabschnitt, Netzgebiet) besser unter „Nähere Eingrenzung“ beschreiben."
+      "hinweis": "Namen tippen und einen Vorschlag aus dem amtlichen Gemeindeverzeichnis wählen; der Schlüssel wird gesetzt.",
+      "schreibhilfe": "Räume ohne Verwaltungsgrenze (Flussabschnitt, Netzgebiet) besser unter „Nähere Eingrenzung“ beschreiben."
     },
     "sachverhalte[].raum.gebiete[]": {
       "widget": "gebiet"
     },
     "sachverhalte[].analyse": {
-      "label": "Analyse"
+      "label": "Analyse",
+      "bloecke": [
+        {
+          "titel": "Risiken & Auswirkungen",
+          "art": "bedarf",
+          "zweck": "Was wirkt schon, was kann noch folgen?",
+          "felder": ["risiken_auswirkungen"]
+        },
+        {
+          "titel": "Abhängigkeiten & Interdependenzen",
+          "art": "bedarf",
+          "zweck": "Worauf wirkt es weiter, was hält die Folgen auf?",
+          "felder": ["abhaengigkeiten_interdependenzen"]
+        }
+      ]
     },
     "sachverhalte[].analyse.lage_ereignis": {
       "label": "Lage & Ereignis",
       "widget": "text_lang",
-      "hinweis": "Was ist geschehen, und was davon ist bestätigt? Mit der Kernaussage beginnen, dann den bestätigten Sachstand mit Datenstand. Vorläufiges oder Widersprüchliches als solches kennzeichnen. Belege mit [Q1] usw.; das Quellenverzeichnis steht im Schritt „Quellen und Referenzen“.",
+      "hinweis": "Was ist geschehen, und was davon ist bestätigt?",
+      "schreibhilfe": "Mit der Kernaussage beginnen, dann den bestätigten Sachstand mit Datenstand. Vorläufiges oder Widersprüchliches als solches kennzeichnen. Belege mit [Q1] usw.; das Quellenverzeichnis steht im Schritt „Quellen und Referenzen“.",
       "pflicht": true
     },
     "sachverhalte[].analyse.risiken_auswirkungen": {
       "label": "Risiken & Auswirkungen",
       "widget": "text_lang",
-      "hinweis": "Was hat sich bereits ausgewirkt, und was kann noch folgen? Eingetretene Auswirkungen und mögliche Entwicklungen getrennt darstellen. Bei möglichen Folgen die Bedingung und, soweit bekannt, den Zeithorizont nennen (z. B. „in 24 h“, „ab Tag 3“)."
+      "hinweis": "Was hat sich bereits ausgewirkt, und was kann noch folgen?",
+      "schreibhilfe": "Eingetretene Auswirkungen und mögliche Entwicklungen getrennt darstellen. Bei möglichen Folgen die Bedingung und, soweit bekannt, den Zeithorizont nennen (z. B. „in 24 h“, „ab Tag 3“)."
     },
     "sachverhalte[].analyse.abhaengigkeiten_interdependenzen": {
       "label": "Abhängigkeiten & Interdependenzen",
       "widget": "text_lang",
-      "hinweis": "Worauf wirkt das Ereignis weiter, und was hält die Folgen derzeit auf? Nur belegte Kopplungen: Welche Funktion wirkt über welche Abhängigkeit auf welchen Bereich, und welcher Puffer (Notstrom, Vorräte, Ausweichweg) trägt wie lange? Mögliche Folgeschritte ausdrücklich als „möglich“ kennzeichnen. Die belegten Kopplungen begründen D6 im Lagenradar."
+      "hinweis": "Worauf wirkt das Ereignis weiter, und was hält die Folgen derzeit auf?",
+      "schreibhilfe": "Nur belegte Kopplungen: Welche Funktion wirkt über welche Abhängigkeit auf welchen Bereich, und welcher Puffer (Notstrom, Vorräte, Ausweichweg) trägt wie lange? Mögliche Folgeschritte ausdrücklich als „möglich“ kennzeichnen. Die belegten Kopplungen begründen D6 im Lagenradar."
     },
     "sachverhalte[].bewertung": {
-      "label": "Bewertung"
+      "label": "Bewertung",
+      "bloecke": [
+        {
+          "titel": "Einordnung des Radarbilds",
+          "art": "bedarf",
+          "zweck": "Warum passen Einstufung und Beurteilung nicht ohne Weiteres zusammen?",
+          "felder": ["erlaeuterung"]
+        },
+        {
+          "titel": "Änderung zur Vormeldung",
+          "art": "bedarf",
+          "zweck": "Was ist seit der letzten eigenen Meldung anders?",
+          "felder": ["aenderung_zur_vormeldung"]
+        },
+        {
+          "titel": "Neubewertung bei",
+          "art": "bedarf",
+          "zweck": "Welche Beobachtung würde die Bewertung ändern?",
+          "felder": ["neubewertung_bei"]
+        },
+        {
+          "titel": "Abweichende Bewertung",
+          "art": "bedarf",
+          "zweck": "Bewertet eine andere Stelle den Sachverhalt anders?",
+          "felder": ["abweichende_bewertungen"]
+        },
+        {
+          "titel": "Lücken und Widersprüche",
+          "art": "bedarf",
+          "zweck": "Was ist nicht bekannt oder strittig?",
+          "felder": ["erkenntnislage"]
+        },
+        {
+          "titel": "Abschluss im Lagebild",
+          "art": "bedarf",
+          "zweck": "Nur bei der letzten Nennung des Sachverhalts",
+          "felder": ["abschluss"]
+        }
+      ]
     },
     "sachverhalte[].bewertung.kernaussage": {
       "label": "Kernaussage",
@@ -421,7 +521,15 @@
       "hinweis": "Nur bei der letzten Nennung des Sachverhalts im Lagebild ausfüllen."
     },
     "sachverhalte[].handlungsbedarf": {
-      "label": "Maßnahmen & Handlungsempfehlungen"
+      "label": "Maßnahmen & Handlungsempfehlungen",
+      "bloecke": [
+        {
+          "titel": "Zusammenhang",
+          "art": "bedarf",
+          "zweck": "Was ist über Maßnahmen, Empfehlungen und Fristen zusammen zu wissen?",
+          "felder": ["erlaeuterung"]
+        }
+      ]
     },
     "sachverhalte[].handlungsbedarf.massnahmen": {
       "label": "Bestehende Maßnahmen",
@@ -462,7 +570,8 @@
       "element_label": "Kennzahl",
       "titel_feld": "gegenstand",
       "hinzufuegen": "Kennzahl hinzufügen",
-      "hinweis": "Je Kennzahl Einheit, Art, Erhebung und Datenstand. Kennzahlen verschiedener Einheit, Art, verschiedenen Datenstands oder Zeitraums nicht addieren, Verhältniswerte und berechnete Werte nie."
+      "hinweis": "Je Kennzahl Einheit, Art, Erhebung und Datenstand.",
+      "schreibhilfe": "Kennzahlen verschiedener Einheit, Art, verschiedenen Datenstands oder Zeitraums nicht addieren, Verhältniswerte und berechnete Werte nie."
     },
     "sachverhalte[].kennzahlen[].datenstand": {
       "label": "Datenstand",

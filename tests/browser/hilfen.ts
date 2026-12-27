@@ -76,6 +76,12 @@ export async function absenderOeffnen(page: Page): Promise<void> {
 }
 
 /** Hauptbereich über die Navigation wählen */
+/** Klappt in Schritt 2 alle Abschnitte und Blöcke auf (seit 0.9.21 zugeklappt) */
+export async function allesAufklappen(page: Page): Promise<void> {
+  const zu = page.locator('.block-zeile[aria-expanded="false"]');
+  while (await zu.count()) await zu.first().click();
+}
+
 export async function bereich(page: Page, name: "Erfassung" | "KI-Erfassung" | "Auswertung" | "Profile" | "Einstellungen"): Promise<void> {
   await page.getByRole("button", { name, exact: true }).click();
 }

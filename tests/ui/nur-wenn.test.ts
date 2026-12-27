@@ -3,7 +3,7 @@
 // (ki-lead-befund_kritis_2026-W46.json, wieder vorgelegt im Sammellauf offener Befunde KW 48/2026, Freigabe des
 // Herausgebers vom 01.12.2026, Vorentscheidungen vom 15.11.2026): Die Maske bietet an, was das Schema für die Rolle der
 // meldenden Stelle zulässt; leere Felder entfallen, belegte bleiben mit Hinweis, die App löscht nichts.
-import React from "react";
+import React, { act } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { unterSchema } from "../../src/kern/schema";
 import type { Segment } from "../../src/kern/pfad";
@@ -58,6 +58,8 @@ async function sachverhalt(p: Profil, m: any) {
     setze: (s: Segment[], v: unknown) => aufrufe.push([s, v]),
   });
   await einhaengen(React.createElement(MeldungWurzelKontext.Provider, { value: m }, feld));
+  const lagenradar = [...document.querySelectorAll<HTMLButtonElement>(".block-zeile")].find((b) => /Lagenradar/.test(b.textContent || ""));
+  if (lagenradar) await act(async () => lagenradar.click());
   return aufrufe;
 }
 const modulFelder = () => document.querySelectorAll('[data-feld^="sachverhalte/0/module/lead-bevoelkerungsschutz/"]').length;

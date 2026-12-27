@@ -22,6 +22,8 @@ html {
 }
 
 body {
+  /* Lange Wörter und Dateinamen brechen erst um, wenn sie sonst überliefen (große Schrift, seit 0.9.21) */
+  overflow-wrap: break-word;
   margin: 0;
   background: var(--papier);
   color: var(--tinte);

@@ -11,7 +11,7 @@ import { suche } from "../../src/kern/gebiete";
 import { gebieteVoll } from "../../src/pipeline/gebieteDaten";
 import { Feld } from "../../src/ui/Feld";
 import { vorrangDesProfils } from "../../src/ui/GebietSuche";
-import { aushaengen, bisWahr, einhaengen, eingeben, reactUmgebung, setzen } from "../support/dom";
+import { allesAufklappen, aushaengen, bisWahr, einhaengen, eingeben, reactUmgebung, setzen } from "../support/dom";
 import { profilPflicht, repoPfad } from "../support/dateien";
 import { v2Profil } from "../support/v2profil";
 
@@ -38,6 +38,7 @@ async function maske(wert: any) {
     return React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert: w, setze });
   }
   await einhaengen(React.createElement(Huelle));
+  await allesAufklappen();
   return { aufrufe, stand: () => stand };
 }
 

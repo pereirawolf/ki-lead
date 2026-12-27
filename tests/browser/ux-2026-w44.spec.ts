@@ -42,8 +42,8 @@ test.describe("UX-2026-W44-04: Smartphone", () => {
 
   test("der aktive Schritt der Erfassung rückt in der Schrittleiste ins Bild", async ({ page }) => {
     await oeffnen(page);
-    // Seit 0.9.0 vier Schritte bis „Prüfen und Exportieren“ (mit „Übergreifende Lage“)
-    for (let i = 0; i < 4; i++) await page.getByRole("button", { name: /^Weiter:/ }).click();
+    // Bis „Prüfen und Exportieren“; seit 0.9.21 überspringt „Weiter“ die Übergreifende Lage ohne zweiten Sachverhalt
+    for (let i = 0; i < 3; i++) await page.getByRole("button", { name: /^Weiter:/ }).click();
     const aktiv = page.locator('.meldung .schritte [aria-current="step"]');
     await expect(aktiv).toContainText("Prüfen und Exportieren");
     const box = (await aktiv.boundingBox())!;
