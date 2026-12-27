@@ -140,7 +140,7 @@ export interface Schritt {
   pruefung?: boolean;
   /**
    * Blöcke (seit Profilformat 1.42, App 0.9.20): fassen Felder des Schritts zu einer Zeile zusammen, die sich zum Ändern
-   * oder Ergänzen öffnet. Felder ohne Block zeigt die Maske wie bisher, vor den Blöcken.
+   * oder Ergänzen öffnet. Felder ohne Block zeigt die Maske wie bisher; die Reihenfolge folgt „felder“.
    */
   bloecke?: SchrittBlock[];
 }

@@ -2,7 +2,7 @@
 // Computer. Soll nach Entscheidung des Herausgebers vom 27.12.2026: Schritt 1 ohne langes Scrollen, alle Schritte sichtbar.
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { netzVorbereiten, oeffnen } from "./hilfen";
+import { absenderOeffnen, bereich, netzVorbereiten, oeffnen } from "./hilfen";
 
 /** wie in barrierefreiheit.spec.ts (LD-Z01) */
 const AXE_REGELN = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
@@ -38,9 +38,9 @@ for (const g of GROESSEN) {
       const leiste = (await schritte.first().boundingBox())!;
       const flaeche = (await page.locator(".meldung .schritt-inhalt").boundingBox())!;
       expect(leiste.x + leiste.width <= flaeche.x).toBe(g.leisteLinks);
-      await expect(page.locator(".schritt-stand")).toBeVisible({ visible: !g.titel });
+      await expect(page.locator(".meldung .schritt-stand")).toBeVisible({ visible: !g.titel });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(g.breite);
-      // Meldung öffnen, Beispiel ansehen und Neue Meldung in einer Zeile
+      // Meldung öffnen, Beispiel öffnen und Neue Meldung in einer Zeile
       const oben = await page.locator(".meldung .werkzeugleiste-knoepfe .knopf").evaluateAll((k) => k.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(new Set(oben).size).toBe(1);
     });
@@ -66,3 +66,61 @@ for (const g of GROESSEN) {
     });
   });
 }
+
+// Rückmeldung einer externen KI-Prüfung zu Pull Request #219 (27.12.2026)
+test.describe("Rückmeldung zu PR #219", () => {
+  test.beforeEach(async ({ page }) => {
+    await netzVorbereiten(page, () => "haengen");
+    await oeffnen(page);
+    await expect(page.locator(".block").first()).toBeVisible();
+  });
+
+  test("01: nach dem Neuladen fragt „Beispiel öffnen“ nach; Abbrechen erhält den gesicherten Stand", async ({ page }) => {
+    await absenderOeffnen(page);
+    await page.getByLabel("Meldende Stelle", { exact: true }).fill("Prüfstelle Nord");
+    await expect(page.getByText(/Zwischenstand automatisch gesichert/)).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".block").first()).toContainText("Prüfstelle Nord");
+    await page.getByRole("button", { name: "Beispiel öffnen" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Abbrechen" }).click();
+    await page.reload();
+    await expect(page.locator(".block").first()).toContainText("Prüfstelle Nord");
+  });
+
+  test("05: KI-Erfassung nennt schmal den Schritt über der Überschrift, breit nicht", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await bereich(page, "KI-Erfassung");
+    const stand = page.getByText("Schritt 1 von 4", { exact: true });
+    await expect(stand).toBeVisible();
+    const h2 = (await page.getByRole("heading", { level: 2, name: "Auftrag und Material" }).boundingBox())!;
+    expect((await stand.boundingBox())!.y).toBeLessThan(h2.y);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(stand).toBeHidden();
+  });
+
+  test("Fehlanzeige steht auf dem Handy am Anfang des zweiten Schritts", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+    await expect(page.getByRole("button", { name: /^Fehlanzeige/ })).toBeInViewport({ ratio: 1 });
+  });
+
+  for (const prozent of [100, 150, 175, 200]) {
+    test(`Schrittnummern überlappen bei ${prozent} % Schriftgröße nicht`, async ({ page }) => {
+      for (const breite of [390, 820]) {
+        await page.setViewportSize({ width: breite, height: 1000 });
+        await page.addStyleTag({ content: `html { font-size: ${prozent}% !important; }` });
+        const r = await page
+          .locator('nav[aria-label="Schritte"] .schritt')
+          .evaluateAll((k) => k.map((e) => e.getBoundingClientRect()).map((b) => ({ l: b.left, r: b.right, o: b.top, u: b.bottom })));
+        expect(r).toHaveLength(6);
+        for (const [i, a] of r.entries()) {
+          expect(a.r, `Schritt ${i + 1} im Bild (${breite} px)`).toBeLessThanOrEqual(breite);
+          for (const b of r.slice(i + 1)) expect(a.r <= b.l + 0.5 || a.u <= b.o + 0.5, `Schritt ${i + 1} (${breite} px)`).toBe(true);
+        }
+        const nr = await page.locator('nav[aria-label="Schritte"] .schritt-nr').evaluateAll((k) => k.map((e) => e.getBoundingClientRect().width));
+        const zelle = r[0]!.r - r[0]!.l;
+        expect(Math.max(...nr)).toBeLessThanOrEqual(zelle + 0.5);
+      }
+    });
+  }
+});

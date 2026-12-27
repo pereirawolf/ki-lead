@@ -155,6 +155,8 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
 - `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
 
+- Eine geöffnete Datei ohne ausgefüllten Sachverhalt zeigte ihre Pflichtbefunde erst nach dem Prüfschritt (LD-E02).
+
 ### Profile
 
 - Beispiel- und Landesprofil 2.13.0 nach dem Erfassungstest KW 52 mit Nachtest der sechs vorhandenen Prüfsteine (Befunddateien `ki-lead-befund_erfassungstest_2026-W52.json` und `ki-lead-befund_erfassungstest_2026-W52-b.json`, freigegeben vom Herausgeber am 25.12.2026, ET-2026-W52-01 bis -10): SOP-Sammelmappe 3.32.0 (A.1 Nr. 3, B04, B07, B09, C07, C10) und Arbeitsanweisung Erfassung 2.2.0. Neun Prüfsteine unter `evaluation/pruefsteine/`. Ohne Änderung der App; Einzelheiten in den Profilverläufen.
@@ -200,16 +202,17 @@ Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfa
 ### Geändert
 
 - **Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Vorbelegtes steht als Text mit „Ändern“, Freiwilliges als Zeile mit Zweck unter „Nur bei Bedarf“. Statt 20 offener Eingabefelder zeigt eine neue Meldung keines; der Schritt passt auf eine Bildschirmhöhe (390 px breit: rund 700 statt 3340 px). Die Einteilung steht in der Darstellungsdatei (`bloecke`, Profilformat 1.42; `src/kern/bloecke.ts`, `src/ui/Block.tsx`).
-- **Fehlanzeige** steht im Schritt „Ereignisse und Sachverhalte“ unter der Liste.
-- **Schrittleiste** unter 860 px: alle Schritte ohne Scrollen, unter 640 px nur die Nummern mit „Schritt n von m“ über der Überschrift; ebenso die Stufenleiste der KI-Erfassung (Grunddesign 1.17, LD-A03).
+- **Fehlanzeige** steht im Schritt „Ereignisse und Sachverhalte“ über der Liste.
+- **Schrittleiste** unter 860 px: alle Schritte ohne Scrollen, unter 640 px nur die Nummern mit „Schritt n von m“ über der Überschrift; ebenso die Stufenleiste der KI-Erfassung (Grunddesign 1.17, LD-A03). Bei großer Schrift bricht sie um.
 
 ### Neu
 
-- **„Beispiel ansehen“** in der Erfassung öffnet eine fiktive Meldung des Profils; eine begonnene Meldung wird erst nach Rückfrage ersetzt.
+- **„Beispiel öffnen“** in der Erfassung lädt eine fiktive Meldung des Profils. Jede begonnene, wiederhergestellte oder geöffnete Meldung wird erst nach Rückfrage ersetzt.
+- Passen Gebiet und amtlicher Schlüssel nicht zusammen, steht das schon in der zugeklappten Zeile.
 
 ### Behoben
 
-- Der erste Sachverhalt einer neuen Meldung hatte keine Kennung, obwohl der Hinweis sie zusagt; der Prüfschritt meldete sie als fehlend. Wechselt das Gebiet der Stelle, erhalten noch leere Sachverhalte eine passende neue Kennung.
+- Der erste Sachverhalt einer neuen Meldung hatte keine Kennung, obwohl der Hinweis sie zusagt; der Prüfschritt meldete sie als fehlend. Wechselt das Gebiet der Stelle, erhalten noch leere Sachverhalte eine passende neue Kennung; von Hand gesetzte und geladene Kennungen bleiben.
 - Der Befundpunkt am Schritt „Quellen und Referenzen“ erschien schon vor der ersten Eingabe.
 - „Noch keine Einträge.“ statt „Noch kein Quelle erfasst.“
 
@@ -223,7 +226,7 @@ Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfa
 
 ### Tests
 
-- Neu `tests/ui/bloecke.test.ts` (14), `tests/browser/erfassung-aufgeraeumt.spec.ts` (12).
+- Neu `tests/ui/bloecke.test.ts` (20), `tests/browser/erfassung-aufgeraeumt.spec.ts` (19), darin die Fälle aus der Rückmeldung einer externen KI-Prüfung zu diesem Pull Request.
 
 ## [0.9.19] – 25.12.2026
 

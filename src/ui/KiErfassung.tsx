@@ -423,6 +423,10 @@ function Erfassung({
         </nav>
 
         <section className="schritt-inhalt" ref={inhaltRef}>
+          {/* Nur auf schmalen Bildschirmen sichtbar, wie in der Erfassung (LD-A03) */}
+          <p className="schritt-stand">
+            Schritt {Math.max(aktivIndex, 0) + 1} von {PHASEN.length}
+          </p>
           {ablauf.phase === "auftrag" && (
             <Auftragsformular
               rahmen={rahmen}

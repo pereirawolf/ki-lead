@@ -6,6 +6,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Meldung, Profil, ProfilEintrag } from "../../kern/typen";
 import { zwischenstandLesen, zwischenstandSchreiben } from "../../speicher/speicher";
 
+/**
+ * Woher die Meldung in der Maske stammt (seit 0.9.20): neu angelegt, aus dem Gerätespeicher wiederhergestellt oder aus
+ * einer Datei bzw. einer anderen Ansicht übernommen. Steht hier und nicht in der Maske, weil diese bei jedem Wechsel der
+ * Ansicht neu aufgebaut wird.
+ */
+export type Herkunft = "neu" | "zwischenstand" | "datei";
+
 export interface Zwischenstand {
   /** Meldung des aktiven Profils; null, solange sie lädt */
   meldung: Meldung | null;
@@ -13,8 +20,11 @@ export interface Zwischenstand {
   setMeldung: (m: Meldung) => void;
   /** Zählt Dokumentinstanzen der Meldungsmaske (neue Meldung, geöffnete Datei, Übernahme, Profilwechsel) */
   dokumentNr: number;
-  /** Neue Dokumentinstanz (neue Meldung, geöffnete Datei, Übernahme) */
-  neuesDokument: () => void;
+  /** Ersetzt die Meldung durch eine andere: neue Dokumentinstanz (neue Meldung, geöffnete Datei, Übernahme) */
+  dokumentErsetzen: (m: Meldung, herkunft: Herkunft) => void;
+  herkunft: Herkunft;
+  /** Neu angelegt und seither unverändert: Nur dann geht beim Ersetzen nichts verloren */
+  unberuehrt: boolean;
   /** Zeitpunkt des letzten gesicherten Zwischenstands, mit Hinweis auf eine andere Profilversion */
   gesichert?: string;
 }
@@ -27,7 +37,7 @@ export function useZwischenstand(
   speicherProblem: (was: string, e: unknown) => void,
 ): Zwischenstand {
   /** Meldung und das Profil, zu dem sie gehört; gehört sie zu einem anderen, gilt sie als noch nicht geladen */
-  const [stand, setStand] = useState<{ fuer: Profil; meldung: Meldung } | null>(null);
+  const [stand, setStand] = useState<{ fuer: Profil; meldung: Meldung; herkunft: Herkunft; veraendert: boolean } | null>(null);
   const [dokumentNr, setDokumentNr] = useState(0);
   const [gesichert, setGesichert] = useState<string>();
   /** Ausstehende Speicherungen je Profil (Entprellung), damit ein Profilwechsel nichts verliert */
@@ -88,8 +98,8 @@ export function useZwischenstand(
     ausstehendSchreiben();
     aktivesProfilId.current = profil.manifest.id;
     let gueltig = true;
-    const laden = (m: Meldung) => {
-      setStand({ fuer: profil, meldung: m });
+    const laden = (m: Meldung, herkunft: Herkunft) => {
+      setStand({ fuer: profil, meldung: m, herkunft, veraendert: false });
       setDokumentNr((n) => n + 1);
     };
     void (async () => {
@@ -102,12 +112,13 @@ export function useZwischenstand(
           "Der Zwischenstand konnte nicht aus dem Gerätespeicher gelesen werden. Angezeigt wird eine neue Meldung; Änderungen daran überschreiben einen vorhandenen Zwischenstand",
           e,
         );
-        laden(neueMeldung(profil));
+        laden(neueMeldung(profil), "neu");
         setGesichert(undefined);
         return;
       }
       if (!gueltig) return;
-      laden(z?.daten ?? neueMeldung(profil));
+      if (z?.daten) laden(z.daten, "zwischenstand");
+      else laden(neueMeldung(profil), "neu");
       const anderer = z?.profilVersion && z.profilVersion !== profil.manifest.version ? ` (angelegt mit Profilversion ${z.profilVersion}, bitte prüfen)` : "";
       setGesichert(z ? new Date(z.gespeichertAm).toLocaleString("de-DE") + anderer : undefined);
     })();
@@ -117,10 +128,11 @@ export function useZwischenstand(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profil]);
 
-  const setMeldung = useCallback(
-    (m: Meldung) => {
+  const setzen = useCallback(
+    (m: Meldung, herkunft?: Herkunft) => {
       if (!profil) return;
-      setStand({ fuer: profil, meldung: m });
+      // Ohne Herkunft ist es eine Änderung an der Meldung, die schon in der Maske steht
+      setStand((alt) => ({ fuer: profil, meldung: m, herkunft: herkunft ?? alt?.herkunft ?? "neu", veraendert: !herkunft }));
       const id = profil.manifest.id;
       const alt = ausstehend.current.get(id);
       if (alt) window.clearTimeout(alt.timer);
@@ -133,7 +145,15 @@ export function useZwischenstand(
     [profil, schreiben],
   );
 
-  const neuesDokument = useCallback(() => setDokumentNr((n) => n + 1), []);
+  const setMeldung = useCallback((m: Meldung) => setzen(m), [setzen]);
+  const dokumentErsetzen = useCallback(
+    (m: Meldung, herkunft: Herkunft) => {
+      setzen(m, herkunft);
+      setDokumentNr((n) => n + 1);
+    },
+    [setzen],
+  );
 
-  return { meldung, setMeldung, dokumentNr, neuesDokument, gesichert };
+  const herkunft = stand?.herkunft ?? "neu";
+  return { meldung, setMeldung, dokumentNr, dokumentErsetzen, herkunft, unberuehrt: herkunft === "neu" && !stand?.veraendert, gesichert };
 }

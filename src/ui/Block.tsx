@@ -2,11 +2,12 @@
 // Angaben oder ihrem Zweck, aufgeklappt die Felder. Vorbelegtes wird so bestätigt statt ausgefüllt.
 
 import { useContext, useEffect, useId, useState } from "react";
-import { blockWerte, liegtIn, pflichtFehlt } from "../kern/bloecke";
+import { blockWerte, gebieteImBlock, liegtIn, pflichtFehlt } from "../kern/bloecke";
 import { holeWert, teilePfad, type Segment } from "../kern/pfad";
 import { unterSchema } from "../kern/schema";
 import type { Meldung, Profil, SchrittBlock } from "../kern/typen";
 import { Feld } from "./Feld";
+import { gebietWiderspruch, useVerzeichnisFuer } from "./GebietSuche";
 import { befundeUnter, feldSchluessel, FeldBefundeKontext } from "./feldBefunde";
 
 interface Props {
@@ -14,6 +15,12 @@ interface Props {
   block: SchrittBlock;
   meldung: Meldung;
   setze: (segs: Segment[], wert: unknown) => void;
+}
+
+/** Hinweis, wenn Name und amtlicher Schlüssel eines Gebiets nicht zusammenpassen */
+function GebietHinweis({ name, schluessel }: { name: string; schluessel: string }) {
+  const text = gebietWiderspruch(useVerzeichnisFuer(schluessel), name, schluessel);
+  return text ? <span className="block-hinweis">Hinweis: {text}</span> : null;
 }
 
 export function Block({ profil, block, meldung, setze }: Props) {
@@ -31,10 +38,16 @@ export function Block({ profil, block, meldung, setze }: Props) {
 
   const werte = blockWerte(profil, block, meldung);
   const uebersicht = block.art === "uebersicht";
-  const befund = nBefunde > 0 && (
-    <span className="block-befund">
-      {nBefunde} {nBefunde === 1 ? "Feld" : "Felder"} mit Befund
-    </span>
+  // Aufgeklappt steht der Widerspruch am Feld selbst
+  const befund = (
+    <>
+      {nBefunde > 0 && (
+        <span className="block-befund">
+          {nBefunde} {nBefunde === 1 ? "Feld" : "Felder"} mit Befund
+        </span>
+      )}
+      {!offen && gebieteImBlock(profil, block, meldung).map((g, i) => <GebietHinweis key={i} {...g} />)}
+    </>
   );
   const umschalten = () => setAuf(!offen);
   const klasse = `block block-${block.art}${offen ? " offen" : ""}`;

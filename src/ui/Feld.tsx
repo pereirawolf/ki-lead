@@ -528,6 +528,15 @@ function EingabehilfenFuer({
 }
 
 /**
+ * Kennungen, die die App in dieser Sitzung selbst vergeben hat (seit 0.9.20). Nur sie darf die App beim Wechsel des Gebiets
+ * ersetzen; eine von Hand gesetzte, geladene oder wiederhergestellte Kennung bleibt, im Zweifel auch eine eigene.
+ */
+const automatischVergeben = new Set<string>();
+export const istAutomatischVergeben = (kennung: unknown): boolean => typeof kennung === "string" && automatischVergeben.has(kennung);
+/** Beim Öffnen einer Datei: Ihre Kennungen gelten als geladen, auch wenn die App sie in dieser Sitzung vergeben hat */
+export const automatischeKennungenVergessen = (): void => automatischVergeben.clear();
+
+/**
  * Neue Sachverhaltskennung für die Maske: Herkunft aus dem Feld „land“, Datum heute in der Profilzeitzone. Nach
  * LEAD-Meldung-v2 mit sechs Zufallszeichen wie in der KI-Erfassung und gegen alle v2-Kennungen der Meldung geprüft
  * (seit 0.9.14, OB-2026-W49-01); bestehende Kennungen bleiben unverändert.
@@ -538,7 +547,9 @@ export function kennungFuerNeu(profil: Profil, meldung: Record<string, any> | un
   const heute = jetztLokal(zoneOder(profil.manifest.variablen?.zeitzone), new Date());
   const laenge = zufallslaengeFuer(profil.manifest.meldung?.schema_id);
   const vergeben = laenge === 4 ? kennungenDerMeldung(meldung, profil.ui) : kennungenDerMeldungV2(meldung, profil.ui);
-  return neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
+  const kennung = neueKennung(profil.ui, herkunft, heute, vergeben, undefined, laenge);
+  automatischVergeben.add(kennung);
+  return kennung;
 }
 
 /** Eingabe einer Liste von Kennungen als eine Zeile; übernommen wird beim Verlassen des Felds */

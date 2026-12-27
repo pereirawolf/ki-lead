@@ -7,7 +7,7 @@ Profil-ID `muster.einsatzstelle` (bis 0.4.0 „Musterprofil – Einsatzstelle (l
 Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert.
 
 - **Darstellungsdatei, Schritt 1 „Absender und Zeitpunkt“** (bisher „Meldungsmetadaten“): Blöcke nach Profilformat 1.42. Absender und Meldezeitpunkt stehen vorbelegt als Text mit „Ändern“; Meldezeitraum, Berichtsraum, Bezug zu einer früheren Meldung und Technische Angaben (Zeitzone, Stellenkennung, Kennung der Fassung) öffnen sich bei Bedarf.
-- **Darstellungsdatei, Fehlanzeige:** steht im Schritt „Ereignisse und Sachverhalte“ unter der Liste statt in Schritt 1.
+- **Darstellungsdatei, Fehlanzeige:** steht im Schritt „Ereignisse und Sachverhalte“ über der Liste statt in Schritt 1.
 
 ## 1.5.1 – 25.12.2026
 

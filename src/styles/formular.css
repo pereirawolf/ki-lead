@@ -224,8 +224,14 @@ textarea {
   align-items: stretch;
 }
 
-.bloecke-bedarf {
+.bloecke-uebersicht + .bloecke-bedarf {
   margin-top: 1.25rem;
+}
+
+/* Bedarfsangaben vor oder nach einer Liste (Fehlanzeige vor den Sachverhalten) */
+.bloecke-bedarf + .liste,
+.liste + .bloecke-bedarf {
+  margin-top: 1rem;
 }
 
 .bloecke > h3 {
@@ -296,6 +302,12 @@ textarea {
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--kritisch);
+}
+
+.block-hinweis {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tinte);
 }
 
 /* Plus und Minus aus zwei Strichen; Randfarbe statt Fläche, damit das Zeichen bei erzwungenen Farben bleibt */

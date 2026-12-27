@@ -2,9 +2,10 @@
 // Aufgeräumte Erfassung (seit 0.9.20, Profilformat 1.42; Entscheidungen des Herausgebers vom 27.12.2026): Vorbelegtes als
 // Text mit „Ändern“, Freiwilliges als Zeile mit Zweck. Soll: Ein zugeklappter Block verschweigt nichts – er nennt seine
 // Werte und seine Befunde –, und ein Sprung aus dem Prüfschritt öffnet ihn.
-import React, { useState } from "react";
+import React, { act, useState } from "react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blockWerte, loseFelder } from "../../src/kern/bloecke";
+import { leererWert, unterSchema } from "../../src/kern/schema";
 import type { Befund, Meldung, Profil } from "../../src/kern/typen";
 import { beispielMeldung } from "../../src/lagebild/lagebild";
 import { pruefeUiGegenSchema, pruefeUiStruktur } from "../../src/profil/laden";
@@ -26,6 +27,8 @@ afterEach(async () => {
   speicherLeeren(db);
   localStorage.clear();
 });
+
+const leererSv = (q: Profil) => leererWert(unterSchema(q.schema, ["sachverhalte", 0]), q.schema) as Record<string, unknown>;
 
 async function neueApp() {
   const { default: App } = await import("../../src/App");
@@ -137,24 +140,128 @@ describe("Neue Meldung", () => {
     expect(quellen.querySelector(".schritt-befund")).toBeTruthy();
   });
 
-  it("„Beispiel ansehen“ öffnet die Meldung der eigenen Stelle und nennt sie fiktiv; begonnene Eingaben fragen nach", async () => {
+  it("„Beispiel öffnen“ nimmt die Meldung der eigenen Stelle und nennt sie fiktiv; nur eine unberührte Meldung ersetzt es ohne Frage", async () => {
     await neueApp();
     const frage = dialogAntwort(false);
-    await klick("Beispiel ansehen");
+    await klick("Beispiel öffnen");
     await bisWahr(() => expect(document.querySelector(".meldung > .kasten")?.textContent).toMatch(/FIKTIV.*Erfundene Lage/));
     expect(frage).not.toHaveBeenCalled();
     expect(block("Absender").textContent).toContain("Koordinierungsstelle (Beispiel) – Redaktionskonferenz");
-    await klick("Beispiel ansehen"); // jetzt steht eine Meldung mit Inhalt in der Maske
+    await klick("Beispiel öffnen"); // jetzt steht eine geladene Meldung in der Maske
     expect(frage).toHaveBeenCalledTimes(1);
   });
 });
 
+// Rückmeldung einer externen KI-Prüfung zu Pull Request #219 (27.12.2026), Freigabe des Herausgebers vom selben Tag
+describe("Rückmeldung zu PR #219", () => {
+  const stelleFeld = () => block("Absender").querySelector<HTMLInputElement>('[data-feld="absender/stelle"] input')!;
+  const kennung = () => document.querySelector('[data-feld="sachverhalte/0/kennung"] input') as HTMLInputElement;
+  const gebiet = async (name: string) => {
+    await zuSchritt(/Absender und Zeitpunkt/);
+    if (!block("Absender").classList.contains("offen")) await klick(knopf("Absender ändern"));
+    await eingeben(block("Absender").querySelector('[data-feld="absender/gebiet/name"] select') as HTMLSelectElement, name);
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+  };
+  const punkte = () =>
+    [...document.querySelectorAll('nav[aria-label="Schritte"] button')].map((b) => Number(/(\d+) Feld(er)? mit Befund/.exec(b.textContent || "")?.[1] ?? 0));
+  const dateiOeffnen = async (m: unknown) => {
+    const eingabe = document.querySelector<HTMLInputElement>('.werkzeugleiste input[type="file"]')!;
+    const datei = new File([JSON.stringify(m)], "entwurf.json", { type: "application/json" });
+    Object.defineProperty(datei, "text", { value: async () => JSON.stringify(m) });
+    Object.defineProperty(eingabe, "files", { configurable: true, value: [datei] });
+    await act(async () => void eingabe.dispatchEvent(new Event("change", { bubbles: true })));
+    await bisWahr(() => expect(document.querySelector(".meldung > .kasten")?.textContent).toContain("entwurf.json geladen"));
+  };
+
+  it("01: nur der Absender geändert – Rückfrage, auch nach einem Wechsel der Ansicht; Abbrechen erhält den Stand", async () => {
+    await neueApp();
+    await klick(knopf("Absender ändern"));
+    await eingeben(stelleFeld(), "Prüfstelle Nord");
+    await klick(knopf("KI-Erfassung", document.querySelector(".hauptnav")!));
+    await klick(knopf("Erfassung", document.querySelector(".hauptnav")!));
+    const frage = dialogAntwort(false);
+    await klick("Beispiel öffnen");
+    expect(frage).toHaveBeenCalledTimes(1);
+    expect(block("Absender").textContent).toContain("Prüfstelle Nord");
+  });
+
+  it("01: geladene Fehlanzeige ohne Sachverhalte und Quellen – Rückfrage", async () => {
+    await neueApp();
+    const m = ilkaMeldungV2("Bund");
+    m.sachverhalte = [];
+    m.quellen = [];
+    delete m.uebergreifende_lage;
+    m.fehlanzeige = { umfang: "alle Länder", zeitraum: { von: "2026-10-13", bis: "2026-10-14" }, erklaerung: "Abfrage" };
+    await dateiOeffnen(m);
+    const frage = dialogAntwort(false);
+    await klick("Beispiel öffnen");
+    expect(frage).toHaveBeenCalledTimes(1);
+  });
+
+  it("02: eine von Hand gesetzte Kennung bleibt beim Wechsel des Gebiets", async () => {
+    await neueApp();
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    await eingeben(kennung(), "DE-HE-20261014-K7QM2X");
+    await gebiet("Hessen");
+    expect(kennung().value).toBe("DE-HE-20261014-K7QM2X");
+  });
+
+  it("02: eine geladene Kennung bleibt, auch wenn die App sie in dieser Sitzung vergeben hat", async () => {
+    await neueApp();
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    const eigene = kennung().value;
+    const m = ilkaMeldungV2("Bund");
+    m.status = "entwurf";
+    m.freigabe = {};
+    m.sachverhalte = [{ ...leererSv(p), kennung: eigene }];
+    await dateiOeffnen(m);
+    await gebiet("Hessen");
+    expect(kennung().value).toBe(eigene);
+  });
+
+  it("03: passt der Schlüssel nicht zum Gebiet, steht das in der zugeklappten Zeile", async () => {
+    const m = ilkaMeldungV2("Bund");
+    m.absender.ebene = "Land";
+    m.absender.gebiet = { name: "Hessen", schluessel: "16" };
+    await maske(m);
+    expect(block("Absender").textContent).toContain("Hinweis: Schlüssel 16 steht für Thüringen, nicht für Hessen");
+    await aushaengen();
+    m.absender.gebiet = { name: "Hessen", schluessel: "06" };
+    m.berichtsraum = { gebiete: [{ name: "Bayern", schluessel: "14" }] };
+    await maske(m);
+    expect(block("Absender").textContent).not.toContain("Hinweis");
+    expect(block("Berichtsraum").textContent).toContain("Schlüssel 14 steht für Sachsen, nicht für Bayern");
+  });
+
+  it("04: ein geöffneter Entwurf zeigt dieselben Befundzahlen wie vor dem Speichern, ohne Umweg über den Prüfschritt", async () => {
+    await neueApp();
+    expect(punkte()).toEqual([0, 0, 0, 0, 0, 0]);
+    await zuSchritt(/Prüfen und Exportieren/);
+    const vorher = punkte();
+    expect(vorher[1]).toBeGreaterThan(0);
+    expect(vorher[3]).toBe(1);
+    const id = p.manifest.id;
+    await zuSchritt(/Absender und Zeitpunkt/);
+    await klick(knopf("Absender ändern"));
+    await eingeben(stelleFeld(), "Prüfstelle Nord");
+    await bisWahr(() => expect(db.werte.get(`entwurf:${id}`)?.daten?.absender?.stelle).toBe("Prüfstelle Nord"));
+    const entwurf = structuredClone(db.werte.get(`entwurf:${id}`).daten);
+    dialogAntwort(true);
+    await klick("Neue Meldung");
+    await bisWahr(() => expect(punkte()).toEqual([0, 0, 0, 0, 0, 0]));
+    await dateiOeffnen(entwurf);
+    expect(punkte()).toEqual(vorher);
+  });
+});
+
 describe("Fehlanzeige", () => {
-  it("steht im Schritt der Sachverhalte unter der Liste, zugeklappt mit ihrem Zweck", async () => {
+  it("steht im Schritt der Sachverhalte über der Liste, zugeklappt mit ihrem Zweck", async () => {
     await neueApp();
     await zuSchritt(/Ereignisse und Sachverhalte/);
     expect(block("Fehlanzeige").textContent).toContain("Nur wenn es nichts zu melden gibt");
     expect(document.querySelector('[data-feld^="fehlanzeige"]')).toBeNull();
+    const liste = document.querySelector(".meldung .liste")!;
+    expect(block("Fehlanzeige").compareDocumentPosition(liste) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await klick(block("Fehlanzeige").querySelector("button")!);
     expect(document.querySelector('[data-feld="fehlanzeige/umfang"]')).toBeTruthy();
   });

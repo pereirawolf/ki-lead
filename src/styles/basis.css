@@ -559,8 +559,8 @@ a {
      Titel unter der Nummer. Bereichsleisten ohne Nummern (Einstellungen) scrollen weiter. */
   .schrittfolge ol {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    /* Bei großer Schrift bricht die Leiste um, statt dass sich die Nummern überlappen */
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
     overflow: visible;
     border-bottom: none;
     background: none;
@@ -602,6 +602,10 @@ a {
 }
 
 @media (max-width: 640px) {
+  .schrittfolge ol {
+    grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+  }
+
   .schrittfolge .schritt {
     min-height: 44px;
     justify-content: center;

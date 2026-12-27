@@ -111,12 +111,12 @@ Seit Fassung 1.42 (App 0.9.20) kann ein Schritt seine Felder in **Blöcke** fass
 | Angabe | Bedeutung |
 |---|---|
 | `titel` | Name des Blocks |
-| `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `bedarf`: freiwillige Angaben als eine Zeile unter „Nur bei Bedarf“ |
+| `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `bedarf`: freiwillige Angaben als eine Zeile, die sich auf Wunsch öffnet |
 | `felder` | Felder aus `felder` des Schritts oder Unterfelder davon als Pfad ohne Listenelemente (`absender.stelle`) |
 | `zweck` | nur `bedarf`: kurzer Text in der Zeile, solange der Block leer ist |
 | `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks |
 
-Felder ohne Block zeigt die Maske wie bisher, vor den Blöcken. Nennen Blöcke nur einen Teil der Unterfelder eines Objekts, warnt die App beim Laden vor den übrigen, weil sie sonst nicht in der Maske stünden. Ein Block mit fehlender Pflichtangabe (`uebersicht`) ist von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet ihn. Schema, JSON und Ausgaben bleiben unverändert.
+Felder ohne Block zeigt die Maske wie bisher; ein Block steht davor, wenn sein Feld in `felder` des Schritts vor ihnen steht, sonst danach. Die Überschrift „Nur bei Bedarf“ erscheint nur in Schritten mit einem Block `uebersicht`. Nennen Blöcke nur einen Teil der Unterfelder eines Objekts, warnt die App beim Laden vor den übrigen, weil sie sonst nicht in der Maske stünden. Ein Block mit fehlender Pflichtangabe (`uebersicht`) ist von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet ihn. Schema, JSON und Ausgaben bleiben unverändert.
 
 ### `felder`
 

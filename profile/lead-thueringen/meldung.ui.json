@@ -81,8 +81,8 @@
       "id": "sachverhalte",
       "titel": "Ereignisse und Sachverhalte",
       "felder": [
-        "sachverhalte",
-        "fehlanzeige"
+        "fehlanzeige",
+        "sachverhalte"
       ],
       "einleitung": "Je Ereignis oder Sachverhalt ein Eintrag. Maßgeblich für die Kodierung ist der [Kodierleitfaden des Profils](kodierleitfaden.md).",
       "bloecke": [

@@ -181,6 +181,20 @@ export function GebietSuche({ id, wert, vorrang, onText, onWahl, onVerband, besc
   );
 }
 
+/** Steht der Schlüssel für ein anderes Gebiet als der Name? Unbekannte Schlüssel und fehlende Namen sind kein Widerspruch */
+function weichtAb(v: GebietVerzeichnis, name: string, schluessel: string): boolean {
+  const s = normSchluessel(schluessel);
+  const e = v.nach.get(s);
+  return !!e && !!name.trim() && nachName(v, name)?.schluessel !== s && e.name !== name.trim();
+}
+
+/** Widerspruch zwischen Name und Schlüssel in Worten, für die Zeile eines zugeklappten Blocks (seit 0.9.20); sonst leer */
+export function gebietWiderspruch(v: GebietVerzeichnis, name: string, schluessel: string): string {
+  return weichtAb(v, name, schluessel)
+    ? `Schlüssel ${normSchluessel(schluessel)} steht für ${v.nach.get(normSchluessel(schluessel))!.name}, nicht für ${name.trim()}`
+    : "";
+}
+
 /** Zuordnung eines Schlüssels in Worten, unter dem Feld (leer ohne Schlüssel) */
 export function zuordnungText(v: GebietVerzeichnis, name: string, schluessel: string): string {
   const s = normSchluessel(schluessel);
@@ -191,7 +205,7 @@ export function zuordnungText(v: GebietVerzeichnis, name: string, schluessel: st
   if (!e && schluesselFormHinweis(s)) return schluesselFormHinweis(s)!;
   if (!e) return /^\d+$/.test(s) ? `${s} steht nicht im Gemeindeverzeichnis (Stand ${standDE(v)}).` : "";
   const k = kontext(v, e);
-  const anders = name.trim() && nachName(v, name)?.schluessel !== s && e.name !== name.trim();
+  const anders = weichtAb(v, name, schluessel);
   return `${e.name}${k ? `, ${k}` : ""}${anders ? ` – der Name „${name.trim()}“ weicht ab` : ""} (Gemeindeverzeichnis, Stand ${standDE(v)})`;
 }
 
