@@ -1,6 +1,6 @@
 # Profilformat `lead-profil/1`
 
-Beschreibung Fassung 1.42 vom 27.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Beschreibung Fassung 1.43 vom 27.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Ein Profilpaket beschreibt die Meldesystematik einer Organisation oder Ebene. Es ist ein Ordner oder eine ZIP-Datei mit der Endung `.leadprofil`. Alle Dateien sind Text (JSON oder Markdown).
 
@@ -111,12 +111,16 @@ Seit Fassung 1.42 (App 0.9.20) kann ein Schritt seine Felder in **Blöcke** fass
 | Angabe | Bedeutung |
 |---|---|
 | `titel` | Name des Blocks |
-| `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `bedarf`: freiwillige Angaben als eine Zeile, die sich auf Wunsch öffnet |
+| `art` | `uebersicht`: vorbelegte Angaben als Text mit „Ändern“; `abschnitt` (seit Fassung 1.43): Teil eines Eintrags mit eigener Überschrift, auch mit Pflichtangaben; `bedarf`: freiwillige Angaben als eine Zeile, die sich auf Wunsch öffnet |
 | `felder` | Felder aus `felder` des Schritts oder Unterfelder davon als Pfad ohne Listenelemente (`absender.stelle`) |
-| `zweck` | nur `bedarf`: kurzer Text in der Zeile, solange der Block leer ist |
-| `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks |
+| `zweck` | `abschnitt` und `bedarf`: kurzer Text in der Zeile, solange der Block leer ist |
+| `anzeige` | optional: Felder, deren Werte die zugeklappte Zeile nennt; ohne Angabe alle Felder des Blocks. Sind sie leer, nennt die Zeile die erste andere ausgefüllte Angabe mit ihrem Namen; ein Abschnitt zählt weitere („2 weitere Angaben“). Vorgaben des Schemas zählen nicht |
 
 Felder ohne Block zeigt die Maske wie bisher; ein Block steht davor, wenn sein Feld in `felder` des Schritts vor ihnen steht, sonst danach. Die Überschrift „Nur bei Bedarf“ erscheint nur in Schritten mit einem Block `uebersicht`. Nennen Blöcke nur einen Teil der Unterfelder eines Objekts, warnt die App beim Laden vor den übrigen, weil sie sonst nicht in der Maske stünden. Ein Block mit fehlender Pflichtangabe (`uebersicht`) ist von Anfang an offen; ein Sprung aus dem Prüfschritt öffnet ihn. Schema, JSON und Ausgaben bleiben unverändert.
+
+Seit Fassung 1.43 (App 0.9.21) kann auch ein Objekt oder Listenelement `bloecke` tragen, etwa `felder["sachverhalte[]"].bloecke`; die Pfade gelten dann ab diesem Objekt (`analyse`, `module.<name>.lagenradar`). Die Maske zeigt darin die Felder ohne Block, dann Übersicht, Abschnitte und Bedarf. Blöcke lassen sich schachteln: Das Objekt in einem Abschnitt kann eigene Blöcke haben. `nur_wenn` einer Gruppe gilt auch, wenn ein Block nur ihre Unterfelder nennt.
+
+Nennt ein Schritt in `felder` sowohl `fehlanzeige` als auch die Liste der Rolle `sachverhalte`, stellt die Maske die Eingangsfrage „Gibt es etwas zu melden?“ und zeigt danach nur das Gewählte. Das gilt auch, wenn ein Block des Schritts eines der beiden Felder nennt (Beispielprofil 2.14.0): Die Maske zeigt es dann ohne Block.
 
 ### `felder`
 
@@ -124,6 +128,8 @@ Felder ohne Block zeigt die Maske wie bisher; ein Block steht davor, wenn sein F
 |---|---|
 | `label` | Bezeichnung. Ohne `label` gilt der Feldname. Seit Fassung 1.38 erscheint ein einschränkender Zusatz in Klammern am Ende („(optional)“, „(nur bei …)“) in der Maske klein hinter der Beschriftung wie der Pflichtzusatz (Grunddesign LD-E01); andere Klammern („Meldezeitpunkt (t0)“) gehören zur Beschriftung. Seit Fassung 1.26 erscheinen Listen (außer der Rolle `sachverhalte`) und Objekte, die in einem anderen Objekt stehen, als Gruppe mit dieser Bezeichnung als Überschrift; Objekte der obersten Ebene und Listenelemente ohne `label` bleiben ohne Rahmen. Listen von Objekten stehen im PDF der Meldung als Zeilen „Liste n › Feld“, in Rohtabelle und CSV als Text je Element („Name n – Titel“, darunter „Feld: Wert“) |
 | `hinweis` | Ausfüllhinweis zwischen Beschriftung und Eingabe (seit App 0.6.21; vorher unter dem Feld); bei einer Gruppe Einleitung unter ihrer Überschrift. Bewährt: Leitfrage zuerst, dann wenige Arbeitshinweise |
+| `schreibhilfe` | Seit Fassung 1.43 (App 0.9.21): ausführlicher Hinweis, der unter „Mehr dazu“ aufklappt, bei Textfeldern, Gruppen und Listen. `hinweis` trägt dann nur die kurze Frage |
+| `bloecke` | Seit Fassung 1.43: Einteilung eines Objekts oder Listenelements in aufklappbare Blöcke, Aufbau wie `bloecke` im Schritt (siehe oben) |
 | `platzhalter` | Platzhaltertext im Eingabefeld |
 | `widget` | `text`, `text_lang`, `datum` (Tag, Schaltfläche „Heute“), `datumzeit` (Tag und Uhrzeit, Uhrzeit nötig, „Jetzt“), `datum_uhrzeit` (Tag, Uhrzeit optional, „Jetzt“ und „Nur Tag“; Schema-Muster z. B. `^$\|^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$`), `auswahl`, `radio`, `mehrfachauswahl`, `radar`, `quellen`, seit Fassung 1.23 `zeitstrahl` (Textfeld mit Baukasten für Zeilen und „Chronologisch ordnen“), `kennung` (Textfeld mit „Kennung vergeben“, solange leer) und `kennungen` (Liste von Texten als eine Zeile, getrennt durch Komma, Semikolon oder Leerzeichen). Alle Zeitfelder haben „Leeren“; „Jetzt“ gilt in `variablen.zeitzone`. Seit Fassung 1.35 brauchen Zeitfelder nach LEAD-Meldung-v2 keine Angabe: Entspricht das Schema-Muster dem von `$defs/zeitpunkt`, `$defs/zeitangabe` oder `$defs/datum`, gilt `datumzeit`, `datum_uhrzeit` bzw. `datum`, und die App speichert Zeitpunkte mit dem UTC-Versatz der Zone der Meldung; eine Angabe `widget` geht vor. Ebenfalls seit 1.35 `zeitzone` (Auswahl der IANA-Zone mit lesbaren Namen; das Kernfeld `zeitzone` erhält sie ohne Angabe). Seit Fassung 1.37 `gebiet` für ein Objekt mit `name` und `schluessel` (auch Listenelemente, Pfad mit `[]`, etwa `sachverhalte[].raum.gebiete[]`): Gebietssuche im amtlichen Gemeindeverzeichnis, die Wahl setzt Name und Schlüssel; gibt das Schema die Namen vor, erscheint eine Auswahl, und der Schlüssel folgt ihr; der Schlüssel bleibt von Hand änderbar, „DE-TH“ wird zu „16“. Und `gebietsname` für ein Textfeld, das ein Gebiet nennt (Referenzraum, Raum einer Kennzahl): Vorschläge aus dem Verzeichnis, die Wahl setzt nur den Namen. Das Land des Profils steht in den Vorschlägen zuerst; die App liest es seit 0.9.19 wie die KI-Nachbearbeitung aus der Variablen, die die Rolle `land` nennt (etwa `absender.gebiet.name`), sonst aus `land` oder `kreis`. |
 | `leer_label` | Beschriftung für den Leerwert einer Auswahl |
@@ -350,3 +356,4 @@ Das Format bleibt `lead-profil/1`; alle Ergänzungen sind optional und rückwär
 | 1.40 | 01.12.2026 | Darstellungsdatei: `nur_wenn` (Anzeige eines Feldes, einer Gruppe oder eines Moduls nach einem Wert der Meldung, etwa der Absenderebene; vorhandene Werte bleiben mit Hinweis sichtbar; KL-2026-W46-02). Ältere Pakete laden unverändert (App 0.9.13) |
 | 1.41 | 25.12.2026 | Beschreibung berichtigt: Länge des Zufallsteils einer Kennung bei LEAD-Meldung-v2 (GK-2026-W51-03); Vorrang des Landes in der Gebietssuche nach der Rolle `land`, sonst `land` oder `kreis` (GK-2026-W51-08). Format unverändert, ältere Pakete laden unverändert (App 0.9.19) |
 | 1.42 | 27.12.2026 | Darstellungsdatei: `bloecke` in einem Schritt (vorbelegte Angaben als Text mit „Ändern“, freiwillige als Zeile mit Zweck). Ältere Pakete laden unverändert (App 0.9.20) |
+| 1.43 | 27.12.2026 | Darstellungsdatei: `bloecke` auch an Objekten und Listenelementen, Art `abschnitt`, `schreibhilfe` am Feld; Eingangsfrage, wenn ein Schritt Fehlanzeige und Sachverhalte führt. Ältere Pakete laden unverändert (App 0.9.21) |

@@ -134,6 +134,17 @@ export async function klick(ziel: string | RegExp | HTMLElement | undefined, im:
 }
 
 /** Setzt den Wert eines kontrollierten Eingabefelds so, dass React die Änderung erhält */
+/** Klappt alle Blöcke der Maske auf, auch solche in Blöcken (seit 0.9.20 zugeklappt) */
+export async function allesAufklappen(im: ParentNode = document): Promise<void> {
+  for (let runde = 0; runde < 5; runde++) {
+    const zu = [...im.querySelectorAll<HTMLButtonElement>('.block button[aria-expanded="false"][aria-controls$="-inhalt"]')].filter((b) =>
+      b.closest(".block-kopf, .block-zeile"),
+    );
+    if (!zu.length) return;
+    for (const b of zu) await act(async () => b.click());
+  }
+}
+
 export function setzen(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, wert: string): void {
   const proto =
     el instanceof HTMLSelectElement

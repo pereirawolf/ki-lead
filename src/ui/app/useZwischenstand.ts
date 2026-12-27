@@ -25,7 +25,7 @@ export interface Zwischenstand {
   herkunft: Herkunft;
   /** Neu angelegt und seither unverändert: Nur dann geht beim Ersetzen nichts verloren */
   unberuehrt: boolean;
-  /** Zeitpunkt des letzten gesicherten Zwischenstands, mit Hinweis auf eine andere Profilversion */
+  /** Zeitpunkt des letzten gesicherten Zwischenstands */
   gesichert?: string;
 }
 
@@ -119,8 +119,8 @@ export function useZwischenstand(
       if (!gueltig) return;
       if (z?.daten) laden(z.daten, "zwischenstand");
       else laden(neueMeldung(profil), "neu");
-      const anderer = z?.profilVersion && z.profilVersion !== profil.manifest.version ? ` (angelegt mit Profilversion ${z.profilVersion}, bitte prüfen)` : "";
-      setGesichert(z ? new Date(z.gespeichertAm).toLocaleString("de-DE") + anderer : undefined);
+      // Ohne Hinweis auf eine andere Profilversion (bis 0.9.20): Was nicht mehr zum Schema passt, nennt der Prüfschritt
+      setGesichert(z ? new Date(z.gespeichertAm).toLocaleString("de-DE") : undefined);
     })();
     return () => {
       gueltig = false;

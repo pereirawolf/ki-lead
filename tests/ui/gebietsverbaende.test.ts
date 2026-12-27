@@ -22,7 +22,7 @@ import {
 import { gebietsschluesselHinweise } from "../../src/kern/kennsaetze";
 import { verzeichnisAusZeilen } from "../../scripts/gebietsverzeichnis.mjs";
 import { Feld } from "../../src/ui/Feld";
-import { aushaengen, bisWahr, einhaengen, eingeben, reactUmgebung } from "../support/dom";
+import { allesAufklappen, aushaengen, bisWahr, einhaengen, eingeben, reactUmgebung } from "../support/dom";
 import { repoPfad } from "../support/dateien";
 import { v2Profil } from "../support/v2profil";
 
@@ -129,6 +129,7 @@ describe("Gemeindeverbände in der Maske (KL-2026-W49-02)", () => {
       return React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert: w, setze });
     }
     await einhaengen(React.createElement(Huelle));
+    await allesAufklappen();
     return { aufrufe, stand: () => stand };
   }
 

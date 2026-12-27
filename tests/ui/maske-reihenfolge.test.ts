@@ -52,12 +52,14 @@ describe("Reihenfolge der Unterfelder", () => {
     const p = await profilPflicht(name);
     const sv = { bezeichnung: "Test", analyse: {}, bewertung: {}, module: {} };
     await einhaengen(React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert: { sachverhalte: [sv] }, setze: () => {} }));
-    const titel = [...document.querySelectorAll("legend")].map((l) => l.textContent?.trim());
-    const pos = (t: string) => titel.indexOf(t);
-    expect(pos("Analyse")).toBeGreaterThan(-1);
-    expect(pos("Fachmodule")).toBeGreaterThan(pos("Analyse"));
-    expect(pos("Bewertung")).toBeGreaterThan(pos("Fachmodule"));
-    expect(pos("Kennzahlen")).toBeGreaterThan(pos("Bewertung"));
+    // Seit 0.9.21 trägt der Sachverhalt Abschnitte statt Gruppenrahmen; die fachliche Reihenfolge bleibt
+    const titel = [...document.querySelectorAll(".block-abschnitt .block-titel")].map((l) => l.textContent?.trim());
+    expect(titel).toHaveLength(6);
+    const pos = (t: RegExp) => titel.findIndex((x) => t.test(x ?? ""));
+    expect(pos(/^Lage und Auswirkungen/)).toBeGreaterThan(-1);
+    expect(pos(/radar|profil/i)).toBeGreaterThan(pos(/^Lage und Auswirkungen/));
+    expect(pos(/^Bewertung/)).toBeGreaterThan(pos(/radar|profil/i));
+    expect(pos(/^Kennzahlen/)).toBeGreaterThan(pos(/^Bewertung/));
   });
 
   it("Prüfung beim Laden: Reihenfolge als Liste von Texten, unbekannte Namen als Warnung; mitgelieferte Profile ohne Befund", async () => {

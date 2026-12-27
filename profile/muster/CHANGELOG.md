@@ -2,6 +2,14 @@
 
 Profil-ID `muster.einsatzstelle` (bis 0.4.0 „Musterprofil – Einsatzstelle (leer)“). Inhalte unter CC0 1.0 und CC BY 4.0 nach Wahl, siehe `LICENSE-CONTENT`, Nr. 2c; die Vorlage darf ohne Namensnennung übernommen werden. Versionierung wie im Beispielprofil beschrieben (Semantic Versioning, Prüfsumme je Stand). Bei Übernahme `herausgeber` und `lizenz` in `profil.json` selbst setzen.
 
+## 1.7.0 – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufgeräumten Erfassung, zweiter Teil. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert.
+
+- **Darstellungsdatei, Sachverhalt in Abschnitten:** Offen steht nur die Bezeichnung. Grunddaten, Lage und Auswirkungen, Art und Lageprofil, Bewertung, Maßnahmen und Empfehlungen sowie Kennzahlen und Zeitstrahl öffnen sich einzeln und nennen zugeklappt ihren Inhalt; Kennung, Bezug und Modulfassung stehen unter „Technische Angaben“. Freiwillige Felder in Analyse, Bewertung und Handlungsbedarf öffnen sich bei Bedarf (Blöcke nach Profilformat 1.43).
+- **Darstellungsdatei, Hinweise:** Am Feld steht eine kurze Frage (`hinweis`), der übrige bisherige Text unverändert unter „Mehr dazu“ (`schreibhilfe`).
+- **Darstellungsdatei, Fehlanzeige:** Sie folgt aus der Eingangsfrage „Gibt es etwas zu melden?“ statt aus einer eigenen Zeile; ihr Hinweis nennt deshalb nicht mehr, wann sie gilt.
+
 ## 1.6.0 – 27.12.2026
 
 Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert.

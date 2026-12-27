@@ -54,7 +54,9 @@ export function mitWert<T>(obj: T, segs: Segment[], wert: unknown): T {
   if (segs.length === 0) return wert as T;
   const [kopf, ...rest] = segs;
   const basis: any = Array.isArray(obj) ? [...(obj as any)] : { ...(obj as any) };
-  basis[kopf as any] = mitWert(basis[kopf as any], rest, wert);
+  // undefined entfernt ein Feld eines Objekts (seit 0.9.21, Fehlanzeige): JSON kennt nur „fehlt“, kein leeres undefined
+  if (rest.length === 0 && wert === undefined && !Array.isArray(basis)) delete basis[kopf as any];
+  else basis[kopf as any] = mitWert(basis[kopf as any], rest, wert);
   return basis;
 }
 

@@ -144,6 +144,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.18 | letzter Commit des Pull Requests „Freigegebene Meldung ändern: neue Fassung als Berichtigung oder Fortschreibung; 0.9.18“ |
 | 0.9.19 | letzter Commit des Pull Requests „Sammellauf offener Befunde KW 52: Fristen der übergreifenden Lage, Reparaturpfade, Quellenidentität, Gebietssuche; 0.9.19“ |
 | 0.9.20 | letzter Commit des Pull Requests „Erfassung aufgeräumt, erster Teil: Absender und Zeitpunkt, Schrittleiste, Beispielmeldung; 0.9.20“ |
+| 0.9.21 | letzter Commit des Pull Requests „Erfassung aufgeräumt, zweiter Teil: Eingangsfrage und Abschnitte je Sachverhalt; 0.9.21“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -154,8 +155,6 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - **DOMPurify 3.5.1** (über jsPDF 4.2.1; GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j, Umgehung von `SAFE_FOR_TEMPLATES`): nur `package-lock.json`, mit `npm audit fix`; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) nachgezogen. Die App ruft DOMPurify nicht selbst auf. Der Audit-Schritt in `pages.yml` brach seit Veröffentlichung der Meldung jeden Lauf ab. `npm audit --omit=dev` meldet danach nichts mehr.
 - **Module von KRITIS-LEAD in Fassung 0.4 eingebettet:** `formate/fremd/kritis-lead/0.4/` (`lead-kritis-meldung`, `lead-kritis-betrieb`) unverändert aus KRITIS-LEAD `bd740eb` statt 0.3 aus `206d574`; `herkunft.json` mit Commit, Quellpfad und Prüfsumme. Inhalt der Fassung 0.4: Status- und Zustandswerte klein, ohne Umlaute und mit Unterstrich (etwa `vorlaeufige_eigenangabe`), weitere Zahlen ohne feste Rolle, Anteil der Betroffenen mit Bezug, geografisch isoliertes Gebiet, grenzüberschreitende Auswirkungen, Meldeanlass „Berichtigung“; Kennungen `$id` auf `https://pereirawolf.github.io/kritis-lead/schnittstelle/0.4/module/`. Kein Profil von KI-LEAD bindet die Module ein; das Profilpaket `lead-kritis` bringt sein Schema selbst mit.
 - `tests/format/kritis-module.test.ts`: Fassung 0.4, Betreibermeldung mit den Werten der Fassung 0.4. [docs/LEAD-MELDUNG-V2.md](docs/LEAD-MELDUNG-V2.md), Abschnitt 8 Nr. 8.
-
-- Eine geöffnete Datei ohne ausgefüllten Sachverhalt zeigte ihre Pflichtbefunde erst nach dem Prüfschritt (LD-E02).
 
 ### Profile
 
@@ -195,6 +194,46 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
 
+## [0.9.21] – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufgeräumten Erfassung, zweiter von drei Teilen. Meldungsformat, Ausgaben und gespeicherte Meldungen bleiben unverändert.
+
+### Geändert
+
+- **Schritt 2 „Ereignisse und Sachverhalte“:** Je Sachverhalt steht nur die Bezeichnung offen. Sechs Abschnitte und „Technische Angaben“ öffnen sich einzeln und nennen zugeklappt ihren Inhalt und die Zahl der Felder mit Befund; freiwillige Felder stehen als eigene Zeilen im Abschnitt. Eine neue Meldung zeigt dort 390 px breit rund 1.170 statt 11.900 px und ein Eingabefeld statt 50.
+- **Hinweise:** am Feld eine kurze Frage, der übrige bisherige Text unter „Mehr dazu“.
+- **„Weiter“ und „Zurück“** überspringen die Übergreifende Lage, solange die Meldung weniger als zwei Sachverhalte hat und dort nichts steht; über die Schrittleiste bleibt sie erreichbar.
+
+### Neu
+
+- **Eingangsfrage „Gibt es etwas zu melden?“** statt der Zeile „Fehlanzeige“. „Nein, Fehlanzeige“ belegt Umfang und Zeitraum vor; was dabei entfiele, nennt die App vorher.
+- **Fehlanzeige:** Umfang und Zeitraum folgen Gebiet, Berichtsraum und Meldezeitraum, solange sie niemand bearbeitet hat. Leere Grundlage oder leerer Umfang erscheinen im Prüfschritt als Ausfüllhinweis; ausgeben lässt sich die Meldung trotzdem.
+- **Profilformat 1.43:** `bloecke` auch an Objekten und Listenelementen, Art `abschnitt`, `schreibhilfe` (`src/kern/bloecke.ts`, `src/ui/Block.tsx`, `src/profil/laden.ts`).
+
+### Behoben
+
+- Bei 200 % Schriftgröße lief die Erfassung auf dem Handy quer aus dem Bild (Knöpfe am Sachverhalt, lange Wörter und Dateinamen).
+- Der Prüfschritt verlangt bei einer Fehlanzeige keinen Sachverhalt mehr (Rückmeldung zu #220, 03).
+- Unter der Überschrift „Erfassung“ steht beim Zwischenstand nur noch der Zeitpunkt. Der Zusatz „angelegt mit Profilversion …, bitte prüfen“ entfällt: Er nannte nicht, was zu prüfen ist, und erschien auch bei unverändertem Schema. Abweichungen vom Schema nennt der Prüfschritt.
+
+### Nach externer Rückmeldung zu #220 ergänzt (Freigabe des Herausgebers vom 27.12.2026)
+
+- **Kennungen (01):** Eine von Hand gesetzte, geladene oder wiederhergestellte Kennung entfällt beim Wechsel zur Fehlanzeige nur nach Rückfrage, die sie nennt.
+- **Ältere Profile (02):** Liegt die Fehlanzeige noch in einem Block (Beispielprofil 2.14.0), entscheidet trotzdem die Eingangsfrage.
+- **Zugeklappte Abschnitte (04, LD-E06):** Nennt die Zeile nur einen Teil der Felder, steht darunter die Zahl weiterer Angaben; ist sonst nichts ausgefüllt, etwa nur ein Risiko, steht diese Angabe selbst da.
+
+### Profile
+
+- Beispiel- und Landesprofil 2.15.0, Vorlage 1.7.0, SOP-Sammelmappe 3.32.2 (nur Gültigkeitsstand); gleichlautend in `formate/lead-meldung-v2/beispiel/meldung.ui.json`. Das Profil „Lagebild Justiz“ bleibt unverändert.
+
+### Dokumentation
+
+- Grunddesign 1.18 (neu LD-E06), Spezifikation 0.9.21, [docs/PROFILFORMAT.md](docs/PROFILFORMAT.md) 1.43, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md). Im Eintrag 0.9.20 steht die Zeile zu Pflichtbefunden geöffneter Dateien jetzt unter „Behoben“; sie war unter „Unveröffentlicht“ geraten.
+
+### Tests
+
+- Neu `tests/ui/abschnitte.test.ts` (20), ein Fall zum Zwischenstand in `tests/ui/bloecke.test.ts` und sechs Fälle in `tests/browser/erfassung-aufgeraeumt.spec.ts`: vier Bildschirmgrößen mit axe-core, 200 % Schriftgröße, Zahl weiterer Angaben.
+
 ## [0.9.20] – 27.12.2026
 
 Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung, erster von drei Teilen. Meldungsformat, Ausgaben und gespeicherte Meldungen bleiben unverändert.
@@ -215,6 +254,7 @@ Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfa
 - Der erste Sachverhalt einer neuen Meldung hatte keine Kennung, obwohl der Hinweis sie zusagt; der Prüfschritt meldete sie als fehlend. Wechselt das Gebiet der Stelle, erhalten noch leere Sachverhalte eine passende neue Kennung; von Hand gesetzte und geladene Kennungen bleiben.
 - Der Befundpunkt am Schritt „Quellen und Referenzen“ erschien schon vor der ersten Eingabe.
 - „Noch keine Einträge.“ statt „Noch kein Quelle erfasst.“
+- Eine geöffnete Datei ohne ausgefüllten Sachverhalt zeigte ihre Pflichtbefunde erst nach dem Prüfschritt (LD-E02).
 
 ### Profile
 

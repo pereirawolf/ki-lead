@@ -73,13 +73,13 @@ function nurWennForm(b: unknown): boolean {
   return istText(o.feld) && !!o.feld && !String(o.feld).includes("[") && einfach(o.gleich ?? o.nicht_gleich);
 }
 
-/** Unterfelder von `feld`, die kein Block nennt, obwohl Blöcke andere Unterfelder davon nennen */
-function ohneBlock(schema: any, feld: string, inBloecken: string[]): string[] {
+/** Unterfelder von `feld` (Pfad ab `ab`), die kein Block nennt, obwohl Blöcke andere Unterfelder davon nennen */
+function ohneBlock(ab: any, schema: any, feld: string, inBloecken: string[]): string[] {
   if (inBloecken.some((b) => liegtIn(feld, b)) || !inBloecken.some((b) => liegtIn(b, feld))) return [];
-  const kinder = Object.keys(aufloesen(unterSchema(schema, teilePfad(feld)), schema)?.properties ?? {});
-  return kinder.flatMap((k) => {
+  const knoten = teilePfad(feld).reduce((k: any, s) => aufloesen(k?.properties?.[s], schema), aufloesen(ab, schema));
+  return Object.keys(knoten?.properties ?? {}).flatMap((k) => {
     const pfad = `${feld}.${k}`;
-    return inBloecken.some((b) => liegtIn(b, pfad) || liegtIn(pfad, b)) ? ohneBlock(schema, pfad, inBloecken) : [pfad];
+    return inBloecken.some((b) => liegtIn(b, pfad) || liegtIn(pfad, b)) ? ohneBlock(ab, schema, pfad, inBloecken) : [pfad];
   });
 }
 
@@ -92,7 +92,7 @@ function blockForm(b: unknown): boolean {
     istText(o.titel) &&
     !!o.titel &&
     pfade(o.felder) &&
-    (o.art === "uebersicht" || o.art === "bedarf") &&
+    ["uebersicht", "abschnitt", "bedarf"].includes(o.art as string) &&
     (o.zweck === undefined || istText(o.zweck)) &&
     (o.anzeige === undefined || pfade(o.anzeige))
   );
@@ -117,7 +117,7 @@ export function pruefeUiStruktur(ui: any, befunde: Befund[]): boolean {
       else if (s.einleitung !== undefined && !istText(s.einleitung)) fehler(`Schritt „${s.titel}“: „einleitung“ muss Text sein.`);
       else if (s.bloecke !== undefined && !(Array.isArray(s.bloecke) && s.bloecke.every(blockForm)))
         fehler(
-          `Schritt „${s.titel}“: „bloecke“ braucht je Block „titel“ (Text), „felder“ (Liste von Pfaden ohne Listenelemente) und „art“ („uebersicht“ oder „bedarf“); „zweck“ ist Text, „anzeige“ eine Liste von Pfaden.`,
+          `Schritt „${s.titel}“: „bloecke“ braucht je Block „titel“ (Text), „felder“ (Liste von Pfaden ohne Listenelemente) und „art“ („uebersicht“, „abschnitt“ oder „bedarf“); „zweck“ ist Text, „anzeige“ eine Liste von Pfaden.`,
         );
     });
   if (!istObjekt(ui.felder)) fehler("„felder“ fehlt oder ist kein Objekt.");
@@ -127,6 +127,9 @@ export function pruefeUiStruktur(ui: any, befunde: Befund[]): boolean {
       else if ((f as any).label !== undefined && !istText((f as any).label)) fehler(`Feld „${pfad}“: „label“ muss Text sein.`);
       else if ((f as any).reihenfolge !== undefined && !textListe((f as any).reihenfolge))
         fehler(`Feld „${pfad}“: „reihenfolge“ muss eine Liste von Feldnamen sein.`);
+      else if ((f as any).schreibhilfe !== undefined && !istText((f as any).schreibhilfe)) fehler(`Feld „${pfad}“: „schreibhilfe“ muss Text sein.`);
+      else if ((f as any).bloecke !== undefined && !(Array.isArray((f as any).bloecke) && (f as any).bloecke.every(blockForm)))
+        fehler(`Feld „${pfad}“: „bloecke“ hat nicht die Form wie in einem Schritt („titel“, „felder“, „art“; Pfade relativ zum Objekt).`);
       else if ((f as any).verweis !== undefined && !istText((f as any).verweis)) fehler(`Feld „${pfad}“: „verweis“ muss Text sein.`);
       else if ((f as any).nummern !== undefined && !["liste", "meldung"].includes((f as any).nummern))
         fehler(`Feld „${pfad}“: „nummern“ muss „liste“ oder „meldung“ sein.`);
@@ -362,6 +365,19 @@ export function pruefeUiGegenSchema(ui: UiKonfig, schema: any, befunde: Befund[]
     if (unbekannt.length)
       befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Reihenfolge von „${pfad}“ nennt unbekannte Felder: ${unbekannt.join(", ")}.` });
   }
+  // Blöcke eines Objekts (seit Profilformat 1.43): bekannte Unterfelder, und keines fällt durch die Einteilung
+  for (const [pfad, f] of Object.entries(ui.felder || {})) {
+    if (!f.bloecke || pfad.includes("*")) continue;
+    const segs = teilePfad(pfad).map((s) => (s === -1 ? 0 : s));
+    const objekt = aufloesen(unterSchema(schema, segs), schema);
+    const inBloecken = f.bloecke.flatMap((b) => b.felder);
+    for (const b of new Set([...inBloecken, ...f.bloecke.flatMap((x) => x.anzeige ?? [])]))
+      if (!unterSchema(schema, [...segs, ...teilePfad(b)]))
+        befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Feld „${pfad}“: Ein Block nennt „${b}“, kein Unterfeld.` });
+    const fehlend = Object.keys(objekt?.properties ?? {}).flatMap((k) => ohneBlock(objekt, schema, k, inBloecken));
+    if (fehlend.length)
+      befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Feld „${pfad}“: In keinem Block und daher nicht in der Maske: ${fehlend.join(", ")}.` });
+  }
   for (const s of ui.schritte || []) {
     for (const f of s.felder) {
       if (!unterSchema(schema, teilePfad(f)))
@@ -373,7 +389,7 @@ export function pruefeUiGegenSchema(ui: UiKonfig, schema: any, befunde: Befund[]
       if (!unterSchema(schema, teilePfad(f)) || !s.felder.some((g) => liegtIn(f, g)))
         befunde.push({ stufe: "warnung", text: `Darstellungsdatei: Schritt „${s.titel}“: Ein Block nennt „${f}“, kein Feld dieses Schritts.` });
     for (const f of s.felder) {
-      const fehlend = ohneBlock(schema, f, inBloecken);
+      const fehlend = ohneBlock(schema, schema, f, inBloecken);
       if (fehlend.length)
         befunde.push({
           stufe: "warnung",

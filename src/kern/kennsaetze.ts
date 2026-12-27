@@ -165,7 +165,9 @@ export function pflichtHinweise(d: Meldung, ui: UiKonfig): Befund[] {
       if (leer(holeWert(d, pfad))) out.push({ stufe: "warnung", pfad, text: `${f.label || pfad} fehlt.` });
     }
   }
-  if (sachverhalte(d, ui).length === 0) out.push({ stufe: "warnung", text: `Es ist kein ${feldUi(ui, sv).element_label || "Eintrag"} erfasst.` });
+  // Eine Fehlanzeige steht ohne Sachverhalte; den Widerspruch, wenn beides da ist, nennt die Schemaprüfung (seit 0.9.21)
+  if (sachverhalte(d, ui).length === 0 && !holeWert(d, "fehlanzeige"))
+    out.push({ stufe: "warnung", text: `Es ist kein ${feldUi(ui, sv).element_label || "Eintrag"} erfasst.` });
   return out;
 }
 
@@ -230,6 +232,10 @@ export function ausfuellHinweise(d: Meldung, ui: UiKonfig, zeitzone?: string, re
       });
     }
   });
+  // Fehlanzeige (seit 0.9.21): Das Schema lässt leere Texte zu, nachvollziehbar ist sie erst mit beiden Angaben
+  if (holeWert(d, "fehlanzeige"))
+    for (const feld of ["fehlanzeige.umfang", "fehlanzeige.erklaerung"])
+      if (leer(holeWert(d, feld))) out.push({ stufe: "hinweis", pfad: feld, text: `Fehlanzeige: ${feldUi(ui, feld).label || feld} ist leer.` });
   const finalSicht = mitFeld(d, r.status_feld, r.status_final);
   quellenHinweise(finalSicht, ui).forEach((b) => out.push({ ...b, text: "Quellen: " + b.text }));
   // Zeitstrahl, Kennungen und Bezug (seit 0.6.9)

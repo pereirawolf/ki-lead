@@ -4,7 +4,7 @@
 // prüft gegen alle v2-Kennungen der Meldung; Profile nach anderen Formaten behalten vier Zeichen.
 import { describe, expect, it } from "vitest";
 import { kennungenDerMeldung, kennungenDerMeldungV2, KENNUNG_V2_RE, neueKennung, zufallslaengeFuer, ZUFALL_V2 } from "../../src/kern/kennung";
-import { kennungFuerNeu } from "../../src/ui/Feld";
+import { kennungFuerNeu } from "../../src/kern/neuerSachverhalt";
 import { profilPflicht, V1_PROFIL } from "../support/dateien";
 
 const zufallsteil = (k: string) => k.split("-").pop()!;

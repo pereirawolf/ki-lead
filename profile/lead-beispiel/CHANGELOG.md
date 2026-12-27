@@ -8,6 +8,16 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.15.0 – 27.12.2026
+
+Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufgeräumten Erfassung, zweiter Teil. Zweite Stelle: geänderte Darstellungsdatei; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.
+
+- **Darstellungsdatei, Sachverhalt in Abschnitten:** Offen steht nur die Bezeichnung. Grunddaten, Lage und Auswirkungen, Ereignisart und Lagenradar, Bewertung, Maßnahmen und Empfehlungen sowie Kennzahlen und Zeitstrahl öffnen sich einzeln und nennen zugeklappt ihren Inhalt; Kennung, Bezug und Modulfassung stehen unter „Technische Angaben“. Freiwillige Felder in Analyse, Bewertung und Handlungsbedarf öffnen sich bei Bedarf (Blöcke nach Profilformat 1.43).
+- **Darstellungsdatei, Hinweise:** Am Feld steht eine kurze Frage (`hinweis`), der übrige bisherige Text unverändert unter „Mehr dazu“ (`schreibhilfe`).
+- **Darstellungsdatei, Fehlanzeige:** Sie folgt aus der Eingangsfrage „Gibt es etwas zu melden?“ statt aus einer eigenen Zeile; ihr Hinweis nennt deshalb nicht mehr, wann sie gilt.
+- **SOP-Sammelmappe 3.32.2:** nur Gültigkeitsstand in Teil A (Darstellungsdatei 2.15.0).
+- Arbeitsanweisungen geprüft (Erfassung 2.2.0, Verdichtung 3.1.0, Kurzfassung 2.5.0): kein Anpassungsbedarf, sie nennen keine Schritte der Maske. Kodierleitfaden, Schema, Kontakte, Beispiele und Bewertungsfälle sind unverändert.
+
 ## 2.14.0 – 27.12.2026
 
 Grundlage: Entscheidungen des Herausgebers vom 27.12.2026 zur aufgeräumten Erfassung. Zweite Stelle: geänderte Darstellungsdatei; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.

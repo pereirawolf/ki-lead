@@ -43,9 +43,29 @@ async function maske(m: Meldung) {
   };
   await einhaengen(React.createElement(Huelle));
 }
-const zuSchritt = (name: RegExp) => klick([...document.querySelectorAll<HTMLButtonElement>("nav.schritte button")].find((b) => name.test(b.textContent || "")));
+const zuSchritt = async (name: RegExp) => {
+  await klick([...document.querySelectorAll<HTMLButtonElement>("nav.schritte button")].find((b) => name.test(b.textContent || "")));
+  // Kennung des Sachverhalts: seit 0.9.21 unter „Technische Angaben“
+  const technik = [...document.querySelectorAll<HTMLButtonElement>('.element .block-zeile[aria-expanded="false"]')].find((b) =>
+    /Technische Angaben/.test(b.textContent || ""),
+  );
+  if (technik) await klick(technik);
+};
 const block = (titel: string) => [...document.querySelectorAll<HTMLElement>(".block")].find((b) => b.querySelector(".block-titel")?.textContent === titel)!;
 const eingaben = () => document.querySelectorAll(".meldung .schritt-inhalt :is(input, select, textarea)").length;
+
+describe("Zwischenstand", () => {
+  it("nennt nur den Zeitpunkt, auch wenn das Profil seither eine neue Fassung hat (seit 0.9.21)", async () => {
+    const m = ilkaMeldungV2("Bund");
+    m.status = "entwurf";
+    m.absender.stelle = "Prüfstelle Nord";
+    db.werte.set(`entwurf:${p.manifest.id}`, { gespeichertAm: "2026-12-26T10:00:00.000Z", daten: m, profilVersion: "2.12.0" });
+    await neueApp();
+    await bisWahr(() => expect(block("Absender").textContent).toContain("Prüfstelle Nord"));
+    const zeile = document.querySelector(".zwischenstand")!.textContent!;
+    expect(zeile).toMatch(/^Zwischenstand automatisch gesichert: 26\.12\.2026, [\d:]+$/);
+  });
+});
 
 describe("Schritt „Absender und Zeitpunkt“", () => {
   it("neue Meldung: keine Eingabefelder, vorbelegte Werte als Text, Freiwilliges mit seinem Zweck", async () => {
@@ -255,15 +275,13 @@ describe("Rückmeldung zu PR #219", () => {
 });
 
 describe("Fehlanzeige", () => {
-  it("steht im Schritt der Sachverhalte über der Liste, zugeklappt mit ihrem Zweck", async () => {
+  it("steht im Schritt der Sachverhalte als Eingangsfrage über der Liste (seit 0.9.21)", async () => {
     await neueApp();
     await zuSchritt(/Ereignisse und Sachverhalte/);
-    expect(block("Fehlanzeige").textContent).toContain("Nur wenn es nichts zu melden gibt");
     expect(document.querySelector('[data-feld^="fehlanzeige"]')).toBeNull();
-    const liste = document.querySelector(".meldung .liste")!;
-    expect(block("Fehlanzeige").compareDocumentPosition(liste) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    await klick(block("Fehlanzeige").querySelector("button")!);
-    expect(document.querySelector('[data-feld="fehlanzeige/umfang"]')).toBeTruthy();
+    const frage = document.querySelector(".eingangsfrage")!;
+    expect(frage.querySelector("legend")?.textContent).toBe("Gibt es etwas zu melden?");
+    expect(frage.compareDocumentPosition(document.querySelector(".meldung .liste")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 
@@ -298,9 +316,9 @@ describe("Profilformat 1.42: „bloecke“", () => {
   });
 
   it("Felder ohne Block bleiben offen stehen; ohne Blöcke ändert sich nichts", () => {
-    const s = { id: "x", titel: "X", felder: ["absender", "meldezeitpunkt", "zeitzone"] };
-    expect(loseFelder(s)).toEqual(s.felder);
-    expect(loseFelder({ ...s, bloecke: [{ titel: "A", art: "bedarf", felder: ["absender.stelle"] }] })).toEqual(["meldezeitpunkt", "zeitzone"]);
+    const felder = ["absender", "meldezeitpunkt", "zeitzone"];
+    expect(loseFelder(felder)).toEqual(felder);
+    expect(loseFelder(felder, [{ titel: "A", art: "bedarf", felder: ["absender.stelle"] }])).toEqual(["meldezeitpunkt", "zeitzone"]);
   });
 
   it("ein leerer Block hat keine Werte, eine Beziehung nennt ihre Art lesbar", () => {

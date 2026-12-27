@@ -265,7 +265,7 @@ textarea {
 
 .block-zeile {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   width: 100%;
   min-height: 3.75rem;
@@ -293,9 +293,64 @@ textarea {
 }
 
 .block-uebersicht .block-titel,
-.block-weitere {
+.block-weitere,
+.block-rest {
   font-size: 0.88rem;
   color: var(--tinte-leise);
+}
+
+/* Abschnitte eines Sachverhalts (seit 0.9.21): untereinander, in fester Reihenfolge */
+.bloecke-abschnitt {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.block-ueberschrift {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.block-abschnitt > .block-ueberschrift .block-titel {
+  font-size: 1.05rem;
+}
+
+.block-abschnitt .block-inhalt {
+  padding-bottom: 1rem;
+}
+
+/* Lange Texte nur anreißen, damit die Übersicht des Sachverhalts kurz bleibt */
+.block-abschnitt > .block-ueberschrift .block-weitere {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Die Zahl weiterer Angaben steht in der dritten Zeile und wird nie abgeschnitten */
+.block-abschnitt > .block-ueberschrift .block-weitere.mit-rest {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.schreibhilfe {
+  margin: 0.2rem 0 0.4rem;
+}
+
+.schreibhilfe > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.schreibhilfe > .hinweis {
+  margin: 0 0 0.5rem;
 }
 
 .block-befund {
@@ -316,6 +371,7 @@ textarea {
   flex: none;
   width: 0.9rem;
   height: 0.9rem;
+  margin-top: 0.4rem;
 }
 
 .block-zeichen::before,
@@ -332,7 +388,8 @@ textarea {
   transform: rotate(90deg);
 }
 
-.block.offen .block-zeichen::after {
+.block.offen > .block-zeile .block-zeichen::after,
+.block.offen > .block-ueberschrift .block-zeichen::after {
   display: none;
 }
 
@@ -359,8 +416,19 @@ textarea {
   display: none;
 }
 
-.block-inhalt .gruppe-ohne-rahmen > .hinweis {
+.block-inhalt .gruppe-ohne-rahmen > .hinweis,
+.eingangsfrage + .gruppe-ohne-rahmen > .hinweis {
   margin: 0 0 0.75rem;
+}
+
+/* Der Block trägt den Namen seines einzigen Felds schon; die Beschriftung bleibt für Screenreader */
+.block-inhalt-einzeln > .feld > .feld-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ── Listenelemente (Sachverhalte) ────────────────── */
@@ -429,6 +497,12 @@ textarea {
   font-size: 1.05rem;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.element-kopf h3 > .element-kennung {
+  margin-left: 0;
 }
 
 .element-nr {
@@ -853,6 +927,20 @@ textarea[aria-invalid="true"] {
 @media (max-width: 480px) {
   .segment {
     padding: 0.45rem 0.65rem;
+  }
+
+  /* Name über die ganze Breite, Knöpfe darunter nebeneinander (seit 0.9.21) */
+  .element-kopf {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .element-kopf h3 {
+    flex: 1 1 100%;
+  }
+
+  .element-kopf .element-knoepfe {
+    margin-left: -1.05rem;
   }
 }
 

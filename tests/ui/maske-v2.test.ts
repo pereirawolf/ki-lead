@@ -9,7 +9,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { pruefeRoh } from "../../src/kern/validierung";
 import { mitWert, type Segment } from "../../src/kern/pfad";
 import { Feld } from "../../src/ui/Feld";
-import { aushaengen, einhaengen, reactUmgebung } from "../support/dom";
+import { allesAufklappen, aushaengen, einhaengen, reactUmgebung } from "../support/dom";
 import { repoPfad } from "../support/dateien";
 import { v2Profil } from "../support/v2profil";
 
@@ -31,6 +31,7 @@ async function maske(wert: any) {
     stand = mitWert(stand, segs, v);
   };
   await einhaengen(React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert, setze }));
+  await allesAufklappen();
   return { p, aufrufe, stand: () => stand };
 }
 const eingabe = (feld: string) => document.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[data-feld="${feld}"] input, [data-feld="${feld}"] textarea`);

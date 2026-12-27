@@ -1,7 +1,7 @@
 // LEAD-Eingabehilfen im echten Browser: Bedienung mit der Tastatur, Fokus und Markierung im Textfeld, zugängliche
 // Namen bei geöffneten Bereichen und keine Anfrage nach außen (Umsetzungsbeschreibung vom 21.10.2026, A02, A12).
 import { expect, test } from "@playwright/test";
-import { netzVorbereiten, oeffnen } from "./hilfen";
+import { allesAufklappen, netzVorbereiten, oeffnen } from "./hilfen";
 
 const ROLLEN = ["button", "textbox", "combobox", "checkbox", "radio", "link"];
 
@@ -9,6 +9,9 @@ test("Tastatur: Bereich öffnen, Vorlage einfügen, erste offene Stelle markiert
   const netz = await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
   await page.locator("nav.schritte button", { hasText: "Ereignisse und Sachverhalte" }).click();
+  // Seit 0.9.21 steht das Feld im Abschnitt „Lage und Auswirkungen“; auch er lässt sich mit der Tastatur öffnen
+  await page.getByRole("button", { name: /^Lage und Auswirkungen/ }).focus();
+  await page.keyboard.press("Enter");
 
   const summary = page.locator("summary", { hasText: "LEAD-Eingabehilfen: Lage & Ereignis, Ereignis/Sachverhalt 1" });
   await summary.focus();
@@ -40,6 +43,7 @@ test("geöffnete Bereiche: alle Bedienelemente haben einen zugänglichen Namen",
   await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
   await page.locator("nav.schritte button", { hasText: "Ereignisse und Sachverhalte" }).click();
+  await allesAufklappen(page);
   const bereiche = page.locator("details.eingabehilfen");
   // Seit Beispielprofil 2.0.0 nur die drei Analysefelder (Maßnahmen und Bewertung sind strukturierte Felder)
   await expect(bereiche).toHaveCount(3);
