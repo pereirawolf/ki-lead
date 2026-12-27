@@ -1604,6 +1604,7 @@ Soll unabhängig vom Code: Entscheidung des Herausgebers vom 17.12.2026 (nur Tag
 | Tagname `sop/<profil>/<fassung>` und Nachricht mit Fassung, Datum und Commit | SOP-Fassungen: Verlauf lesen › Tagname und Nachricht | `tests/ci/sop-fassungen.test.ts` (neu) |
 | Je Fassung ein Tag auf ihrem ersten Stand; Stände ohne Verlauf zählen nicht | SOP-Fassungen: Planung › je Fassung ein Tag … | `tests/ci/sop-fassungen.test.ts` (neu) |
 | Ohne neue Fassung kein Tag; bestehende Tags bleiben, Abweichung als Hinweis | SOP-Fassungen: Planung › ohne neue Fassung … | `tests/ci/sop-fassungen.test.ts` (neu) |
+| Fassungen vor der ältesten gesicherten bleiben ohne Tag, Lücken danach und neue Fassungen erhalten einen | SOP-Fassungen: Planung › Fassungen vor der ältesten … | `tests/ci/sop-fassungen.test.ts` |
 | Hinweise zu Änderung ohne neue Fassung, Rückkehr zu einer Fassung und Fassungen ohne eigenen Stand | SOP-Fassungen: Planung › Hinweise … | `tests/ci/sop-fassungen.test.ts` (neu) |
 | Lauf in einem Repository: Probelauf legt nichts an, Anlegen rückwirkend mit Datum des Commits, zweiter Lauf ohne neue Fassung legt nichts an | SOP-Fassungen: Lauf in einem Repository › legt fehlende Tags an … | `tests/ci/sop-fassungen.test.ts` (neu) |
 | Workflow startet nach Änderungen an SOP-Ordnern auf main oder von Hand, Probelauf voreingestellt | Workflow „SOP-Fassungen sichern“ › startet … | `tests/ci/sop-fassungen.test.ts` (neu) |

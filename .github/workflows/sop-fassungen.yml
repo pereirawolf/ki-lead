@@ -1,7 +1,7 @@
 # Sichert jede Fassung einer SOP-Sammelmappe als Git-Tag `sop/<profil>/<fassung>` (Entscheidung des Herausgebers vom
 # 17.12.2026; scripts/sop-fassungen.mjs). Läuft nach jeder Änderung an einem SOP-Ordner auf main und ergänzt nur
-# fehlende Tags; ohne neue Fassung entsteht keiner. Von Hand: Probelauf (Vorgabe) oder Anlegen, auch rückwirkend für
-# alle bisherigen Fassungen, oder eine gesicherte Fassung als Artefakt zum Herunterladen.
+# fehlende Tags ab der ältesten gesicherten Fassung; ohne neue Fassung entsteht keiner. Von Hand: Probelauf (Vorgabe)
+# oder Anlegen, oder eine gesicherte Fassung als Artefakt zum Herunterladen.
 # Nur Tags, keine Releases: Release-Anhänge, Stückliste und Zenodo werden dadurch nicht ausgelöst.
 name: SOP-Fassungen sichern
 
