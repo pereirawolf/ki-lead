@@ -163,6 +163,8 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 
 ### Profile
 
+- Beispiel- und Landesprofil 2.17.0, Vorlage 1.8.1: Skalendivergenz als Prüfanlass (SOP-LEAD A.1 Nr. 3), vierte Prüffrage im Abschlusscheck (A.5) und Regel im Kodierleitfaden 2.6.0; KRITIS-Prüfung im Abschlusscheck; Arbeitsanweisung Erfassung 2.3.0, SOP-Sammelmappe 3.33.0 (Entscheidungen des Herausgebers vom 28. und 29.12.2026). Die Maske nennt das Feld „Skalendivergenz und Einordnung“. Ohne Änderung der App; Einzelheiten in den Profilverläufen.
+- `tests/profil/skalendivergenz.test.ts` neu; `tests/profil/v2-umstellung.test.ts`: Profilversionen 2.17.0 und 1.8.1.
 - Beispiel- und Landesprofil 2.13.0 nach dem Erfassungstest KW 52 mit Nachtest der sechs vorhandenen Prüfsteine (Befunddateien `ki-lead-befund_erfassungstest_2026-W52.json` und `ki-lead-befund_erfassungstest_2026-W52-b.json`, freigegeben vom Herausgeber am 25.12.2026, ET-2026-W52-01 bis -10): SOP-Sammelmappe 3.32.0 (A.1 Nr. 3, B04, B07, B09, C07, C10) und Arbeitsanweisung Erfassung 2.2.0. Neun Prüfsteine unter `evaluation/pruefsteine/`. Ohne Änderung der App; Einzelheiten in den Profilverläufen.
 - `tests/profil/v2-umstellung.test.ts`: Profilversionen 2.13.0.
 - Beispiel- und Landesprofil 2.12.0 nach der Konsolidierung von sechs externen Gutachten zu den Inhaltsgerüsten der SOP-Sammelmappe (Befunddatei `ki-lead-befund_externes-gutachten_2026-W51-inhaltsgerueste.json`, freigegeben vom Herausgeber am 18.12.2026, IG-2026-W51-01 bis -23): SOP-Sammelmappe 3.31.0 (14 Bausteine als Beispielfassung, A.1 Nr. 7 mit Verweis auf den Dateikopf, Quellenregister). Ohne Änderung der App; Einzelheiten in den Profilverläufen.

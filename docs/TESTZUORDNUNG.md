@@ -1792,3 +1792,11 @@ Soll unabhängig vom Code: Bezeichnungen und Reihenfolge der Meldevorlage (docs/
 | Dasselbe auf dem Handy, Pflichtzusatz sichtbar, kein Überlauf | Die vier Analysebereiche stehen unter ihren Namen … | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
 
 Mit geändertem Soll: Sachverhalt mit acht statt sechs Abschnitten; „Lage und Auswirkungen“ entfällt (`tests/ui/abschnitte.test.ts`, `tests/ui/maske-reihenfolge.test.ts`, `tests/browser/eingabehilfen.spec.ts`).
+
+## Skalendivergenz (Beispielprofil 2.17.0)
+
+Soll unabhängig vom Code: Wortlaut der vierten Prüffrage nach Entscheidung des Herausgebers vom 28. und 29.12.2026.
+
+| Soll | Test | Datei |
+|---|---|---|
+| SOP-LEAD A.5 mit vier Prüffragen im freigegebenen Wortlaut und der KRITIS-Prüfung, Arbeitsanweisungen passend; Beispiel nennt die Stufen seines Lagenradars, eigener Absatz in Ausgaben | Skalendivergenz (2) | `tests/profil/skalendivergenz.test.ts` |

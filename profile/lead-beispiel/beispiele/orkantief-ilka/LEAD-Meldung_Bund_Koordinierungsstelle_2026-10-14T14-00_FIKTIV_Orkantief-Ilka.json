@@ -181,7 +181,7 @@
             "indikator": "neue Ausfälle nach der Gewitterlage am 14.10"
           }
         ],
-        "erlaeuterung": "Grundlage sind sechs Ländermeldungen mit Meldezeitpunkten zwischen 09:30 und 11:00 Uhr.",
+        "erlaeuterung": "Skalendivergenz: Die Wirkung reicht über sechs Länder und ist sektorenübergreifend gekoppelt (D1 Räumliche Auswirkung = 4, D6 KRITIS-Bezug = 4), gesteuert wird sie überwiegend auf Kreisebene (D3 Verantwortungszurechnung = 2). Daraus folgt ein Abstimmungsbedarf zwischen den Ländern zu Netzersatzanlagen und Diesel, den kein einzelner Kreis überblickt. Alle Achsen sind belegt, D2 Personelle Direktbetroffenheit nur als Mindestwert.\n\nGrundlage sind sechs Ländermeldungen mit Meldezeitpunkten zwischen 09:30 und 11:00 Uhr.",
         "abweichende_bewertungen": [
           {
             "stelle": "Landkreis Sonneberg",
