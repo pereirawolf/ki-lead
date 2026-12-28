@@ -1779,3 +1779,16 @@ Soll unabhängig vom Code: Rückmeldung des Herausgebers vom 28.12.2026 (ein Fel
 | Nur ganz leere, nicht verlangte Gruppen entfallen; Listeneinträge und Fehlanzeige bleiben | mitAngabe | `tests/ui/leeren.test.ts` |
 
 Mit geändertem Soll: „TP-2026-W44-15: leeres Pflichtfeld trägt aria-invalid …“ (Befund nach dem Prüfschritt statt nach dem Betreten).
+
+## Vier Analysebereiche (0.9.25)
+
+Soll unabhängig vom Code: Bezeichnungen und Reihenfolge der Meldevorlage (docs/GRUNDLAGEN.md, Arbeitsanweisung Kurzfassung); Rückmeldung des Herausgebers vom 28.12.2026.
+
+| Soll | Test | Datei |
+|---|---|---|
+| Management Summary, Auszug ohne KI und Kopiervorlage mit vier Bereichen in fester Reihenfolge, jede Frist im Auszug; ältere Pakete und Profile ohne den Block | Vier Analysebereiche (10) | `tests/kern/analysebereiche.test.ts` |
+| Reiter „Sachverhalte“: Bewertung und vier Bereiche mit Inhalt | aufgeklappt stehen Bewertung und die vier Analysebereiche … | `tests/ui/sachverhaltsliste.test.ts` |
+| Erfassung: vier Abschnitte unter ihren Namen hintereinander (drei Profile) | … die vier Analysebereiche stehen unter ihren Namen hintereinander (3) | `tests/ui/abschnitte.test.ts` |
+| Dasselbe auf dem Handy, Pflichtzusatz sichtbar, kein Überlauf | Die vier Analysebereiche stehen unter ihren Namen … | `tests/browser/erfassung-aufgeraeumt.spec.ts` |
+
+Mit geändertem Soll: Sachverhalt mit acht statt sechs Abschnitten; „Lage und Auswirkungen“ entfällt (`tests/ui/abschnitte.test.ts`, `tests/ui/maske-reihenfolge.test.ts`, `tests/browser/eingabehilfen.spec.ts`).

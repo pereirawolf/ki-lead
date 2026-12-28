@@ -148,6 +148,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.22 | letzter Commit des Pull Requests „Kopfbereich scrollt bei sehr großer Schrift und starkem Zoom mit; 0.9.22“ |
 | 0.9.23 | letzter Commit des Pull Requests „Aufgeklappte Bereiche der Erfassung als einzelne Kästen; 0.9.23“ |
 | 0.9.24 | letzter Commit des Pull Requests „Pflichtfelder ohne vorschnellen Befund, Felder wieder leerbar; 0.9.24“ |
+| 0.9.25 | letzter Commit des Pull Requests „Vier Analysebereiche wieder in Erfassung, Auswertung und Management Summary; 0.9.25“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -197,6 +198,30 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.25] – 28.12.2026
+
+Grundlage: Rückmeldung des Herausgebers vom 28.12.2026 („die vier Analysebereiche in der App sind verschwunden“), Umfang am selben Tag freigegeben. Schema, JSON und PDF der Meldung bleiben unverändert.
+
+### Behoben
+
+- **Management Summary mit vier Abschnitten:** Seit der Umstellung auf LEAD-Meldung-v2 (0.9.0) fehlte der Abschnitt „Maßnahmen & Handlungsempfehlungen“, obwohl die Arbeitsanweisung Kurzfassung ihn verlangt: Der Bereich ist dort ein Block (`handlungsbedarf`) und stand nicht in der Rolle `sv_analysefelder`. Alle Ausgaben lesen die Bereiche jetzt an einer Stelle (`src/kern/analysebereiche.ts`).
+- **Auswertung, Reiter „Sachverhalte“:** Aufgeklappt fehlten bei LEAD-Meldung-v2 Maßnahmen und Bewertungstext (`src/ui/lagebild/Sachverhaltsliste.tsx`).
+- **Auszug ohne KI:** Auch hier fehlten Maßnahmen, Kernaussage, Bewertung und Fristen (`src/kern/ausgabe.ts`).
+
+### Geändert
+
+- **Erfassung:** „Lage & Ereignis“, „Risiken & Auswirkungen“, „Maßnahmen & Handlungsempfehlungen“ und „Abhängigkeiten & Interdependenzen“ stehen als eigene, zugeklappte Abschnitte hintereinander vor Ereignisart und Lagenradar. Bisher lagen zwei davon eine Ebene tiefer in „Lage und Auswirkungen“, die Maßnahmen hinter der Bewertung (Beispiel- und Landesprofil 2.16.0, Vorlage 1.8.0). Ein neuer Sachverhalt ist dadurch auf dem Handy 1.387 statt 1.168 px hoch.
+- **Kopiervorlage:** Maßnahmen an dritter statt letzter Stelle; ein leerer Bereich erscheint wie die übrigen mit „–“.
+- Der Zusatz „(Pflicht für finale Meldung)“ bleibt sichtbar, wenn ein Abschnitt nur ein Pflichtfeld enthält (LD-E01).
+
+### Dokumentation
+
+- Profilformat 1.44, Spezifikation 0.9.25, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- `tests/kern/analysebereiche.test.ts` und `tests/ui/sachverhaltsliste.test.ts` neu; `tests/ui/abschnitte.test.ts`, `tests/ui/maske-reihenfolge.test.ts` und die Browsertests der Erfassung an die neue Einteilung angepasst.
 
 ## [0.9.24] – 28.12.2026
 

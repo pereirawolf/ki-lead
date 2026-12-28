@@ -142,19 +142,29 @@ describe("Sachverhalt in Abschnitten", () => {
     await zuSchritt(/Ereignisse und Sachverhalte/);
     expect(document.querySelectorAll("section.element :is(input, select, textarea)")).toHaveLength(1);
     const sv = stand.sachverhalte[0];
-    expect(block("Lage und Auswirkungen").textContent).toContain(sv.analyse.lage_ereignis.slice(0, 40));
+    expect(block("Lage & Ereignis").textContent).toContain(sv.analyse.lage_ereignis.slice(0, 40));
     expect(block("Ereignisart und Lagenradar").textContent).toMatch(/\d von 8 Achsen eingestuft/);
     expect(block("Bewertung").textContent).toContain(sv.bewertung.beurteilung.stufe);
     expect(block("Technische Angaben").textContent).toContain(sv.kennung);
-    expect(document.querySelectorAll("section.element h4")).toHaveLength(6);
+    expect(document.querySelectorAll("section.element h4")).toHaveLength(8);
   });
 
-  it("Eingabe in einem Block im Abschnitt landet am richtigen Pfad und steht danach in der Zeile", async () => {
+  // Rückmeldung des Herausgebers vom 28.12.2026: „die vier Analysebereiche in der App sind verschwunden“
+  it.each(["lead-beispiel", "lead-thueringen", "muster"])("%s: die vier Analysebereiche stehen unter ihren Namen hintereinander", async (ordner) => {
+    p = await profilPflicht(ordner);
+    const m = entwurf();
+    m.sachverhalte = [neuerSachverhalt(p, unterSchema(p.schema, ["sachverhalte", 0]), undefined) as any];
+    await maske(m);
+    await zuSchritt(/Ereignisse und Sachverhalte/);
+    const titel = [...document.querySelectorAll("section.element h4 .block-titel")].map((x) => x.textContent);
+    expect(titel.slice(1, 5)).toEqual(["Lage & Ereignis", "Risiken & Auswirkungen", "Maßnahmen & Handlungsempfehlungen", "Abhängigkeiten & Interdependenzen"]);
+  });
+
+  it("Eingabe in einem Abschnitt landet am richtigen Pfad und steht danach in der Zeile", async () => {
     const m = entwurf();
     m.sachverhalte[0].analyse.risiken_auswirkungen = "";
     await maske(m);
     await zuSchritt(/Ereignisse und Sachverhalte/);
-    await oeffne("Lage und Auswirkungen");
     expect(block("Risiken & Auswirkungen").textContent).toContain("was kann noch folgen?");
     await oeffne("Risiken & Auswirkungen");
     await eingeben(document.querySelector('[data-feld="sachverhalte/0/analyse/risiken_auswirkungen"] textarea') as HTMLTextAreaElement, "Ausfall bis Tag 3");
@@ -279,15 +289,14 @@ describe("Rückmeldung zu PR #220", () => {
       p = await profilPflicht(ordner);
       await maske(leere());
       await zuSchritt(/Ereignisse und Sachverhalte/);
-      const leer = block("Lage und Auswirkungen").querySelector(".block-zeile")!.textContent;
+      const leer = block("Risiken & Auswirkungen").querySelector(".block-zeile")!.textContent;
       const eintragen = async (text: string) => {
-        await oeffne("Lage und Auswirkungen");
         await oeffne("Risiken & Auswirkungen");
         await eingeben(document.querySelector('[data-feld="sachverhalte/0/analyse/risiken_auswirkungen"] textarea') as HTMLTextAreaElement, text);
-        await oeffne("Lage und Auswirkungen");
-        return block("Lage und Auswirkungen").querySelector(".block-zeile")!.textContent;
+        await oeffne("Risiken & Auswirkungen");
+        return block("Risiken & Auswirkungen").querySelector(".block-zeile")!.textContent;
       };
-      expect(await eintragen("Ausfall von 3 Pumpen"), ordner).toContain("Risiken & Auswirkungen: Ausfall von 3 Pumpen");
+      expect(await eintragen("Ausfall von 3 Pumpen"), ordner).toContain("Ausfall von 3 Pumpen");
       expect(await eintragen(""), ordner).toBe(leer);
       await aushaengen();
     }
@@ -295,13 +304,13 @@ describe("Rückmeldung zu PR #220", () => {
 
   it("04: neben den gezeigten Werten zählt die Zeile weitere Angaben; Vorgaben eines neuen Sachverhalts zählen nicht", async () => {
     const sv = neuer();
-    sv.analyse = { lage_ereignis: "Deich gebrochen", risiken_auswirkungen: "Ausfall von 3 Pumpen", abhaengigkeiten_interdependenzen: "Strom" };
+    sv.bewertung = { kernaussage: "Deich gebrochen", erlaeuterung: "Einordnung", aenderung_zur_vormeldung: "neu" };
     sv.bekannt_seit = "2026-10-14";
     await maske(leere(sv));
     await zuSchritt(/Ereignisse und Sachverhalte/);
-    expect(block("Lage und Auswirkungen").textContent).toContain("Deich gebrochen2 weitere Angaben");
+    expect(block("Bewertung").textContent).toContain("Deich gebrochen2 weitere Angaben");
     expect(block("Grunddaten").textContent).toContain("Bekannt seit: Mi, 14.10.2026");
-    expect(block("Bewertung").textContent).toContain("Was bedeutet das für den Referenzraum?");
+    expect(block("Lage & Ereignis").textContent).toContain("Was ist geschehen");
     expect(document.querySelector(".element")!.textContent).not.toContain("1 weitere Angabe");
   });
 
@@ -368,7 +377,7 @@ describe("Profilformat 1.43", () => {
     }
     const ui = structuredClone(p.ui);
     const bloecke = ui.felder["sachverhalte[]"]!.bloecke!;
-    bloecke[2]!.felder = ["module.lead-bevoelkerungsschutz.ereignisarten", "gibtsnicht"];
+    bloecke.find((x) => x.titel === "Ereignisart und Lagenradar")!.felder = ["module.lead-bevoelkerungsschutz.ereignisarten", "gibtsnicht"];
     const b: Befund[] = [];
     pruefeUiGegenSchema(ui, p.schema, b);
     const texte = b.map((x) => x.text).join("\n");

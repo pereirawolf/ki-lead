@@ -9,8 +9,8 @@ test("Tastatur: Bereich öffnen, Vorlage einfügen, erste offene Stelle markiert
   const netz = await netzVorbereiten(page, () => "haengen");
   await oeffnen(page);
   await page.locator("nav.schritte button", { hasText: "Ereignisse und Sachverhalte" }).click();
-  // Seit 0.9.21 steht das Feld im Abschnitt „Lage und Auswirkungen“; auch er lässt sich mit der Tastatur öffnen
-  await page.getByRole("button", { name: /^Lage und Auswirkungen/ }).focus();
+  // Das Feld steht im Abschnitt „Lage & Ereignis“ (seit 0.9.25); auch er lässt sich mit der Tastatur öffnen
+  await page.getByRole("button", { name: /^Lage & Ereignis/ }).focus();
   await page.keyboard.press("Enter");
 
   const summary = page.locator("summary", { hasText: "LEAD-Eingabehilfen: Lage & Ereignis, Ereignis/Sachverhalt 1" });

@@ -448,8 +448,9 @@ textarea {
   margin: 0 0 0.75rem;
 }
 
-/* Der Block trägt den Namen seines einzigen Felds schon; die Beschriftung bleibt für Screenreader */
-.block-inhalt-einzeln > .feld > .feld-label {
+/* Der Block trägt den Namen seines einzigen Felds schon; die Beschriftung bleibt für Screenreader. Mit Pflichtzusatz
+   bleibt sie sichtbar, sonst fehlte der Zusatz (LD-E01) */
+.block-inhalt-einzeln > .feld > .feld-label:not(.pflicht) {
   position: absolute;
   width: 1px;
   height: 1px;

@@ -1,16 +1,17 @@
 // Reiter „Sachverhalte“ des Lagebilds (seit 0.6.20, UX-2026-W44-09): je Sachverhalt eine kompakte Zeile mit Bezeichnung,
-// meldender Stelle, Art, Ort, Eintritt sowie Beurteilung und Tendenz als Marken; Bewertungstext, Analysefelder, Bezug
+// meldender Stelle, Art, Ort, Eintritt sowie Beurteilung und Tendenz als Marken; Bewertungstext, Analysebereiche, Bezug
 // und Zeitstrahl zum Aufklappen. Darüber Filter nach Beurteilung und Tendenz (zusätzlich zum Herkunftsfilter). Bis
 // 0.6.18 stand hier eine breite Tabelle mit allen Volltexten; sie bleibt als Rohtabelle, im PDF und in der CSV.
 
 import { useId, useState, type ReactNode } from "react";
 import type { Profil } from "../../kern/typen";
+import { analysebereiche, analysebereichText } from "../../kern/analysebereiche";
 import { holeWert } from "../../kern/pfad";
 import { bezeichnung, rollenBezeichnung } from "../../kern/ui";
 import { bezugVon } from "../../kern/kennung";
 import { eintraegeFuer, zeitstrahlAnzeige, zeitstrahlText } from "../../kern/zeitstrahl";
 import { datumDE } from "../../kern/ausgabe";
-import { gliedereAnalyse, gliedereBewertung } from "../../kern/kennsaetze";
+import { gliedereBewertung } from "../../kern/kennsaetze";
 import { herkunftsrolleAnzeige, type SvEintrag } from "../../lagebild/lagebild";
 import { Absender, KiMarke, Marke, SvMarken } from "./bausteine";
 
@@ -162,16 +163,17 @@ export function Sachverhaltsliste({
                 <dd>{bezug.map((k) => (kennungsStelle.has(k) ? `${k} (${kennungsStelle.get(k)})` : k)).join("; ")}</dd>
               </>
             )}
-            {r.sv_bewertung_text && (
+            {/* LEAD-Meldung-v2: Bewertungstext aus den Feldern erzeugt; er fehlte hier bis 0.9.24 */}
+            {(r.sv_bewertung_text || s.bewertungText) && (
               <>
-                <dt>{bezeichnung(ui, `${r.sachverhalte}[].${r.sv_bewertung_text}`)}</dt>
+                <dt>{bezeichnung(ui, `${r.sachverhalte}[].${r.sv_bewertung_text || "bewertung"}`)}</dt>
                 <dd className="lb-lang-text">{gliedereBewertung(s.bewertungText, ui) || "–"}</dd>
               </>
             )}
-            {(r.sv_analysefelder || []).map((f) => (
+            {analysebereiche(profil).map((f) => (
               <div key={f} className="lb-sv-paar">
                 <dt>{bezeichnung(ui, `${r.sachverhalte}[].${f}`)}</dt>
-                <dd className="lb-lang-text">{gliedereAnalyse(holeWert(s.sv, f), ui) || "–"}</dd>
+                <dd className="lb-lang-text">{analysebereichText(s.sv, f, ui) || "–"}</dd>
               </div>
             ))}
             {zeilen.length > 0 && r.zeitstrahl && (

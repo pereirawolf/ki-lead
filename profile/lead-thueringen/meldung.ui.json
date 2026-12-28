@@ -276,9 +276,9 @@
         "bekannt_seit",
         "raum",
         "analyse",
+        "handlungsbedarf",
         "module",
         "bewertung",
-        "handlungsbedarf",
         "kennzahlen",
         "zeitstrahl"
       ],
@@ -299,14 +299,41 @@
           ]
         },
         {
-          "titel": "Lage und Auswirkungen",
+          "titel": "Lage & Ereignis",
           "art": "abschnitt",
-          "zweck": "Was ist bekannt, was kann folgen?",
+          "zweck": "Was ist geschehen, und was davon ist bestätigt?",
           "felder": [
-            "analyse"
+            "analyse.lage_ereignis"
+          ]
+        },
+        {
+          "titel": "Risiken & Auswirkungen",
+          "art": "abschnitt",
+          "zweck": "Was wirkt schon, was kann noch folgen?",
+          "felder": [
+            "analyse.risiken_auswirkungen"
+          ]
+        },
+        {
+          "titel": "Maßnahmen & Handlungsempfehlungen",
+          "art": "abschnitt",
+          "zweck": "Was wird getan, was wäre hilfreich?",
+          "felder": [
+            "handlungsbedarf"
           ],
           "anzeige": [
-            "analyse.lage_ereignis"
+            "handlungsbedarf.massnahmen",
+            "handlungsbedarf.empfehlungen",
+            "handlungsbedarf.fristen",
+            "handlungsbedarf.erlaeuterung"
+          ]
+        },
+        {
+          "titel": "Abhängigkeiten & Interdependenzen",
+          "art": "abschnitt",
+          "zweck": "Worauf wirkt es weiter, was hält die Folgen auf?",
+          "felder": [
+            "analyse.abhaengigkeiten_interdependenzen"
           ]
         },
         {
@@ -329,20 +356,6 @@
             "bewertung.beurteilung.stufe",
             "bewertung.tendenz.richtung",
             "bewertung.kernaussage"
-          ]
-        },
-        {
-          "titel": "Maßnahmen und Empfehlungen",
-          "art": "abschnitt",
-          "zweck": "Was wird getan, was wäre hilfreich?",
-          "felder": [
-            "handlungsbedarf"
-          ],
-          "anzeige": [
-            "handlungsbedarf.massnahmen",
-            "handlungsbedarf.empfehlungen",
-            "handlungsbedarf.fristen",
-            "handlungsbedarf.erlaeuterung"
           ]
         },
         {
@@ -423,25 +436,7 @@
       "widget": "gebiet"
     },
     "sachverhalte[].analyse": {
-      "label": "Analyse",
-      "bloecke": [
-        {
-          "titel": "Risiken & Auswirkungen",
-          "art": "bedarf",
-          "zweck": "Was wirkt schon, was kann noch folgen?",
-          "felder": [
-            "risiken_auswirkungen"
-          ]
-        },
-        {
-          "titel": "Abhängigkeiten & Interdependenzen",
-          "art": "bedarf",
-          "zweck": "Worauf wirkt es weiter, was hält die Folgen auf?",
-          "felder": [
-            "abhaengigkeiten_interdependenzen"
-          ]
-        }
-      ]
+      "label": "Analyse"
     },
     "sachverhalte[].analyse.lage_ereignis": {
       "label": "Lage & Ereignis",
@@ -1402,6 +1397,7 @@
     "sv_analysefelder": [
       "analyse.lage_ereignis",
       "analyse.risiken_auswirkungen",
+      "handlungsbedarf",
       "analyse.abhaengigkeiten_interdependenzen"
     ],
     "beurteilung_hoch": [

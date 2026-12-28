@@ -1,6 +1,6 @@
 # Profilformat `lead-profil/1`
 
-Beschreibung Fassung 1.43 vom 27.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
+Beschreibung Fassung 1.44 vom 28.12.2026 · Heiko Pereira Wolf · Änderungen am Ende unter „Änderungsverlauf“
 
 Ein Profilpaket beschreibt die Meldesystematik einer Organisation oder Ebene. Es ist ein Ordner oder eine ZIP-Datei mit der Endung `.leadprofil`. Alle Dateien sind Text (JSON oder Markdown).
 
@@ -171,7 +171,7 @@ Rollen verbinden die LEAD-Logik mit den Feldnamen des Schemas. Pfade mit `sv_` g
 | `sv_bezeichnung`, `sv_art`, `sv_ort`, `sv_eintritt` | Kopfdaten eines Sachverhalts |
 | `sv_beurteilung`, `sv_tendenz`, `sv_bewertung_text` | Bewertung und Kennsätze |
 | `sv_radar` | Radar des Sachverhalts |
-| `sv_textfelder`, `sv_analysefelder` | Texte mit Quellenverweisen bzw. Analysefelder der Kurzfassung |
+| `sv_textfelder`, `sv_analysefelder` | Texte mit Quellenverweisen bzw. Analysebereiche für Kurzfassung, Kopiervorlage und den Reiter „Sachverhalte“, in dieser Reihenfolge. Seit Fassung 1.44 darf `sv_analysefelder` den Block `handlungsbedarf` von LEAD-Meldung-v2 nennen; fehlt er dort, hängt ihn die App an |
 | `sv_massnahmen` | Maßnahmenfeld eines Sachverhalts; der Redaktionscheck verlangt bei hoher Beurteilung Angaben |
 | `sv_aenderung`, `sv_abschluss` (optional, seit Fassung 1.34) | Änderung zur Vormeldung (Text) und Abschluss (Objekt mit `ende`, `ergebnis`, `offene_punkte`, `nachsorge`, jeweils soweit vorhanden) für den Redaktionscheck: ein Pfad relativ zum Sachverhalt oder eine Liste von Pfaden, von denen der erste belegte gilt, etwa `["bewertung.abschluss", "module.<modul>.abschluss"]`. Ohne Angabe gelten bei Profilen nach LEAD-Meldung-v2 `bewertung.aenderung_zur_vormeldung` und `bewertung.abschluss`, bei anderen Profilen die Kennsätze. Ein Abschluss gilt als ausgesagt, wenn `ende` oder `ergebnis` belegt ist. Beim Laden prüft die App, ob jeder Pfad im Schema besteht (Warnung, das Profil bleibt nutzbar); andere Typen als Text oder Liste von Texten sind Fehler |
 | `beurteilung_hoch`, `tendenz_entspannung`, `tendenz_verschaerfung` | Werte für Kennzahlen und Redaktionshinweise; ohne `beurteilung_hoch` gelten die beiden höchsten Stufen des Schemas (der Redaktionscheck weist das aus), ohne `tendenz_verschaerfung` der letzte Wert der Aufzählung. Als gegenläufig gelten nur `tendenz_entspannung` und die Verschärfung |
@@ -357,3 +357,4 @@ Das Format bleibt `lead-profil/1`; alle Ergänzungen sind optional und rückwär
 | 1.41 | 25.12.2026 | Beschreibung berichtigt: Länge des Zufallsteils einer Kennung bei LEAD-Meldung-v2 (GK-2026-W51-03); Vorrang des Landes in der Gebietssuche nach der Rolle `land`, sonst `land` oder `kreis` (GK-2026-W51-08). Format unverändert, ältere Pakete laden unverändert (App 0.9.19) |
 | 1.42 | 27.12.2026 | Darstellungsdatei: `bloecke` in einem Schritt (vorbelegte Angaben als Text mit „Ändern“, freiwillige als Zeile mit Zweck). Ältere Pakete laden unverändert (App 0.9.20) |
 | 1.43 | 27.12.2026 | Darstellungsdatei: `bloecke` auch an Objekten und Listenelementen, Art `abschnitt`, `schreibhilfe` am Feld; Eingangsfrage, wenn ein Schritt Fehlanzeige und Sachverhalte führt. Ältere Pakete laden unverändert (App 0.9.21) |
+| 1.44 | 28.12.2026 | Darstellungsdatei: Rolle `sv_analysefelder` auch mit dem Block `handlungsbedarf` (Reihenfolge der vier Analysebereiche). Ältere Pakete laden unverändert, der Block steht dann am Ende. Ältere App-Versionen (bis 0.9.24) geben den Block eines Pakets nach 1.44 im Auszug ohne KI und in der Kopiervorlage nicht lesbar aus (App 0.9.25) |
