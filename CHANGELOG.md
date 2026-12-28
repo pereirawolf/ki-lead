@@ -147,6 +147,7 @@ Alle wesentlichen Änderungen an der App stehen hier, die jüngsten zuerst. Die 
 | 0.9.21 | letzter Commit des Pull Requests „Erfassung aufgeräumt, zweiter Teil: Eingangsfrage und Abschnitte je Sachverhalt; 0.9.21“ |
 | 0.9.22 | letzter Commit des Pull Requests „Kopfbereich scrollt bei sehr großer Schrift und starkem Zoom mit; 0.9.22“ |
 | 0.9.23 | letzter Commit des Pull Requests „Aufgeklappte Bereiche der Erfassung als einzelne Kästen; 0.9.23“ |
+| 0.9.24 | letzter Commit des Pull Requests „Pflichtfelder ohne vorschnellen Befund, Felder wieder leerbar; 0.9.24“ |
 ## [Unveröffentlicht]
 
 Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des dortigen Herausgebers vom 02.12.2026). Nur eingebettete Daten und ihr Test; App, Profile und Formate von KI-LEAD bleiben unverändert, daher keine neue Version.
@@ -196,6 +197,25 @@ Grundlage: Modulfassung 0.4 von KRITIS-LEAD (kritis-lead#45, Entscheidungen des 
 - `tests/evaluation/schemata.test.ts`: Auswertungen der KI-Gegenprüfung (`ki-lead-gegenpruefung-auswertung/1`) sind vom Bewertungsschema ausgenommen, enthalten keine Laufkennungen oder Begründungen, stammen aus keinem simulierten Lauf, nennen den Eingabedatensatz des Plans und haben einen Bericht (1 neu).
 - `tests/evaluation/gegenpruefung.test.ts` (19 neu): Kodierhilfe und Fallmaterial des Werkzeugs gleich den Teilnahmedateien und ohne Referenz oder KI-Entwürfe, Prompts und Prüfsummen wie im Plan, Anfragen und Antworten je Anbieter, Kostenbremse, Fortsetzen und Fehlerregeln mit simulierten Antworten, keine Schlüssel in Exporten, Bau des Eingabedatensatzes, Kennzahlen und Deutung an konstruierten Fällen.
 - `tests/evaluation/schemata.test.ts`: zusammengefasste Auswertungen einer Erprobung (`ki-lead-workshop-auswertung/1`) sind vom Bewertungsschema ausgenommen und enthalten keine Kennungen, Dateinamen oder Eingangsbefunde (1 neu).
+
+## [0.9.24] – 28.12.2026
+
+Grundlage: Rückmeldung des Herausgebers vom 28.12.2026. Meldungsformat und Profile bleiben unverändert.
+
+### Behoben
+
+- **Kein Befund durch Hineinklicken:** Ein leeres Pflichtfeld galt schon als fehlerhaft, wenn man es nur betreten und wieder verlassen hatte. „Pflichtangabe fehlt“ erscheint jetzt erst, wenn eine vorbelegte Angabe entfernt wurde, nach dem Prüfschritt oder bei einer geöffneten Datei (`src/ui/Meldung.tsx`).
+- **Felder lassen sich wieder leeren:** Ein anfangs leeres Pflichtfeld bleibt nach dem Leeren ohne Befund. In freiwilligen Gruppen (etwa Abschluss, Fachmodul Bausteine, übergreifende Lage) blieb nach dem Leeren eine leere Gruppe in der Meldung stehen, die weitere Pflichtangaben forderte; sie entfällt jetzt mit der letzten Angabe (`src/kern/angabe.ts`).
+- **Keine 0 aus einem geleerten Zahlenfeld:** „von“ und „bis“ der Bandbreite einer Kennzahl wurden beim Leeren zu 0. Jetzt entfällt die Angabe (`src/ui/Feld.tsx`).
+- **Freiwillige Auswahl zurücknehmen:** Auswahllisten ohne leeren Wert im Schema (Art eines Bezugs, Stand eines Neubewertungsanlasses, Grund einer offenen Radarachse) behalten die leere Zeile auch nach der ersten Wahl.
+
+### Dokumentation
+
+- Grunddesign 1.21 (LD-E02 präzisiert), Spezifikation 0.9.24, [docs/TESTZUORDNUNG.md](docs/TESTZUORDNUNG.md).
+
+### Tests
+
+- `tests/ui/leeren.test.ts` (neun Fälle); „TP-2026-W44-15: leeres Pflichtfeld trägt aria-invalid …“ prüft den Befund jetzt nach dem Prüfschritt.
 
 ## [0.9.23] – 28.12.2026
 

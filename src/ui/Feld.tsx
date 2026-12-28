@@ -1,6 +1,7 @@
 // Generisches Formular: rendert ein Feld anhand von JSON-Schema und Darstellungsdatei.
 
 import { useContext, useEffect, useId, useRef, useState } from "react";
+import { verlangt } from "../kern/angabe";
 import { aufloesen, enumWerte, leererWert, typen } from "../kern/schema";
 import { generischerPfad, type Segment } from "../kern/pfad";
 import { alsText, feldUi, bezeichnung, istAusgeblendet, nurWennAnzeige, nurWennText, ordneFelder, radarFuer, wertBezeichnung } from "../kern/ui";
@@ -339,6 +340,9 @@ function FeldInhalt(props: FeldProps) {
     const leerLabel = f.leer_label || "keine Angabe";
     const optionen = e.filter((x) => x !== "" && x !== null);
     const hatLeer = e.includes("") || e.includes(null);
+    // Freiwillige Auswahl ohne leeren Wert im Schema: lässt sich zurücknehmen und entfällt dann (seit 0.9.24)
+    const freiwillig = !hatLeer && !verlangt(profil.schema, segs);
+    const leer = e.includes("") ? "" : freiwillig ? undefined : null;
     if (f.widget === "radio") {
       // Farbe der gewählten Bewertung nach Rang bzw. Tendenz statt nach dem Wort (seit 0.6.5, TP-2026-W44-16)
       const r = profil.ui.rollen;
@@ -386,9 +390,9 @@ function FeldInhalt(props: FeldProps) {
           <select
             {...a}
             value={optionen.findIndex((o) => o === wert) >= 0 ? String(optionen.findIndex((o) => o === wert)) : ""}
-            onChange={(ev) => setze(segs, ev.target.value === "" ? (e.includes("") ? "" : null) : optionen[Number(ev.target.value)])}
+            onChange={(ev) => setze(segs, ev.target.value === "" ? leer : optionen[Number(ev.target.value)])}
           >
-            {(hatLeer || !optionen.includes(wert)) && <option value="">{f.leer_label || "– bitte wählen –"}</option>}
+            {(hatLeer || freiwillig || !optionen.includes(wert)) && <option value="">{f.leer_label || "– bitte wählen –"}</option>}
             {optionen.map((opt, i) => (
               <option key={String(opt)} value={String(i)}>
                 {wertBezeichnung(profil.ui, opt)}
@@ -449,7 +453,7 @@ function FeldInhalt(props: FeldProps) {
             type="number"
             inputMode="numeric"
             value={wert ?? ""}
-            onChange={(ev) => setze(segs, ev.target.value === "" ? (t.includes("null") ? null : 0) : Number(ev.target.value))}
+            onChange={(ev) => setze(segs, ev.target.value === "" ? (t.includes("null") ? null : undefined) : Number(ev.target.value))}
           />
         )}
       </HilfeFeld>
