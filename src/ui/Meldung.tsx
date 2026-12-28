@@ -2,7 +2,8 @@
 // einen eigenen Schritt „Management Summary“ an (Titel aus kurzfassung.titel); bis 0.5.16 stand sie im Schritt
 // „Prüfen und Exportieren“.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { mitAngabe } from "../kern/angabe";
 import { leererWert, unterSchema } from "../kern/schema";
 import { holeWert, teilePfad, mitWert, mitFeld, setzeWert, type Segment } from "../kern/pfad";
 import { migriere } from "../kern/migration";
@@ -193,7 +194,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
       return;
     }
     const entfernen = anders && istInhalt(segs, profil) && istGezeichnet(alt, profil);
-    const neu = mitWert(entfernen ? ohneFreigabe(alt, profil) : alt, segs, wert);
+    const neu = mitAngabe(entfernen ? ohneFreigabe(alt, profil) : alt, segs, wert, profil.schema);
     uebernehmen(fehlanzeigeNachziehen(alt, kennungenNachziehen(alt, neu, profil), profil));
     if (entfernen)
       setMeldungen({ art: "hinweis", zeilen: ["Der Inhalt wurde geändert. Die eingetragene Freigabe ist entfernt und muss neu gezeichnet werden."] });
@@ -227,7 +228,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
       }
       return;
     }
-    uebernehmen(aenderungen.reduce((m, [segs, wert]) => mitWert(m, segs, wert), neueFassung(stand.current, profil, art)));
+    uebernehmen(aenderungen.reduce((m, [segs, wert]) => mitAngabe(m, segs, wert, profil.schema), neueFassung(stand.current, profil, art)));
     const unveraendert = "Status Entwurf. Die freigegebene Fassung bleibt in ihrer Datei unverändert.";
     setMeldungen({
       art: "ok",
@@ -322,18 +323,28 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
     if (offenesZiel !== null) setOffenesZiel(null);
   }, [offenesZiel]);
   const alleBefunde = useMemo(() => befundeJeFeld(schemaBefunde, pflicht, ui), [schemaBefunde, pflicht, ui]);
-  // Fehlende Pflichtangaben erst nach Bearbeiten des Feldes, nach dem Prüfschritt oder bei geladener Meldung (UX-2026-W44-05)
+  // Fehlende Pflichtangaben erst, wenn eine vorhandene Angabe entfernt wurde, nach dem Prüfschritt oder bei geladener Meldung
+  // (UX-2026-W44-05; seit 0.9.24 nicht mehr nach bloßem Hineinklicken oder wenn ein anfangs leeres Feld wieder geleert wird)
   const [beruehrt, setBeruehrt] = useState<ReadonlySet<string>>(() => new Set());
+  /** Bearbeitete Felder: Waren sie vor der ersten Eingabe leer? */
+  const anfangsLeer = useRef(new Map<string, boolean>());
   const [alleZeigen, setAlleZeigen] = useState(() => herkunft === "datei" || hatInhalt(meldung, profil));
   useLayoutEffect(() => {
     setBeruehrt(new Set());
+    anfangsLeer.current.clear();
     setAlleZeigen(herkunft === "datei" || hatInhalt(stand.current, profil));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dok]);
   if (aktuell.pruefung && !alleZeigen) setAlleZeigen(true);
+  const feldVon = (e: { target: EventTarget }) => (e.target as HTMLElement).closest<HTMLElement>("[data-feld]")?.dataset.feld;
+  /** Vor der ersten Eingabe in ein Feld (Capture: noch mit dem alten Stand) */
+  const feldGeaendert = (e: FormEvent<HTMLElement>) => {
+    const k = feldVon(e);
+    if (k && !anfangsLeer.current.has(k)) anfangsLeer.current.set(k, istLeererWert(holeWert(stand.current, teilePfad(`/${k}`))));
+  };
   const feldVerlassen = (e: FocusEvent<HTMLElement>) => {
-    const k = e.target.closest<HTMLElement>("[data-feld]")?.dataset.feld;
-    if (k && !beruehrt.has(k)) setBeruehrt((alt) => new Set(alt).add(k));
+    const k = feldVon(e);
+    if (k && anfangsLeer.current.get(k) === false && !beruehrt.has(k)) setBeruehrt((alt) => new Set(alt).add(k));
   };
   const feldBefunde = useMemo<FeldBefundeWert>(
     () => ({ befunde: alleZeigen ? alleBefunde : sichtbareBefunde(alleBefunde, (k) => beruehrt.has(k)), ziel: offenesZiel }),
@@ -541,7 +552,7 @@ export function MeldungAnsicht({ profil, meldung, setMeldung, neu, ersetzen, zwi
               </ol>
             </nav>
 
-            <section className="schritt-inhalt" aria-labelledby="schritt-titel" onBlur={feldVerlassen}>
+            <section className="schritt-inhalt" aria-labelledby="schritt-titel" onChangeCapture={feldGeaendert} onBlur={feldVerlassen}>
               {/* Nur auf schmalen Bildschirmen sichtbar: Dort nennt die Schrittleiste bloß die Nummern */}
               <p className="schritt-stand">
                 Schritt {Math.min(schritt, schritte.length - 1) + 1} von {schritte.length}

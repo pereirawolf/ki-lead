@@ -1767,3 +1767,15 @@ Soll unabhängig vom Code: Vorgabe des Herausgebers vom 28.12.2026 (andere Hinte
 | Text, Link, Eingaberand, Fokus und Signalfarben auf der Fläche der Kästen lesbar, jedes Schema | … Kontraste eingehalten (je Schema; Paare in `KONTRASTPAARE` ergänzt) | `tests/darstellung/farbschemas.test.ts` |
 
 Mit geändertem Soll: „Schritt 1 ist höchstens eine Bildschirmhöhe lang …“ (ein offener Block nimmt mindestens die ganze Breite der Zeilen ein und bleibt in der Karte, statt genau so breit zu sein).
+
+## Pflichtfelder betreten und Felder leeren (0.9.24)
+
+Soll unabhängig vom Code: Rückmeldung des Herausgebers vom 28.12.2026 (ein Feld gilt schon nach dem Hineinklicken als Fehler und lässt sich nicht leeren); Grunddesign 1.21 (LD-E02).
+
+| Soll | Test | Datei |
+|---|---|---|
+| Hineinklicken markiert nichts; anfangs leeres Pflichtfeld ohne Befund leerbar, Prüfschritt meldet es; entfernte Vorbelegung zeigt den Befund | LD-E02: Pflichtfelder ohne vorschnellen Befund (3) | `tests/ui/leeren.test.ts` |
+| Nach dem Leeren ist die Meldung wie zu Beginn, auch in freiwilligen Gruppen; keine 0 aus einem geleerten Zahlenfeld; freiwillige Auswahl zurücknehmbar | Leeren stellt den Ausgangszustand her (5) | `tests/ui/leeren.test.ts` |
+| Nur ganz leere, nicht verlangte Gruppen entfallen; Listeneinträge und Fehlanzeige bleiben | mitAngabe | `tests/ui/leeren.test.ts` |
+
+Mit geändertem Soll: „TP-2026-W44-15: leeres Pflichtfeld trägt aria-invalid …“ (Befund nach dem Prüfschritt statt nach dem Betreten).

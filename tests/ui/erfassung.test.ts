@@ -2,7 +2,6 @@
 // Erfassungsmaske: Zeitfelder mit „Jetzt“, „Nur Tag“ und „Leeren“; Baukasten für Quellenzeilen.
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import React from "react";
-import { act } from "react";
 import { profil, profilPflicht, V1_PROFIL } from "../support/dateien";
 import { ilkaDatei } from "../support/fixtures";
 import { allesAufklappen, aushaengen, bisWahr, einhaengen, eingeben, klick, knopf, reactUmgebung } from "../support/dom";
@@ -113,11 +112,9 @@ describe("Erfassungsmaske", () => {
     await zeigeApp();
     await zuSchritt(/Ereignisse und Sachverhalte/);
     const bezeichnung = () => document.querySelector('[data-feld="sachverhalte/0/bezeichnung"] input') as HTMLInputElement;
-    // seit 0.6.20 (UX-2026-W44-05) erst nach dem Verlassen des Feldes
-    await act(async () => {
-      bezeichnung().focus();
-      bezeichnung().blur();
-    });
+    // seit 0.6.20 (UX-2026-W44-05) nicht sofort; seit 0.9.24 auch nicht nach bloßem Betreten (tests/ui/leeren.test.ts)
+    await zuSchritt(/Prüfen und Exportieren/);
+    await zuSchritt(/Ereignisse und Sachverhalte/);
     expect(bezeichnung().getAttribute("aria-invalid")).toBe("true");
     const ids = (bezeichnung().getAttribute("aria-describedby") || "").split(" ");
     const texte = ids.map((id) => document.getElementById(id)?.textContent || "");

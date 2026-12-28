@@ -3,6 +3,7 @@
 // nur als Textliste im Prüfschritt; die Zuordnung der Pfadangaben blieb der Person überlassen.
 // Seit 0.6.20 (UX-2026-W44-05) zeigt die Maske fehlende Pflichtangaben erst, wenn das Feld bearbeitet und verlassen
 // wurde, nach dem Besuch des Prüfschritts oder bei einer geöffneten bzw. übernommenen Meldung; andere Befunde sofort.
+// Seit 0.9.24 zählt als Bearbeiten nur, eine vorbelegte Angabe zu entfernen (LD-E02).
 
 import { createContext } from "react";
 import { teilePfad, type Segment } from "../kern/pfad";
