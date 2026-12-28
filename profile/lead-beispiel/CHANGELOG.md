@@ -8,6 +8,17 @@ Profil-ID `lead.beispiel.koordinierungsstelle`, Inhalte unter CC BY 4.0. Die jü
 
 **Hinweis zur Nachvollziehbarkeit:** Zwischen dem 17. und 18.10.2026 wurden Inhalte geändert, ohne die Profilversion 1.0.0 anzuheben. Diese Änderungen sind in Version 1.1.0 mit Datum und Commit zusammengefasst. Läufe aus diesem Zeitraum lassen sich über die protokollierte Prüfsumme dem genauen Stand im Git-Verlauf zuordnen.
 
+## 2.17.0 – 29.12.2026
+
+Grundlage: Abgleich des Profils mit der LEAD-Systematik; Entscheidungen des Herausgebers vom 28. und 29.12.2026 (Wortlaut freigegeben). Zweite Stelle: neue Regeln; Schema unverändert, bestehende Meldungen bleiben gültig.
+
+- **Kodierleitfaden 2.6.0:** Abschnitt 4, neue Regel „Skalendivergenz“. Bedeutsam ist ein Unterschied zwischen Achsen nur, wenn er etwas über Befassung, Koordination oder Beobachtungsbedarf aussagt; der Abstand der Stufenzahlen wird nicht berechnet.
+- **SOP-Sammelmappe 3.33.0:** A.1 Nr. 3 (Prüfanlass), A.5 (vierte Prüffrage, KRITIS-Prüfung im Abschlusscheck), A.4 (Begriff). Einzelheiten in [`sop/CHANGELOG.md`](sop/CHANGELOG.md).
+- **Arbeitsanweisung Erfassung 2.3.0:** 4.4 und Abschnitt 5 verweisen auf die vierte Prüffrage.
+- **Darstellungsdatei:** „Skalendivergenz und Einordnung“ statt „Einordnung des Radarbilds“, mit der Frage „Wo fallen die Dimensionen auseinander, und was folgt daraus?“; „Skalendivergenz:“ beginnt in Ausgaben einen eigenen Absatz.
+- **Beispiel Orkantief „Ilka“:** Die Meldung der Koordinierungsstelle erläutert die Skalendivergenz; Radarwerte, Beurteilung und Tendenz unverändert.
+- Verdichtung 3.1.0 und Kurzfassung 2.5.0 geprüft: kein Anpassungsbedarf. Die Verdichtung übernimmt 4.4 der Erfassung, die Kurzfassung nennt keine Radarachsen. Schema, Kontakte und Bewertungsfälle sind unverändert.
+
 ## 2.16.0 – 28.12.2026
 
 Grundlage: Rückmeldung des Herausgebers vom 28.12.2026 zu den vier Analysebereichen, Umfang am selben Tag freigegeben. Zweite Stelle: geänderte Darstellungsdatei; Schema und Regeln unverändert, bestehende Meldungen bleiben gültig.

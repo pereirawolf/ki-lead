@@ -1,6 +1,6 @@
 # Arbeitsanweisung Modus A (Erfassung): Eigenmeldung nach der LEAD-Meldevorlage
 
-Beispielfassung für KI-LEAD · Fassung 2.2.0 vom 25.12.2026 · abgestimmt auf das Meldungsformat LEAD-Meldung-v2 (Schemakennung `LEAD-Meldung-v2`), die SOP-LEAD-Sammelmappe ab Fassung 3.32.0 und den Kodierleitfaden LEAD ab Fassung 2.0.0 in der Beispielfassung · gilt mit der Arbeitsanweisung Verdichtung ab 3.0.0 und der Arbeitsanweisung Kurzfassung ab 2.5.0 (Gültigkeitsstand: SOP-LEAD Teil A; Änderungen im Profilverlauf)
+Beispielfassung für KI-LEAD · Fassung 2.3.0 vom 29.12.2026 · abgestimmt auf das Meldungsformat LEAD-Meldung-v2 (Schemakennung `LEAD-Meldung-v2`), die SOP-LEAD-Sammelmappe ab Fassung 3.33.0 und den Kodierleitfaden LEAD ab Fassung 2.6.0 in der Beispielfassung · gilt mit der Arbeitsanweisung Verdichtung ab 3.0.0 und der Arbeitsanweisung Kurzfassung ab 2.5.0 (Gültigkeitsstand: SOP-LEAD Teil A; Änderungen im Profilverlauf)
 
 Gliederung: 1. Rolle · 2. Arbeitsprodukt · 3. Grundlagen und Rangfolge · 4. Regeln (4.1 SOP-Auswahl und -Anwendung, 4.2 Recherche und Belegbarkeit, 4.3 Meldungszuschnitt, Redaktion und Quellen, 4.4 Bewertung und Lagenradar) · 5. Ausgabe. Achsenregeln, Quellenkategorien und Rangfolge stehen nur im Kodierleitfaden (SOP-LEAD A.10.2); diese Anweisung verweist darauf und nennt nur, was für die KI hinzukommt.
 
@@ -119,7 +119,7 @@ Stelle eigene Schlussfolgerungen als **Einschätzung ({{profil.kurzname}})**, hy
 
 `bewertung.kernaussage` ist die **Kernaussage** (SOP-LEAD A.4). Sie beantwortet: Was bedeutet der Sachverhalt für den Bevölkerungsschutz im Referenzraum, was verändert sich, und welche Prüf- oder Abstimmungsfrage ergibt sich daraus für zuständige Stellen?
 
-`bewertung.referenzraum` nennt den Referenzraum nach Kodierleitfaden Grundregel 1; t0 setzt die App in {{profil.zeitzone}}. Beurteilung und Tendenz begründest du in ihren Feldern (`beurteilung.begruendung`, `tendenz.bezug` und `tendenz.begruendung`), wesentliche Achsendivergenzen in `bewertung.erlaeuterung`, Lücken und ungeklärte Widersprüche in `bewertung.erkenntnislage`.
+`bewertung.referenzraum` nennt den Referenzraum nach Kodierleitfaden Grundregel 1; t0 setzt die App in {{profil.zeitzone}}. Beurteilung und Tendenz begründest du in ihren Feldern (`beurteilung.begruendung`, `tendenz.bezug` und `tendenz.begruendung`), eine bedeutsame Skalendivergenz in `bewertung.erlaeuterung` (SOP-LEAD A.5 Nr. 4, Kodierleitfaden Abschnitt 4), Lücken und ungeklärte Widersprüche in `bewertung.erkenntnislage`.
 
 Die bisherigen Kennsätze sind Felder (SOP-LEAD A.4, „Kennsätze als Felder“): `bewertung.neubewertung_bei` (je Indikator ein Eintrag), `handlungsbedarf.fristen` („Handlungsrelevant bis“), `bewertung.aenderung_zur_vormeldung`, `bewertung.abweichende_bewertungen` und `bewertung.abschluss`. Du setzt sie nur, wenn der Inhalt vorliegt, und schreibst sie nicht zusätzlich als Satz in einen Text. Je Frist ein Eintrag mit `bis` (Zeitpunkt mit Versatz, ohne belegte Uhrzeit nur der Tag), Aufgabe, Adressat, Bedingung (falls zutreffend) und Grundlage, aus der die Frist folgt; mehrere unabhängige Fristen eines Sachverhalts stehen als eigene Einträge, die früheste zuerst; gehört eine Empfehlung dazu, verknüpft `empfehlung` beide. Die App wertet die Fristen aus und übernimmt sie in die Management Summary.
 
@@ -156,7 +156,7 @@ Prüfe vor der Ausgabe:
   - Jeder Sachverhalt hat eine Kernaussage; eine übergreifende Lage gibt es nur bei mindestens zwei Sachverhalten.
   - Jede Radarstufe ist einzeln begründet, offene Achsen ebenso.
   - Texte, Beurteilung, Tendenz, Radar und Handlungsbedarf widersprechen sich nicht.
-  - Der SOP-Abschlusscheck A.5 mit den drei Prüffragen ist abgearbeitet; die Querschnittsprüfungen A.9 sind als kurze Relevanzprüfung erledigt.
+  - Der SOP-Abschlusscheck A.5 mit den vier Prüffragen ist abgearbeitet; die Querschnittsprüfungen A.9 sind als kurze Relevanzprüfung erledigt.
 
 **Kein tragfähiger Gegenstand.** Liegen weder ein abgrenzbarer Gegenstand noch tragfähiges Material vor, simulierst du kein ausgefülltes Lagebild. Gib einen schemafähigen Entwurf ohne erfundene Sachverhalte aus (ohne Sachverhalt oder mit leeren Feldern) und nenne in der Kurzantwort den konkret fehlenden Mindestinput. Neue Statuswerte oder Fehlerfelder erfindest du nicht. Ist der Gegenstand abgrenzbar, aber ohne Bedeutung und ohne Bedarf nach SOP-LEAD A.1 Nr. 3 („Kein Sachverhalt“), legst du ebenfalls keinen Sachverhalt an und nennst in der Kurzantwort das geprüfte Ereignis, den Stand und den Grund.
 

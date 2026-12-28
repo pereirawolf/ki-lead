@@ -35,9 +35,9 @@ describe("UP-2026-W45-06: Profile auf LEAD-Meldung-v2", () => {
     expect(lies("profile/lead-thueringen/meldung.schema.json")).toEqual(zusammen(`${F}/zusammenstellungen/lead-thueringen.json`, F));
     expect(lies("profile/muster/meldung.schema.json")).toEqual(zusammen("profile/muster/zusammenstellung.json", "profile/muster"));
     for (const [name, version] of [
-      ["lead-beispiel", "2.16.0"],
-      ["lead-thueringen", "2.16.0"],
-      ["muster", "1.8.0"],
+      ["lead-beispiel", "2.17.0"],
+      ["lead-thueringen", "2.17.0"],
+      ["muster", "1.8.1"],
     ]) {
       const { profil: p, befunde } = await profil(name!);
       expect(

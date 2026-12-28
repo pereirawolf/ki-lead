@@ -461,9 +461,9 @@
       "label": "Bewertung",
       "bloecke": [
         {
-          "titel": "Einordnung des Radarbilds",
+          "titel": "Skalendivergenz und Einordnung",
           "art": "bedarf",
-          "zweck": "Warum passen Einstufung und Beurteilung nicht ohne Weiteres zusammen?",
+          "zweck": "Wo fallen die Dimensionen auseinander, und was folgt daraus?",
           "felder": [
             "erlaeuterung"
           ]
@@ -552,9 +552,9 @@
       "hinweis": "Woran zeigt sich die Entwicklung?"
     },
     "sachverhalte[].bewertung.erlaeuterung": {
-      "label": "Einordnung des Radarbilds",
+      "label": "Skalendivergenz und Einordnung",
       "widget": "text_lang",
-      "hinweis": "Warum passt das Lagenradar nicht ohne Weiteres zur Beurteilung, und warum bleiben Achsen offen? Leer lassen, wenn es nichts einzuordnen gibt."
+      "hinweis": "Wo fallen die Dimensionen auseinander, und was folgt daraus? Auch, welche offenen Achsen die Aussage begrenzen. Leer lassen, wenn es nichts einzuordnen gibt."
     },
     "sachverhalte[].bewertung.aenderung_zur_vormeldung": {
       "label": "Änderung zur Vormeldung",
@@ -1481,6 +1481,7 @@
       "Tendenz „",
       "D1 (=|offen|ist)",
       "(Keine )?Achsendivergenz",
+      "Skalendivergenz:",
       "Einschätzung \\("
     ],
     "zeile": [
