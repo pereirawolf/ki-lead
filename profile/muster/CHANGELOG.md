@@ -2,6 +2,12 @@
 
 Profil-ID `muster.einsatzstelle` (bis 0.4.0 „Musterprofil – Einsatzstelle (leer)“). Inhalte unter CC0 1.0 und CC BY 4.0 nach Wahl, siehe `LICENSE-CONTENT`, Nr. 2c; die Vorlage darf ohne Namensnennung übernommen werden. Versionierung wie im Beispielprofil beschrieben (Semantic Versioning, Prüfsumme je Stand). Bei Übernahme `herausgeber` und `lizenz` in `profil.json` selbst setzen.
 
+## 1.8.0 – 28.12.2026
+
+Grundlage: Rückmeldung des Herausgebers vom 28.12.2026 zu den vier Analysebereichen, Umfang am selben Tag freigegeben. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert, bestehende Meldungen bleiben gültig.
+
+- **Darstellungsdatei:** die vier Analysebereiche als eigene Abschnitte hintereinander; Rolle `sv_analysefelder` mit dem Block `handlungsbedarf` (Profilformat 1.44).
+
 ## 1.7.0 – 27.12.2026
 
 Grundlage: Entscheidungen des Herausgebers vom 21.11. und 27.12.2026 zur aufgeräumten Erfassung, zweiter Teil. Zweite Stelle: geänderte Darstellungsdatei; Schema unverändert.

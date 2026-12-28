@@ -69,21 +69,22 @@ for (const g of GROESSEN) {
     test("LD-E07: aufgeklappte Bereiche sind einzelne Kästen mit eigener Fläche (seit 0.9.23)", async ({ page }) => {
       const farbe = (l: Locator) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
       await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+      // Risiken & Auswirkungen und Maßnahmen & Handlungsempfehlungen; die Maßnahmen haben einen Block im Abschnitt
       const abschnitte = page.locator(".element .block-abschnitt");
-      const titel = abschnitte.nth(1).locator(".block-titel").first();
+      const titel = abschnitte.nth(3).locator(".block-titel").first();
       const vorher = (await titel.boundingBox())!.x;
-      for (const i of [0, 1]) await abschnitte.nth(i).locator(".block-zeile").first().click();
-      const [a, b] = [(await abschnitte.nth(0).boundingBox())!, (await abschnitte.nth(1).boundingBox())!];
+      for (const i of [2, 3]) await abschnitte.nth(i).locator(".block-zeile").first().click();
+      const [a, b] = [(await abschnitte.nth(2).boundingBox())!, (await abschnitte.nth(3).boundingBox())!];
       expect(b.y - (a.y + a.height)).toBeGreaterThanOrEqual(8);
       // Beim Aufklappen verschiebt sich der Text nicht seitlich (nur um die Rahmenbreite)
       expect(Math.abs((await titel.boundingBox())!.x - vorher)).toBeLessThanOrEqual(1.5);
       const karte = await farbe(page.locator(".element").first());
-      const kasten = await farbe(abschnitte.nth(1));
+      const kasten = await farbe(abschnitte.nth(3));
       expect(kasten).not.toBe(karte);
-      expect(await farbe(abschnitte.nth(0))).toBe(kasten);
-      expect(await farbe(abschnitte.nth(2))).toBe("rgba(0, 0, 0, 0)");
+      expect(await farbe(abschnitte.nth(2))).toBe(kasten);
+      expect(await farbe(abschnitte.nth(4))).toBe("rgba(0, 0, 0, 0)");
       // Bereich im Bereich: wieder die Arbeitsfläche
-      const innen = abschnitte.nth(1).locator(".block-bedarf");
+      const innen = abschnitte.nth(3).locator(".block-bedarf");
       await innen.first().locator(".block-zeile").click();
       expect(await farbe(innen.first())).toBe(karte);
     });
@@ -99,9 +100,10 @@ for (const g of GROESSEN) {
       await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
       const inhalt = page.locator(".meldung .schritt-inhalt");
       // Bis 0.9.20 auf dem Handy 11.893 px und 50 sichtbare Eingaben
-      expect((await inhalt.boundingBox())!.height).toBeLessThanOrEqual(1250);
+      // Seit 0.9.25 mit zwei Abschnitten mehr (vier Analysebereiche einzeln): Handy 1.387 statt 1.168 px
+      expect((await inhalt.boundingBox())!.height).toBeLessThanOrEqual(1400);
       await expect(inhalt.locator("input:not([type=radio]), select, textarea")).toHaveCount(1);
-      await expect(page.locator(".element .block-abschnitt")).toHaveCount(6);
+      await expect(page.locator(".element .block-abschnitt")).toHaveCount(8);
       const breit = () => page.evaluate(() => document.documentElement.scrollWidth);
       expect(await breit()).toBeLessThanOrEqual(g.breite);
       expect(await axe(page)).toEqual([]);
@@ -157,7 +159,19 @@ test.describe("Rückmeldung zu PR #219", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
-    await expect(page.locator(".element .block-abschnitt")).toHaveCount(6);
+    await expect(page.locator(".element .block-abschnitt")).toHaveCount(8);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  test("Die vier Analysebereiche stehen unter ihren Namen hintereinander; der Pflichtzusatz bleibt im offenen Abschnitt sichtbar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "Beispiel öffnen" }).click();
+    await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
+    const titel = await page.locator(".element h4 .block-titel").allInnerTexts();
+    expect(titel.slice(1, 5)).toEqual(["Lage & Ereignis", "Risiken & Auswirkungen", "Maßnahmen & Handlungsempfehlungen", "Abhängigkeiten & Interdependenzen"]);
+    await page.getByRole("button", { name: /^Lage & Ereignis/ }).click();
+    const label = page.locator('[data-feld="sachverhalte/0/analyse/lage_ereignis"] .feld-label').first();
+    expect((await label.boundingBox())!.width).toBeGreaterThan(50);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
@@ -165,9 +179,9 @@ test.describe("Rückmeldung zu PR #219", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Beispiel öffnen" }).click();
     await page.getByRole("button", { name: /^Weiter: Ereignisse und Sachverhalte/ }).click();
-    const zeile = page.locator(".element .block-zeile", { hasText: "Lage und Auswirkungen" }).first();
+    const zeile = page.locator(".element .block-zeile", { hasText: "Bewertung" }).first();
     const rest = zeile.locator(".block-rest");
-    await expect(rest).toHaveText("2 weitere Angaben");
+    await expect(rest).toHaveText(/^\d+ weitere Angaben$/);
     await rest.scrollIntoViewIfNeeded();
     expect(await rest.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === "inline")).toBe(true);
     const [text, zahl, kasten] = [await zeile.locator(".block-weitere").boundingBox(), await rest.boundingBox(), await zeile.boundingBox()];

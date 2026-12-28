@@ -54,10 +54,11 @@ describe("Reihenfolge der Unterfelder", () => {
     await einhaengen(React.createElement(Feld, { profil: p, knoten: p.schema, segs: [], wert: { sachverhalte: [sv] }, setze: () => {} }));
     // Seit 0.9.21 trägt der Sachverhalt Abschnitte statt Gruppenrahmen; die fachliche Reihenfolge bleibt
     const titel = [...document.querySelectorAll(".block-abschnitt .block-titel")].map((l) => l.textContent?.trim());
-    expect(titel).toHaveLength(6);
+    expect(titel).toHaveLength(8);
     const pos = (t: RegExp) => titel.findIndex((x) => t.test(x ?? ""));
-    expect(pos(/^Lage und Auswirkungen/)).toBeGreaterThan(-1);
-    expect(pos(/radar|profil/i)).toBeGreaterThan(pos(/^Lage und Auswirkungen/));
+    expect(pos(/^Lage & Ereignis/)).toBeGreaterThan(-1);
+    expect(pos(/radar|profil/i)).toBeGreaterThan(pos(/^Lage & Ereignis/));
+    expect(pos(/radar|profil/i)).toBeGreaterThan(pos(/^Abhängigkeiten/));
     expect(pos(/^Bewertung/)).toBeGreaterThan(pos(/radar|profil/i));
     expect(pos(/^Kennzahlen/)).toBeGreaterThan(pos(/^Bewertung/));
   });

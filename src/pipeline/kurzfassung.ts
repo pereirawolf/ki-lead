@@ -5,6 +5,7 @@
 
 import type { Fortschritt, LlmAnbieter } from "../anbieter/typen";
 import type { AnbieterOptionenTeil } from "../anbieter/optionen";
+import { analysebereiche } from "../kern/analysebereiche";
 import { datumDE, freigabeStand } from "../kern/ausgabe";
 import { holeWert, teilePfad } from "../kern/pfad";
 import { enumWerte, unterSchema } from "../kern/schema";
@@ -41,10 +42,10 @@ export interface Abschnitt {
   label: string;
 }
 
-/** Analysefelder des Profils als Abschnitte der Kurzfassung. */
+/** Analysebereiche des Profils als Abschnitte der Kurzfassung, bei LEAD-Meldung-v2 mit dem Handlungsbedarf (seit 0.9.25) */
 export function abschnitte(profil: Profil): Abschnitt[] {
   const r = profil.ui.rollen;
-  const felder = r.sv_analysefelder || [];
+  const felder = analysebereiche(profil);
   const genutzt = new Set<string>();
   return felder.map((pfad, i) => {
     let s = (pfad.split(".").pop() || `feld${i + 1}`).replace(/[^a-z0-9_]/gi, "_");

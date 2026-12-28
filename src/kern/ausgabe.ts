@@ -1,9 +1,12 @@
 // Dateinamen, Datumsformate und die Textfassung „Management Summary“.
 
-import { kennsatz } from "./kennsaetze";
+import { analysebereiche, analysebereichText, HANDLUNGSBEDARF } from "./analysebereiche";
+import { kennsatz, kennsaetzeAlle } from "./kennsaetze";
 import { holeWert } from "./pfad";
 import { sachverhalte } from "./quellen";
+import { istV2 } from "./referenzen";
 import type { Meldung, Profil, UiKonfig } from "./typen";
+import { bewertungTextV2 } from "./v2darstellung";
 import { zoneOder } from "./zeit";
 
 export function datumDE(s: unknown): string {
@@ -174,21 +177,24 @@ export function managementSummary(d: Meldung, profil: Profil): string {
       .replace("{beurteilung}", String((r.sv_beurteilung && holeWert(sv, r.sv_beurteilung)) || "keine Angabe"))
       .replace("{tendenz}", String((r.sv_tendenz && holeWert(sv, r.sv_tendenz)) || "keine Angabe"));
     zeilen.push(kopf);
-    for (const feld of r.sv_analysefelder || []) {
+    for (const feld of analysebereiche(profil)) {
       const label = ui.felder[`${r.sachverhalte}[].${feld}`]?.label || feld;
-      const inhalt = ohneVerweise(holeWert(sv, feld));
+      const inhalt = ohneVerweise(feld === HANDLUNGSBEDARF ? analysebereichText(sv, feld, ui) : holeWert(sv, feld));
       if (inhalt) zeilen.push("", label, inhalt);
     }
-    if (r.sv_bewertung_text) {
-      const bt = String(holeWert(sv, r.sv_bewertung_text) || "");
+    // LEAD-Meldung-v2 (seit 0.9.25): Bewertungstext aus den Feldern, in der Form der Kennsätze
+    const v2 = !r.sv_bewertung_text && istV2(d, ui);
+    if (r.sv_bewertung_text || v2) {
+      const bt = v2 ? bewertungTextV2(sv) : String(holeWert(sv, r.sv_bewertung_text!) || "");
       const kern = ohneVerweise(ohneKennsaetze(bt));
-      if (kern) zeilen.push("", ui.felder[`${r.sachverhalte}[].${r.sv_bewertung_text}`]?.label || "Bewertung", kern);
+      if (kern) zeilen.push("", ui.felder[`${r.sachverhalte}[].${r.sv_bewertung_text || "bewertung"}`]?.label || "Bewertung", kern);
       const gewuenscht = kf?.kennsaetze || Object.keys(ks);
       const kz = gewuenscht
-        .map((schluessel) => {
+        .flatMap((schluessel) => {
           const prefix = ks[schluessel];
-          const wert = kennsatz(bt, prefix);
-          return wert !== null ? `${prefix} ${ohneVerweise(wert)}` : null;
+          // v2 führt je Frist und abweichender Bewertung eine Zeile; v1 zeigt wie bisher die erste
+          const einzeln = v2 && prefix ? kennsaetzeAlle(bt, prefix) : [kennsatz(bt, prefix)];
+          return einzeln.map((wert) => (wert !== null ? `${prefix} ${ohneVerweise(wert)}` : null));
         })
         .filter(Boolean) as string[];
       if (kz.length) zeilen.push("", ...kz);
